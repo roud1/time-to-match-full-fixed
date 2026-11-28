@@ -13,7 +13,7 @@ import styles from "./kairo-home.module.css"
 
 // The animation (and its ~45 KB of point data) loads after the page is shown.
 /** Intro length for a signed-in user in the app: until just after the kiss. */
-const INTRO_MS = 9000
+const INTRO_MS = 9300
 const INTRO_REDUCED_MS = 2500
 const LEAVE_FADE_MS = 700
 

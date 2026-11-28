@@ -5,9 +5,9 @@ import { FACES_APART, KAIRO_MARK, PARTICLE_COUNT } from "./particles-data"
 
 /**
  * Home-page animation (full screen, behind the content): pale-violet particles drift across
- * the whole start screen and stream into two profiles. The profiles drift closer, hesitate for
- * a moment, lean in and kiss: the lips glow and the heads sway together. Then the particles
- * re-form into the Kairo heart-hourglass and scatter across the screen again.
+ * the whole start screen and stream into two profiles. The profiles glide towards each other in
+ * one unbroken movement, lifting their chins as they meet, and kiss: the lips glow and the heads
+ * sway together. Then the particles flow straight on and re-form into the Kairo heart-hourglass and scatter across the screen again.
  *
  * The scene is centred on `anchorRef` (the free area between headline and timer card).
  * Canvas 2D; pauses when hidden; draws fewer particles on a device that cannot keep up;
@@ -33,25 +33,22 @@ function decode(b64: string): Pt[] {
 const T = {
   gatherFrom: 1.0, // a slow, soft gathering into the faces
   gatherTo: 5.4,
-  nearFrom: 5.2, // the faces drift closer…
-  nearTo: 7.0,
-  leanFrom: 7.3, // …hesitate, then lean in
-  leanTo: 8.3,
-  kissFrom: 8.0,
-  kissPeak: 8.7,
-  kissTo: 10.2,
-  markFrom: 10.0,
-  markTo: 11.6,
-  scatterFrom: 13.0,
-  scatterTo: 14.8,
-  loop: 15.2,
+  approachFrom: 4.9, // one continuous glide, no stops…
+  approachTo: 8.4,
+  leanFrom: 6.6, // …the chins lift during its second half
+  kissFrom: 7.6,
+  kissPeak: 8.5,
+  kissTo: 10.0,
+  markFrom: 9.0, // the kiss flows straight into the Kairo mark
+  markTo: 10.8,
+  scatterFrom: 12.2,
+  scatterTo: 14.0,
+  loop: 14.4,
 }
 /** How far the lips travel towards each other in total (scene units): the profiles just meet. */
 const APPROACH = 0.152
 /** Head tilt at the kiss (radians): the chins lift slightly around the lips, foreheads stay apart. */
 const LEAN = 0.05
-/** Share of the approach covered before the pause. */
-const NEAR = 0.72
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 /** Soft start and soft landing with no sharp acceleration: used for the gathering. */
@@ -163,12 +160,11 @@ export function ParticleScene({
           : t < T.kissPeak
             ? smooth(range(t, T.kissFrom, T.kissPeak))
             : 1 - smooth(range(t, T.kissPeak, T.kissTo))
-      // Approach: drift closer, a short pause, then lean in; a soft press and release while kissing.
-      const near = easeInOut(range(t, T.nearFrom, T.nearTo))
-      const lean = easeInOut(range(t, T.leanFrom, T.leanTo))
-      const press = kiss * (0.5 - 0.5 * Math.cos(Math.max(0, t - T.kissPeak) * 5.2)) * 0.008
+      // Approach: a single soft glide (sine ease, no pause); the chins lift in its second half.
+      const approach = easeGather(range(t, T.approachFrom, T.approachTo))
+      const lean = easeGather(range(t, T.leanFrom, T.approachTo))
       const tilt = LEAN * lean
-      const slide = APPROACH * (NEAR * near + (1 - NEAR) * lean) + press
+      const slide = APPROACH * approach
       // Both heads sway gently together while they kiss (and settle back).
       const swayX = Math.sin(t * 2.1) * 0.012 * kiss
       const swayY = Math.sin(t * 1.6 + 0.8) * 0.008 * (lean - range(t, T.markFrom, T.markTo))
@@ -275,11 +271,11 @@ export function ParticleScene({
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const onResize = () => {
       resize()
-      if (reduce) draw(12.3)
+      if (reduce) draw(11.5)
     }
     window.addEventListener("resize", onResize)
     if (reduce) {
-      draw(12.3)
+      draw(11.5)
       return () => window.removeEventListener("resize", onResize)
     }
 
