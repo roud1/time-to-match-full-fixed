@@ -31,20 +31,20 @@ function decode(b64: string): Pt[] {
 
 /* Timeline (seconds). States: S = scattered over the screen, F = faces, M = Kairo mark. */
 const T = {
-  gatherFrom: 1.4,
-  gatherTo: 3.6,
-  nearFrom: 3.5, // the faces drift closer…
-  nearTo: 5.3,
-  leanFrom: 5.6, // …hesitate, then lean in
-  leanTo: 6.6,
-  kissFrom: 6.3,
-  kissPeak: 7.0,
-  kissTo: 8.5,
-  markFrom: 8.3,
-  markTo: 9.9,
-  scatterFrom: 11.3,
-  scatterTo: 13.1,
-  loop: 13.5,
+  gatherFrom: 1.0, // a slow, soft gathering into the faces
+  gatherTo: 5.4,
+  nearFrom: 5.2, // the faces drift closer…
+  nearTo: 7.0,
+  leanFrom: 7.3, // …hesitate, then lean in
+  leanTo: 8.3,
+  kissFrom: 8.0,
+  kissPeak: 8.7,
+  kissTo: 10.2,
+  markFrom: 10.0,
+  markTo: 11.6,
+  scatterFrom: 13.0,
+  scatterTo: 14.8,
+  loop: 15.2,
 }
 /** How far the lips travel towards each other in total (scene units): the profiles just meet. */
 const APPROACH = 0.152
@@ -54,6 +54,8 @@ const LEAN = 0.05
 const NEAR = 0.72
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+/** Soft start and soft landing with no sharp acceleration: used for the gathering. */
+const easeGather = (t: number) => 0.5 - 0.5 * Math.cos(Math.PI * t)
 const smooth = (t: number) => t * t * (3 - 2 * t)
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
 const range = (t: number, a: number, b: number) => clamp01((t - a) / (b - a))
@@ -196,7 +198,8 @@ export function ParticleScene({
         }
         // Per-particle staggered morphs (gather, mark, scatter).
         const d = delay[i] * 0.45
-        const g = easeInOut(clamp01((gather - d) / (1 - 0.45)))
+        const dg = delay[i] * 0.3
+        const g = easeGather(clamp01((gather - dg) / (1 - 0.3)))
         const m = easeInOut(clamp01((toMark - d) / (1 - 0.45)))
         const sc = easeInOut(clamp01((toScatter - d) / (1 - 0.45)))
         const mp = markPts[i]
@@ -214,6 +217,15 @@ export function ParticleScene({
         X += (sX - X) * scattered
         Y += (sY - Y) * scattered
         b += (sb[i] - b) * scattered
+        // While gathering, each particle flies along a soft curve instead of a straight line.
+        if (t < T.gatherTo && g > 0 && g < 1) {
+          const bend = Math.sin(Math.PI * g) * sideLen * 0.12 * (delay[i] - 0.5)
+          const ddx = sX - X
+          const ddy = sY - Y
+          const len = Math.hypot(ddx, ddy) || 1
+          X += (-ddy / len) * bend
+          Y += (ddx / len) * bend
+        }
         // A faint shimmer while a shape holds.
         X += Math.sin(wob) * 0.6
         Y += Math.cos(wob * 1.3) * 0.6
@@ -263,11 +275,11 @@ export function ParticleScene({
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const onResize = () => {
       resize()
-      if (reduce) draw(10.6)
+      if (reduce) draw(12.3)
     }
     window.addEventListener("resize", onResize)
     if (reduce) {
-      draw(10.6)
+      draw(12.3)
       return () => window.removeEventListener("resize", onResize)
     }
 
