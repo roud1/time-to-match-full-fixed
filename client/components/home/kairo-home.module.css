@@ -19,8 +19,9 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  /* Compact stack centred in the screen: extra height becomes even margins, not bigger parts. */
-  justify-content: center;
+  /* Compact stack resting on the bottom of the screen (no empty band under "Log in"); any
+     extra height above the scene's maximum stays above the logo. */
+  justify-content: flex-end;
   gap: 0;
   width: 100%;
   max-width: 520px;
@@ -32,7 +33,7 @@
   overscroll-behavior: none;
   margin: 0 auto;
   padding: max(calc(20 * var(--u)), env(safe-area-inset-top)) max(calc(20 * var(--u)), env(safe-area-inset-right))
-    max(calc(18 * var(--u)), env(safe-area-inset-bottom)) max(calc(20 * var(--u)), env(safe-area-inset-left));
+    max(calc(34 * var(--u)), calc(env(safe-area-inset-bottom) + 14px)) max(calc(20 * var(--u)), env(safe-area-inset-left));
   overflow-x: clip;
   background: var(--lvh-bg);
   color: var(--lvh-text);
@@ -125,7 +126,8 @@
   position: relative;
   flex: 1 1 0;
   min-height: calc(120 * var(--u));
-  max-height: calc(300 * var(--u));
+  /* Grows into the free height (up to a limit) so the stack reaches down to the bottom. */
+  max-height: calc(355 * var(--u));
   margin-top: calc(14 * var(--u));
   margin: 0 calc(-1 * max(calc(20 * var(--u)), env(safe-area-inset-left)));
   display: flex;
