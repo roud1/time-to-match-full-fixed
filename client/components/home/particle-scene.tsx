@@ -6,9 +6,8 @@ import { FACES_APART, KAIRO_MARK, PARTICLE_COUNT } from "./particles-data"
 /**
  * Home-page animation (full screen, behind the content): pale-violet particles drift across
  * the whole start screen and stream into two profiles. The profiles drift closer, hesitate for
- * a moment, lean in and kiss: the lips glow, the heads sway together and small particle hearts
- * float up from the kiss. Then the particles re-form into the Kairo heart-hourglass and scatter
- * across the screen again.
+ * a moment, lean in and kiss: the lips glow and the heads sway together. Then the particles
+ * re-form into the Kairo heart-hourglass and scatter across the screen again.
  *
  * The scene is centred on `anchorRef` (the free area between headline and timer card).
  * Canvas 2D; pauses when hidden; draws fewer particles on a device that cannot keep up;
@@ -41,7 +40,6 @@ const T = {
   kissFrom: 6.3,
   kissPeak: 7.0,
   kissTo: 8.5,
-  heartsFrom: 6.7,
   markFrom: 8.3,
   markTo: 9.9,
   scatterFrom: 11.3,
@@ -54,20 +52,6 @@ const APPROACH = 0.152
 const LEAN = 0.05
 /** Share of the approach covered before the pause. */
 const NEAR = 0.72
-/** Particle hearts that float up from the kiss. */
-const HEARTS = [
-  { at: 0, dx: -0.02, sway: 1, size: 0.06 },
-  { at: 0.45, dx: 0.03, sway: -1, size: 0.046 },
-  { at: 0.95, dx: -0.005, sway: 1, size: 0.052 },
-]
-const HEART_LIFE = 1.9
-const HEART_PTS = Array.from({ length: 34 }, (_, k) => {
-  const a = (k / 34) * Math.PI * 2
-  return {
-    x: (16 * Math.pow(Math.sin(a), 3)) / 17,
-    y: -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 17,
-  }
-})
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 const smooth = (t: number) => t * t * (3 - 2 * t)
@@ -271,27 +255,6 @@ export function ParticleScene({
       // A heartbeat in the kiss glow.
       const beat = 1 + 0.18 * Math.pow(Math.max(0, Math.sin(t * 7.5)), 6)
       glow(cx + (kissAt.x + swayX) * scale, cy + (kissAt.y + swayY) * scale, sideLen * 0.12 * beat, kiss)
-      // Small particle hearts float up from the kiss and fade.
-      ctx.fillStyle = "#efe9ff"
-      for (const hh of HEARTS) {
-        const life = (t - T.heartsFrom - hh.at) / HEART_LIFE
-        if (life <= 0 || life >= 1) continue
-        const alpha = Math.min(1, life * 5) * (1 - smooth(range(life, 0.55, 1)))
-        const hx = kissAt.x + hh.dx + Math.sin(life * 5) * 0.025 * hh.sway
-        const hy = kissAt.y - 0.03 - life * 0.42
-        const hs = hh.size * (0.6 + 0.5 * smooth(Math.min(1, life * 2)))
-        const dot = Math.max(1.2, unit * 1.3)
-        for (let k = 0; k < HEART_PTS.length; k++) {
-          const q = HEART_PTS[k]
-          const tw = 0.65 + 0.35 * Math.sin(time * 9 + k)
-          ctx.globalAlpha = alpha * tw
-          ctx.fillRect(cx + (hx + q.x * hs) * scale - dot / 2, cy + (hy + q.y * hs) * scale - dot / 2, dot, dot)
-        }
-        ctx.globalAlpha = alpha * 0.35
-        const gd = hs * scale * 2.2
-        ctx.drawImage(sprite, cx + hx * scale - gd / 2, cy + hy * scale - gd / 2, gd, gd)
-      }
-      ctx.globalAlpha = 1
       const markGlow = Math.min(range(t, T.markFrom + 0.8, T.markTo + 0.4), 1 - range(t, T.scatterFrom - 0.6, T.scatterFrom + 0.6))
       glow(cx, cy, sideLen * 0.3, 0.32 * markGlow)
       ctx.globalCompositeOperation = "source-over"
