@@ -1,4 +1,4 @@
-/* Kairo start page — palette: bg #090B0A, accent #19E6A0, text #F5F5F5, secondary #A6AAA8.
+/* Kairo start page — palette: bg #0E0B14, accent #C9B8FF (pale violet), text #F5F3FA, secondary #ABA5BA.
    Typeface and weights come from the global Kairo typography (app/typography.css).
 
    Proportional layout: every size is written in "design pixels" of the 390 × 844 reference
@@ -8,10 +8,10 @@
    below a readable minimum. */
 
 .page {
-  --lvh-bg: #090b0a;
-  --lvh-accent: #19e6a0;
-  --lvh-text: #f5f5f5;
-  --lvh-muted: #a6aaa8;
+  --lvh-bg: #0e0b14;
+  --lvh-accent: #c9b8ff;
+  --lvh-text: #f5f3fa;
+  --lvh-muted: #aba5ba;
   --u: clamp(0.5px, min(calc(100vw / 390), calc(100vh / 844)), 1.1px);
   --u: clamp(0.5px, min(calc(100vw / 390), calc(100dvh / 844)), 1.1px);
   position: relative;
@@ -45,7 +45,7 @@
 /* The same colour around the page on wide screens; no page scroll and no iOS bounce here. */
 :global(html):has(.page),
 :global(html):has(.page) body {
-  background: #090b0a !important;
+  background: #0e0b14 !important;
   height: 100%;
   overflow: hidden;
   overscroll-behavior: none;
@@ -64,16 +64,16 @@
 .lang :global(.ttm-lang-switcher) > div > button {
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   background: rgba(255, 255, 255, 0.06) !important;
-  color: #f5f5f5 !important;
+  color: #f5f3fa !important;
   box-shadow: none !important;
 }
 .lang [role="listbox"] {
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  background: #121514 !important;
+  background: #17121f !important;
 }
 .lang [role="option"],
 .lang [role="option"] span {
-  color: #f5f5f5 !important;
+  color: #f5f3fa !important;
 }
 .lang [role="option"][aria-selected="true"] {
   color: var(--lvh-accent) !important;
@@ -164,9 +164,9 @@
   gap: calc(3 * var(--u));
   width: min(100% - 32px, max(248px, calc(286 * var(--u))));
   padding: calc(11 * var(--u)) calc(16 * var(--u)) calc(10 * var(--u));
-  border: 1px solid rgba(25, 230, 160, 0.28);
+  border: 1px solid rgba(201, 184, 255, 0.3);
   border-radius: calc(16 * var(--u));
-  background: rgba(14, 22, 19, 0.82);
+  background: rgba(22, 17, 32, 0.82);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
@@ -193,7 +193,7 @@
   white-space: nowrap;
   font-size: max(11.5px, calc(12.5 * var(--u)));
   font-weight: 300;
-  color: #c4cac7;
+  color: #cec8da;
 }
 
 .features {
@@ -219,7 +219,7 @@
 }
 
 .features li + li {
-  border-left: 1px solid #252b28;
+  border-left: 1px solid #2a2338;
 }
 
 .features svg {
@@ -243,7 +243,7 @@
   padding: 0 calc(22 * var(--u));
   border-radius: 999px;
   background: var(--lvh-accent);
-  color: #06110c;
+  color: #1b1430;
   font-size: max(14px, calc(15 * var(--u))) !important;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;

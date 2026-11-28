@@ -107,9 +107,9 @@ export function ParticleScene({
     sprite.width = sprite.height = 32
     const sctx = sprite.getContext("2d")!
     const grad = sctx.createRadialGradient(16, 16, 0, 16, 16, 16)
-    grad.addColorStop(0, "rgba(190,255,230,1)")
-    grad.addColorStop(0.25, "rgba(25,230,160,0.55)")
-    grad.addColorStop(1, "rgba(25,230,160,0)")
+    grad.addColorStop(0, "rgba(244,240,255,1)")
+    grad.addColorStop(0.25, "rgba(201,184,255,0.55)")
+    grad.addColorStop(1, "rgba(201,184,255,0)")
     sctx.fillStyle = grad
     sctx.fillRect(0, 0, 32, 32)
 
@@ -160,12 +160,12 @@ export function ParticleScene({
           cx + Math.cos(a0 + len) * R * 0.9,
           cy + Math.sin(a0 + len) * R * 0.9
         )
-        g.addColorStop(0, "rgba(25,230,160,0)")
-        g.addColorStop(0.6, "rgba(25,230,160,0.5)")
-        g.addColorStop(1, "rgba(200,255,235,0.9)")
+        g.addColorStop(0, "rgba(201,184,255,0)")
+        g.addColorStop(0.6, "rgba(201,184,255,0.5)")
+        g.addColorStop(1, "rgba(240,234,255,0.9)")
         ctx.strokeStyle = g
         ctx.lineWidth = Math.max(1.5, sideLen * 0.008)
-        ctx.shadowColor = "rgba(25,230,160,0.8)"
+        ctx.shadowColor = "rgba(201,184,255,0.8)"
         ctx.shadowBlur = sideLen * 0.04
         ctx.beginPath()
         ctx.arc(cx, cy, R * 0.9, a0, a0 + len)
@@ -216,7 +216,7 @@ export function ParticleScene({
       ctx.globalCompositeOperation = "lighter"
       const unit = sideLen / 380
       for (let band = 0; band < 3; band++) {
-        ctx.fillStyle = band === 2 ? "#c8ffe9" : "#19e6a0"
+        ctx.fillStyle = band === 2 ? "#efe9ff" : "#c9b8ff"
         ctx.globalAlpha = band === 0 ? 0.42 : band === 1 ? 0.78 : 0.9
         for (let i = 0; i < n; i += stride) {
           const bb = pb[i] < 0.33 ? 0 : pb[i] < 0.72 ? 1 : 2
@@ -237,9 +237,9 @@ export function ParticleScene({
       const glow = (x: number, y: number, r: number, alpha: number) => {
         if (alpha <= 0.001) return
         const gr = ctx.createRadialGradient(x, y, 0, x, y, r)
-        gr.addColorStop(0, `rgba(200,255,232,${0.85 * alpha})`)
-        gr.addColorStop(0.3, `rgba(25,230,160,${0.42 * alpha})`)
-        gr.addColorStop(1, "rgba(25,230,160,0)")
+        gr.addColorStop(0, `rgba(240,234,255,${0.85 * alpha})`)
+        gr.addColorStop(0.3, `rgba(201,184,255,${0.42 * alpha})`)
+        gr.addColorStop(1, "rgba(201,184,255,0)")
         ctx.fillStyle = gr
         ctx.fillRect(x - r, y - r, r * 2, r * 2)
       }
