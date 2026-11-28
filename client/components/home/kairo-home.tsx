@@ -12,6 +12,11 @@ import { isLoggedIn } from "@/client/lib/user-profile"
 import styles from "./kairo-home.module.css"
 
 // The animation (and its ~45 KB of point data) loads after the page is shown.
+/** Intro length for a signed-in user in the app: until just after the kiss. */
+const INTRO_MS = 9000
+const INTRO_REDUCED_MS = 2500
+const LEAVE_FADE_MS = 700
+
 const ParticleScene = dynamic(() => import("./particle-scene").then((m) => m.ParticleScene), { ssr: false })
 
 /**
@@ -23,14 +28,35 @@ export function KairoHome() {
   const { t } = useI18n()
   const router = useRouter()
   const [loggedIn, setLoggedIn] = useState(false)
+  const [leaving, setLeaving] = useState(false)
   const heroRef = useRef<HTMLDivElement>(null)
+  const leaveTimer = useRef<number | undefined>(undefined)
+
+  /** Fade the start screen out, then open the feed. */
+  const goToApp = () => {
+    if (leaveTimer.current !== undefined) window.clearTimeout(leaveTimer.current)
+    setLeaving(true)
+    leaveTimer.current = window.setTimeout(() => router.replace("/app"), LEAVE_FADE_MS)
+  }
 
   useEffect(() => {
     const logged = isLoggedIn()
     setLoggedIn(logged)
-    // Inside the app a signed-in user goes straight to the feed (unchanged behaviour).
-    if (logged && document.documentElement.hasAttribute("data-ttm-app")) {
-      router.replace("/app")
+    // Inside the app a signed-in user sees the start screen as an intro (the faces meet and
+    // kiss), then it fades into the feed; the button skips the wait.
+    if (!logged || !document.documentElement.hasAttribute("data-ttm-app")) return
+    router.prefetch("/app")
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const timer = window.setTimeout(
+      () => {
+        setLeaving(true)
+        leaveTimer.current = window.setTimeout(() => router.replace("/app"), LEAVE_FADE_MS)
+      },
+      reduce ? INTRO_REDUCED_MS : INTRO_MS
+    )
+    return () => {
+      window.clearTimeout(timer)
+      if (leaveTimer.current !== undefined) window.clearTimeout(leaveTimer.current)
     }
   }, [router])
 
@@ -41,7 +67,7 @@ export function KairoHome() {
   ]
 
   return (
-    <main className={styles.page} aria-labelledby="lv-home-title">
+    <main className={leaving ? `${styles.page} ${styles.leaving}` : styles.page} aria-labelledby="lv-home-title">
       {/* Full-screen particles behind the content; the scene centres on the hero area. */}
       <ParticleScene className={styles.scene} anchorRef={heroRef} />
       <div className={styles.lang}>
@@ -89,7 +115,15 @@ export function KairoHome() {
 
       <footer className={styles.actions}>
         {loggedIn ? (
-          <Link className={styles.cta} href="/app">
+          <Link
+            className={styles.cta}
+            href="/app"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+              e.preventDefault()
+              goToApp()
+            }}
+          >
             {t("navApp")} <ArrowRight aria-hidden strokeWidth={1.8} />
           </Link>
         ) : (

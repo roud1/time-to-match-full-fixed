@@ -52,6 +52,17 @@
   overscroll-behavior: none;
 }
 
+/* Leaving for the feed (signed-in user): a soft fade and a slight lift. */
+.page {
+  transition: opacity 0.7s ease, transform 0.7s ease, filter 0.7s ease;
+}
+.leaving {
+  opacity: 0;
+  transform: scale(1.03);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
 .page > .lang {
   position: absolute;
   top: calc(max(calc(10 * var(--u)), env(safe-area-inset-top)) + 6px);
