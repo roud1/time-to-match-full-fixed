@@ -17,12 +17,36 @@ const INTRO_MS = 9300
 const INTRO_REDUCED_MS = 2500
 const LEAVE_FADE_MS = 700
 
+const DAY_SECONDS = 24 * 60 * 60
+
+/** "hh:mm:ss" for the illustrative countdown. */
+function formatClock(seconds: number) {
+  const pad = (v: number) => String(v).padStart(2, "0")
+  return `${pad(Math.floor(seconds / 3600))}:${pad(Math.floor(seconds / 60) % 60)}:${pad(seconds % 60)}`
+}
+
+/** The timer on the start screen: starts at 24:00:00 and ticks down once a second. */
+function useCountdown() {
+  const [left, setLeft] = useState(DAY_SECONDS)
+  useEffect(() => {
+    const started = Date.now()
+    const tick = () => {
+      const passed = Math.floor((Date.now() - started) / 1000)
+      setLeft(DAY_SECONDS - (passed % DAY_SECONDS))
+    }
+    const id = window.setInterval(tick, 1000)
+    return () => window.clearInterval(id)
+  }, [])
+  return formatClock(left)
+}
+
 const ParticleScene = dynamic(() => import("./particle-scene").then((m) => m.ParticleScene), { ssr: false })
 
 /**
  * Public start page (Kairo) — website, installed PWA and the native app alike.
  * Layout follows the home reference: brand, headline, particle animation with the 24-hour timer
- * as an illustration of the match mechanic (static, nothing counts down here), three facts, CTA.
+ * as an illustration of the match mechanic (it counts down from 24:00:00 while the page is open; nothing
+ * is stored or sent), three facts, CTA.
  */
 export function KairoHome() {
   const { t } = useI18n()
@@ -30,6 +54,7 @@ export function KairoHome() {
   const [loggedIn, setLoggedIn] = useState(false)
   const [leaving, setLeaving] = useState(false)
   const heroRef = useRef<HTMLDivElement>(null)
+  const clock = useCountdown()
   const leaveTimer = useRef<number | undefined>(undefined)
 
   /** Fade the start screen out, then open the feed. */
@@ -98,7 +123,7 @@ export function KairoHome() {
         <div className={styles.timer} role="img" aria-label={`24:00:00 — ${t("lvHomeTimerLabel")}`}>
           <strong className="kr-timer">
             <Timer aria-hidden strokeWidth={1.5} />
-            24:00:00
+            {clock}
           </strong>
           <span>{t("lvHomeTimerLabel")}</span>
         </div>
