@@ -4,10 +4,10 @@ import { useEffect, useRef, type RefObject } from "react"
 import { FACES_APART, KAIRO_MARK, PARTICLE_COUNT } from "./particles-data"
 
 /**
- * Home-page animation (full screen, behind the content): emerald particles drift across the
- * whole start screen, stream into two profiles, the profiles glide towards each other and meet
- * in a slow kiss with a warm glow, then re-form into the Kairo heart-hourglass and scatter
- * across the screen again. Two light arcs rotate around the scene.
+ * Home-page animation (full screen, behind the content): pale-violet particles drift across
+ * the whole start screen and stream into two profiles. The profiles drift closer, hesitate for
+ * a moment, lean in and kiss: the lips glow and the heads sway together. Then the particles
+ * re-form into the Kairo heart-hourglass and scatter across the screen again.
  *
  * The scene is centred on `anchorRef` (the free area between headline and timer card).
  * Canvas 2D; pauses when hidden; draws fewer particles on a device that cannot keep up;
@@ -33,19 +33,25 @@ function decode(b64: string): Pt[] {
 const T = {
   gatherFrom: 1.4,
   gatherTo: 3.6,
-  approachFrom: 3.6,
-  approachTo: 6.6, // the faces glide together (one smooth ease-in-out)
-  kissFrom: 5.9,
-  kissPeak: 6.9,
-  kissTo: 8.0,
-  markFrom: 7.6,
-  markTo: 9.2,
-  scatterFrom: 10.6,
-  scatterTo: 12.4,
-  loop: 12.8,
+  nearFrom: 3.5, // the faces drift closer…
+  nearTo: 5.3,
+  leanFrom: 5.6, // …hesitate, then lean in
+  leanTo: 6.6,
+  kissFrom: 6.3,
+  kissPeak: 7.0,
+  kissTo: 8.5,
+  markFrom: 8.3,
+  markTo: 9.9,
+  scatterFrom: 11.3,
+  scatterTo: 13.1,
+  loop: 13.5,
 }
-/** How far each face glides towards the other (scene units): the profiles just meet. */
+/** How far the lips travel towards each other in total (scene units): the profiles just meet. */
 const APPROACH = 0.152
+/** Head tilt at the kiss (radians): the chins lift slightly around the lips, foreheads stay apart. */
+const LEAN = 0.05
+/** Share of the approach covered before the pause. */
+const NEAR = 0.72
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 const smooth = (t: number) => t * t * (3 - 2 * t)
@@ -107,9 +113,9 @@ export function ParticleScene({
     sprite.width = sprite.height = 32
     const sctx = sprite.getContext("2d")!
     const grad = sctx.createRadialGradient(16, 16, 0, 16, 16, 16)
-    grad.addColorStop(0, "rgba(190,255,230,1)")
-    grad.addColorStop(0.25, "rgba(25,230,160,0.55)")
-    grad.addColorStop(1, "rgba(25,230,160,0)")
+    grad.addColorStop(0, "rgba(244,240,255,1)")
+    grad.addColorStop(0.25, "rgba(201,184,255,0.55)")
+    grad.addColorStop(1, "rgba(201,184,255,0)")
     sctx.fillStyle = grad
     sctx.fillRect(0, 0, 32, 32)
 
@@ -148,33 +154,24 @@ export function ParticleScene({
       const scale = R * 0.92
       const sideLen = R * 2
 
-      // Arcs around the scene.
-      const rot = (time / 16) * Math.PI * 2
-      ctx.lineCap = "round"
-      for (const start of [-0.25, Math.PI - 0.25]) {
-        const a0 = start + rot
-        const len = 0.9
-        const g = ctx.createLinearGradient(
-          cx + Math.cos(a0) * R * 0.9,
-          cy + Math.sin(a0) * R * 0.9,
-          cx + Math.cos(a0 + len) * R * 0.9,
-          cy + Math.sin(a0 + len) * R * 0.9
-        )
-        g.addColorStop(0, "rgba(25,230,160,0)")
-        g.addColorStop(0.6, "rgba(25,230,160,0.5)")
-        g.addColorStop(1, "rgba(200,255,235,0.9)")
-        ctx.strokeStyle = g
-        ctx.lineWidth = Math.max(1.5, sideLen * 0.008)
-        ctx.shadowColor = "rgba(25,230,160,0.8)"
-        ctx.shadowBlur = sideLen * 0.04
-        ctx.beginPath()
-        ctx.arc(cx, cy, R * 0.9, a0, a0 + len)
-        ctx.stroke()
-      }
-      ctx.shadowBlur = 0
-
       // Phase weights.
-      const approach = easeInOut(range(t, T.approachFrom, T.approachTo))
+      const kiss =
+        t < T.kissFrom || t > T.kissTo
+          ? 0
+          : t < T.kissPeak
+            ? smooth(range(t, T.kissFrom, T.kissPeak))
+            : 1 - smooth(range(t, T.kissPeak, T.kissTo))
+      // Approach: drift closer, a short pause, then lean in; a soft press and release while kissing.
+      const near = easeInOut(range(t, T.nearFrom, T.nearTo))
+      const lean = easeInOut(range(t, T.leanFrom, T.leanTo))
+      const press = kiss * (0.5 - 0.5 * Math.cos(Math.max(0, t - T.kissPeak) * 5.2)) * 0.008
+      const tilt = LEAN * lean
+      const slide = APPROACH * (NEAR * near + (1 - NEAR) * lean) + press
+      // Both heads sway gently together while they kiss (and settle back).
+      const swayX = Math.sin(t * 2.1) * 0.012 * kiss
+      const swayY = Math.sin(t * 1.6 + 0.8) * 0.008 * (lean - range(t, T.markFrom, T.markTo))
+      const cosT = Math.cos(tilt)
+      const sinT = Math.sin(tilt)
       const toMark = range(t, T.markFrom, T.markTo)
       const toScatter = range(t, T.scatterFrom, T.scatterTo)
       const gather = range(t, T.gatherFrom, T.gatherTo)
@@ -182,9 +179,21 @@ export function ParticleScene({
       for (let i = 0; i < n; i += stride) {
         // Faces: two rigid profiles gliding towards each other.
         const f = faces[i]
-        let x = f.x - side[i] * APPROACH * approach
-        let y = f.y
+        const sd = side[i]
+        // Tilt each head around the lips (chin up, forehead back), then slide towards the other.
+        const rx = f.x - kissAt.x
+        const ry = f.y - kissAt.y
+        let x = kissAt.x + (sd < 0 ? rx * cosT + ry * sinT : rx * cosT - ry * sinT)
+        let y = kissAt.y + (sd < 0 ? -rx * sinT + ry * cosT : rx * sinT + ry * cosT)
+        x += -sd * slide + swayX
+        y += swayY
         let b = f.b
+        // The lips light up while kissing.
+        if (kiss > 0) {
+          const ddx = x - kissAt.x
+          const ddy = y - kissAt.y
+          b += kiss * 0.6 * Math.exp(-(ddx * ddx + ddy * ddy) / 0.006)
+        }
         // Per-particle staggered morphs (gather, mark, scatter).
         const d = delay[i] * 0.45
         const g = easeInOut(clamp01((gather - d) / (1 - 0.45)))
@@ -216,7 +225,7 @@ export function ParticleScene({
       ctx.globalCompositeOperation = "lighter"
       const unit = sideLen / 380
       for (let band = 0; band < 3; band++) {
-        ctx.fillStyle = band === 2 ? "#c8ffe9" : "#19e6a0"
+        ctx.fillStyle = band === 2 ? "#efe9ff" : "#c9b8ff"
         ctx.globalAlpha = band === 0 ? 0.42 : band === 1 ? 0.78 : 0.9
         for (let i = 0; i < n; i += stride) {
           const bb = pb[i] < 0.33 ? 0 : pb[i] < 0.72 ? 1 : 2
@@ -237,19 +246,15 @@ export function ParticleScene({
       const glow = (x: number, y: number, r: number, alpha: number) => {
         if (alpha <= 0.001) return
         const gr = ctx.createRadialGradient(x, y, 0, x, y, r)
-        gr.addColorStop(0, `rgba(200,255,232,${0.85 * alpha})`)
-        gr.addColorStop(0.3, `rgba(25,230,160,${0.42 * alpha})`)
-        gr.addColorStop(1, "rgba(25,230,160,0)")
+        gr.addColorStop(0, `rgba(240,234,255,${0.85 * alpha})`)
+        gr.addColorStop(0.3, `rgba(201,184,255,${0.42 * alpha})`)
+        gr.addColorStop(1, "rgba(201,184,255,0)")
         ctx.fillStyle = gr
         ctx.fillRect(x - r, y - r, r * 2, r * 2)
       }
-      const kiss =
-        t < T.kissFrom || t > T.kissTo
-          ? 0
-          : t < T.kissPeak
-            ? smooth(range(t, T.kissFrom, T.kissPeak))
-            : 1 - smooth(range(t, T.kissPeak, T.kissTo))
-      glow(cx + kissAt.x * scale, cy + kissAt.y * scale, sideLen * 0.12, kiss)
+      // A heartbeat in the kiss glow.
+      const beat = 1 + 0.18 * Math.pow(Math.max(0, Math.sin(t * 7.5)), 6)
+      glow(cx + (kissAt.x + swayX) * scale, cy + (kissAt.y + swayY) * scale, sideLen * 0.12 * beat, kiss)
       const markGlow = Math.min(range(t, T.markFrom + 0.8, T.markTo + 0.4), 1 - range(t, T.scatterFrom - 0.6, T.scatterFrom + 0.6))
       glow(cx, cy, sideLen * 0.3, 0.32 * markGlow)
       ctx.globalCompositeOperation = "source-over"
@@ -258,11 +263,11 @@ export function ParticleScene({
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const onResize = () => {
       resize()
-      if (reduce) draw(9.8)
+      if (reduce) draw(10.6)
     }
     window.addEventListener("resize", onResize)
     if (reduce) {
-      draw(9.8)
+      draw(10.6)
       return () => window.removeEventListener("resize", onResize)
     }
 
