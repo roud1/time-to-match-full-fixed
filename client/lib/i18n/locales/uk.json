@@ -2031,5 +2031,6 @@
   "adminTestProfileDelete": "Видалити",
   "adminTestProfileCreated": "Готово: {name} вже у вашій стрічці.",
   "adminTestProfileDeleted": "Тестову анкету видалено.",
-  "adminTestProfileSignIn": "Увійдіть в акаунт адміністратора на цьому пристрої."
+  "adminTestProfileSignIn": "Увійдіть в акаунт адміністратора на цьому пристрої.",
+  "appMeAdmin": "Адмінка"
 }

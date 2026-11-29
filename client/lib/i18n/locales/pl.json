@@ -2031,5 +2031,6 @@
   "adminTestProfileDelete": "Usuń",
   "adminTestProfileCreated": "Gotowe: {name} jest już w twoim feedzie.",
   "adminTestProfileDeleted": "Profil testowy usunięty.",
-  "adminTestProfileSignIn": "Zaloguj się na konto administratora na tym urządzeniu."
+  "adminTestProfileSignIn": "Zaloguj się na konto administratora na tym urządzeniu.",
+  "appMeAdmin": "Panel administratora"
 }

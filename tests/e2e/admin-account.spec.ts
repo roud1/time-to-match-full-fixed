@@ -1,4 +1,4 @@
-import { test, expect, request as playwrightRequest, type APIRequestContext } from "@playwright/test"
+import { test, expect, devices, request as playwrightRequest, type APIRequestContext } from "@playwright/test"
 import { createTestUser, markEmailVerified, registerUserViaApi } from "./helpers/test-user"
 
 /** Admin rights by account (users.role / ADMIN_EMAILS) — no admin key needed. */
@@ -46,6 +46,39 @@ test.describe("Admin account @db", () => {
     } finally {
       await withDb((sql) => sql`DELETE FROM users WHERE id = ${user.id}`)
       await ctx.dispose()
+    }
+  })
+
+  test("the profile screen links to the admin panel for admins only", async ({ browser }) => {
+    const api = await playwrightRequest.newContext({ baseURL, extraHTTPHeaders: { origin: baseURL } })
+    const user = await registerUserViaApi(api, createTestUser("adm-row"))
+    try {
+      await markEmailVerified(user.email)
+      await withDb((sql) => sql`UPDATE users SET profile = COALESCE(profile, '{}'::jsonb) || ${sql.json({
+        sensitiveDataConsentAt: new Date().toISOString(),
+      })} WHERE id = ${user.id}`)
+      const phone = devices["Pixel 7"]
+      const ctx = await browser.newContext({
+        ...phone,
+        userAgent: `${phone.userAgent} TTMApp/1`,
+        storageState: await api.storageState(),
+        baseURL,
+      })
+      const page = await ctx.newPage()
+      // Sign the client in (local session) by opening the feed once.
+      await page.goto("/app")
+      await page.waitForLoadState("networkidle")
+      await page.goto("/profile")
+      await page.waitForLoadState("networkidle")
+      await expect(page.locator('.ttm-app-me a[href="/admin"]')).toHaveCount(0)
+
+      await withDb((sql) => sql`UPDATE users SET role = 'admin' WHERE id = ${user.id}`)
+      await page.reload()
+      await expect(page.locator('.ttm-app-me a[href="/admin"]')).toBeVisible({ timeout: 15_000 })
+      await ctx.close()
+    } finally {
+      await withDb((sql) => sql`DELETE FROM users WHERE id = ${user.id}`)
+      await api.dispose()
     }
   })
 })
