@@ -2032,5 +2032,6 @@
   "adminTestProfileCreated": "Готово: {name} вже у вашій стрічці.",
   "adminTestProfileDeleted": "Тестову анкету видалено.",
   "adminTestProfileSignIn": "Увійдіть в акаунт адміністратора на цьому пристрої.",
-  "appMeAdmin": "Адмінка"
+  "appMeAdmin": "Адмінка",
+  "profilePhotoSaveFailed": "Не вдалося зберегти фото. Перевірте інтернет і спробуйте ще раз."
 }

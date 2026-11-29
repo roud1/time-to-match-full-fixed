@@ -6,6 +6,7 @@ import {
   type StoredUserProfile,
 } from "@/client/lib/user-profile"
 import { getProfilePhotos } from "@/client/lib/profile-photos"
+import { updateUserDiscoveryProfile } from "@/client/lib/discover/api"
 
 export type ProfilePhoto = {
   id: string
@@ -286,11 +287,32 @@ export async function syncProfileFormToServer(input: {
     })
   }
 
-  const existing = await fetchProfilePhotos()
-  const existingUrls = new Set(existing.map((p) => p.url))
-  for (const url of input.photoUrls) {
-    if (!existingUrls.has(url)) {
-      await addProfilePhoto(url, existing.length === 0)
+  await saveProfilePhotosToServer(input.photoUrls)
+}
+
+/**
+ * Saves the profile photos (in order) on the server. Without S3 a photo is an inline data URL,
+ * which the photo-row API rejects (it only takes CDN URLs) — those go into the profile JSON, the
+ * same way registration stores them. With S3 rows already on the server, new URLs become rows.
+ * Returns false when the server did not take them.
+ */
+export async function saveProfilePhotosToServer(photoUrls: string[]): Promise<boolean> {
+  try {
+    const existing = await fetchProfilePhotos()
+    const serverRows = existing.filter((p) => !p.id.startsWith("legacy-") && !p.id.startsWith("local-"))
+    if (serverRows.length === 0) {
+      return await updateUserDiscoveryProfile({ profile: { photoUrls } })
     }
+    const existingUrls = new Set(existing.map((p) => p.url))
+    let ok = true
+    for (const url of photoUrls) {
+      if (!existingUrls.has(url)) {
+        const added = await addProfilePhoto(url, false)
+        if (!added) ok = false
+      }
+    }
+    return ok
+  } catch {
+    return false
   }
 }

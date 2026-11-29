@@ -2032,5 +2032,6 @@
   "adminTestProfileCreated": "Listo: {name} ya está en tu feed.",
   "adminTestProfileDeleted": "Perfil de prueba eliminado.",
   "adminTestProfileSignIn": "Inicia sesión con la cuenta de administrador en este dispositivo.",
-  "appMeAdmin": "Panel de administración"
+  "appMeAdmin": "Panel de administración",
+  "profilePhotoSaveFailed": "No se pudo guardar la foto. Revisa tu conexión e inténtalo de nuevo."
 }

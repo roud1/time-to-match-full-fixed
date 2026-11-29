@@ -66,7 +66,8 @@ import { recordProfileActivity, reviveProfilePresence } from "@/client/lib/profi
 import type { DatingPurpose } from "@/client/lib/interests/types"
 import { DEFAULT_MAX_DISTANCE_KM } from "@/client/lib/interests/types"
 import { trackFunnelOnce } from "@/client/lib/analytics-funnel"
-import { syncProfileFormToServer } from "@/client/lib/profile/api"
+import { saveProfilePhotosToServer, syncProfileFormToServer } from "@/client/lib/profile/api"
+import { toast } from "sonner"
 
 type Gender = StoredUserProfile["gender"]
 type LookingFor = StoredUserProfile["lookingFor"]
@@ -532,7 +533,15 @@ export function ProfileScreen() {
             <Label className="text-foreground/80 font-light">{t("regPhoto")}</Label>
             <ProfilePhotoPicker
               value={form.photoUrls}
-              onChange={(photoUrls) => setForm((prev) => (prev ? { ...prev, photoUrls } : prev))}
+              onChange={(photoUrls) => {
+                setForm((prev) => (prev ? { ...prev, photoUrls } : prev))
+                // Photos are saved at once — not only with "Save", which waits for the other required fields.
+                updateUserProfile({ photoUrls })
+                dispatchProfileDatingSync()
+                void saveProfilePhotosToServer(photoUrls).then((ok) => {
+                  if (!ok) toast.error(t("profilePhotoSaveFailed"))
+                })
+              }}
               compact
             />
           </div>

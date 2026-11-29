@@ -2032,5 +2032,6 @@
   "adminTestProfileCreated": "Tamam: {name} artık akışında.",
   "adminTestProfileDeleted": "Test profili silindi.",
   "adminTestProfileSignIn": "Bu cihazda yönetici hesabıyla giriş yap.",
-  "appMeAdmin": "Yönetim paneli"
+  "appMeAdmin": "Yönetim paneli",
+  "profilePhotoSaveFailed": "Fotoğraf kaydedilemedi. Bağlantını kontrol edip tekrar dene."
 }

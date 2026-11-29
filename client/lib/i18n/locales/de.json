@@ -2032,5 +2032,6 @@
   "adminTestProfileCreated": "Fertig: {name} ist jetzt in deinem Feed.",
   "adminTestProfileDeleted": "Testprofil gelöscht.",
   "adminTestProfileSignIn": "Melde dich auf diesem Gerät mit dem Admin-Konto an.",
-  "appMeAdmin": "Admin-Bereich"
+  "appMeAdmin": "Admin-Bereich",
+  "profilePhotoSaveFailed": "Das Foto konnte nicht gespeichert werden. Prüfe die Verbindung und versuche es erneut."
 }
