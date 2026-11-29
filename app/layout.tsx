@@ -121,8 +121,9 @@ export default async function RootLayout({
               '(function(){try{var d=document.documentElement;if(/TTMApp/.test(navigator.userAgent||"")||navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)){d.setAttribute("data-ttm-app","1")}}catch(e){}})();',
           }}
         />
-        {/* iPhone home-screen app: the viewport comes out shorter than the screen (one status bar);
-            --kr-ios-gap lets fixed bars (the app dock) reach the real bottom edge. */}
+        {/* iPhone home-screen app: the viewport comes out shorter than the screen and iOS leaves the
+            bottom strip undrawn; --kr-ios-gap (that difference) stops pages and the dock from
+            adding the home-indicator inset a second time. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
