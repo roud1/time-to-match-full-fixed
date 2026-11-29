@@ -118,8 +118,8 @@ export function MatchCelebrationScreen({
               <svg className="lv-match__outline" viewBox="0 0 240 210" fill="none">
                 <defs>
                   <linearGradient id="lv-match-g" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stopColor="#F35CA8" />
-                    <stop offset="1" stopColor="#9B4DFF" />
+                    <stop offset="0" style={{ stopColor: "var(--lv-pink, #F35CA8)" }} />
+                    <stop offset="1" style={{ stopColor: "var(--lv-purple, #9B4DFF)" }} />
                   </linearGradient>
                 </defs>
                 <path

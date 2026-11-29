@@ -317,3 +317,9 @@ html[data-lv] body :is(p + p) {
 html[data-lv]:not([data-lv-theme="light"]) :is(.ttm-dating-parallax__mesh, .discover-ambient__blob) {
   display: none;
 }
+
+/* Kairo (dark): accent colour as RGB for translucent glows/tints (blind date, match screen). */
+html[data-lv]:not([data-lv-theme="light"]) {
+  --kr-accent-rgb: 201, 184, 255;
+  --kr-accent2-rgb: 201, 184, 255;
+}
