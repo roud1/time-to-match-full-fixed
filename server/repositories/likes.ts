@@ -156,7 +156,9 @@ export async function listActiveMatchesForUser(userId: string): Promise<MatchDto
       peer_name: string | null
       peer_photo: string | null
       peer_age: number | null
+      peer_city: string | null
       last_message_at: Date | null
+      last_message_text: string | null
       last_message_from_peer: boolean
     })[]
   >`
@@ -183,14 +185,16 @@ export async function listActiveMatchesForUser(userId: string): Promise<MatchDto
       END AS peer_photo,
       date_part('year', age(COALESCE(peer.birth_date,
         CASE WHEN peer.profile->>'birthdate' ~ '^\d{4}-\d{2}-\d{2}' THEN substr(peer.profile->>'birthdate', 1, 10)::date END)))::int AS peer_age,
+      COALESCE(NULLIF(trim(peer.location_city), ''), NULLIF(trim(peer.profile->>'customCity'), '')) AS peer_city,
       lm.created_at AS last_message_at,
+      left(lm.body, 140) AS last_message_text,
       (lm.sender_id IS NOT NULL AND lm.sender_id <> ${userId}) AS last_message_from_peer
     FROM likes l
     LEFT JOIN users peer ON peer.id = l.to_user
     LEFT JOIN match_stats ms ON ms.match_id = l.id
     LEFT JOIN matches m ON m.id = l.match_id
     LEFT JOIN LATERAL (
-      SELECT mm.created_at, mm.sender_id FROM match_messages mm
+      SELECT mm.created_at, mm.sender_id, mm.body FROM match_messages mm
       WHERE mm.match_id = l.match_id ORDER BY mm.created_at DESC LIMIT 1
     ) lm ON true
     WHERE l.from_user = ${userId}
@@ -206,7 +210,9 @@ export async function listActiveMatchesForUser(userId: string): Promise<MatchDto
     // Inline (data:) photos are served by /api/photos instead of being embedded in the list.
     peerPhoto: toPublicPhotoUrl(r.to_user, 0, r.peer_photo),
     peerAge: r.peer_age != null && r.peer_age >= 18 && r.peer_age < 120 ? r.peer_age : null,
+    peerCity: r.peer_city ?? null,
     lastMessageAt: r.last_message_at?.toISOString() ?? null,
+    lastMessageText: r.last_message_text ?? null,
     lastMessageFromPeer: r.last_message_from_peer === true,
   }))
 }

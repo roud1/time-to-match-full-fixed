@@ -20,6 +20,10 @@ export type MatchDto = {
   peerPhoto?: string | null
   /** Peer's age from the birth date (null if unknown). */
   peerAge?: number | null
+  /** Peer's city (null if unknown). */
+  peerCity?: string | null
+  /** Start of the newest message (list preview; null: none yet). */
+  lastMessageText?: string | null
   /** Time of the newest message in this conversation (null: none yet). */
   lastMessageAt?: string | null
   /** The newest message was written by the other person (basis of the unread badge). */

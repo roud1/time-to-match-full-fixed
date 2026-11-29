@@ -199,7 +199,11 @@ export function AppChatsList({
                         <VerifiedBadge size={15} title={t("photoVerifiedLabel")} className="shrink-0" />
                       )}
                     </span>
-                    <span className="ttm-app-chats__preview">{last?.text ?? t("appChatsSayHi")}</span>
+                    <span className="ttm-app-chats__preview">
+                      {/* The server's newer message (not loaded on this device yet) wins over the cached one. */}
+                      {(thread.lastText && (!last || last.at < thread.updatedAt) ? thread.lastText : last?.text) ??
+                        t("appChatsSayHi")}
+                    </span>
                   </span>
                   <span className="ttm-app-chats__meta">
                     <span className="ttm-app-chats__time">

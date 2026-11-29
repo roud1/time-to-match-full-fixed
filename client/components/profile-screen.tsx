@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "motion/react"
 import { useReducedMotion } from "motion/react"
 import { useI18n, type Locale, type TranslationKey } from "@/client/lib/i18n"
 import { localeToBcp47 } from "@/client/lib/i18n/config"
-import { CUSTOM_CITY_ID, type CitySelectValue } from "@/client/lib/cities"
+import { CUSTOM_CITY_ID, getCityLabel, type CityId, type CitySelectValue } from "@/client/lib/cities"
 import { getInterestLabel, INTERESTS, MAX_INTERESTS, MIN_INTERESTS, type InterestId } from "@/client/lib/interests"
 import { fetchInterests } from "@/client/lib/discover/api"
 import { interestIdsFromSlugs } from "@/client/lib/discover/interest-overlap"
@@ -348,7 +348,12 @@ export function ProfileScreen() {
         photoUrls: patch.photoUrls ?? [],
         latitude: patch.latitude,
         longitude: patch.longitude,
-        city: isManual ? form.customCity.trim() : undefined,
+        // The city other people see (chats, cards): the typed one, or the chosen city's name.
+        city: isManual
+          ? form.customCity.trim()
+          : form.cityId
+            ? getCityLabel(form.cityId as CityId, locale)
+            : undefined,
       })
       setProfile(next)
       setForm(profileToForm(next))

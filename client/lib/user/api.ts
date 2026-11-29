@@ -35,6 +35,19 @@ function syncLocalFromServerUser(user: MeResponse["user"]): void {
       saveProfilePhotosToServer(pendingLocal)
     )
   }
+  // Same for the city chosen from the list: it used to stay on the phone (only typed cities were sent),
+  // so other people saw "—" instead of the city.
+  const localCityId = local && local.email.toLowerCase() === user.email.toLowerCase() ? local.cityId : undefined
+  if (!user.location?.city && !local?.customCity?.trim() && localCityId) {
+    void Promise.all([import("@/client/lib/profile/api"), import("@/client/lib/cities")])
+      .then(([{ patchProfileLocation }, { getCityLabel }]) => {
+        const lang = (typeof document !== "undefined" ? document.documentElement.lang : "ru") || "ru"
+        return patchProfileLocation({
+          city: getCityLabel(localCityId, lang as Parameters<typeof getCityLabel>[1]),
+        })
+      })
+      .catch(() => null)
+  }
   applyServerUserToLocalProfile({
     name: user.name,
     email: user.email,
