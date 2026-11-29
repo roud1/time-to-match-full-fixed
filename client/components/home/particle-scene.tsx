@@ -5,9 +5,9 @@ import { FACES_APART, KAIRO_MARK, PARTICLE_COUNT } from "./particles-data"
 
 /**
  * Home-page animation (full screen, behind the content): pale-violet particles drift across
- * the whole start screen and stream into two profiles. The profiles drift closer, hesitate for
- * a moment, lean in and kiss: the lips glow and the heads sway together. Then the particles
- * re-form into the Kairo heart-hourglass and scatter across the screen again.
+ * the whole start screen and stream into two profiles. The profiles glide towards each other in
+ * one unbroken movement, lifting their chins as they meet, and kiss: the lips glow and the heads
+ * sway together. Then the particles flow straight on and re-form into the Kairo heart-hourglass and scatter across the screen again.
  *
  * The scene is centred on `anchorRef` (the free area between headline and timer card).
  * Canvas 2D; pauses when hidden; draws fewer particles on a device that cannot keep up;
@@ -31,29 +31,28 @@ function decode(b64: string): Pt[] {
 
 /* Timeline (seconds). States: S = scattered over the screen, F = faces, M = Kairo mark. */
 const T = {
-  gatherFrom: 1.4,
-  gatherTo: 3.6,
-  nearFrom: 3.5, // the faces drift closer…
-  nearTo: 5.3,
-  leanFrom: 5.6, // …hesitate, then lean in
-  leanTo: 6.6,
-  kissFrom: 6.3,
-  kissPeak: 7.0,
-  kissTo: 8.5,
-  markFrom: 8.3,
-  markTo: 9.9,
-  scatterFrom: 11.3,
-  scatterTo: 13.1,
-  loop: 13.5,
+  gatherFrom: 1.0, // a slow, soft gathering into the faces
+  gatherTo: 5.4,
+  approachFrom: 4.9, // one continuous glide, no stops…
+  approachTo: 8.4,
+  leanFrom: 6.6, // …the chins lift during its second half
+  kissFrom: 7.6,
+  kissPeak: 8.5,
+  kissTo: 10.0,
+  markFrom: 9.0, // the kiss flows straight into the Kairo mark
+  markTo: 10.8,
+  scatterFrom: 12.2,
+  scatterTo: 14.0,
+  loop: 14.4,
 }
-/** How far the lips travel towards each other in total (scene units): the profiles just meet. */
-const APPROACH = 0.152
-/** Head tilt at the kiss (radians): the chins lift slightly around the lips, foreheads stay apart. */
-const LEAN = 0.05
-/** Share of the approach covered before the pause. */
-const NEAR = 0.72
+/** Gap left between the lips at the kiss (scene units). */
+const LIP_GAP = 0.025
+/** Head tilt at the kiss (radians): both chins lift around the lips so the noses pass each other. */
+const LEAN = 0.1
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+/** Soft start and soft landing with no sharp acceleration: used for the gathering. */
+const easeGather = (t: number) => 0.5 - 0.5 * Math.cos(Math.PI * t)
 const smooth = (t: number) => t * t * (3 - 2 * t)
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
 const range = (t: number, a: number, b: number) => clamp01((t - a) / (b - a))
@@ -86,20 +85,26 @@ export function ParticleScene({
     const sb = Float32Array.from({ length: n }, () => 0.22 + rnd() * 0.45)
     // The man's profile is the left part of the face cloud, the woman's the right part.
     const side = Int8Array.from(faces, (p) => (p.x < -0.02 ? -1 : 1))
-    // Where the lips meet: between the two profile tips (nose / lips band), after the approach.
-    let tipMan = -1
-    let tipWoman = 1
-    let tipY = 0
+    // The lips of each profile (in the source picture the man's lips are higher than hers):
+    // his = the front-most point just under his nose, hers = the front-most point under her nose.
+    const lipMan = { x: -1, y: 0 }
+    const lipWoman = { x: 1, y: 0.14 }
     for (let i = 0; i < n; i++) {
       const p = faces[i]
-      if (p.y < -0.05 || p.y > 0.35) continue
-      if (side[i] < 0 && p.x > tipMan) {
-        tipMan = p.x
-        tipY = p.y
+      if (side[i] < 0 && p.y > -0.03 && p.y < 0.1 && p.x > lipMan.x) {
+        lipMan.x = p.x
+        lipMan.y = p.y
       }
-      if (side[i] > 0 && p.x < tipWoman) tipWoman = p.x
+      if (side[i] > 0 && p.y > 0.1 && p.y < 0.24 && p.x < 0.35 && p.x < lipWoman.x) {
+        lipWoman.x = p.x
+        lipWoman.y = p.y
+      }
     }
-    const kissAt = { x: (tipMan + tipWoman) / 2, y: tipY + 0.07 }
+    // Where the lips meet: halfway between them, at one height.
+    const kissAt = { x: (lipMan.x + lipWoman.x) / 2, y: (lipMan.y + lipWoman.y) / 2 }
+    // Each head's full move to the kiss (lips level, a small gap left between them).
+    const moveMan = { x: kissAt.x - LIP_GAP / 2 - lipMan.x, y: kissAt.y - lipMan.y }
+    const moveWoman = { x: kissAt.x + LIP_GAP / 2 - lipWoman.x, y: kissAt.y - lipWoman.y }
     const markPts = mark.map((p) => ({ x: p.x * 0.42, y: p.y * 0.42 - 0.02, b: 0.55 + p.b * 0.45 }))
     const delay = Float32Array.from({ length: n }, () => rnd())
     const phase = Float32Array.from({ length: n }, () => rnd() * Math.PI * 2)
@@ -161,12 +166,10 @@ export function ParticleScene({
           : t < T.kissPeak
             ? smooth(range(t, T.kissFrom, T.kissPeak))
             : 1 - smooth(range(t, T.kissPeak, T.kissTo))
-      // Approach: drift closer, a short pause, then lean in; a soft press and release while kissing.
-      const near = easeInOut(range(t, T.nearFrom, T.nearTo))
-      const lean = easeInOut(range(t, T.leanFrom, T.leanTo))
-      const press = kiss * (0.5 - 0.5 * Math.cos(Math.max(0, t - T.kissPeak) * 5.2)) * 0.008
+      // Approach: a single soft glide (sine ease, no pause); the chins lift in its second half.
+      const approach = easeGather(range(t, T.approachFrom, T.approachTo))
+      const lean = easeGather(range(t, T.leanFrom, T.approachTo))
       const tilt = LEAN * lean
-      const slide = APPROACH * (NEAR * near + (1 - NEAR) * lean) + press
       // Both heads sway gently together while they kiss (and settle back).
       const swayX = Math.sin(t * 2.1) * 0.012 * kiss
       const swayY = Math.sin(t * 1.6 + 0.8) * 0.008 * (lean - range(t, T.markFrom, T.markTo))
@@ -180,12 +183,15 @@ export function ParticleScene({
         // Faces: two rigid profiles gliding towards each other.
         const f = faces[i]
         const sd = side[i]
-        // Tilt each head around the lips (chin up, forehead back), then slide towards the other.
-        const rx = f.x - kissAt.x
-        const ry = f.y - kissAt.y
-        let x = kissAt.x + (sd < 0 ? rx * cosT + ry * sinT : rx * cosT - ry * sinT)
-        let y = kissAt.y + (sd < 0 ? -rx * sinT + ry * cosT : rx * sinT + ry * cosT)
-        x += -sd * slide + swayX
+        // Tilt each head around its own lips (chin up), then glide so that the lips meet.
+        const lip = sd < 0 ? lipMan : lipWoman
+        const mv = sd < 0 ? moveMan : moveWoman
+        const rx = f.x - lip.x
+        const ry = f.y - lip.y
+        let x = lip.x + (sd < 0 ? rx * cosT + ry * sinT : rx * cosT - ry * sinT)
+        let y = lip.y + (sd < 0 ? -rx * sinT + ry * cosT : rx * sinT + ry * cosT)
+        x += mv.x * approach + swayX
+        y += mv.y * approach
         y += swayY
         let b = f.b
         // The lips light up while kissing.
@@ -196,7 +202,8 @@ export function ParticleScene({
         }
         // Per-particle staggered morphs (gather, mark, scatter).
         const d = delay[i] * 0.45
-        const g = easeInOut(clamp01((gather - d) / (1 - 0.45)))
+        const dg = delay[i] * 0.3
+        const g = easeGather(clamp01((gather - dg) / (1 - 0.3)))
         const m = easeInOut(clamp01((toMark - d) / (1 - 0.45)))
         const sc = easeInOut(clamp01((toScatter - d) / (1 - 0.45)))
         const mp = markPts[i]
@@ -214,6 +221,15 @@ export function ParticleScene({
         X += (sX - X) * scattered
         Y += (sY - Y) * scattered
         b += (sb[i] - b) * scattered
+        // While gathering, each particle flies along a soft curve instead of a straight line.
+        if (t < T.gatherTo && g > 0 && g < 1) {
+          const bend = Math.sin(Math.PI * g) * sideLen * 0.12 * (delay[i] - 0.5)
+          const ddx = sX - X
+          const ddy = sY - Y
+          const len = Math.hypot(ddx, ddy) || 1
+          X += (-ddy / len) * bend
+          Y += (ddx / len) * bend
+        }
         // A faint shimmer while a shape holds.
         X += Math.sin(wob) * 0.6
         Y += Math.cos(wob * 1.3) * 0.6
@@ -263,11 +279,11 @@ export function ParticleScene({
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const onResize = () => {
       resize()
-      if (reduce) draw(10.6)
+      if (reduce) draw(11.5)
     }
     window.addEventListener("resize", onResize)
     if (reduce) {
-      draw(10.6)
+      draw(11.5)
       return () => window.removeEventListener("resize", onResize)
     }
 

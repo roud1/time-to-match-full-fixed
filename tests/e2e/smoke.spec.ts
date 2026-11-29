@@ -12,6 +12,11 @@ test.describe("Landing", () => {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(overflow).toBe(0)
 
+    // The illustrative 24-hour timer counts down.
+    const timer = page.locator("main .kr-timer")
+    await expect(timer).toHaveText(/2[34]:\d\d:\d\d/)
+    await expect(timer).toHaveText(/23:59:\d\d/, { timeout: 5_000 })
+
     await page.locator('main a[href="/register"]').first().click()
     await expect(page).toHaveURL(/\/register/)
   })
