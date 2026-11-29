@@ -199,7 +199,25 @@ test.describe("Blind Date @db", () => {
       // Real age in the chat header; the photo stays hidden until the date's reveal reached 100 %.
       expect(fromDate!.peerAge).toBe(77)
       expect(fromDate!.peerPhoto).toBeNull()
-      await withDb((sql) => sql`UPDATE blind_date_rooms SET reveal_level = 100 WHERE id = ${roomId}`)
+      // After the date, the photos open in the regular chat only once both agree.
+      const likeIdA = (fromDate as unknown as { id: string }).id
+      const stateA1 = await (await a.request.post(`/api/matches/${likeIdA}/reveal-photo`, { data: { consent: true } })).json()
+      expect(stateA1).toEqual({ hidden: true, mine: true, peer: false })
+      const halfA = (await (await a.request.get("/api/matches")).json()) as typeof matches
+      expect(halfA.matches.find((m) => m.peerUserId === b.user.id)?.peerPhoto).toBeNull()
+      expect((await a.request.get(`/api/photos/${b.user.id}/0`)).status()).toBe(404)
+      const listB = (await (await b.request.get("/api/matches")).json()) as {
+        matches: Array<{ id: string; peerUserId: string; blindPhotoReveal?: { hidden: boolean; mine: boolean; peer: boolean } | null }>
+      }
+      const fromDateB = listB.matches.find((m) => m.peerUserId === a.user.id)!
+      expect(fromDateB.blindPhotoReveal).toEqual({ hidden: true, mine: false, peer: true })
+      // Someone outside the match cannot touch it.
+      expect((await a.request.post(`/api/matches/${fromDateB.id}/reveal-photo`, { data: { consent: true } })).status()).toBe(404)
+      const stateB = await (await b.request.post(`/api/matches/${fromDateB.id}/reveal-photo`, { data: { consent: true } })).json()
+      expect(stateB).toEqual({ hidden: false, mine: true, peer: true })
+      // Revealed photos cannot be hidden again.
+      const back = await (await a.request.post(`/api/matches/${likeIdA}/reveal-photo`, { data: { consent: false } })).json()
+      expect(back.hidden).toBe(false)
       const revealedList = (await (await a.request.get("/api/matches")).json()) as typeof matches
       expect(revealedList.matches.find((m) => m.peerUserId === b.user.id)?.peerPhoto).toBe("/demo/people/demo-4.jpg")
 

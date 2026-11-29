@@ -2033,5 +2033,12 @@
   "adminTestProfileDeleted": "Profil de test supprimé.",
   "adminTestProfileSignIn": "Connectez-vous avec le compte administrateur sur cet appareil.",
   "appMeAdmin": "Administration",
-  "profilePhotoSaveFailed": "Impossible d'enregistrer la photo. Vérifiez votre connexion et réessayez."
+  "profilePhotoSaveFailed": "Impossible d'enregistrer la photo. Vérifiez votre connexion et réessayez.",
+  "blindPhotoHidden": "Vous vous êtes rencontrés à l'aveugle — les photos sont masquées. Dévoilez-les si vous êtes tous les deux d'accord.",
+  "blindPhotoWaitingPeer": "Vous avez accepté de dévoiler les photos. En attente de votre match.",
+  "blindPhotoPeerReady": "Votre match veut dévoiler les photos. Les dévoiler ?",
+  "blindPhotoRevealAction": "Dévoiler les photos",
+  "blindPhotoCancel": "Annuler",
+  "blindPhotoRevealFailed": "Cela n'a pas fonctionné. Réessayez.",
+  "blindPhotoHiddenProfile": "Photo masquée — vous vous êtes rencontrés à l'aveugle. Vous pouvez dévoiler les photos dans le chat si vous êtes tous les deux d'accord."
 }

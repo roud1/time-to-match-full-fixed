@@ -2033,5 +2033,12 @@
   "adminTestProfileDeleted": "Testprofil gelöscht.",
   "adminTestProfileSignIn": "Melde dich auf diesem Gerät mit dem Admin-Konto an.",
   "appMeAdmin": "Admin-Bereich",
-  "profilePhotoSaveFailed": "Das Foto konnte nicht gespeichert werden. Prüfe die Verbindung und versuche es erneut."
+  "profilePhotoSaveFailed": "Das Foto konnte nicht gespeichert werden. Prüfe die Verbindung und versuche es erneut.",
+  "blindPhotoHidden": "Ihr habt euch beim Blind Date kennengelernt — Fotos sind verborgen. Zeigt sie, wenn ihr beide zustimmt.",
+  "blindPhotoWaitingPeer": "Du hast zugestimmt, Fotos zu zeigen. Wir warten auf dein Match.",
+  "blindPhotoPeerReady": "Dein Match möchte die Fotos zeigen. Zeigen?",
+  "blindPhotoRevealAction": "Fotos zeigen",
+  "blindPhotoCancel": "Abbrechen",
+  "blindPhotoRevealFailed": "Das hat nicht geklappt. Bitte versuche es erneut.",
+  "blindPhotoHiddenProfile": "Foto verborgen — ihr habt euch beim Blind Date kennengelernt. Im Chat könnt ihr die Fotos zeigen, wenn ihr beide zustimmt."
 }

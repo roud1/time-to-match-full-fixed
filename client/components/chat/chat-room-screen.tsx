@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useRef, useState } from "react"
+import { BlindPhotoReveal } from "@/client/components/chat/blind-photo-reveal"
 import { motion, AnimatePresence, useReducedMotion } from "motion/react"
 import type { ChatThread } from "@/client/lib/social-store"
 import type { SwipeProfile } from "@/client/lib/demo-profiles"
@@ -381,7 +382,9 @@ export function ChatRoomScreen({
       disabledHint={labels.composerMutedHint}
       labels={labels.composer}
       beforeComposer={
-        showIcebreakers && onSendText ? (
+        <>
+        <BlindPhotoReveal profileId={profile.id} />
+        {showIcebreakers && onSendText ? (
           <IcebreakerPanel
             variant="compact"
             onPick={(text) => {
@@ -393,7 +396,8 @@ export function ChatRoomScreen({
               focusComposer()
             }}
           />
-        ) : null
+        ) : null}
+        </>
       }
     />
   )

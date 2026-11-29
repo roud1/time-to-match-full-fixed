@@ -670,3 +670,49 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me .ttm-chat-bubble
 html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
   color: rgba(27, 20, 48, 0.62) !important;
 }
+
+/* Blind-date match: photos hidden until both agree (blind-photo-reveal.tsx). */
+.ttm-blind-photo-reveal {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+  padding: 0.7rem 0.75rem 0.7rem 1rem;
+  border: 1px solid rgba(var(--kr-accent-rgb, 243, 92, 168), 0.22);
+  border-radius: 18px;
+  background: var(--lv-surface, #161120);
+}
+
+.ttm-blind-photo-reveal__text {
+  flex: 1;
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  color: var(--lv-text-2, #aba5ba);
+}
+
+.ttm-blind-photo-reveal__btn {
+  flex-shrink: 0;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lv-pink, #f35ca8);
+  color: var(--lv-on-accent, #fff);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.ttm-blind-photo-reveal__btn.is-quiet {
+  border: 1px solid var(--lv-border-strong, rgba(255, 255, 255, 0.2));
+  background: transparent;
+  color: var(--lv-text, #f5f3fa);
+}
+
+.ttm-blind-photo-reveal__btn:disabled {
+  opacity: 0.5;
+}
+
+.ttm-chat-icebreakers:empty {
+  display: none;
+}

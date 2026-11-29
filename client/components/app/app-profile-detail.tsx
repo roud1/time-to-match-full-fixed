@@ -12,6 +12,7 @@ import { getSwipeProfilePhotos } from "@/client/lib/swipe-profile-photos"
 import { getProfileDisplayAbout } from "@/client/lib/swipe-profile-display"
 import { useI18n } from "@/client/lib/i18n"
 import { cn } from "@/client/lib/utils"
+import { useMatchForProfile } from "@/client/hooks/use-matches"
 
 type AppProfileDetailProps = {
   profile: SwipeProfile
@@ -41,6 +42,8 @@ export function AppProfileDetail({
   const photos = getSwipeProfilePhotos(profile)
   const [index, setIndex] = useState(Math.min(initialPhotoIndex, Math.max(photos.length - 1, 0)))
   const about = getProfileDisplayAbout(profile)
+  const match = useMatchForProfile(context === "chat" ? profile.id : null)
+  const blindHidden = match?.blindPhotoReveal?.hidden === true
   const hasDistance = Boolean(profile.distance && profile.distance !== "—")
   const place = [profile.location, hasDistance ? profile.distance : null].filter(Boolean).join(", ")
 
@@ -71,6 +74,11 @@ export function AppProfileDetail({
             priority
           />
           <div className="ttm-app-profile__photo-fade" aria-hidden />
+          {blindHidden && (
+            <p className="ttm-app-profile__blind-note" data-testid="profile-blind-photo-note">
+              {t("blindPhotoHiddenProfile")}
+            </p>
+          )}
           {photos.length > 1 && (
             <>
               <div className="ttm-app-profile__bars" aria-hidden>

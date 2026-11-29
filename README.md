@@ -209,6 +209,7 @@ Phases 1–5 are implemented: backend, the screens at `/app/blind-date` (mask ic
   - `GET /api/blind-date/rooms/:id?since=<version>` — room snapshot (first name, age, common interests, progress, messages); `{ unchanged: true }` when nothing changed
   - `POST /api/blind-date/rooms/:id/messages` `{ body }` — links, e-mails, phone numbers and messenger handles are rejected (`422 contact_details`)
   - `POST /api/blind-date/rooms/:id/reveal` `{ consent }` — mutual reveal consent
+  - `POST /api/matches/:id/reveal-photo` `{ consent }` — after a blind-date match whose reveal stayed below 100 %, both people agree in the regular chat to show their photos (`server/blind-date/photo-reveal.ts`, migration `032`); photos stay hidden until both agreed and cannot be hidden again afterwards.
   - `GET /api/blind-date/rooms/:id/photo` — the other person's main photo rendered on the server for the unlocked stage (25 / 50 / 75 % are rebuilt from a tiny downscale + blur, so the detail is not in the bytes; 403 without mutual consent). The original URL is never sent.
   - `POST /api/blind-date/rooms/:id/decision` `{ decision: "continue" | "pass" }` — after the date; both Continue → normal match with the 24 h timer
   - `POST /api/blind-date/rooms/:id/leave`, `POST /api/blind-date/rooms/:id/report` `{ reason, comment?, block? }`
