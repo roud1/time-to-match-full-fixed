@@ -127,7 +127,7 @@
   border-radius: 999px;
   background: var(--lv-gradient, linear-gradient(105deg, #f35ca8, #9b4dff));
   box-shadow: var(--lv-shadow-cta, none);
-  color: #fff;
+  color: var(--lv-on-accent, #fff);
   font-size: 1.08rem;
   font-weight: 600;
 }
@@ -191,14 +191,14 @@ html[data-lv] .ttm-auth-shell__content > .ttm-card-shell:has(> .lv-onboard) {
 .lv-onboard .ttm-dating-onboarding__ring {
   position: absolute;
   inset: 0;
-  border: 1.5px solid rgba(243, 92, 168, 0.45);
+  border: 1.5px solid rgba(var(--kr-accent-rgb, 243, 92, 168), 0.45);
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(155, 77, 255, 0.18), transparent 70%);
+  background: radial-gradient(circle, rgba(var(--kr-accent2-rgb, 155, 77, 255), 0.18), transparent 70%);
 }
 
 .lv-onboard .ttm-dating-onboarding__ring--inner {
   inset: 1.6rem;
-  border-color: rgba(155, 77, 255, 0.4);
+  border-color: rgba(var(--kr-accent2-rgb, 155, 77, 255), 0.4);
   background: none;
 }
 

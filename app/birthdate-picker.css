@@ -164,9 +164,9 @@ html[data-theme="light"] .ttm-birthdate-picker__popover {
 }
 
 .ttm-birthdate-picker__calendar .rdp-day button[data-selected-single="true"] {
-  background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
-  color: #fff;
-  box-shadow: 0 2px 12px rgba(236, 72, 153, 0.3);
+  background: var(--lv-gradient, linear-gradient(135deg, #7c3aed 0%, #ec4899 100%));
+  color: var(--lv-on-accent, #fff);
+  box-shadow: 0 2px 12px rgba(var(--kr-accent-rgb, 236, 72, 153), 0.3);
 }
 
 .ttm-birthdate-picker__calendar .rdp-today:not(.rdp-selected) button {

@@ -258,8 +258,8 @@
   width: 100%;
   padding: 0.35rem 0.5rem 0.35rem 0.35rem;
   border-radius: 0.65rem;
-  border: 1px solid rgba(168, 85, 247, 0.28);
-  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid rgba(var(--kr-accent2-rgb, 168, 85, 247), 0.28);
+  background: rgba(var(--kr-accent2-rgb, 168, 85, 247), 0.1);
   font-size: 0.7rem;
   font-weight: 400;
   color: rgba(233, 213, 255, 0.95);
@@ -268,7 +268,7 @@
 }
 
 .activity-hub__match-pill:hover {
-  background: rgba(168, 85, 247, 0.16);
+  background: rgba(var(--kr-accent2-rgb, 168, 85, 247), 0.16);
 }
 
 .activity-hub__match-avatar {

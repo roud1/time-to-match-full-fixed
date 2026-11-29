@@ -62,14 +62,14 @@ html[data-ttm-app] .lv-set {
 
 .lv-set__tab.is-active {
   background: var(--lv-gradient, linear-gradient(105deg, #f35ca8, #9b4dff));
-  color: #fff;
+  color: var(--lv-on-accent, #fff);
 }
 
 .lv-set__tab:focus-visible,
 .lv-set__row:focus-visible,
 .lv-set__btn:focus-visible,
 .lv-set__link:focus-visible {
-  outline: 2px solid var(--lv-focus, #f35ca8);
+  outline: 2px solid var(--lv-pink, #f35ca8);
   outline-offset: 2px;
 }
 
@@ -381,7 +381,7 @@ html[data-ttm-app] .lv-set {
   height: 4.5rem;
   border-radius: 999px;
   background: var(--lv-gradient, linear-gradient(105deg, #f35ca8, #9b4dff));
-  color: #fff;
+  color: var(--lv-on-accent, #fff);
 }
 
 .lv-result__icon--muted {
@@ -405,7 +405,7 @@ html[data-ttm-app] .lv-set {
   border-radius: 999px;
   background: var(--lv-gradient, linear-gradient(105deg, #f35ca8, #9b4dff));
   box-shadow: var(--lv-shadow-cta, none);
-  color: #fff;
+  color: var(--lv-on-accent, #fff);
   font-size: 1.05rem;
   font-weight: 600;
   text-decoration: none;
@@ -484,7 +484,7 @@ html[data-lv] .lv-set .lv-consent input[role="switch"]:checked {
 }
 
 .lv-consent input[role="switch"]:focus-visible {
-  outline: 2px solid var(--lv-focus, #f35ca8);
+  outline: 2px solid var(--lv-pink, #f35ca8);
   outline-offset: 2px;
 }
 
@@ -541,7 +541,7 @@ html[data-lv] .lv-consent-gate[role="dialog"] {
   height: 3.25rem;
   border-radius: 999px;
   background: var(--lv-gradient, linear-gradient(105deg, #f35ca8, #9b4dff));
-  color: #fff;
+  color: var(--lv-on-accent, #fff);
 }
 
 .lv-consent-gate__icon svg {
@@ -557,7 +557,7 @@ html[data-lv] .lv-consent-gate[role="dialog"] {
   border-radius: 999px;
   background: var(--lv-gradient, linear-gradient(105deg, #f35ca8, #9b4dff));
   box-shadow: var(--lv-shadow-cta, none);
-  color: #fff;
+  color: var(--lv-on-accent, #fff);
   font-size: 1rem;
   font-weight: 600;
 }
@@ -608,7 +608,7 @@ html[data-lv] .lv-consent-gate[role="dialog"] {
   flex: none;
 }
 .lv-seg__opt.is-on {
-  color: #fff;
+  color: var(--lv-on-accent, #fff);
   background: var(--lv-gradient, linear-gradient(105deg, #f35ca8, #9b4dff));
 }
 

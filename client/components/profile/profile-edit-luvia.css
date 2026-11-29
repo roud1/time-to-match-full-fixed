@@ -125,7 +125,7 @@ html[data-lv] .lv-edit input:focus {
   border: 0 !important;
   background: var(--lv-gradient, linear-gradient(105deg, #f35ca8, #9b4dff)) !important;
   box-shadow: var(--lv-shadow-cta, none);
-  color: #fff !important;
+  color: var(--lv-on-accent, #fff) !important;
 }
 
 .lv-edit .lv-edit__actions button:disabled {
