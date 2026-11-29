@@ -311,3 +311,99 @@
 .activity-hub__close:hover {
   background: rgba(255, 255, 255, 0.05);
 }
+
+/* ── Kairo (dark): calm full-height sheet in the app's type and palette ─────────── */
+html[data-lv]:not([data-lv-theme="light"]) .activity-hub {
+  width: min(100%, 24rem);
+  max-width: 100vw;
+  border-color: rgba(201, 184, 255, 0.12);
+  background: #0e0b14 !important;
+  box-shadow: -24px 0 60px -20px rgba(0, 0, 0, 0.8);
+}
+
+html[data-lv]:not([data-lv-theme="light"]) .activity-hub__head {
+  align-items: center;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem 0.9rem 1.25rem;
+  border-bottom-color: rgba(201, 184, 255, 0.1);
+}
+
+html[data-lv]:not([data-lv-theme="light"]) .activity-hub__title {
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: #f5f3fa;
+}
+
+html[data-lv]:not([data-lv-theme="light"]) .activity-hub__subtitle {
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  color: #aba5ba;
+}
+
+html[data-lv]:not([data-lv-theme="light"]) .activity-hub__dismiss {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(201, 184, 255, 0.16);
+  border-radius: 999px;
+  background: transparent;
+  color: #f5f3fa;
+}
+
+html[data-lv]:not([data-lv-theme="light"]) .activity-hub__body {
+  padding: 1rem 1.25rem 1.5rem;
+  gap: 1.5rem;
+}
+
+/* Section titles in sentence case, not shouty capitals. */
+html[data-lv]:not([data-lv-theme="light"]) .activity-hub__section-title {
+  margin: 0 0 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #aba5ba;
+}
+
+html[data-lv]:not([data-lv-theme="light"]) .activity-hub__likes-row,
+html[data-lv]:not([data-lv-theme="light"]) .activity-hub__row {
+  min-height: 3.5rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(201, 184, 255, 0.12);
+  border-radius: 1rem;
+  background: #161120;
+  color: #f5f3fa;
+  font-size: 0.95rem;
+}
+
+html[data-lv]:not([data-lv-theme="light"]) .activity-hub__row--unread,
+html[data-lv]:not([data-lv-theme="light"]) .activity-hub__row--urgent {
+  border-color: rgba(201, 184, 255, 0.4);
+}
+
+html[data-lv]:not([data-lv-theme="light"]) .activity-hub__avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+html[data-lv]:not([data-lv-theme="light"]) .activity-hub__row-name {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: #f5f3fa;
+}
+
+html[data-lv]:not([data-lv-theme="light"]) .activity-hub__row-preview {
+  font-size: 0.8rem;
+  color: #aba5ba;
+}
+
+html[data-lv]:not([data-lv-theme="light"]) .activity-hub__badge,
+html[data-lv]:not([data-lv-theme="light"]) .activity-hub__dot {
+  background: #c9b8ff;
+  color: #1b1430;
+  box-shadow: none;
+}
+
+html[data-lv]:not([data-lv-theme="light"]) .activity-hub__empty {
+  font-size: 0.85rem;
+  color: #8f88a0;
+}

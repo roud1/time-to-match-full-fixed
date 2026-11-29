@@ -320,8 +320,8 @@ html[data-lv] .ttm-app-chats__crown {
   height: 2.8rem;
   flex-shrink: 0;
   border-radius: 999px;
-  background: rgba(251, 191, 36, 0.14);
-  color: #fbbf24;
+  background: rgba(var(--kr-crown-rgb, 251, 191, 36), 0.14);
+  color: var(--kr-crown, #fbbf24);
 }
 
 html[data-lv] .ttm-app-chats__crown svg {

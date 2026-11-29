@@ -226,3 +226,16 @@ html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--rewind 
   width: 1.15rem;
   height: 1.15rem;
 }
+
+/* Dock: small captions under the icons (the mask and the pin are not obvious on their own). */
+html[data-lv] .ttm-app-dock .ttm-app-dock__icon svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+html[data-lv] .ttm-app-dock .ttm-app-dock__label {
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+}
