@@ -1,0 +1,175 @@
+/* Kairo look for the auth screens — sign-in, sign-up (all four steps), password recovery and
+   reset — matching the start page:
+   deep violet-black background with faint stars, pale-violet accent (#C9B8FF), Manrope light,
+   pale-violet pill button with dark text. Only colours and decoration change — the form,
+   its steps and its logic are the same. Scoped to the screens that hold .ttm-app-login. */
+
+html[data-lv] .ttm-auth-shell:has(.ttm-app-login) {
+  --lv-bg: #0e0b14;
+  --lv-surface: #161120;
+  --lv-surface-raised: #1d1629;
+  --lv-text: #f5f3fa;
+  --lv-text-2: #aba5ba;
+  --lv-text-3: #8f88a0;
+  --lv-pink: #c9b8ff;
+  --lv-purple: #c9b8ff;
+  --lv-border: rgba(201, 184, 255, 0.14);
+  --lv-border-strong: rgba(201, 184, 255, 0.26);
+  --lv-gradient: linear-gradient(#c9b8ff, #c9b8ff);
+  --lv-shadow-cta: none;
+  --lv-focus: 0 0 0 3px rgba(201, 184, 255, 0.32);
+  --al-field-bg: rgba(255, 255, 255, 0.035);
+  --al-field-border: rgba(201, 184, 255, 0.16);
+  --al-text: #f5f3fa;
+  color: #f5f3fa;
+  background-color: #0e0b14 !important;
+  /* Faint stars, like the scattered particles of the start page. */
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(201, 184, 255, 0.55), transparent 60%),
+    radial-gradient(1px 1px at 78% 9%, rgba(201, 184, 255, 0.45), transparent 60%),
+    radial-gradient(1.2px 1.2px at 64% 36%, rgba(201, 184, 255, 0.4), transparent 60%),
+    radial-gradient(1px 1px at 28% 62%, rgba(201, 184, 255, 0.35), transparent 60%),
+    radial-gradient(1px 1px at 88% 71%, rgba(201, 184, 255, 0.45), transparent 60%),
+    radial-gradient(1.2px 1.2px at 42% 88%, rgba(201, 184, 255, 0.35), transparent 60%),
+    radial-gradient(1px 1px at 6% 82%, rgba(201, 184, 255, 0.4), transparent 60%),
+    radial-gradient(1px 1px at 52% 6%, rgba(201, 184, 255, 0.3), transparent 60%) !important;
+  background-size: 260px 260px !important;
+}
+
+/* No brand picture / coloured glows behind the form. */
+html[data-lv] .ttm-auth-shell:has(.ttm-app-login)::before,
+html[data-lv] .ttm-auth-shell:has(.ttm-app-login)::after,
+html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-auth-shell__panel {
+  display: none !important;
+}
+
+html[data-lv] body:has(.ttm-app-login),
+html[data-lv]:has(.ttm-app-login) {
+  background-color: #0e0b14 !important;
+}
+
+/* Wizard: accent for chips, choices, checkboxes and cards of every step. */
+html[data-lv] .ttm-app-reg {
+  --accent: #c9b8ff;
+  --accent-soft-bg: rgba(201, 184, 255, 0.12);
+  --accent-soft-border: rgba(201, 184, 255, 0.45);
+  --primary: #c9b8ff;
+  --ring: rgba(201, 184, 255, 0.5);
+}
+
+html[data-lv] .ttm-app-login .ttm-app-login__title {
+  font-weight: 300 !important;
+  letter-spacing: -0.02em;
+  color: #f5f3fa;
+}
+
+html[data-lv] .ttm-app-login .ttm-app-login__subtitle {
+  font-weight: 300;
+  color: #aba5ba;
+}
+
+/* Progress: thin pale-violet segments. */
+html[data-lv] .ttm-app-reg .ttm-reg-progress__segment {
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(201, 184, 255, 0.14);
+}
+
+html[data-lv] .ttm-app-reg .ttm-reg-progress__segment--active {
+  background: #c9b8ff;
+}
+
+/* Fields: quiet surface, pale-violet focus. */
+html[data-lv] .ttm-app-login .ttm-app-login__field {
+  border-radius: 16px;
+}
+
+html[data-lv] .ttm-app-login .ttm-app-login__field:focus-within {
+  border-color: rgba(201, 184, 255, 0.55) !important;
+  box-shadow: 0 0 0 3px rgba(201, 184, 255, 0.14) !important;
+}
+
+html[data-lv] .ttm-app-login .ttm-app-login__icon,
+html[data-lv] .ttm-app-login .ttm-app-login__eye {
+  color: #aba5ba;
+}
+
+/* Main button: the start page's pale-violet pill with dark text. */
+html[data-lv] .ttm-app-reg .ttm-reg-actions {
+  background: linear-gradient(to top, #0e0b14 60%, rgba(14, 11, 20, 0));
+}
+
+html[data-lv] .ttm-app-reg .ttm-reg-actions > button {
+  font-weight: 400 !important;
+  letter-spacing: 0;
+}
+
+html[data-lv] .ttm-app-reg .ttm-reg-actions > button:last-child {
+  background: #c9b8ff !important;
+  color: #1b1430 !important;
+  box-shadow: none !important;
+}
+
+html[data-lv] .ttm-app-reg .ttm-reg-actions > button:last-child:active {
+  transform: scale(0.98);
+}
+
+html[data-lv] .ttm-app-reg .ttm-reg-actions > button:first-child:not(:last-child) {
+  border: 1px solid rgba(201, 184, 255, 0.22) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: #f5f3fa !important;
+}
+
+/* "Already have an account? Sign in" — as on the start page. */
+html[data-lv] .ttm-app-login .ttm-app-login__signup {
+  color: #aba5ba;
+  font-weight: 300;
+}
+
+html[data-lv] .ttm-app-login .ttm-app-login__signup a {
+  color: #c9b8ff !important;
+  font-weight: 500;
+  text-decoration: none !important;
+}
+
+html[data-lv] .ttm-app-reg .lv-legal-link {
+  color: #c9b8ff;
+}
+
+/* Top bar (back arrow, language) on the same background. */
+html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-auth-nav {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+/* The approved Kairo logo as it is, without the old violet halo. */
+html[data-lv] .ttm-app-login .ttm-app-login__logo {
+  filter: none;
+}
+
+/* Sign-in: the same pale-violet pill, accent links and checkbox. */
+html[data-lv] .ttm-app-login .ttm-app-login__submit {
+  background: #c9b8ff;
+  box-shadow: none;
+  color: #1b1430;
+  font-weight: 400;
+}
+
+html[data-lv] .ttm-app-login .ttm-app-login__forgot {
+  color: #c9b8ff;
+  font-weight: 400;
+}
+
+html[data-lv] .ttm-app-login .ttm-app-login__remember {
+  color: #aba5ba;
+  font-weight: 300;
+}
+
+html[data-lv] .ttm-app-login .ttm-app-login__remember input {
+  accent-color: #c9b8ff;
+}
+
+html[data-lv] .ttm-app-login :where(a, button, input, select, textarea):focus-visible {
+  outline-color: #c9b8ff;
+}

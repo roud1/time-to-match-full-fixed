@@ -1,6 +1,7 @@
 "use client"
 
 import "./app-login.css"
+import "./kairo-auth.css"
 import { useId, useState, type FormEvent } from "react"
 import Image from "@/client/components/ui/smart-image"
 import Link from "next/link"
@@ -42,12 +43,11 @@ export function AppLoginView({
       <div className="ttm-app-login__brand">
         <Image
           className="ttm-app-login__logo"
-          src="/brand/luvia/logo.svg"
-          alt="Luvia"
-          width={719}
-          height={200}
+          src="/kairo/kairo-logo.webp"
+          alt="Kairo"
+          width={660}
+          height={268}
           priority
-          unoptimized
         />
       </div>
 

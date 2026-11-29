@@ -1,6 +1,7 @@
 "use client"
 
 import "./app-login.css"
+import "./kairo-auth.css"
 import type { ReactNode } from "react"
 import Image from "@/client/components/ui/smart-image"
 
@@ -23,12 +24,11 @@ export function AppAuthScreen({ title, subtitle, notice, children, footer }: App
       <div className="ttm-app-login__brand">
         <Image
           className="ttm-app-login__logo"
-          src="/brand/luvia/logo.svg"
-          alt="Luvia"
-          width={719}
-          height={200}
+          src="/kairo/kairo-logo.webp"
+          alt="Kairo"
+          width={660}
+          height={268}
           priority
-          unoptimized
         />
       </div>
       <h1 className="ttm-app-login__title">{title}</h1>
