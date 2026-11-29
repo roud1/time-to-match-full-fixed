@@ -121,6 +121,14 @@ export default async function RootLayout({
               '(function(){try{var d=document.documentElement;if(/TTMApp/.test(navigator.userAgent||"")||navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)){d.setAttribute("data-ttm-app","1")}}catch(e){}})();',
           }}
         />
+        {/* iPhone home-screen app: the viewport comes out shorter than the screen (one status bar);
+            --kr-ios-gap lets fixed bars (the app dock) reach the real bottom edge. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){try{if(navigator.standalone!==true)return;var d=document.documentElement;var m=function(){var l=window.matchMedia("(orientation: landscape)").matches,s=window.screen,h=l?Math.min(s.width,s.height):Math.max(s.width,s.height),g=h-window.innerHeight;d.style.setProperty("--kr-ios-gap",(g>0&&g<120?g:0)+"px")};m();window.addEventListener("resize",m);window.addEventListener("orientationchange",m)}catch(e){}})();',
+          }}
+        />
         <ThemeScript />
         {/* Must run after the apple status-bar meta is in <head> (Next renders metadata above). */}
         <script dangerouslySetInnerHTML={{ __html: lvThemeInitScript }} />

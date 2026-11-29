@@ -128,7 +128,8 @@
 
 /* Dark theme (the default): Kairo text colours and background. */
 html[data-lv]:not([data-lv-theme="light"]) {
-  --lv-bg: #090b0a;
+  /* Kairo violet-black (as the start page), also what shows around fixed bars. */
+  --lv-bg: #0e0b14;
   --lv-surface: #121514;
   --lv-surface-raised: #1a1e1c;
   --lv-text: #f5f5f5;

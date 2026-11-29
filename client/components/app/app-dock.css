@@ -1,13 +1,16 @@
 /* Bottom navigation of the native app / installed PWA: four tabs as in the mockup
    (Знакомства, Карта, Чаты, Профиль). Scoped to html[data-lv] — the website keeps its dock. */
 
+/* --kr-ios-gap: in an iPhone home-screen app the reported viewport is shorter than the screen
+   (set in app/layout.tsx). The dock is moved down by that gap so it reaches the real bottom edge
+   (no dark band under it), and the space the page keeps for it shrinks by the same amount. */
 html[data-lv] {
-  --ttm-dock-height: calc(3.9rem + env(safe-area-inset-bottom, 0px));
+  --ttm-dock-height: calc(3.9rem + env(safe-area-inset-bottom, 0px) - var(--kr-ios-gap, 0px));
 }
 
 html[data-lv] .ttm-app-dock {
   position: fixed;
-  inset: auto 0 0 0;
+  inset: auto 0 calc(-1 * var(--kr-ios-gap, 0px)) 0;
   z-index: 50;
   padding-bottom: env(safe-area-inset-bottom, 0px);
   border-top: 1px solid var(--lv-border);

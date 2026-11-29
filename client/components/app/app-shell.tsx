@@ -50,6 +50,7 @@ import { Heart } from "lucide-react"
 import { SensitiveConsentGate } from "@/client/components/app/sensitive-consent-gate"
 import { fetchSubscriptionSummary } from "@/client/lib/monetization/api"
 import { NotifyBadge } from "@/client/components/ui/notify-badge"
+import "./kairo-app.css"
 
 /** How long a confirmed session lets the feed render before /api/me answers again. */
 const RECENT_ME_MAX_AGE_MS = 5 * 60_000
@@ -233,8 +234,8 @@ export function AppShell() {
                 )}
               >
                 {inApp ? (
-                  <Link href="/app" className="ttm-app-topbar-logo ttm-tactile" aria-label="Luvia">
-                    <Image src="/brand/luvia/logo.svg" alt="Luvia" width={719} height={200} priority unoptimized />
+                  <Link href="/app" className="ttm-app-topbar-logo ttm-tactile" aria-label="Kairo">
+                    <Image src="/kairo/kairo-logo.webp" alt="Kairo" width={660} height={268} priority />
                   </Link>
                 ) : (
                   <Link href="/" className="flex items-center gap-2 group min-w-0 ttm-tactile" aria-label="Luvia">
