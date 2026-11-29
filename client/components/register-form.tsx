@@ -45,6 +45,7 @@ import { MIN_ENERGY_TAGS } from "@/client/lib/profile-identity"
 import { AppAuthField } from "@/client/components/auth/app-auth-field"
 import { useLuviaUi } from "@/client/hooks/use-ttm-app"
 import "@/client/components/auth/app-register.css"
+import "@/client/components/auth/kairo-auth.css"
 
 type Gender = "male" | "female" | "other"
 type LookingFor = "men" | "women" | "all"
@@ -297,12 +298,11 @@ export function RegisterForm() {
           <div className="ttm-app-reg__head">
             <Image
               className="ttm-app-login__logo"
-              src="/brand/luvia/logo.svg"
-              alt="Luvia"
-              width={719}
-              height={200}
+              src="/kairo/kairo-logo.webp"
+              alt="Kairo"
+              width={660}
+              height={268}
               priority
-              unoptimized
             />
             <h1 className="ttm-app-login__title">{t("regPageTitle")}</h1>
             <p className="ttm-app-login__subtitle">{t("regPageSubtitle")}</p>
