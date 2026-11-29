@@ -2033,5 +2033,12 @@
   "adminTestProfileDeleted": "Profilo di prova eliminato.",
   "adminTestProfileSignIn": "Accedi con l'account amministratore su questo dispositivo.",
   "appMeAdmin": "Pannello admin",
-  "profilePhotoSaveFailed": "Impossibile salvare la foto. Controlla la connessione e riprova."
+  "profilePhotoSaveFailed": "Impossibile salvare la foto. Controlla la connessione e riprova.",
+  "blindPhotoHidden": "Vi siete conosciuti al buio — le foto sono nascoste. Mostratele se siete d'accordo entrambi.",
+  "blindPhotoWaitingPeer": "Hai accettato di mostrare le foto. In attesa del tuo match.",
+  "blindPhotoPeerReady": "Il tuo match vuole mostrare le foto. Mostrarle?",
+  "blindPhotoRevealAction": "Mostra foto",
+  "blindPhotoCancel": "Annulla",
+  "blindPhotoRevealFailed": "Non è riuscito. Riprova.",
+  "blindPhotoHiddenProfile": "Foto nascosta — vi siete conosciuti al buio. Potete mostrare le foto in chat se siete d'accordo entrambi."
 }

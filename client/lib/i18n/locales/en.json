@@ -2033,5 +2033,12 @@
   "adminTestProfileDeleted": "Test profile deleted.",
   "adminTestProfileSignIn": "Sign in with the admin account on this device.",
   "appMeAdmin": "Admin panel",
-  "profilePhotoSaveFailed": "Couldn't save the photo. Check your connection and try again."
+  "profilePhotoSaveFailed": "Couldn't save the photo. Check your connection and try again.",
+  "blindPhotoHidden": "You met on a blind date — photos are hidden. Reveal them if you both agree.",
+  "blindPhotoWaitingPeer": "You agreed to reveal photos. Waiting for your match.",
+  "blindPhotoPeerReady": "Your match wants to reveal photos. Reveal?",
+  "blindPhotoRevealAction": "Reveal photos",
+  "blindPhotoCancel": "Cancel",
+  "blindPhotoRevealFailed": "That didn't work. Please try again.",
+  "blindPhotoHiddenProfile": "Photo hidden — you met on a blind date. You can reveal photos in the chat if you both agree."
 }

@@ -164,6 +164,10 @@ export async function listActiveMatchesForUser(userId: string): Promise<MatchDto
       last_message_at: Date | null
       last_message_text: string | null
       last_message_from_peer: boolean
+      blind_user_a: string | null
+      blind_reveal_level: number | null
+      blind_photo_reveal_a: boolean | null
+      blind_photo_reveal_b: boolean | null
     })[]
   >`
     SELECT
@@ -202,7 +206,11 @@ export async function listActiveMatchesForUser(userId: string): Promise<MatchDto
       END AS peer_photo_refs,
       lm.created_at AS last_message_at,
       left(lm.body, 140) AS last_message_text,
-      (lm.sender_id IS NOT NULL AND lm.sender_id <> ${userId}) AS last_message_from_peer
+      (lm.sender_id IS NOT NULL AND lm.sender_id <> ${userId}) AS last_message_from_peer,
+      br.user_a AS blind_user_a,
+      br.reveal_level AS blind_reveal_level,
+      br.photo_reveal_a AS blind_photo_reveal_a,
+      br.photo_reveal_b AS blind_photo_reveal_b
     FROM likes l
     LEFT JOIN users peer ON peer.id = l.to_user
     LEFT JOIN match_stats ms ON ms.match_id = l.id
@@ -211,6 +219,10 @@ export async function listActiveMatchesForUser(userId: string): Promise<MatchDto
       SELECT mm.created_at, mm.sender_id, mm.body FROM match_messages mm
       WHERE mm.match_id = l.match_id ORDER BY mm.created_at DESC LIMIT 1
     ) lm ON true
+    LEFT JOIN LATERAL (
+      SELECT r.user_a, r.reveal_level, r.photo_reveal_a, r.photo_reveal_b FROM blind_date_rooms r
+      WHERE r.match_id = l.match_id ORDER BY r.started_at DESC LIMIT 1
+    ) br ON true
     WHERE l.from_user = ${userId}
       AND l.is_match = true
       AND l.is_expired = false
@@ -236,6 +248,14 @@ export async function listActiveMatchesForUser(userId: string): Promise<MatchDto
     lastMessageAt: r.last_message_at?.toISOString() ?? null,
     lastMessageText: r.last_message_text ?? null,
     lastMessageFromPeer: r.last_message_from_peer === true,
+    blindPhotoReveal:
+      r.blind_reveal_level == null
+        ? null
+        : {
+            hidden: r.blind_reveal_level < 100,
+            mine: (r.blind_user_a === userId ? r.blind_photo_reveal_a : r.blind_photo_reveal_b) === true,
+            peer: (r.blind_user_a === userId ? r.blind_photo_reveal_b : r.blind_photo_reveal_a) === true,
+          },
   }))
 }
 

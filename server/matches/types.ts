@@ -35,6 +35,8 @@ export type MatchDto = {
   lastMessageAt?: string | null
   /** The newest message was written by the other person (basis of the unread badge). */
   lastMessageFromPeer?: boolean
+  /** Set when the match came from a blind date: photos stay hidden until both agree (hidden=false after). */
+  blindPhotoReveal?: { hidden: boolean; mine: boolean; peer: boolean } | null
   expiresAt: string
   isFrozen: boolean
   isExpired: boolean

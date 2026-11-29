@@ -2033,5 +2033,12 @@
   "adminTestProfileDeleted": "Test profili silindi.",
   "adminTestProfileSignIn": "Bu cihazda yönetici hesabıyla giriş yap.",
   "appMeAdmin": "Yönetim paneli",
-  "profilePhotoSaveFailed": "Fotoğraf kaydedilemedi. Bağlantını kontrol edip tekrar dene."
+  "profilePhotoSaveFailed": "Fotoğraf kaydedilemedi. Bağlantını kontrol edip tekrar dene.",
+  "blindPhotoHidden": "Kör randevuda tanıştınız — fotoğraflar gizli. İkiniz de kabul ederseniz açın.",
+  "blindPhotoWaitingPeer": "Fotoğrafları açmayı kabul ettin. Eşleşmeni bekliyoruz.",
+  "blindPhotoPeerReady": "Eşleşmen fotoğrafları açmak istiyor. Açılsın mı?",
+  "blindPhotoRevealAction": "Fotoğrafları aç",
+  "blindPhotoCancel": "İptal",
+  "blindPhotoRevealFailed": "Olmadı. Lütfen tekrar dene.",
+  "blindPhotoHiddenProfile": "Fotoğraf gizli — kör randevuda tanıştınız. İkiniz de kabul ederseniz sohbette açabilirsiniz."
 }

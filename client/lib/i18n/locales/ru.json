@@ -2033,5 +2033,12 @@
   "adminTestProfileDeleted": "Тестовая анкета удалена.",
   "adminTestProfileSignIn": "Войдите в аккаунт администратора на этом устройстве.",
   "appMeAdmin": "Админка",
-  "profilePhotoSaveFailed": "Не удалось сохранить фото. Проверьте интернет и попробуйте ещё раз."
+  "profilePhotoSaveFailed": "Не удалось сохранить фото. Проверьте интернет и попробуйте ещё раз.",
+  "blindPhotoHidden": "Вы познакомились вслепую — фото скрыты. Откройте их, если оба согласны.",
+  "blindPhotoWaitingPeer": "Вы согласились открыть фото. Ждём собеседника.",
+  "blindPhotoPeerReady": "Собеседник хочет открыть фото. Откроете?",
+  "blindPhotoRevealAction": "Открыть фото",
+  "blindPhotoCancel": "Отменить",
+  "blindPhotoRevealFailed": "Не получилось. Попробуйте ещё раз.",
+  "blindPhotoHiddenProfile": "Фото скрыто — вы познакомились вслепую. Его можно открыть в чате, если вы оба согласны."
 }

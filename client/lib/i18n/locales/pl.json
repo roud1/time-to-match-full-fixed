@@ -2033,5 +2033,12 @@
   "adminTestProfileDeleted": "Profil testowy usunięty.",
   "adminTestProfileSignIn": "Zaloguj się na konto administratora na tym urządzeniu.",
   "appMeAdmin": "Panel administratora",
-  "profilePhotoSaveFailed": "Nie udało się zapisać zdjęcia. Sprawdź połączenie i spróbuj ponownie."
+  "profilePhotoSaveFailed": "Nie udało się zapisać zdjęcia. Sprawdź połączenie i spróbuj ponownie.",
+  "blindPhotoHidden": "Poznaliście się na randce w ciemno — zdjęcia są ukryte. Odkryjcie je, jeśli oboje się zgadzacie.",
+  "blindPhotoWaitingPeer": "Zgoda na odkrycie zdjęć wysłana. Czekamy na drugą osobę.",
+  "blindPhotoPeerReady": "Druga osoba chce odkryć zdjęcia. Odkryć?",
+  "blindPhotoRevealAction": "Odkryj zdjęcia",
+  "blindPhotoCancel": "Anuluj",
+  "blindPhotoRevealFailed": "Nie udało się. Spróbuj ponownie.",
+  "blindPhotoHiddenProfile": "Zdjęcie ukryte — poznaliście się na randce w ciemno. Możecie je odkryć na czacie, jeśli oboje się zgadzacie."
 }
