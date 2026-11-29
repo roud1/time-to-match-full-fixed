@@ -6,7 +6,7 @@ import { findUserById } from "@/server/repositories/users"
 import type { MatchStatus } from "@/server/match-engine/types"
 import type { MatchDto } from "@/server/matches/types"
 import { bondStatsFromRow } from "@/server/repositories/match-stats"
-import { NO_PHOTO_URL, primaryPhotoRefSql, toPublicPhotoUrl } from "@/server/photos/public-ref"
+import { NO_PHOTO_URL, photoRefsArraySql, primaryPhotoRefSql, toPublicPhotoUrl, toPublicPhotoUrls } from "@/server/photos/public-ref"
 
 export type DbLikeRow = {
   id: string
@@ -157,6 +157,10 @@ export async function listActiveMatchesForUser(userId: string): Promise<MatchDto
       peer_photo: string | null
       peer_age: number | null
       peer_city: string | null
+      peer_gender: string | null
+      peer_bio: string | null
+      peer_interests: string[] | null
+      peer_photo_refs: unknown
       last_message_at: Date | null
       last_message_text: string | null
       last_message_from_peer: boolean
@@ -186,6 +190,16 @@ export async function listActiveMatchesForUser(userId: string): Promise<MatchDto
       date_part('year', age(COALESCE(peer.birth_date,
         CASE WHEN peer.profile->>'birthdate' ~ '^\d{4}-\d{2}-\d{2}' THEN substr(peer.profile->>'birthdate', 1, 10)::date END)))::int AS peer_age,
       COALESCE(NULLIF(trim(peer.location_city), ''), NULLIF(trim(peer.profile->>'customCity'), '')) AS peer_city,
+      peer.gender AS peer_gender,
+      left(COALESCE(NULLIF(trim(peer.bio), ''), NULLIF(trim(peer.profile->>'bio'), '')), 600) AS peer_bio,
+      (SELECT array_agg(i.name ORDER BY i.name) FROM user_interests ui JOIN interests i ON i.id = ui.interest_id
+        WHERE ui.user_id = peer.id) AS peer_interests,
+      -- All photos for the profile sheet; hidden like the main one while a blind date is not revealed.
+      CASE WHEN EXISTS (
+        SELECT 1 FROM blind_date_rooms r WHERE r.match_id = l.match_id AND r.reveal_level < 100
+      ) THEN NULL
+      ELSE ${db.unsafe(photoRefsArraySql("peer"))}
+      END AS peer_photo_refs,
       lm.created_at AS last_message_at,
       left(lm.body, 140) AS last_message_text,
       (lm.sender_id IS NOT NULL AND lm.sender_id <> ${userId}) AS last_message_from_peer
@@ -211,6 +225,14 @@ export async function listActiveMatchesForUser(userId: string): Promise<MatchDto
     peerPhoto: toPublicPhotoUrl(r.to_user, 0, r.peer_photo),
     peerAge: r.peer_age != null && r.peer_age >= 18 && r.peer_age < 120 ? r.peer_age : null,
     peerCity: r.peer_city ?? null,
+    peerGender: r.peer_gender === "male" || r.peer_gender === "female" ? r.peer_gender : null,
+    peerBio: r.peer_bio ?? null,
+    peerInterests: r.peer_interests ?? [],
+    peerPhotos: (() => {
+      const all = toPublicPhotoUrls(r.to_user, r.peer_photo_refs)
+      const main = toPublicPhotoUrl(r.to_user, 0, r.peer_photo)
+      return all.length > 0 ? all : main ? [main] : []
+    })(),
     lastMessageAt: r.last_message_at?.toISOString() ?? null,
     lastMessageText: r.last_message_text ?? null,
     lastMessageFromPeer: r.last_message_from_peer === true,
