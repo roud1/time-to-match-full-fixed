@@ -2031,5 +2031,6 @@
   "adminTestProfileDelete": "Sil",
   "adminTestProfileCreated": "Tamam: {name} artık akışında.",
   "adminTestProfileDeleted": "Test profili silindi.",
-  "adminTestProfileSignIn": "Bu cihazda yönetici hesabıyla giriş yap."
+  "adminTestProfileSignIn": "Bu cihazda yönetici hesabıyla giriş yap.",
+  "appMeAdmin": "Yönetim paneli"
 }

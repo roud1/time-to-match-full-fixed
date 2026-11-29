@@ -2031,5 +2031,6 @@
   "adminTestProfileDelete": "Löschen",
   "adminTestProfileCreated": "Fertig: {name} ist jetzt in deinem Feed.",
   "adminTestProfileDeleted": "Testprofil gelöscht.",
-  "adminTestProfileSignIn": "Melde dich auf diesem Gerät mit dem Admin-Konto an."
+  "adminTestProfileSignIn": "Melde dich auf diesem Gerät mit dem Admin-Konto an.",
+  "appMeAdmin": "Admin-Bereich"
 }

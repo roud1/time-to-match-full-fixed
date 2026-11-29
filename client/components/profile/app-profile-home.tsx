@@ -2,6 +2,7 @@
 
 import "./app-profile-home.css"
 import Link from "next/link"
+import { useEffect, useState } from "react"
 import Image from "@/client/components/ui/smart-image"
 import {
   Bell,
@@ -13,6 +14,7 @@ import {
   Lock,
   LogOut,
   PencilLine,
+  ShieldCheck,
   UserRound,
 } from "lucide-react"
 import { useI18n } from "@/client/lib/i18n"
@@ -44,7 +46,23 @@ export function AppProfileHome({ name, age, photo, verified, premium, expiresAt,
     { key: "privacy", icon: Lock, label: t("appMePrivacy"), href: "/settings?section=privacy" },
     { key: "notifications", icon: Bell, label: t("settingsNotifications"), href: "/settings?section=notifications" },
   ]
+  // Admins (users.role / ADMIN_EMAILS) get a row to the admin panel; nobody else sees it.
+  const [isAdmin, setIsAdmin] = useState(false)
+  useEffect(() => {
+    let alive = true
+    fetch("/api/admin/session", { credentials: "include", cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { admin?: boolean } | null) => {
+        if (alive) setIsAdmin(d?.admin === true)
+      })
+      .catch(() => {})
+    return () => {
+      alive = false
+    }
+  }, [])
+
   const rows2: typeof rows = [
+    ...(isAdmin ? [{ key: "admin", icon: ShieldCheck, label: t("appMeAdmin"), href: "/admin" }] : []),
     { key: "support", icon: HelpCircle, label: t("appMeSupport"), href: "mailto:support@timetomatch.app", external: true },
     { key: "about", icon: Info, label: t("appMeAbout"), href: "/about" },
   ]

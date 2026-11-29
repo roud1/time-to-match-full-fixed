@@ -2031,5 +2031,6 @@
   "adminTestProfileDelete": "Supprimer",
   "adminTestProfileCreated": "C'est fait : {name} est dans votre fil.",
   "adminTestProfileDeleted": "Profil de test supprimé.",
-  "adminTestProfileSignIn": "Connectez-vous avec le compte administrateur sur cet appareil."
+  "adminTestProfileSignIn": "Connectez-vous avec le compte administrateur sur cet appareil.",
+  "appMeAdmin": "Administration"
 }
