@@ -4,7 +4,7 @@ import Image from "@/client/components/ui/smart-image"
 import Link from "next/link"
 import dynamic from "next/dynamic"
 import { useRouter } from "next/navigation"
-import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { useEffect, useRef, useState } from "react"
 import { ArrowRight, ShieldCheck, Timer, Users, Zap } from "lucide-react"
 import { LanguageSwitcher } from "@/client/components/language-switcher"
 import { useI18n } from "@/client/lib/i18n"
@@ -40,34 +40,6 @@ function useCountdown() {
   return formatClock(left)
 }
 
-/**
- * iPhone home-screen app (standalone, translucent status bar): the browser reports a viewport one
- * status bar shorter than the screen it actually draws on, so a page sized to the viewport stops
- * short and leaves an empty band at the bottom. There the page takes the real screen height.
- */
-function useStandaloneHeight() {
-  const [height, setHeight] = useState<number | null>(null)
-  useEffect(() => {
-    const nav = navigator as Navigator & { standalone?: boolean }
-    if (nav.standalone !== true) return
-    const measure = () => {
-      const landscape = window.matchMedia("(orientation: landscape)").matches
-      const screenH = landscape
-        ? Math.min(window.screen.width, window.screen.height)
-        : Math.max(window.screen.width, window.screen.height)
-      setHeight(screenH > window.innerHeight ? screenH : null)
-    }
-    measure()
-    window.addEventListener("resize", measure)
-    window.addEventListener("orientationchange", measure)
-    return () => {
-      window.removeEventListener("resize", measure)
-      window.removeEventListener("orientationchange", measure)
-    }
-  }, [])
-  return height
-}
-
 const ParticleScene = dynamic(() => import("./particle-scene").then((m) => m.ParticleScene), { ssr: false })
 
 /**
@@ -83,7 +55,6 @@ export function KairoHome() {
   const [leaving, setLeaving] = useState(false)
   const heroRef = useRef<HTMLDivElement>(null)
   const clock = useCountdown()
-  const fullHeight = useStandaloneHeight()
   const leaveTimer = useRef<number | undefined>(undefined)
 
   /** Fade the start screen out, then open the feed. */
@@ -124,7 +95,6 @@ export function KairoHome() {
     <main
       className={leaving ? `${styles.page} ${styles.leaving}` : styles.page}
       aria-labelledby="lv-home-title"
-      style={fullHeight ? ({ "--kr-full-h": `${fullHeight}px` } as CSSProperties) : undefined}
     >
       {/* Full-screen particles behind the content; the scene centres on the hero area. */}
       <ParticleScene className={styles.scene} anchorRef={heroRef} />

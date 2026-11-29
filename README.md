@@ -135,6 +135,10 @@ The start screen shows a particle animation instead of a photo (`client/componen
 
 Sign-in (`/login`), password recovery and reset, and the sign-up wizard (`/register`, all four steps) use the start page's look: Kairo logo, deep violet-black background with faint stars, pale-violet accent `#C9B8FF`, pale-violet main button with dark text (`client/components/auth/kairo-auth.css`, scoped to screens holding `.ttm-app-login`). Forms, steps, validation and API calls are unchanged.
 
+## App shell & feed (Kairo)
+
+The signed-in app (header, feed, bottom dock — shared by every tab) uses the Kairo palette: Kairo logo, violet-black `#0E0B14`, pale-violet accent `#C9B8FF` for the like button (dark heart), super-like outline, active tab, filters and unread counters (`client/components/app/kairo-app.css`). In an iPhone home-screen app the reported viewport is one status bar shorter than the screen and iOS leaves the bottom strip undrawn; `app/layout.tsx` sets `--kr-ios-gap` (that difference), and the dock and the start page then leave out the home-indicator inset (it already lies outside the page), so nothing ends up under that strip and there is no extra empty band.
+
 ## Typography (Kairo)
 
 One system for every screen, in [`app/typography.css`](app/typography.css):
