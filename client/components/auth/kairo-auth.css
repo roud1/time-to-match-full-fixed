@@ -1,9 +1,10 @@
-/* Kairo look for the registration screen (all four steps), matching the start page:
+/* Kairo look for the auth screens — sign-in, sign-up (all four steps), password recovery and
+   reset — matching the start page:
    deep violet-black background with faint stars, pale-violet accent (#C9B8FF), Manrope light,
    pale-violet pill button with dark text. Only colours and decoration change — the form,
-   its steps and its logic are the same. Scoped to the screen that holds the wizard. */
+   its steps and its logic are the same. Scoped to the screens that hold .ttm-app-login. */
 
-html[data-lv] .ttm-auth-shell:has(.ttm-app-reg) {
+html[data-lv] .ttm-auth-shell:has(.ttm-app-login) {
   --lv-bg: #0e0b14;
   --lv-surface: #161120;
   --lv-surface-raised: #1d1629;
@@ -36,14 +37,14 @@ html[data-lv] .ttm-auth-shell:has(.ttm-app-reg) {
 }
 
 /* No brand picture / coloured glows behind the form. */
-html[data-lv] .ttm-auth-shell:has(.ttm-app-reg)::before,
-html[data-lv] .ttm-auth-shell:has(.ttm-app-reg)::after,
-html[data-lv] .ttm-auth-shell:has(.ttm-app-reg) .ttm-auth-shell__panel {
+html[data-lv] .ttm-auth-shell:has(.ttm-app-login)::before,
+html[data-lv] .ttm-auth-shell:has(.ttm-app-login)::after,
+html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-auth-shell__panel {
   display: none !important;
 }
 
-html[data-lv] body:has(.ttm-app-reg),
-html[data-lv]:has(.ttm-app-reg) {
+html[data-lv] body:has(.ttm-app-login),
+html[data-lv]:has(.ttm-app-login) {
   background-color: #0e0b14 !important;
 }
 
@@ -56,13 +57,13 @@ html[data-lv] .ttm-app-reg {
   --ring: rgba(201, 184, 255, 0.5);
 }
 
-html[data-lv] .ttm-app-reg .ttm-app-login__title {
+html[data-lv] .ttm-app-login .ttm-app-login__title {
   font-weight: 300 !important;
   letter-spacing: -0.02em;
   color: #f5f3fa;
 }
 
-html[data-lv] .ttm-app-reg .ttm-app-login__subtitle {
+html[data-lv] .ttm-app-login .ttm-app-login__subtitle {
   font-weight: 300;
   color: #aba5ba;
 }
@@ -79,17 +80,17 @@ html[data-lv] .ttm-app-reg .ttm-reg-progress__segment--active {
 }
 
 /* Fields: quiet surface, pale-violet focus. */
-html[data-lv] .ttm-app-reg .ttm-app-login__field {
+html[data-lv] .ttm-app-login .ttm-app-login__field {
   border-radius: 16px;
 }
 
-html[data-lv] .ttm-app-reg .ttm-app-login__field:focus-within {
+html[data-lv] .ttm-app-login .ttm-app-login__field:focus-within {
   border-color: rgba(201, 184, 255, 0.55) !important;
   box-shadow: 0 0 0 3px rgba(201, 184, 255, 0.14) !important;
 }
 
-html[data-lv] .ttm-app-reg .ttm-app-login__icon,
-html[data-lv] .ttm-app-reg .ttm-app-login__eye {
+html[data-lv] .ttm-app-login .ttm-app-login__icon,
+html[data-lv] .ttm-app-login .ttm-app-login__eye {
   color: #aba5ba;
 }
 
@@ -120,12 +121,12 @@ html[data-lv] .ttm-app-reg .ttm-reg-actions > button:first-child:not(:last-child
 }
 
 /* "Already have an account? Sign in" — as on the start page. */
-html[data-lv] .ttm-app-reg .ttm-app-login__signup {
+html[data-lv] .ttm-app-login .ttm-app-login__signup {
   color: #aba5ba;
   font-weight: 300;
 }
 
-html[data-lv] .ttm-app-reg .ttm-app-login__signup a {
+html[data-lv] .ttm-app-login .ttm-app-login__signup a {
   color: #c9b8ff !important;
   font-weight: 500;
   text-decoration: none !important;
@@ -136,13 +137,39 @@ html[data-lv] .ttm-app-reg .lv-legal-link {
 }
 
 /* Top bar (back arrow, language) on the same background. */
-html[data-lv] .ttm-auth-shell:has(.ttm-app-reg) .ttm-auth-nav {
+html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-auth-nav {
   background: transparent !important;
   border-bottom: 0 !important;
   box-shadow: none !important;
 }
 
 /* The approved Kairo logo as it is, without the old violet halo. */
-html[data-lv] .ttm-app-reg .ttm-app-login__logo {
+html[data-lv] .ttm-app-login .ttm-app-login__logo {
   filter: none;
+}
+
+/* Sign-in: the same pale-violet pill, accent links and checkbox. */
+html[data-lv] .ttm-app-login .ttm-app-login__submit {
+  background: #c9b8ff;
+  box-shadow: none;
+  color: #1b1430;
+  font-weight: 400;
+}
+
+html[data-lv] .ttm-app-login .ttm-app-login__forgot {
+  color: #c9b8ff;
+  font-weight: 400;
+}
+
+html[data-lv] .ttm-app-login .ttm-app-login__remember {
+  color: #aba5ba;
+  font-weight: 300;
+}
+
+html[data-lv] .ttm-app-login .ttm-app-login__remember input {
+  accent-color: #c9b8ff;
+}
+
+html[data-lv] .ttm-app-login :where(a, button, input, select, textarea):focus-visible {
+  outline-color: #c9b8ff;
 }
