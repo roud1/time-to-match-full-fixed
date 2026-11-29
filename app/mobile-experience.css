@@ -193,10 +193,11 @@ html.ttm-native-scroll-lock body {
   font-size: 10px;
 }
 
-/* Screen transitions (route level) */
+/* Route wrapper. No will-change: transform/filter here would make every position:fixed
+   descendant (app dock, start page, sheets) fixed to this wrapper instead of the screen —
+   on iPhone that put the dock below the visible area. Route animations are not used. */
 .ttm-screen-transition {
   min-height: 100%;
-  will-change: opacity, transform, filter;
 }
 
 /* Immersive fullscreen chat — absolute fill (not fixed: avoids 0-height flex + transform traps) */
