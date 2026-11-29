@@ -3,7 +3,7 @@ import { AuthShell } from "@/client/components/auth-shell"
 import { WelcomeScreen } from "@/client/components/welcome-screen"
 
 export const metadata = {
-  title: "Добро пожаловать — Luvia",
+  title: "Добро пожаловать — Kairo",
   description: "Ваш профиль готов. У каждого мэтча — 24 часа, чтобы зажечь диалог.",
 }
 

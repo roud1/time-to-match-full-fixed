@@ -29,7 +29,7 @@ export function DesktopAppNav() {
 
   return (
     <nav className="ttm-desktop-nav" aria-label="App navigation">
-      <Link href="/" className="mb-4 opacity-90 hover:opacity-100 transition-opacity" aria-label="Luvia">
+      <Link href="/" className="mb-4 opacity-90 hover:opacity-100 transition-opacity" aria-label="Kairo">
         <Logo variant="icon" size="sm" />
       </Link>
       {ITEMS.map(({ tab: id, icon: Icon, labelKey }) => {

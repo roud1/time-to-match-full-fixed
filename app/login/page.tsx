@@ -2,7 +2,7 @@ import { LoginPageExperience } from "@/client/components/auth/login-page-experie
 import { AuthShell } from "@/client/components/auth-shell"
 
 export const metadata = {
-  title: "Вход — Luvia",
+  title: "Вход — Kairo",
   description: "Войдите в аккаунт и продолжите поиск пары",
 }
 

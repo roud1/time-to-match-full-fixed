@@ -32,22 +32,22 @@ const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  applicationName: "Luvia",
+  applicationName: "Kairo",
   title: {
-    default: "Luvia — Мэтч живёт 24 часа",
-    template: "%s · Luvia",
+    default: "Kairo — Мэтч живёт 24 часа",
+    template: "%s · Kairo",
   },
   description:
     "Премиальное приложение для знакомств. У каждого мэтча — 24 часа, чтобы зажечь диалог.",
-  keywords: ["знакомства", "dating", "премиум", "24 часа", "Luvia", "match", "отношения"],
-  authors: [{ name: "Luvia" }],
-  creator: "Luvia",
+  keywords: ["знакомства", "dating", "премиум", "24 часа", "Kairo", "match", "отношения"],
+  authors: [{ name: "Kairo" }],
+  creator: "Kairo",
   openGraph: {
     type: "website",
     locale: "ru_RU",
     url: siteUrl,
-    siteName: "Luvia",
-    title: "Luvia — Мэтч живёт 24 часа",
+    siteName: "Kairo",
+    title: "Kairo — Мэтч живёт 24 часа",
     description:
       "Премиальное приложение для знакомств. У каждого мэтча — 24 часа, чтобы зажечь диалог.",
     images: [
@@ -55,13 +55,13 @@ export const metadata: Metadata = {
         url: "/brand/ttm-logo-full.png",
         width: 1200,
         height: 630,
-        alt: "Luvia",
+        alt: "Kairo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Luvia — Мэтч живёт 24 часа",
+    title: "Kairo — Мэтч живёт 24 часа",
     description:
       "Премиальное приложение для знакомств. У каждого мэтча — 24 часа, чтобы зажечь диалог.",
     images: ["/brand/ttm-logo-full.png"],
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Luvia",
+    title: "Kairo",
   },
   formatDetection: {
     telephone: false,

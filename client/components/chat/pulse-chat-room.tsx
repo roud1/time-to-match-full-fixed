@@ -109,7 +109,7 @@ export function PulseChatRoom({
               </button>
             ) : null}
             <div className="flex items-center gap-3 min-w-0 flex-1">
-              {/* Same mark as the Luvia AI row in the chat list. */}
+              {/* Same mark as the Kairo AI row in the chat list. */}
               <div className="ttm-luvia-ai-mark" aria-hidden>
                 <Sparkles strokeWidth={1.8} />
               </div>

@@ -64,7 +64,7 @@ export default function OgImage() {
             background: "linear-gradient(135deg,#f72585,#b5179e,#7209b7)",
             backgroundClip: "text",
             color: "transparent",
-          }}>Luvia</span>
+          }}>Kairo</span>
         </div>
 
         {/* Main headline */}

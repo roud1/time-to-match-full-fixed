@@ -59,7 +59,7 @@ export async function syncNativePush(opts: { ask: boolean }): Promise<Permission
       receive = (await callNative<{ receive: PermissionState }>(PLUGIN, "requestPermissions")).receive
     }
     if (receive !== "granted") return receive
-    await callNative(PLUGIN, "createChannel", { id: "luvia_default", name: "Luvia", importance: 4, visibility: 1 }).catch(() => null)
+    await callNative(PLUGIN, "createChannel", { id: "luvia_default", name: "Kairo", importance: 4, visibility: 1 }).catch(() => null)
     ensureListeners()
     await callNative(PLUGIN, "register")
     return "granted"

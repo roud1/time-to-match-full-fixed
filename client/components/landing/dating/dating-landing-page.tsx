@@ -19,13 +19,13 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      name: "Luvia",
+      name: "Kairo",
       url: siteUrl,
       logo: `${siteUrl}/brand/ttm-logo-full.png`,
     },
     {
       "@type": "WebApplication",
-      name: "Luvia",
+      name: "Kairo",
       url: siteUrl,
       applicationCategory: "LifestyleApplication",
       operatingSystem: "Web",

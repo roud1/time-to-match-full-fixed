@@ -6,7 +6,7 @@ const pushEnabled = process.env.PUSH_ENABLED === "1"
 
 module.exports = {
   appId: "com.timetomatch.app",
-  appName: "Luvia",
+  appName: "Kairo",
   webDir: "www",
   backgroundColor: "#0d0a17",
   server: {

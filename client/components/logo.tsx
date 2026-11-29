@@ -120,7 +120,7 @@ function LogoWordmark({
   )
 }
 
-/** Luvia brand files (public/brand/luvia): symbol 676×500, wordmark 412×152 — height-driven sizes. */
+/** Kairo brand files (public/kairo): mark 214×238, wordmark 445×204 — height-driven sizes. */
 const LUVIA_H: Record<LogoSize, number> = { sm: 26, md: 32, lg: 46, xl: 64 }
 
 export function Logo({
@@ -129,16 +129,16 @@ export function Logo({
   className,
 }: LogoProps) {
   const h = LUVIA_H[size]
-  const symbolW = Math.round((h * 676) / 500)
-  const wordH = Math.round(h * 0.82)
-  const wordW = Math.round((wordH * 412) / 152)
+  const symbolW = Math.round((h * 214) / 238)
+  const wordH = Math.round(h * 0.9)
+  const wordW = Math.round((wordH * 445) / 204)
 
-  /* eslint-disable @next/next/no-img-element -- small static SVGs, no optimisation needed */
+  /* eslint-disable @next/next/no-img-element -- small static brand images, no optimisation needed */
   const symbol = (
-    <img src="/brand/luvia/symbol.svg" alt="" width={symbolW} height={h} style={{ height: h, width: "auto" }} />
+    <img src="/kairo/kairo-mark.webp" alt="" width={symbolW} height={h} style={{ height: h, width: "auto" }} />
   )
   const word = (
-    <img src="/brand/luvia/wordmark.svg" alt="" width={wordW} height={wordH} style={{ height: wordH, width: "auto" }} />
+    <img src="/kairo/kairo-wordmark.webp" alt="" width={wordW} height={wordH} style={{ height: wordH, width: "auto" }} />
   )
   /* eslint-enable @next/next/no-img-element */
 
@@ -146,7 +146,7 @@ export function Logo({
     <span
       className={cn("inline-flex items-center gap-2 shrink-0", className)}
       role="img"
-      aria-label="Luvia"
+      aria-label="Kairo"
     >
       {variant !== "wordmark" && symbol}
       {variant !== "icon" && word}

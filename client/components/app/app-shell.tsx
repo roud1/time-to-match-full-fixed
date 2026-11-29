@@ -238,7 +238,7 @@ export function AppShell() {
                     <Image src="/kairo/kairo-logo.webp" alt="Kairo" width={660} height={268} priority />
                   </Link>
                 ) : (
-                  <Link href="/" className="flex items-center gap-2 group min-w-0 ttm-tactile" aria-label="Luvia">
+                  <Link href="/" className="flex items-center gap-2 group min-w-0 ttm-tactile" aria-label="Kairo">
                     <Logo variant="full" size="sm" className="hidden sm:inline-flex" />
                     <Logo variant="icon" size="sm" className="sm:hidden" />
                   </Link>

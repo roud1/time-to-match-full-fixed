@@ -224,7 +224,7 @@ export function AppChatsList({
                 </span>
                 <span className="ttm-app-chats__text">
                   <span className="ttm-app-chats__name">
-                    <span className="truncate">Luvia AI</span>
+                    <span className="truncate">Kairo AI</span>
                     <span className="ttm-app-chats__ai-chip">{t("pulseInboxBadge")}</span>
                   </span>
                   <span className="ttm-app-chats__preview">{pulseLast?.text ?? t("pulseInboxPreview")}</span>
