@@ -116,7 +116,7 @@ html[data-lv] .xp-mobile-home__cta {
   border-radius: var(--lv-radius-pill);
   background: var(--lv-gradient);
   box-shadow: var(--lv-shadow-cta);
-  color: #fff;
+  color: var(--lv-on-accent, #fff);
   font-size: 1.08rem;
   font-weight: 600;
   text-decoration: none;

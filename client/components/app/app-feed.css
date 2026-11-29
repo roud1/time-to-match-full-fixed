@@ -390,6 +390,7 @@ html[data-lv] .ttm-app-feed-actions__btn--small svg {
 html[data-lv] .ttm-app-feed-actions__btn--super {
   border: 0;
   background: var(--lv-gradient);
+  color: var(--lv-on-accent, #fff);
 }
 
 html[data-lv] .ttm-app-feed-actions__btn--like {
@@ -398,6 +399,7 @@ html[data-lv] .ttm-app-feed-actions__btn--like {
   border: 0;
   background: var(--lv-gradient);
   box-shadow: var(--lv-shadow-cta);
+  color: var(--lv-on-accent, #fff);
 }
 
 html[data-lv] .ttm-app-feed-actions__btn--like svg {
@@ -495,7 +497,7 @@ html[data-lv] .ttm-native-app--discover .ttm-empty-state button[data-slot="butto
   border: 1px solid rgba(233, 213, 255, 0.5) !important;
   background: var(--lv-gradient) !important;
   box-shadow: 0 0 22px rgba(168, 85, 247, 0.45) !important;
-  color: #fff !important;
+  color: var(--lv-on-accent, #fff) !important;
 }
 
 /* Seeded test profiles are labelled so nobody mistakes them for real people. */
