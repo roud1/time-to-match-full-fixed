@@ -35,7 +35,7 @@
   overscroll-behavior: none;
   margin: 0 auto;
   padding: max(calc(20 * var(--u)), env(safe-area-inset-top)) max(calc(20 * var(--u)), env(safe-area-inset-right))
-    max(calc(34 * var(--u)), calc(env(safe-area-inset-bottom) + 14px)) max(calc(20 * var(--u)), env(safe-area-inset-left));
+    max(calc(22 * var(--u)), calc(env(safe-area-inset-bottom) - 8px)) max(calc(20 * var(--u)), env(safe-area-inset-left));
   overflow-x: clip;
   background: var(--lvh-bg);
   color: var(--lvh-text);
