@@ -18,6 +18,23 @@ import { shareInflight } from "@/client/lib/inflight"
 import { syncDemoSessionCookie } from "@/client/lib/user-profile"
 
 function syncLocalFromServerUser(user: MeResponse["user"]): void {
+  // Photos that only ever stayed on this phone (an older version did not send photos added after
+  // sign-up to the server): keep them instead of wiping them with the server's empty list, and send
+  // them now so other people and other devices see them.
+  const serverPhotos = user.photos?.map((p) => p.url) ?? []
+  const local = getUserProfile()
+  const pendingLocal =
+    serverPhotos.length === 0 &&
+    local &&
+    local.email.toLowerCase() === user.email.toLowerCase() &&
+    (local.photoUrls?.length ?? 0) > 0
+      ? local.photoUrls!
+      : null
+  if (pendingLocal) {
+    void import("@/client/lib/profile/api").then(({ saveProfilePhotosToServer }) =>
+      saveProfilePhotosToServer(pendingLocal)
+    )
+  }
   applyServerUserToLocalProfile({
     name: user.name,
     email: user.email,
@@ -34,7 +51,7 @@ function syncLocalFromServerUser(user: MeResponse["user"]): void {
     latitude: user.latitude ?? user.location?.latitude ?? undefined,
     longitude: user.longitude ?? user.location?.longitude ?? undefined,
     customCity: user.location?.city ?? undefined,
-    photoUrls: user.photos?.map((p) => p.url),
+    photoUrls: pendingLocal ?? serverPhotos,
   })
   if (!isLoggedIn()) setSession(user.email, true)
 }
