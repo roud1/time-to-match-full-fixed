@@ -1,16 +1,13 @@
 "use client"
 
 import Image from "@/client/components/ui/smart-image"
-import { useEffect, useRef, useState } from "react"
+import { useRef, useState } from "react"
 import { useI18n } from "@/client/lib/i18n"
 import {
   mergePhotos,
   MAX_PROFILE_PHOTOS,
 } from "@/client/lib/profile-photos"
-import {
-  uploadPhotoFiles,
-  isPhotoS3Configured,
-} from "@/client/lib/client/photo-upload"
+import { uploadPhotoFiles } from "@/client/lib/client/photo-upload"
 import { Progress } from "@/client/components/ui/progress"
 import { cn } from "@/client/lib/utils"
 
@@ -32,13 +29,8 @@ export function ProfilePhotoPicker({
   const atMax = value.length >= MAX_PROFILE_PHOTOS
   const [uploading, setUploading] = useState(false)
   const [uploadProgress, setUploadProgress] = useState(0)
-  const [s3Configured, setS3Configured] = useState<boolean | null>(null)
   const [uploadError, setUploadError] = useState<string | null>(null)
   const [pendingPreview, setPendingPreview] = useState<string[]>([])
-
-  useEffect(() => {
-    void isPhotoS3Configured().then(setS3Configured)
-  }, [])
 
   const handleFiles = async (files: FileList | null) => {
     if (!files?.length || atMax || uploading) return
@@ -57,9 +49,6 @@ export function ProfilePhotoPicker({
         setUploadProgress(Math.round((done / total) * 100))
       })
       const urls = results.map((r) => r.url)
-      if (results.some((r) => r.usedFallback) && s3Configured === false) {
-        setUploadError(t("photoUploadS3Unavailable"))
-      }
       onChange(mergePhotos(value, urls))
     } catch {
       setUploadError(t("photoUploadFailed"))
@@ -96,12 +85,6 @@ export function ProfilePhotoPicker({
           {value.length}/{MAX_PROFILE_PHOTOS}
         </span>
       </div>
-
-      {s3Configured === false && !uploading && (
-        <p className="ttm-photo-s3-notice text-[11px] text-amber-200/75 font-light border border-amber-500/20 rounded-xl px-3 py-2 bg-amber-500/[0.06]">
-          {t("photoUploadS3Unavailable")}
-        </p>
-      )}
 
       {uploading && (
         <div className="space-y-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3">

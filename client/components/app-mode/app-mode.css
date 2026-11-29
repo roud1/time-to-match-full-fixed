@@ -373,11 +373,6 @@ html[data-lv] .ttm-chat-composer__row > button:not(.ttm-brand-cta) {
   height: 2.5rem;
 }
 
-/* Developer-facing notice ("cloud storage not configured") is not for end users in the app. */
-html[data-lv] .ttm-photo-s3-notice {
-  display: none;
-}
-
 /* Notifications: brand colours (not indigo) and rounded glass cards. */
 html[data-lv] .ttm-notif-tabs button[class*="bg-indigo-500"] {
   background: linear-gradient(135deg, rgba(247, 37, 133, 0.22), rgba(114, 9, 183, 0.3));
