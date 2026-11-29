@@ -102,3 +102,127 @@ html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-dock {
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-dock__tab.is-active {
   color: #c9b8ff;
 }
+
+/* ── Feed, minimal (as the start page) ──────────────────────────────────────────
+   Header: logo + likes + notifications only (Premium stays in Profile). The filter chips
+   collapse into one filter button over the card; the photo takes the screen; thin name;
+   pass / like / super-like, rewind as a quiet side icon. */
+
+html[data-lv] .ttm-native-app--discover.ttm-native-app--discover .ttm-floating-header a[href*="tab=premium"] {
+  display: none !important;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed {
+  position: relative;
+  gap: 1rem;
+  padding-top: 0.35rem;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed__chips-scroll {
+  display: none;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed__chips {
+  position: absolute;
+  top: calc(0.35rem + 0.85rem);
+  right: 0.85rem;
+  z-index: 6;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed__chip--icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(14, 11, 20, 0.42);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed__chip--icon svg {
+  color: #f5f3fa;
+}
+
+/* Card: full-height photo, soft corners, hairline border, no shadow glow. */
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-swipe {
+  border-radius: 28px;
+  box-shadow: none;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed__deck .ttm-swipe-deck-stack {
+  border-radius: 28px;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-swipe__scrim {
+  background:
+    linear-gradient(to top, rgba(14, 11, 20, 0.92) 0%, rgba(14, 11, 20, 0.5) 24%, rgba(14, 11, 20, 0) 48%),
+    linear-gradient(to bottom, rgba(14, 11, 20, 0.35) 0%, rgba(14, 11, 20, 0) 16%);
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-swipe__info {
+  padding: 1.1rem 1.25rem 1.3rem;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-swipe__name {
+  font-size: clamp(1.7rem, 8vw, 2.1rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-swipe__place {
+  color: #cfc9dc;
+  font-weight: 300;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-swipe__open {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(14, 11, 20, 0.35);
+}
+
+/* Actions: outline pass, pale-violet like (dark heart), outline super-like. */
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed-actions {
+  gap: clamp(1rem, 6vw, 1.6rem);
+  padding: 0;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--nope {
+  width: 3.75rem;
+  height: 3.75rem;
+  border: 1px solid rgba(201, 184, 255, 0.24);
+  background: transparent;
+  color: #f5f3fa;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--nope svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--like {
+  width: 4.6rem;
+  height: 4.6rem;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--super {
+  width: 3.75rem;
+  height: 3.75rem;
+  background: transparent;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--super svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+/* Rewind (Premium): a quiet icon, not a fourth big button. */
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--rewind {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: #8f88a0;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--rewind svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}

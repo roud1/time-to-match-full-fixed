@@ -2024,5 +2024,12 @@
   "lvHomeFeatFast": "Quick start",
   "lvHomeFeatMatch": "Smart matching",
   "lvHomeFeatSafe": "Safety",
-  "lvHomeCta": "Start meeting people"
+  "lvHomeCta": "Start meeting people",
+  "adminTestProfileTitle": "Test profile",
+  "adminTestProfileText": "One profile for checking the feed. Only admins see it, marked \"Test profile\". It appears near you.",
+  "adminTestProfileCreate": "Create test profile",
+  "adminTestProfileDelete": "Delete",
+  "adminTestProfileCreated": "Done: {name} is in your feed now.",
+  "adminTestProfileDeleted": "Test profile deleted.",
+  "adminTestProfileSignIn": "Sign in with the admin account on this device."
 }

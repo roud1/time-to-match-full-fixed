@@ -2024,5 +2024,12 @@
   "lvHomeFeatFast": "Быстрый старт",
   "lvHomeFeatMatch": "Умный подбор",
   "lvHomeFeatSafe": "Безопасность",
-  "lvHomeCta": "Начать знакомство"
+  "lvHomeCta": "Начать знакомство",
+  "adminTestProfileTitle": "Тестовая анкета",
+  "adminTestProfileText": "Одна анкета для проверки ленты. Её видят только администраторы, с пометкой «Тестовая анкета». Появится рядом с вами.",
+  "adminTestProfileCreate": "Создать тестовую анкету",
+  "adminTestProfileDelete": "Удалить",
+  "adminTestProfileCreated": "Готово: {name} уже в вашей ленте.",
+  "adminTestProfileDeleted": "Тестовая анкета удалена.",
+  "adminTestProfileSignIn": "Войдите в аккаунт администратора на этом устройстве."
 }

@@ -2024,5 +2024,12 @@
   "lvHomeFeatFast": "Démarrage rapide",
   "lvHomeFeatMatch": "Sélection intelligente",
   "lvHomeFeatSafe": "Sécurité",
-  "lvHomeCta": "Commencer les rencontres"
+  "lvHomeCta": "Commencer les rencontres",
+  "adminTestProfileTitle": "Profil de test",
+  "adminTestProfileText": "Un profil pour vérifier le fil. Seuls les administrateurs le voient, marqué « Profil de test ». Il apparaît près de vous.",
+  "adminTestProfileCreate": "Créer un profil de test",
+  "adminTestProfileDelete": "Supprimer",
+  "adminTestProfileCreated": "C'est fait : {name} est dans votre fil.",
+  "adminTestProfileDeleted": "Profil de test supprimé.",
+  "adminTestProfileSignIn": "Connectez-vous avec le compte administrateur sur cet appareil."
 }
