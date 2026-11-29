@@ -139,6 +139,10 @@ Sign-in (`/login`), password recovery and reset, and the sign-up wizard (`/regis
 
 The signed-in app (header, feed, bottom dock — shared by every tab) uses the Kairo palette: Kairo logo, violet-black `#0E0B14`, pale-violet accent `#C9B8FF` for the like button (dark heart), super-like outline, active tab, filters and unread counters (`client/components/app/kairo-app.css`). In an iPhone home-screen app the reported viewport is one status bar shorter than the screen and iOS leaves the bottom strip undrawn; `app/layout.tsx` sets `--kr-ios-gap` (that difference), and the dock and the start page then leave out the home-indicator inset (it already lies outside the page), so nothing ends up under that strip and there is no extra empty band. The feed is minimal like the start page: header with logo, likes and notifications only (Premium is in Profile), one filter button over the card, full-height photo with a thin name, outline pass / pale-violet like / outline super-like, rewind as a quiet side icon.
 
+## Admin test profile
+
+To check the feed on the live site, an admin opens `/admin` → **Test profile** → *Create test profile*. One profile per admin is created near the admin (opposite gender, AI-generated portrait from `public/demo/people`), flagged as a test profile (badge on the card) and **visible to admins only** — Discover hides `profile.adminOnly` profiles from everyone else (`server/repositories/admin-test-profile.ts`, `POST`/`DELETE /api/admin/test-profile`). *Delete* removes it. It cannot sign in.
+
 ## Typography (Kairo)
 
 One system for every screen, in [`app/typography.css`](app/typography.css):

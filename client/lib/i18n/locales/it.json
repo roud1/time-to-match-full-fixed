@@ -2024,5 +2024,12 @@
   "lvHomeFeatFast": "Avvio rapido",
   "lvHomeFeatMatch": "Abbinamento intelligente",
   "lvHomeFeatSafe": "Sicurezza",
-  "lvHomeCta": "Inizia a conoscere"
+  "lvHomeCta": "Inizia a conoscere",
+  "adminTestProfileTitle": "Profilo di prova",
+  "adminTestProfileText": "Un profilo per controllare il feed. Lo vedono solo gli amministratori, con l'etichetta «Profilo di prova». Appare vicino a te.",
+  "adminTestProfileCreate": "Crea profilo di prova",
+  "adminTestProfileDelete": "Elimina",
+  "adminTestProfileCreated": "Fatto: {name} è nel tuo feed.",
+  "adminTestProfileDeleted": "Profilo di prova eliminato.",
+  "adminTestProfileSignIn": "Accedi con l'account amministratore su questo dispositivo."
 }

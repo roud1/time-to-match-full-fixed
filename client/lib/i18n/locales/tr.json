@@ -2024,5 +2024,12 @@
   "lvHomeFeatFast": "Hızlı başlangıç",
   "lvHomeFeatMatch": "Akıllı eşleşme",
   "lvHomeFeatSafe": "Güvenlik",
-  "lvHomeCta": "Tanışmaya başla"
+  "lvHomeCta": "Tanışmaya başla",
+  "adminTestProfileTitle": "Test profili",
+  "adminTestProfileText": "Akışı kontrol etmek için bir profil. Yalnızca yöneticiler görür, \"Test profili\" etiketiyle. Yakınında görünür.",
+  "adminTestProfileCreate": "Test profili oluştur",
+  "adminTestProfileDelete": "Sil",
+  "adminTestProfileCreated": "Tamam: {name} artık akışında.",
+  "adminTestProfileDeleted": "Test profili silindi.",
+  "adminTestProfileSignIn": "Bu cihazda yönetici hesabıyla giriş yap."
 }

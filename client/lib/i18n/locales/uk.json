@@ -2024,5 +2024,12 @@
   "lvHomeFeatFast": "Швидкий старт",
   "lvHomeFeatMatch": "Розумний підбір",
   "lvHomeFeatSafe": "Безпека",
-  "lvHomeCta": "Почати знайомство"
+  "lvHomeCta": "Почати знайомство",
+  "adminTestProfileTitle": "Тестова анкета",
+  "adminTestProfileText": "Одна анкета для перевірки стрічки. Її бачать лише адміністратори, з позначкою «Тестова анкета». З'явиться поруч із вами.",
+  "adminTestProfileCreate": "Створити тестову анкету",
+  "adminTestProfileDelete": "Видалити",
+  "adminTestProfileCreated": "Готово: {name} вже у вашій стрічці.",
+  "adminTestProfileDeleted": "Тестову анкету видалено.",
+  "adminTestProfileSignIn": "Увійдіть в акаунт адміністратора на цьому пристрої."
 }
