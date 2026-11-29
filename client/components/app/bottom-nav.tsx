@@ -96,7 +96,7 @@ export function BottomNav({ active: activeOverride }: BottomNavProps) {
                   />
                   {id === "chat" && <NotifyBadge count={chatBadge} />}
                 </span>
-                <span className="lv-sr-only">{t(labelKey)}</span>
+                <span className="ttm-app-dock__label" aria-hidden>{t(labelKey)}</span>
               </Link>
             )
           })}

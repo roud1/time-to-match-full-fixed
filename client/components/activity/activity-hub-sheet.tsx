@@ -1,13 +1,12 @@
 "use client"
 
 import Image from "@/client/components/ui/smart-image"
-import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import { createPortal } from "react-dom"
 import { motion, AnimatePresence, useReducedMotion } from "motion/react"
 import { useI18n } from "@/client/lib/i18n"
-import { getMatchProfiles, getProfileById } from "@/client/lib/social-store"
+import { getProfileById } from "@/client/lib/social-store"
 import { isThreadUnread } from "@/client/lib/chat-thread-seen"
 import type { ChatThread } from "@/client/lib/social-store"
 import { cn } from "@/client/lib/utils"
@@ -27,7 +26,6 @@ export function ActivityHubSheet({
   const { t, locale, location } = useI18n()
   const router = useRouter()
   const reduce = useReducedMotion()
-  const matches = getMatchProfiles(locale, location.position)
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -91,11 +89,6 @@ export function ActivityHubSheet({
             </header>
 
             <div className="activity-hub__body ttm-chat-scroll">
-              <div className="activity-hub__urgency">
-                <p className="activity-hub__urgency-label">{t("activityUrgencyStrip")}</p>
-                <p className="activity-hub__urgency-text">{t("activityUrgencyBody")}</p>
-              </div>
-
               {reconnectThreads.length > 0 && (
                 <section>
                   <h3 className="activity-hub__section-title">{t("activitySectionUrgent")}</h3>
@@ -127,7 +120,6 @@ export function ActivityHubSheet({
               )}
 
               <section>
-                <h3 className="activity-hub__section-title">{t("activitySectionLikes")}</h3>
                 <button type="button" onClick={() => go("/app?tab=likes")} className="activity-hub__likes-row">
                   <span>{t("tabLikes")}</span>
                   {counts.likesUnread > 0 ? (
@@ -141,10 +133,18 @@ export function ActivityHubSheet({
               </section>
 
               <section>
-                <h3 className="activity-hub__section-title">{t("activitySectionChats")}</h3>
-                {threads.length === 0 ? (
-                  <p className="activity-hub__empty">{t("activityEmptyChats")}</p>
-                ) : (
+                {/* Always a way into the chats with the unread count (the rows below need cached profiles). */}
+                <button type="button" onClick={() => go("/app?tab=chat")} className="activity-hub__likes-row">
+                  <span>{t("appNavChats")}</span>
+                  {counts.chatsUnread > 0 ? (
+                    <span className="activity-hub__badge">
+                      {counts.chatsUnread > 9 ? "9+" : counts.chatsUnread}
+                    </span>
+                  ) : (
+                    <span className="activity-hub__row-meta">—</span>
+                  )}
+                </button>
+                {threads.every((th) => !getProfileById(th.profileId, locale, location.position)) ? null : (
                   <div className="activity-hub__list">
                     {threads.slice(0, 6).map((th) => {
                       const p = getProfileById(th.profileId, locale, location.position)
@@ -163,7 +163,9 @@ export function ActivityHubSheet({
                           </div>
                           <div className="activity-hub__row-main">
                             <p className="activity-hub__row-name">{p.name}</p>
-                            <p className="activity-hub__row-preview">{last?.text}</p>
+                            <p className="activity-hub__row-preview">
+                              {(th.lastText && (!last || last.at < th.updatedAt) ? th.lastText : last?.text) ?? ""}
+                            </p>
                           </div>
                           {unread && <span className="activity-hub__dot" aria-hidden />}
                         </button>
@@ -171,35 +173,10 @@ export function ActivityHubSheet({
                     })}
                   </div>
                 )}
-                <p className="activity-hub__hint">{t("activityTypingHint")}</p>
               </section>
 
-              <section>
-                <h3 className="activity-hub__section-title">{t("activitySectionMatches")}</h3>
-                {matches.length === 0 ? (
-                  <p className="activity-hub__empty">{t("activityEmptyMatches")}</p>
-                ) : (
-                  <ul className="activity-hub__matches">
-                    {matches.slice(0, 6).map((p) => (
-                      <li key={p.id}>
-                        <Link href="/app?tab=chat" onClick={onClose} className="activity-hub__match-pill">
-                          <span className="activity-hub__match-avatar">
-                            <Image src={p.image} alt="" fill className="object-cover" sizes="24px" />
-                          </span>
-                          {p.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
             </div>
 
-            <footer className="activity-hub__foot">
-              <button type="button" onClick={onClose} className="activity-hub__close">
-                {t("activityClose")}
-              </button>
-            </footer>
           </motion.div>
         </>
       )}

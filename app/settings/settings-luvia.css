@@ -616,3 +616,15 @@ html[data-lv] .lv-consent-gate[role="dialog"] {
 html[data-lv][data-lv-theme="light"] .lv-set-page .text-indigo-200\/80 {
   color: #b42a6c;
 }
+
+/* Phones: the four section tabs in a 2 × 2 grid — no tab cut off at the edge ("Уведом…"). */
+@media (max-width: 520px) {
+  .lv-set__tabs:not(.lv-set__tabs--two) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 1.25rem;
+  }
+  .lv-set__tabs:not(.lv-set__tabs--two) .lv-set__tab {
+    border-radius: 1rem;
+  }
+}

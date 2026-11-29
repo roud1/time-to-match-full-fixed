@@ -42,8 +42,8 @@ export function IcebreakerPanel({
 
   // Shared interest pill — shown when there are common interests
   const SharedHint = sharedInterestHint.length > 0 ? (
-    <p className="text-[10px] text-[rgba(247,37,133,0.7)] font-medium mb-2 leading-relaxed">
-      ✦ {t("icebreakerSharedHint")} {sharedInterestHint.join(", ")}
+    <p className="text-xs text-[var(--lv-pink,#f72585)] font-normal mb-2 leading-relaxed">
+      {t("icebreakerSharedHint")} {sharedInterestHint.join(", ")}
     </p>
   ) : null
 
@@ -59,12 +59,12 @@ export function IcebreakerPanel({
           <div className="flex items-center justify-between gap-2 mb-2">
             <div>
               {SharedHint}
-              <p className="text-[11px] font-light text-[var(--text-secondary)]">{t("icebreakerTitle")}</p>
+              <p className="text-xs font-light text-[var(--text-secondary)]">{t("icebreakerTitle")}</p>
             </div>
             <button
               type="button"
               onClick={onDismiss}
-              className="text-[10px] uppercase tracking-wider text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              className="min-h-[2.75rem] px-1 text-xs text-[var(--lv-pink,var(--text-secondary))] hover:text-[var(--text-primary)]"
             >
               {t("icebreakerWriteOwn")}
             </button>
@@ -75,9 +75,9 @@ export function IcebreakerPanel({
                 key={item.id}
                 type="button"
                 onClick={() => onPick(item.text)}
-                className="shrink-0 max-w-[14rem] rounded-full border border-[var(--border)] bg-[var(--bg-primary)] px-3 py-1.5 text-left text-[11px] font-light italic text-[var(--text-primary)] hover:border-[var(--accent-soft-border)] active:scale-[0.99]"
+                className="shrink-0 max-w-[16rem] rounded-2xl border border-[var(--border)] bg-[var(--lv-surface,#161120)] px-3.5 py-2 text-left text-[13px] font-light leading-snug text-[var(--text-primary)] whitespace-normal hover:border-[var(--accent-soft-border)] active:scale-[0.99]"
               >
-                &laquo;{item.text}&raquo;
+                {item.text}
               </button>
             ))}
           </div>
@@ -115,7 +115,7 @@ export function IcebreakerPanel({
                   onClick={() => onPick(item.text)}
                   className={cn(
                     "w-full text-left rounded-xl px-3.5 py-3 transition-all touch-manipulation",
-                    "bg-[var(--bg-primary)] border border-[var(--border)]",
+                    "bg-[var(--lv-surface,#161120)] border border-[var(--border)]",
                     "shadow-[0_4px_20px_-8px_rgba(0,0,0,0.2)]",
                     "hover:border-[var(--accent-soft-border)] active:scale-[0.99]"
                   )}

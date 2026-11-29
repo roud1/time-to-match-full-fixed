@@ -4,7 +4,6 @@ import "../settings/settings-luvia.css"
 import Link from "next/link"
 import { ChevronRight, FileText, HelpCircle, Lock, Shield, Sparkles, Timer } from "lucide-react"
 import { Navbar } from "@/client/components/navbar"
-import { Logo } from "@/client/components/logo"
 import { useI18n } from "@/client/lib/i18n"
 
 /** Only what the product actually does (see docs/LUVIA_2_DEPLOY.md). */
@@ -23,7 +22,6 @@ export default function AboutPage() {
       <Navbar />
       <div className="lv-set">
         <div className="lv-about__hero">
-          <Logo variant="full" size="md" />
           <h1 className="lv-set__title">{t("lvAboutTitle")}</h1>
           <p className="lv-set__hint">{t("lvAboutBody")}</p>
         </div>

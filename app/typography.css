@@ -323,3 +323,19 @@ html[data-lv]:not([data-lv-theme="light"]) {
   --kr-accent-rgb: 201, 184, 255;
   --kr-accent2-rgb: 201, 184, 255;
 }
+
+/* Kairo (dark): unread counters in the accent with dark digits — beats the old rose rule
+   (redesign-dark.css paints every *notify-badge* rose with !important). */
+html[data-lv]:not([data-lv-theme="light"]) .ttm-notify-badge {
+  border-color: #0e0b14 !important;
+  background: #c9b8ff !important;
+  box-shadow: none !important;
+  color: #1b1430 !important;
+  font-weight: 500 !important;
+}
+
+/* Kairo (dark): Premium crowns in the accent instead of a third (gold) colour. */
+html[data-lv]:not([data-lv-theme="light"]) {
+  --kr-crown: #c9b8ff;
+  --kr-crown-rgb: 201, 184, 255;
+}
