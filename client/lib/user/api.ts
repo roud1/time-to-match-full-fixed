@@ -18,6 +18,36 @@ import { shareInflight } from "@/client/lib/inflight"
 import { syncDemoSessionCookie } from "@/client/lib/user-profile"
 
 function syncLocalFromServerUser(user: MeResponse["user"]): void {
+  // Photos that only ever stayed on this phone (an older version did not send photos added after
+  // sign-up to the server): keep them instead of wiping them with the server's empty list, and send
+  // them now so other people and other devices see them.
+  const serverPhotos = user.photos?.map((p) => p.url) ?? []
+  const local = getUserProfile()
+  const pendingLocal =
+    serverPhotos.length === 0 &&
+    local &&
+    local.email.toLowerCase() === user.email.toLowerCase() &&
+    (local.photoUrls?.length ?? 0) > 0
+      ? local.photoUrls!
+      : null
+  if (pendingLocal) {
+    void import("@/client/lib/profile/api").then(({ saveProfilePhotosToServer }) =>
+      saveProfilePhotosToServer(pendingLocal)
+    )
+  }
+  // Same for the city chosen from the list: it used to stay on the phone (only typed cities were sent),
+  // so other people saw "—" instead of the city.
+  const localCityId = local && local.email.toLowerCase() === user.email.toLowerCase() ? local.cityId : undefined
+  if (!user.location?.city && !local?.customCity?.trim() && localCityId) {
+    void Promise.all([import("@/client/lib/profile/api"), import("@/client/lib/cities")])
+      .then(([{ patchProfileLocation }, { getCityLabel }]) => {
+        const lang = (typeof document !== "undefined" ? document.documentElement.lang : "ru") || "ru"
+        return patchProfileLocation({
+          city: getCityLabel(localCityId, lang as Parameters<typeof getCityLabel>[1]),
+        })
+      })
+      .catch(() => null)
+  }
   applyServerUserToLocalProfile({
     name: user.name,
     email: user.email,
@@ -34,7 +64,7 @@ function syncLocalFromServerUser(user: MeResponse["user"]): void {
     latitude: user.latitude ?? user.location?.latitude ?? undefined,
     longitude: user.longitude ?? user.location?.longitude ?? undefined,
     customCity: user.location?.city ?? undefined,
-    photoUrls: user.photos?.map((p) => p.url),
+    photoUrls: pendingLocal ?? serverPhotos,
   })
   if (!isLoggedIn()) setSession(user.email, true)
 }

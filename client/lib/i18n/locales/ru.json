@@ -2032,5 +2032,6 @@
   "adminTestProfileCreated": "Готово: {name} уже в вашей ленте.",
   "adminTestProfileDeleted": "Тестовая анкета удалена.",
   "adminTestProfileSignIn": "Войдите в аккаунт администратора на этом устройстве.",
-  "appMeAdmin": "Админка"
+  "appMeAdmin": "Админка",
+  "profilePhotoSaveFailed": "Не удалось сохранить фото. Проверьте интернет и попробуйте ещё раз."
 }

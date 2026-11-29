@@ -20,6 +20,17 @@ export type MatchDto = {
   peerPhoto?: string | null
   /** Peer's age from the birth date (null if unknown). */
   peerAge?: number | null
+  /** Peer's city (null if unknown). */
+  peerCity?: string | null
+  peerGender?: "male" | "female" | null
+  /** Peer's "about me" (null if empty). */
+  peerBio?: string | null
+  /** Peer's interest names (as on Discover cards). */
+  peerInterests?: string[]
+  /** All of the peer's photos (public URLs; empty while a blind date is not revealed). */
+  peerPhotos?: string[]
+  /** Start of the newest message (list preview; null: none yet). */
+  lastMessageText?: string | null
   /** Time of the newest message in this conversation (null: none yet). */
   lastMessageAt?: string | null
   /** The newest message was written by the other person (basis of the unread badge). */

@@ -43,6 +43,8 @@ export type ChatThread = {
   updatedAt: number
   /** From the server's match list: the newest message is from the other person. */
   lastFromThem?: boolean
+  /** From the server's match list: start of the newest message (list preview before the chat is loaded here). */
+  lastText?: string
 }
 
 type SocialState = {

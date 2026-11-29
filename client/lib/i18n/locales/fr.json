@@ -2032,5 +2032,6 @@
   "adminTestProfileCreated": "C'est fait : {name} est dans votre fil.",
   "adminTestProfileDeleted": "Profil de test supprimé.",
   "adminTestProfileSignIn": "Connectez-vous avec le compte administrateur sur cet appareil.",
-  "appMeAdmin": "Administration"
+  "appMeAdmin": "Administration",
+  "profilePhotoSaveFailed": "Impossible d'enregistrer la photo. Vérifiez votre connexion et réessayez."
 }

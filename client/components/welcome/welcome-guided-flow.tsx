@@ -18,6 +18,7 @@ import { Label } from "@/client/components/ui/label"
 import { cn } from "@/client/lib/utils"
 import { ArrowRight } from "lucide-react"
 import "@/client/components/onboarding-luvia.css"
+import { saveProfilePhotosToServer } from "@/client/lib/profile/api"
 
 const SLIDES_DONE_KEY = "ttm-onboarding-done"
 const PHASE_INDEX_KEY = "ttm-welcome-phase-index"
@@ -109,6 +110,8 @@ export function WelcomeGuidedFlow({ profile: initialProfile, onComplete, classNa
     if (!trimmed || photos.length === 0) return
     const next = updateUserProfile({ name: trimmed, photoUrls: photos })
     if (next) {
+      // Photos must reach the server too, or nobody else sees them (the feed shows only profiles with photos).
+      void saveProfilePhotosToServer(photos)
       setProfile(next)
       advance()
     }

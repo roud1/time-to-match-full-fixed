@@ -39,14 +39,16 @@ export function profileFromServerMatch(match: MatchDto): SwipeProfile {
     name: match.peerName?.trim() || "Match",
     // 0 = unknown: the header then shows the name only (no invented age).
     age: match.peerAge ?? 0,
-    gender: "female",
-    location: "—",
+    gender: match.peerGender ?? "female",
+    location: match.peerCity?.trim() || "—",
     distance: "—",
-    image: match.peerPhoto || "/images/no-photo.svg",
-    images: [match.peerPhoto || "/images/no-photo.svg"],
+    image: match.peerPhoto || match.peerPhotos?.[0] || "/images/no-photo.svg",
+    images: match.peerPhotos?.length
+      ? match.peerPhotos
+      : [match.peerPhoto || "/images/no-photo.svg"],
     timeLeft: "—",
-    bio: "",
-    interests: [],
+    bio: match.peerBio ?? "",
+    interests: match.peerInterests ?? [],
     lat: 0,
     lng: 0,
     userId: match.peerUserId,
@@ -69,6 +71,7 @@ export function threadsFromServerMatches(
         messages: cached?.messages ?? [],
         updatedAt: serverLast,
         lastFromThem: m.lastMessageFromPeer === true,
+        ...(m.lastMessageText ? { lastText: m.lastMessageText } : {}),
       }
     }
     return {

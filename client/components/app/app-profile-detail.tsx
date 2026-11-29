@@ -98,7 +98,8 @@ export function AppProfileDetail({
           {profile.isDemo && <span className="ttm-app-profile__demo">{t("appFeedDemoProfile")}</span>}
           <h2 id="app-profile-detail-name" className="ttm-app-profile__name">
             <span>
-              {profile.name}, {profile.age}
+              {profile.name}
+              {profile.age > 0 ? `, ${profile.age}` : ""}
             </span>
             {profile.photoVerified === true && <VerifiedBadge size={24} title={t("photoVerifiedLabel")} />}
           </h2>

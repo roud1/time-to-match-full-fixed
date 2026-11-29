@@ -18,6 +18,8 @@ type DiscoverCandidateRow = {
   gender: string | null
   latitude: number | null
   longitude: number | null
+  /** City saved by the location API (profile edit, geolocation) — preferred over the profile JSON. */
+  location_city: string | null
   photo_verified: boolean
   last_active_at: Date | null
   activity_score: number
@@ -56,7 +58,8 @@ function readAge(profile: Record<string, unknown>): number {
 
 
 
-function readLocation(profile: Record<string, unknown>): string {
+function readLocation(profile: Record<string, unknown>, locationCity?: string | null): string {
+  if (locationCity?.trim()) return locationCity.trim()
   const custom = readString(profile.customCity)
   if (custom) return custom
   const cityId = readString(profile.cityId)
@@ -136,6 +139,7 @@ export async function listEligibleCandidates(input: {
       u.gender,
       u.latitude,
       u.longitude,
+      u.location_city,
       u.photo_verified,
       u.last_active_at,
       u.activity_score,
@@ -288,7 +292,7 @@ export async function buildCandidateProfiles(input: {
       age,
       gender,
       bio,
-      location: readLocation(profile),
+      location: readLocation(profile, row.location_city),
       distanceKm: distanceKmVal,
       image: photos[0] ?? NO_PHOTO_URL,
       images: photos,

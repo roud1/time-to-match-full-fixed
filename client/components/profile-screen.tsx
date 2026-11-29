@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "motion/react"
 import { useReducedMotion } from "motion/react"
 import { useI18n, type Locale, type TranslationKey } from "@/client/lib/i18n"
 import { localeToBcp47 } from "@/client/lib/i18n/config"
-import { CUSTOM_CITY_ID, type CitySelectValue } from "@/client/lib/cities"
+import { CUSTOM_CITY_ID, getCityLabel, type CityId, type CitySelectValue } from "@/client/lib/cities"
 import { getInterestLabel, INTERESTS, MAX_INTERESTS, MIN_INTERESTS, type InterestId } from "@/client/lib/interests"
 import { fetchInterests } from "@/client/lib/discover/api"
 import { interestIdsFromSlugs } from "@/client/lib/discover/interest-overlap"
@@ -66,7 +66,8 @@ import { recordProfileActivity, reviveProfilePresence } from "@/client/lib/profi
 import type { DatingPurpose } from "@/client/lib/interests/types"
 import { DEFAULT_MAX_DISTANCE_KM } from "@/client/lib/interests/types"
 import { trackFunnelOnce } from "@/client/lib/analytics-funnel"
-import { syncProfileFormToServer } from "@/client/lib/profile/api"
+import { saveProfilePhotosToServer, syncProfileFormToServer } from "@/client/lib/profile/api"
+import { toast } from "sonner"
 
 type Gender = StoredUserProfile["gender"]
 type LookingFor = StoredUserProfile["lookingFor"]
@@ -347,7 +348,12 @@ export function ProfileScreen() {
         photoUrls: patch.photoUrls ?? [],
         latitude: patch.latitude,
         longitude: patch.longitude,
-        city: isManual ? form.customCity.trim() : undefined,
+        // The city other people see (chats, cards): the typed one, or the chosen city's name.
+        city: isManual
+          ? form.customCity.trim()
+          : form.cityId
+            ? getCityLabel(form.cityId as CityId, locale)
+            : undefined,
       })
       setProfile(next)
       setForm(profileToForm(next))
@@ -532,7 +538,15 @@ export function ProfileScreen() {
             <Label className="text-foreground/80 font-light">{t("regPhoto")}</Label>
             <ProfilePhotoPicker
               value={form.photoUrls}
-              onChange={(photoUrls) => setForm((prev) => (prev ? { ...prev, photoUrls } : prev))}
+              onChange={(photoUrls) => {
+                setForm((prev) => (prev ? { ...prev, photoUrls } : prev))
+                // Photos are saved at once — not only with "Save", which waits for the other required fields.
+                updateUserProfile({ photoUrls })
+                dispatchProfileDatingSync()
+                void saveProfilePhotosToServer(photoUrls).then((ok) => {
+                  if (!ok) toast.error(t("profilePhotoSaveFailed"))
+                })
+              }}
               compact
             />
           </div>
