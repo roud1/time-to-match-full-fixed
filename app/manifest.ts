@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next"
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Luvia",
-    short_name: "Luvia",
+    name: "Kairo",
+    short_name: "Kairo",
     description:
       "Премиальное приложение для знакомств. У каждого мэтча — 24 часа, чтобы зажечь диалог.",
     lang: "ru",

@@ -3,7 +3,7 @@ import { ResetPasswordForm } from "@/client/components/reset-password-form"
 import { AuthShell } from "@/client/components/auth-shell"
 
 export const metadata = {
-  title: "Новый пароль — Luvia",
+  title: "Новый пароль — Kairo",
   description: "Установите новый пароль",
 }
 

@@ -143,6 +143,10 @@ The dark theme of every app screen (feed, likes, map, chats, profile, sign-in/up
 
 To check the feed on the live site, an admin opens `/admin` (in the app: Profile → *Admin panel*, a row shown to admins only) → **Test profile** → *Create test profile*. One profile per admin is created near the admin (opposite gender, AI-generated portrait from `public/demo/people`), flagged as a test profile (badge on the card) and **visible to admins only** — Discover hides `profile.adminOnly` profiles from everyone else (`server/repositories/admin-test-profile.ts`, `POST`/`DELETE /api/admin/test-profile`). *Delete* removes it. It cannot sign in.
 
+## Brand name
+
+The product is called **Kairo** everywhere users see it: all 9 locales, page titles and metadata, the web-app manifest and icons (generated from the Kairo mark: `public/icons/*`, `public/icon.svg`, `public/kairo/kairo-mark.webp`, `kairo-wordmark.webp`), the `Logo` component, push and e-mail copy, the AI helper ("Kairo AI") and the Capacitor app name. Code identifiers, CSS class prefixes (`lv-`, `ttm-`) and storage keys keep their old names so saved data and sessions are unaffected.
+
 ## Typography (Kairo)
 
 One system for every screen, in [`app/typography.css`](app/typography.css):

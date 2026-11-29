@@ -14,12 +14,12 @@ export const BILLING_PLANS: Record<
   { label: string; unitAmountCents: number; currency: string }
 > = {
   premium: {
-    label: "Luvia Premium",
+    label: "Kairo Premium",
     unitAmountCents: centsFromEnv("STRIPE_PREMIUM_CENTS", 1499),
     currency: "usd",
   },
   vip: {
-    label: "Luvia VIP",
+    label: "Kairo VIP",
     unitAmountCents: centsFromEnv("STRIPE_VIP_CENTS", 2999),
     currency: "usd",
   },

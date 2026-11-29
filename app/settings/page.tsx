@@ -76,7 +76,7 @@ export default function SettingsPage() {
     const text = t("lvSetInviteMessage")
     if (navigator.share) {
       try {
-        await navigator.share({ title: "Luvia", text, url })
+        await navigator.share({ title: "Kairo", text, url })
         return
       } catch {
         /* cancelled or unsupported — fall back to copying */

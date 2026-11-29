@@ -4,40 +4,40 @@ import { PULSE_PROFILE_ID } from "@/client/lib/pulse/constants"
 
 const COPY: Record<Locale, { name: string; bio: string }> = {
   ru: {
-    name: "Luvia AI",
-    bio: "AI-гид Luvia — помогу с диалогами, идеями для сообщений и настроением связи.",
+    name: "Kairo AI",
+    bio: "AI-гид Kairo — помогу с диалогами, идеями для сообщений и настроением связи.",
   },
   uk: {
-    name: "Luvia AI",
-    bio: "AI-гід Luvia — допоможу з діалогами, ідеями для повідомлень і настроєм зв'язку.",
+    name: "Kairo AI",
+    bio: "AI-гід Kairo — допоможу з діалогами, ідеями для повідомлень і настроєм зв'язку.",
   },
   en: {
-    name: "Luvia AI",
-    bio: "Luvia AI guide — here for conversation ideas, tone, and connection rhythm.",
+    name: "Kairo AI",
+    bio: "Kairo AI guide — here for conversation ideas, tone, and connection rhythm.",
   },
   de: {
-    name: "Luvia AI",
-    bio: "Luvia KI-Begleiter — für Gesprächsideen und Verbindungsrhythmus.",
+    name: "Kairo AI",
+    bio: "Kairo KI-Begleiter — für Gesprächsideen und Verbindungsrhythmus.",
   },
   es: {
-    name: "Luvia AI",
-    bio: "Guía IA de Luvia — ideas de conversación y ritmo de conexión.",
+    name: "Kairo AI",
+    bio: "Guía IA de Kairo — ideas de conversación y ritmo de conexión.",
   },
   pl: {
-    name: "Luvia AI",
-    bio: "AI-przewodnik Luvia — pomysły na rozmowę i rytm relacji.",
+    name: "Kairo AI",
+    bio: "AI-przewodnik Kairo — pomysły na rozmowę i rytm relacji.",
   },
   fr: {
-    name: "Luvia AI",
-    bio: "Guide IA Luvia — idées de messages et rythme de connexion.",
+    name: "Kairo AI",
+    bio: "Guide IA Kairo — idées de messages et rythme de connexion.",
   },
   it: {
-    name: "Luvia AI",
-    bio: "Guida AI Luvia — idee per i messaggi e il ritmo della connessione.",
+    name: "Kairo AI",
+    bio: "Guida AI Kairo — idee per i messaggi e il ritmo della connessione.",
   },
   tr: {
-    name: "Luvia AI",
-    bio: "Luvia AI rehberi — sohbet fikirleri ve bağ ritmi.",
+    name: "Kairo AI",
+    bio: "Kairo AI rehberi — sohbet fikirleri ve bağ ritmi.",
   },
 }
 

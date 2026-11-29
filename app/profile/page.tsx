@@ -3,7 +3,7 @@ import { ProfilePageShell } from "@/client/components/app/profile-page-shell"
 import { ProfileScreen } from "@/client/components/profile-screen"
 
 export const metadata = {
-  title: "Мой профиль — Luvia",
+  title: "Мой профиль — Kairo",
   description: "Управление профилем, атмосферой и живыми связями.",
 }
 

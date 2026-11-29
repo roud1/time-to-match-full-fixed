@@ -37,15 +37,14 @@ export function MobileAppHome() {
       <div className="xp-mobile-home__brand">
         <Image
           className="xp-mobile-home__mark"
-          src="/brand/luvia/symbol.svg"
+          src="/kairo/kairo-mark.webp"
           alt=""
-          width={676}
-          height={500}
+          width={214}
+          height={238}
           priority
-          unoptimized
         />
         <h1 id="xp-mobile-title" className="xp-mobile-home__wordmark">
-          <Image src="/brand/luvia/wordmark.svg" alt="Luvia" width={412} height={152} priority unoptimized />
+          <Image src="/kairo/kairo-wordmark.webp" alt="Kairo" width={445} height={204} priority />
         </h1>
         <p className="xp-mobile-home__tagline">{t("appHomeTagline")}</p>
       </div>
