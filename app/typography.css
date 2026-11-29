@@ -128,15 +128,22 @@
 
 /* Dark theme (the default): Kairo text colours and background. */
 html[data-lv]:not([data-lv-theme="light"]) {
-  /* Kairo violet-black (as the start page), also what shows around fixed bars. */
+  /* Kairo palette for every app screen (as the start page): violet-black, pale-violet accent
+     #C9B8FF instead of the Luvia pink→violet gradient, dark text/icons on accent fills. */
   --lv-bg: #0e0b14;
-  --lv-surface: #121514;
-  --lv-surface-raised: #1a1e1c;
-  --lv-text: #f5f5f5;
-  --lv-text-2: #a6aaa8;
-  --lv-text-3: #8e9390;
-  --lv-border: rgba(255, 255, 255, 0.09);
-  --lv-border-strong: rgba(255, 255, 255, 0.16);
+  --lv-surface: #161120;
+  --lv-surface-raised: #1d1629;
+  --lv-text: #f5f3fa;
+  --lv-text-2: #aba5ba;
+  --lv-text-3: #8f88a0;
+  --lv-border: rgba(201, 184, 255, 0.12);
+  --lv-border-strong: rgba(201, 184, 255, 0.24);
+  --lv-pink: #c9b8ff;
+  --lv-purple: #c9b8ff;
+  --lv-gradient: linear-gradient(#c9b8ff, #c9b8ff);
+  --lv-on-accent: #1b1430;
+  --lv-shadow-cta: none;
+  --lv-focus: 0 0 0 3px rgba(201, 184, 255, 0.32);
 }
 
 html,
@@ -304,4 +311,9 @@ html[data-lv] body [data-sonner-toast] [data-title] {
 /* A little more air between stacked blocks of text. */
 html[data-lv] body :is(p + p) {
   margin-top: 0.6em;
+}
+
+/* Kairo (dark): no pink/violet ambient glows behind app screens — the flat violet-black ground. */
+html[data-lv]:not([data-lv-theme="light"]) :is(.ttm-dating-parallax__mesh, .discover-ambient__blob) {
+  display: none;
 }

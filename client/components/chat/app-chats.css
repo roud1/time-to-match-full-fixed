@@ -116,7 +116,7 @@ html[data-lv] .ttm-app-chats__row {
 }
 
 html[data-lv] .ttm-app-chats__row:active {
-  background: rgba(124, 58, 237, 0.14);
+  background: rgba(201, 184, 255, 0.07);
 }
 
 html[data-lv] .ttm-app-chats__row.is-unread {
@@ -154,7 +154,7 @@ html[data-lv] .ttm-app-chats__avatar img {
 }
 
 html[data-lv] .ttm-app-chats__avatar--ai {
-  background: radial-gradient(120% 120% at 50% 15%, var(--lv-pink) 0%, #7c3aed 100%);
+  background: radial-gradient(120% 120% at 50% 15%, #e4dbff 0%, #a995e8 100%);
   box-shadow: var(--lv-shadow-cta);
   color: #fff;
 }
@@ -171,7 +171,7 @@ html[data-lv] .ttm-app-chats__online {
   z-index: 1;
   width: 0.8rem;
   height: 0.8rem;
-  border: 2px solid #0b0614;
+  border: 2px solid #0e0b14;
   border-radius: 999px;
   background: #22c55e;
 }
@@ -197,8 +197,8 @@ html[data-lv] .ttm-app-chats__name {
 html[data-lv] .ttm-app-chats__ai-chip {
   padding: 0.05rem 0.4rem;
   border-radius: 0.4rem;
-  background: rgba(168, 85, 247, 0.3);
-  color: #e9d5ff;
+  background: rgba(201, 184, 255, 0.15);
+  color: #ece6ff;
   font-size: 0.68rem;
   font-weight: 600;
 }
@@ -240,7 +240,7 @@ html[data-lv] .ttm-app-chats__count {
   padding: 0 0.35rem;
   border-radius: 999px;
   background: var(--lv-gradient);
-  color: #fff;
+  color: var(--lv-on-accent, #fff);
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -293,7 +293,7 @@ html[data-lv] .ttm-app-chats__empty-cta {
   padding: 0 1.6rem;
   border-radius: 999px;
   background: var(--lv-gradient);
-  color: #fff;
+  color: var(--lv-on-accent, #fff);
   font-weight: 600;
   text-decoration: none;
 }
@@ -307,7 +307,7 @@ html[data-lv] .ttm-app-chats__premium {
   padding: 0.9rem 1rem;
   border: 1px solid var(--lv-border-strong);
   border-radius: 1.3rem;
-  background: linear-gradient(135deg, rgba(91, 33, 182, 0.5), var(--lv-surface));
+  background: linear-gradient(135deg, rgba(201, 184, 255, 0.12), var(--lv-surface));
   color: var(--lv-text);
   text-align: left;
 }
@@ -347,14 +347,14 @@ html[data-lv] .ttm-app-chats__premium > svg {
 html[data-lv] .ttm-chat-room,
 html[data-lv] .ttm-chat-area {
   --rose: var(--lv-purple);
-  --rose-whisper: rgba(182, 108, 255, 0.08);
-  --rose-border: rgba(182, 108, 255, 0.28);
-  --rose-glow: rgba(168, 85, 247, 0.4);
-  --gradient: linear-gradient(135deg, var(--lv-pink) 0%, #a855f7 50%, #7c3aed 100%);
-  --saas-cta-gradient: linear-gradient(135deg, var(--lv-pink) 0%, #7c3aed 100%);
-  --shadow-rose: 0 8px 32px rgba(168, 85, 247, 0.3), 0 2px 8px rgba(168, 85, 247, 0.2);
-  --ring: rgba(168, 85, 247, 0.45);
-  --ttm-glow-sync-soft: rgba(168, 85, 247, 0.15);
+  --rose-whisper: rgba(201, 184, 255, 0.06);
+  --rose-border: rgba(201, 184, 255, 0.22);
+  --rose-glow: rgba(201, 184, 255, 0.2);
+  --gradient: linear-gradient(#c9b8ff, #c9b8ff);
+  --saas-cta-gradient: linear-gradient(#c9b8ff, #c9b8ff);
+  --shadow-rose: 0 8px 32px rgba(201, 184, 255, 0.15), 0 2px 8px rgba(201, 184, 255, 0.1);
+  --ring: rgba(201, 184, 255, 0.23);
+  --ttm-glow-sync-soft: rgba(201, 184, 255, 0.07);
 }
 
 /* ── Conversation (Luvia 2.0, reference screen 5) ───────────────────────────── */
@@ -417,8 +417,8 @@ html[data-lv] .ttm-chat-bubble--them {
 
 html[data-lv] .ttm-chat-bubble--me {
   border-radius: 18px 18px 6px 18px !important;
-  background: linear-gradient(105deg, #b04ef0, #8a46f5) !important;
-  color: #fff !important;
+  background: #c9b8ff !important;
+  color: var(--lv-on-accent, #1b1430) !important;
 }
 
 html[data-lv] .ttm-chat-bubble__time {
@@ -456,6 +456,7 @@ html[data-lv] .ttm-chat-send {
   border: 0 !important;
   background: var(--lv-gradient) !important;
   box-shadow: none !important;
+  color: var(--lv-on-accent, #fff);
 }
 
 /* Starter suggestions ("Не знаешь, с чего начать?") in Luvia surfaces. */
@@ -495,7 +496,7 @@ html[data-lv] .ttm-app-chats__row.is-active {
   width: 3rem;
   height: 3rem;
   border-radius: 999px;
-  background: radial-gradient(120% 120% at 50% 15%, var(--lv-pink, #f35ca8) 0%, #7c3aed 100%);
+  background: radial-gradient(120% 120% at 50% 15%, #e4dbff 0%, #a995e8 100%);
   color: #fff;
 }
 
@@ -636,8 +637,8 @@ html[data-kb] .ttm-chat-immersive .ttm-chat-icebreakers {
 html[data-lv] .ttm-chat-bubble p {
   font-weight: 400;
 }
-/* Time on my own (purple) bubble: light in both themes, never dark-on-purple. */
-html[data-lv] .ttm-chat-bubble--me .ttm-chat-bubble__time {
+/* Time on my own (purple) bubble in the light theme: light, never dark-on-purple. */
+html[data-lv][data-lv-theme="light"] .ttm-chat-bubble--me .ttm-chat-bubble__time {
   color: rgba(255, 255, 255, 0.86) !important;
 }
 html[data-lv] .ttm-chat-bubble--them .ttm-chat-bubble__time {
@@ -651,13 +652,21 @@ html[data-lv][data-lv-theme="light"] .ttm-app-chats__ai-chip {
   background: rgba(138, 63, 240, 0.14);
   color: #5b21b6;
 }
-/* My bubble: the same purple family, a touch deeper so white text and time pass WCAG AA. */
-html[data-lv] .ttm-chat-bubble--me {
+/* My bubble in the light theme: the purple family, deep enough for white text (WCAG AA).
+   The dark (Kairo) theme uses the pale-violet bubble with dark ink above. */
+html[data-lv][data-lv-theme="light"] .ttm-chat-bubble--me {
   background: linear-gradient(105deg, #9a3fe0, #7c3aed) !important;
+  color: #fff !important;
 }
 html[data-lv] .ttm-chat-bubble__time {
   font-weight: 500;
 }
-html[data-lv] .ttm-chat-bubble--me .ttm-chat-bubble__time {
+html[data-lv][data-lv-theme="light"] .ttm-chat-bubble--me .ttm-chat-bubble__time {
   color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Dark (Kairo) theme: own bubble is pale violet, so its time and read ticks are dark ink too. */
+html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me .ttm-chat-bubble__time,
+html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
+  color: rgba(27, 20, 48, 0.62) !important;
 }

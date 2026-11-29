@@ -120,4 +120,5 @@ html[data-lv] .ttm-gate__cta {
   border-radius: 999px !important;
   background: var(--lv-gradient) !important;
   box-shadow: var(--lv-shadow-cta) !important;
+  color: var(--lv-on-accent, #fff);
 }
