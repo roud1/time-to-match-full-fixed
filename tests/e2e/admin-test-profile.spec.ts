@@ -1,4 +1,4 @@
-import { test, expect, request as playwrightRequest, type APIRequestContext } from "@playwright/test"
+import { test, expect, devices, request as playwrightRequest, type APIRequestContext } from "@playwright/test"
 import { createTestUser, markEmailVerified, registerUserViaApi } from "./helpers/test-user"
 
 /**
@@ -67,6 +67,49 @@ test.describe("Admin test profile @db", () => {
     } finally {
       await adminCtx.dispose()
       await userCtx.dispose()
+    }
+  })
+
+  test("an admin's feed loads once and does not keep reloading", async ({ browser }) => {
+    test.setTimeout(60_000)
+    const api = await playwrightRequest.newContext({ baseURL, extraHTTPHeaders: { origin: baseURL } })
+    const admin = await registerUserViaApi(api, createTestUser("tp-loop"))
+    try {
+      await markEmailVerified(admin.email)
+      await withDb((sql) => sql`UPDATE users SET role = 'admin', gender = 'male', location_city = 'Berlin',
+        latitude = 52.52, longitude = 13.405,
+        profile = COALESCE(profile, '{}'::jsonb) || ${sql.json({ sensitiveDataConsentAt: new Date().toISOString() })}
+        WHERE id = ${admin.id}`)
+      await withDb((sql) => sql`INSERT INTO user_photos (user_id, url, position, is_primary)
+        VALUES (${admin.id}, '/demo/people/demo-2.jpg', 0, true)`)
+      const { profile } = (await (await api.post("/api/admin/test-profile")).json()) as { profile: { id: string } }
+
+      const phone = devices["Pixel 7"]
+      const ctx = await browser.newContext({
+        ...phone,
+        userAgent: `${phone.userAgent} TTMApp/1`,
+        storageState: await api.storageState(),
+        baseURL,
+      })
+      const page = await ctx.newPage()
+      let discoverCalls = 0
+      page.on("request", (req) => {
+        if (new URL(req.url()).pathname === "/api/discover") discoverCalls++
+      })
+      await page.goto("/app")
+      await expect(page.locator(".ttm-app-swipe").first()).toBeVisible({ timeout: 20_000 })
+      // Admins have Premium without an end date: syncing it used to announce a profile change on
+      // every sync, which reloaded the feed and the subscription in an endless loop.
+      const settled = discoverCalls
+      await page.waitForTimeout(5000)
+      expect(discoverCalls - settled, "no further feed reloads while idle").toBeLessThanOrEqual(1)
+      expect(discoverCalls).toBeLessThanOrEqual(4)
+      await ctx.close()
+      await api.delete("/api/admin/test-profile")
+      expect(profile.id).toBeTruthy()
+    } finally {
+      await withDb((sql) => sql`DELETE FROM users WHERE id = ${admin.id}`)
+      await api.dispose()
     }
   })
 })

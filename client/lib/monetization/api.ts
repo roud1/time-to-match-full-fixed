@@ -1,6 +1,6 @@
 import { getAppMode } from "@/client/lib/auth/client"
 import { shareInflight } from "@/client/lib/inflight"
-import { activatePremium, getUserProfile, updateUserProfile } from "@/client/lib/user-profile"
+import { activatePremium, getUserProfile, isPremiumActive, updateUserProfile } from "@/client/lib/user-profile"
 import type { BoostApiResponse, SubscriptionApiResponse, UserSubscriptionInfo } from "@/client/lib/monetization/types"
 
 const DEMO_PREMIUM_KEY = "ttm-demo-premium"
@@ -77,6 +77,10 @@ function syncLocalPremium(data: SubscriptionApiResponse): void {
   if (!profile) return
   const sub = data.subscription
   const end = sub.isPremium ? Date.parse(sub.currentPeriodEnd ?? sub.premiumUntil ?? "") : NaN
+  // Premium with no end date (e.g. admin accounts): keep a still-valid local value. A fresh
+  // "now + 24 h" on every sync never equals the stored one, so each sync announced a profile
+  // change, which reloaded the subscription and the feed, which synced again — an endless loop.
+  if (sub.isPremium && !Number.isFinite(end) && isPremiumActive(profile)) return
   const next = sub.isPremium ? (Number.isFinite(end) ? end : Date.now() + 24 * 60 * 60 * 1000) : undefined
   if (profile.premiumUntil === next) return
   updateUserProfile({ premiumUntil: next })
