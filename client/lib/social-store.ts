@@ -140,18 +140,70 @@ export function getProfileById(
   return buildDemoSwipeProfiles(locale, position).find((p) => p.id === id)
 }
 
-/** Removes a chat thread locally. Pulse AI chat cannot be deleted. */
+const DELETED_CHATS_KEY = "ttm-chat-deleted"
+
+function readDeletedChats(): Record<string, number> {
+  if (typeof window === "undefined") return {}
+  try {
+    const raw = JSON.parse(localStorage.getItem(DELETED_CHATS_KEY) ?? "{}") as unknown
+    return raw && typeof raw === "object" ? (raw as Record<string, number>) : {}
+  } catch {
+    return {}
+  }
+}
+
+/**
+ * Hides what was deleted on this device: messages up to the deletion, and the whole thread
+ * while nothing newer arrived. The match itself (server) is untouched, so a new message brings
+ * the conversation back with only the new messages.
+ */
+function withoutDeleted(threads: ChatThread[]): ChatThread[] {
+  const deleted = readDeletedChats()
+  const out: ChatThread[] = []
+  for (const th of threads) {
+    const at = deleted[String(th.profileId)]
+    if (!at) {
+      out.push(th)
+      continue
+    }
+    const messages = th.messages.filter((m) => m.at > at)
+    if (messages.length === 0 && th.updatedAt <= at) continue
+    out.push({ ...th, messages, ...(th.updatedAt > at ? {} : { lastText: undefined }) })
+  }
+  return out
+}
+
+function withoutDeletedThread(thread: ChatThread): ChatThread {
+  const at = readDeletedChats()[String(thread.profileId)]
+  if (!at) return thread
+  return { ...thread, messages: thread.messages.filter((m) => m.at > at) }
+}
+
+/**
+ * Deletes a conversation on this device (Pulse AI chat cannot be deleted). Server matches are
+ * rebuilt from the match list on every sync, so the deletion is remembered by time instead of
+ * only dropping the local copy (which used to bring the chat straight back).
+ */
 export function deleteChatThread(profileId: number): boolean {
   if (profileId <= 0 || isPulseProfileId(profileId)) return false
-  let state = load()
-  const before = state.chats.length
-  state = { ...state, chats: state.chats.filter((c) => c.profileId !== profileId) }
-  if (state.chats.length === before) return false
-  save(state)
-  if (typeof window !== "undefined") {
-    sessionStorage.removeItem(`ttm-chat-seen:${profileId}`)
-    window.dispatchEvent(new CustomEvent("ttm-social-updated"))
+  if (typeof window === "undefined") return false
+  const now = Date.now()
+  try {
+    const deleted = readDeletedChats()
+    deleted[String(profileId)] = now
+    localStorage.setItem(DELETED_CHATS_KEY, JSON.stringify(deleted))
+  } catch {
+    return false
   }
+  const state = load()
+  save({ ...state, chats: state.chats.filter((c) => c.profileId !== profileId) })
+  // Nothing in a deleted chat counts as unread.
+  try {
+    localStorage.setItem(`ttm-chat-seen:${profileId}`, String(now))
+  } catch {
+    /* storage blocked */
+  }
+  window.dispatchEvent(new CustomEvent("ttm-social-updated"))
   return true
 }
 
@@ -178,7 +230,7 @@ export function getChatMessagesForProfile(profileId: number): ChatMessage[] {
 
 export function getChats(locale: Locale, position: GeoPosition | null): ChatThread[] {
   const state = getSocialState(locale, position)
-  return [...state.chats].sort((a, b) => b.updatedAt - a.updatedAt)
+  return withoutDeleted([...state.chats]).sort((a, b) => b.updatedAt - a.updatedAt)
 }
 
 function applyLocalSwipeState(
@@ -615,7 +667,7 @@ export async function loadServerMessagesForProfile(
   const detail = await fetchMatchDetail(matchId)
   if (!detail.ok) return null
 
-  return syncServerThreadMessages(profileId, detail.match.messages, locale, position)
+  return withoutDeletedThread(syncServerThreadMessages(profileId, detail.match.messages, locale, position))
 }
 
 /** Merge server match list with local demo threads for inbox display. */
@@ -626,5 +678,5 @@ export async function getChatsWithServerSync(
   const local = getChats(locale, position)
   const serverThreads = await loadServerChatThreads(locale, position)
   if (serverThreads === null) return local
-  return mergeChatThreads(local, serverThreads)
+  return withoutDeleted(mergeChatThreads(local, serverThreads))
 }
