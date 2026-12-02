@@ -25,20 +25,21 @@ export default function TermsPage() {
         <p className="text-sm text-white/35 mb-10">Last updated: July 2026</p>
 
         <Section title="1. Acceptance">
-          <p>By creating an account, you agree to these Terms of Service. If you do not agree, do not use Time to Match.</p>
+          <p>By creating an account, you agree to these Terms of Service. If you do not agree, do not use Kairo.</p>
         </Section>
 
         <Section title="2. Eligibility">
-          <p>You must be at least 18 years old to use Time to Match. By registering, you confirm that you meet this requirement.</p>
+          <p>You must be at least 18 years old to use Kairo. By registering, you confirm that you meet this requirement.</p>
         </Section>
 
         <Section title="3. How it works">
-          <p>Time to Match is a dating platform where mutual likes create a 24-hour conversation window. After 24 hours, the match expires and the conversation is permanently deleted unless extended using a Match Freeze.</p>
+          <p>Kairo is a dating platform where mutual likes create a 24-hour conversation window. After 24 hours, the match expires and the conversation is permanently deleted unless extended using a Match Freeze.</p>
           <p>You are responsible for your own behaviour and communications on the platform.</p>
         </Section>
 
         <Section title="4. Prohibited conduct">
           <p>You may not: use fake photos or impersonate other people, harass, threaten, or abuse other users, share explicit content without consent, create multiple accounts, use the platform for commercial solicitation, use automated tools to swipe or message.</p>
+          <p>Content or behaviour that sexualises minors, grooming, or any child sexual abuse and exploitation is strictly prohibited — see our <Link href="/child-safety" className="underline">child safety standards</Link>. Such accounts are removed and confirmed child sexual abuse material is reported to the authorities.</p>
           <p>Violations may result in immediate account suspension.</p>
         </Section>
 
@@ -47,11 +48,11 @@ export default function TermsPage() {
         </Section>
 
         <Section title="6. Content">
-          <p>You retain ownership of content you post. By posting, you grant Time to Match a licence to display it within the platform. We may remove content that violates these Terms.</p>
+          <p>You retain ownership of content you post. By posting, you grant Kairo a licence to display it within the platform. We may remove content that violates these Terms.</p>
         </Section>
 
         <Section title="7. Limitation of liability">
-          <p>Time to Match is provided as-is. We are not responsible for the conduct of users, for matches that do not result in relationships, or for any indirect damages arising from use of the platform.</p>
+          <p>Kairo is provided as-is. We are not responsible for the conduct of users, for matches that do not result in relationships, or for any indirect damages arising from use of the platform.</p>
         </Section>
 
         <Section title="8. Changes">

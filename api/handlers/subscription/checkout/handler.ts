@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { isAndroidAppRequest } from "@/server/billing/native-app"
 import { z } from "zod"
 import Stripe from "stripe"
 import { requireAuth } from "@/server/auth/require-auth"
@@ -35,7 +36,7 @@ export async function POST(request: Request) {
     )
   }
 
-  if (!isStripeConfigured()) {
+  if (!isStripeConfigured() || isAndroidAppRequest(request)) {
     return withCors(
       request,
       jsonOk({ mode: "demo" as const, configured: false, message: "billing_coming_soon" })

@@ -170,10 +170,29 @@ Settings → Appearance: light, dark (default) or system. Stored per device (`lo
 - Texts in the 9 app languages (`server/push/push-copy.ts`), language taken from the device / browser that registered.
 - Channels (`server/push/notify.ts`):
   1. **Web Push** — browsers and the iPhone home-screen app (iOS 16.4+). Keys: `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` if set, otherwise a pair the server creates once and keeps in `app_settings` (migration 033; never rotate it — subscriptions are bound to the public key). Subscriptions the push service reports as gone (404/410) are dropped. Users turn it on from the card on the Chats screen or in Settings → Notifications.
-  2. **Android app (Firebase Cloud Messaging)** — requires `FIREBASE_SERVICE_ACCOUNT` on the server (service-account JSON, raw or base64) and the `GOOGLE_SERVICES_JSON` repository secret for the APK build. The app asks for permission once after sign-in; tokens are stored in `push_devices` (`POST/DELETE /api/push/device`). Without the secret the APK is built exactly as before.
+  2. **Android app (Firebase Cloud Messaging)** — requires `FIREBASE_SERVICE_ACCOUNT` on the server (service-account JSON, raw or base64) and the `GOOGLE_SERVICES_JSON` repository secret for the APK build. The app asks for permission once after sign-in; tokens are stored in `push_devices` (`POST/DELETE /api/push/device`). Without the secret the APK is built without notifications. Firebase tokens are dropped only when Firebase says the token is dead (not on payload / server errors). `GET /api/push/config` reports `nativePush: true|false`.
 - Setup steps for the owner: [`docs/NOTIFICATIONS_SETUP.md`](docs/NOTIFICATIONS_SETUP.md).
 
 **Scheduled** (`/api/v1/cron/notify`): match / profile expiry reminders by web push and email (`RESEND_API_KEY` + `RESEND_FROM_EMAIL`). Without keys the channels are skipped (logged, not fatal).
+
+## Android app & Google Play
+
+Native shell (Capacitor 8, `mobile/`) around the hosted site; release build (not debuggable, no backups, HTTPS only, targetSdk 36, approximate location + notifications only), AAB signed with the upload key from GitHub secrets, automatic package checks in the workflow. Kairo start / offline screen when there is no internet or the server is down. Full guide, signing setup and the Play Console checklist: [`docs/ANDROID_RELEASE.md`](docs/ANDROID_RELEASE.md).
+
+Public pages Google Play asks dating apps for: [`/delete-account`](http://localhost:3000/delete-account) and [`/child-safety`](http://localhost:3000/child-safety) (9 languages). The server refuses a date of birth under 18 and never shows such a profile; web checkout is off inside the Android app (Play billing policy). Tests: `play-policy`.
+
+## Connection loss
+
+`client/components/app-mode/connection-guard.tsx`: when the browser goes offline, or an API call fails / gets 502–504 and `/api/ready` confirms the server is down, a full-screen Kairo screen ("No internet" / "Kairo is temporarily unavailable") retries by itself (3 → 30 s, at once when the network returns), then hides, refreshes the data and says the connection is back. The same look as `public/offline.html`, which the service worker serves on network errors and 502–504, and which is the Android app's start / error screen. Tests: `connection`.
+
+## Security
+
+- Every `/api/*` route needs a session unless listed as public (`server/auth/middleware-auth.ts`); state-changing calls from another site are refused in middleware (CSRF) and again in `requireAuth`.
+- Rate limits (Upstash Redis or memory): login per IP **and** per account, registration, password reset, account-deletion password tries, AI guide per user, messages, reports.
+- Password reset revokes every refresh token (signs out all devices); reset links are one-time and stored hashed; "forgot password" answers the same for unknown addresses.
+- Redirect targets are same-site paths only (`//host` and `/\host` refused).
+- The AI guide (`/api/pulse/chat`) takes only user / assistant messages of bounded size and uses the paid AI only for signed-in users within an hourly limit.
+- Tests: `security` (IDOR on matches and blind dates, CSRF, SQL injection probes, stored XSS, open redirect, AI relay, login limits, password recovery), `fcm` (Android push token → signed send → dead-token cleanup).
 
 ## Moderation
 
@@ -191,7 +210,7 @@ Settings → Appearance: light, dark (default) or system. Stored per device (`lo
 - **Photos of other people** never travel inline in JSON. Without S3/R2 a photo is a data URL in `users.profile.photoUrls`; APIs return `/api/photos/<userId>/<index>?v=<hash>` instead (`server/photos/public-ref.ts`), served resized as WebP by `api/handlers/photos` to signed-in viewers only, not across a block and not before a blind date reached the full reveal. Saving the profile with these URLs restores the stored originals (`restoreOwnPhotoRefs`).
 - **Discover** shows only profiles with at least one photo (the app already asks for one); `/images/no-photo.svg` is the fallback picture (the old `/placeholder-profile.jpg` did not exist and produced empty cards).
 - **Uploads** are downscaled on the phone to 1280 px JPEG before upload (`downscalePhotoFile`).
-- **Location**: other people get a point inside a ~2 km cell with a fixed per-user offset and a whole-km distance (`server/geo/fuzz.ts`); exact coordinates stay on the server and only decide the distance filter.
+- **Location**: other people get a point inside a ~2 km cell with a fixed per-user offset and a whole-km distance (`server/geo/fuzz.ts`); exact coordinates never leave the server. The distance filter also uses the approximate point (filtering by the real one would let someone narrow it down by moving their own position and radius).
 - **Luvia AI**: a conversation is analysed (by any engine) only when **both** people turned on AI tips; `GET /api/matches/:id/connection-score` returns `consent` and no score otherwise; turning the setting off deletes stored analyses of the person's conversations.
 - **Unread**: `/api/matches` includes `lastMessageAt` / `lastMessageFromPeer`; the dock badge counts conversations whose newest message is from the other person and newer than the last time it was opened on this device (localStorage).
 - Tests: `photos-privacy`, `ai-consent`, `unread-badge`, `safety-flows`, `match-timer`, `back-navigation`, `subscription-consistency`, `blind-date-intro`.

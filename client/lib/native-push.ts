@@ -46,7 +46,8 @@ function ensureListeners(): void {
   // Tapping a notification opens the chat / likes it points to.
   addNativeListener(PLUGIN, "pushNotificationActionPerformed", (action) => {
     const url = (action as { notification?: { data?: { url?: string } } })?.notification?.data?.url
-    if (url && url.startsWith("/")) window.location.assign(url)
+    // Only paths inside the app ("/chat…"), never "//other-host" or a full URL.
+    if (url && url.startsWith("/") && !url.startsWith("//") && !url.startsWith("/\\")) window.location.assign(url)
   })
 }
 

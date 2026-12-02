@@ -105,7 +105,8 @@ export async function POST(request: Request) {
 export async function GET(request: Request) {
   const url = new URL(request.url)
   const redirect = url.searchParams.get("redirect") ?? "/app"
-  const safeRedirect = redirect.startsWith("/") && !redirect.startsWith("//") ? redirect : "/app"
+  // A path on this site only: "//host" and "/\\host" would be read by browsers as another site.
+  const safeRedirect = /^\/(?![/\\])/.test(redirect) ? redirect : "/app"
 
   const result = await performRefresh(request)
   if (!result.ok) {

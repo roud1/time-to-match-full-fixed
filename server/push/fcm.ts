@@ -66,6 +66,21 @@ async function accessToken(sa: ServiceAccount): Promise<string | null> {
   }
 }
 
+type FcmError = { error?: { status?: string; message?: string; details?: { errorCode?: string }[] } }
+
+/**
+ * Only errors that say the token itself is dead remove it. A plain 400 also comes back for a bad
+ * message (e.g. an invalid field) — deleting every device on such a bug would silently switch off
+ * notifications for everyone.
+ */
+async function isDeadToken(res: Response): Promise<boolean> {
+  if (res.status === 404) return true
+  const body = (await res.json().catch(() => null)) as FcmError | null
+  const codes = [body?.error?.status, ...(body?.error?.details ?? []).map((d) => d.errorCode)]
+  if (codes.includes("UNREGISTERED") || codes.includes("SENDER_ID_MISMATCH")) return true
+  return res.status === 400 && codes.includes("INVALID_ARGUMENT") && /registration token/i.test(body?.error?.message ?? "")
+}
+
 export type FcmPayload = { title: string; body: string; url: string; tag: string }
 
 /** Sends to every registered device of the user; drops tokens Firebase reports as gone. */
@@ -100,10 +115,11 @@ export async function sendFcmToUser(userId: string, payload: FcmPayload): Promis
       })
       if (res.ok) {
         sent++
-      } else if (res.status === 404 || res.status === 400) {
-        // UNREGISTERED / INVALID_ARGUMENT: the app was removed or the token is stale.
+      } else if (await isDeadToken(res)) {
+        // The app was removed / reinstalled, or the token belongs to another Firebase project.
         await sql`DELETE FROM push_devices WHERE token = ${deviceToken}`
       } else {
+        // Anything else (bad payload, quota, Firebase outage) is not the device's fault: keep it.
         log.warn("fcm_send_failed", { status: res.status })
       }
     } catch (err) {

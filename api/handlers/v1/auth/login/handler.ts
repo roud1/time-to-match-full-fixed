@@ -48,6 +48,14 @@ export async function POST(request: Request) {
   if (!parsed.success) return withCors(request, jsonFromZodError(parsed.error))
 
   const email = parsed.data.email.trim().toLowerCase()
+  const perAccount = AUTH_RATE_LIMITS.loginPerAccount
+  const rlAccount = await checkRateLimit(`auth:login:acct:${email}`, perAccount.max, perAccount.windowMs)
+  if (!rlAccount.ok) {
+    return withCors(
+      request,
+      jsonError(429, { error: "rate_limited", message: "Too many attempts" }, { headers: { "Retry-After": String(rlAccount.retryAfterSec) } })
+    )
+  }
   const row = await findUserForAuthByEmail(email)
   const valid = row && (await verifyPassword(parsed.data.password, row.password_hash))
 

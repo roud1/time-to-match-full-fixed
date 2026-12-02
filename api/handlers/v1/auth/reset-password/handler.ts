@@ -9,6 +9,7 @@ import {
   consumePasswordResetToken,
   updateUserPassword,
 } from "@/server/repositories/password-reset"
+import { revokeAllUserRefreshTokens } from "@/server/repositories/refresh-tokens"
 import { resetPasswordBodySchema } from "@/server/validation/auth"
 
 export const runtime = "nodejs"
@@ -63,6 +64,8 @@ export async function POST(request: Request) {
     return withCors(request, jsonError(500, { error: "internal_error", message: "Could not update password." }))
   }
 
+  // Sign out everywhere: whoever had a session (e.g. on a lost phone) loses it with the old password.
+  await revokeAllUserRefreshTokens(userId)
   log.info("auth_reset_ok", { userId })
   return withCors(request, jsonOk({ ok: true, message: "Password updated. You can sign in now." }))
 }

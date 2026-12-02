@@ -5,6 +5,17 @@ import { getProductionEnvIssues, getServerEnv } from "@/config/env"
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
 
+/**
+ * Public health check. Also read cross-origin by the Android app's offline screen (served from the
+ * app's local origin) to know when the server is back, so it carries `Access-Control-Allow-Origin: *`
+ * — it has no cookies and no private data.
+ */
+const HEADERS = { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" }
+
+export async function OPTIONS() {
+  return new NextResponse(null, { status: 204, headers: { ...HEADERS, "Access-Control-Allow-Methods": "GET" } })
+}
+
 export async function GET() {
   const env = getServerEnv()
   const configIssues = getProductionEnvIssues()
@@ -31,7 +42,7 @@ export async function GET() {
         cron: cronStatus,
         ...(configIssues.length ? { configIssues } : {}),
       },
-      { status: hasConfigErrors ? 503 : 200 }
+      { status: hasConfigErrors ? 503 : 200, headers: HEADERS }
     )
   }
 
@@ -45,12 +56,14 @@ export async function GET() {
         cron: cronStatus,
         configIssues,
       },
-      { status: 503 }
+      { status: 503, headers: HEADERS }
     )
   }
 
   const db = await dbHealthCheck()
   if (!db.ok) {
+    // The driver message can name the database host — log it, do not publish it.
+    console.error("[ready] database check failed:", db.error)
     return NextResponse.json(
       {
         ready: false,
@@ -58,10 +71,9 @@ export async function GET() {
         database: "unhealthy",
         auth: "ok",
         cron: cronStatus,
-        error: db.error,
         ...(configIssues.length ? { configIssues } : {}),
       },
-      { status: 503 }
+      { status: 503, headers: HEADERS }
     )
   }
 
@@ -77,6 +89,6 @@ export async function GET() {
       latencyMs: db.latencyMs,
       ...(configIssues.length ? { configIssues } : {}),
     },
-    { status: ready ? 200 : 503 }
+    { status: ready ? 200 : 503, headers: HEADERS }
   )
 }
