@@ -24,9 +24,12 @@
 4. Firebase → ⚙ Project settings → **Service accounts** → **Generate new private key** →
    скачается JSON. Render → Environment → `FIREBASE_SERVICE_ACCOUNT` = всё содержимое этого
    JSON (одной строкой) → Save.
-5. GitHub → Actions → **Android APK** → Run workflow. Установите новый APK. После входа
-   приложение один раз спросит разрешение на уведомления — нажмите «Разрешить».
-6. Проверка: Настройки → Уведомления → «Отправить тестовое уведомление».
+5. GitHub → Actions → **Android APK** → Run workflow. Установите новый APK (`Kairo.apk` в релизе
+   android-latest). После входа приложение один раз спросит разрешение на уведомления — нажмите
+   «Разрешить». Сборка проверяет, что google-services.json выписан для `com.timetomatch.app`.
+6. Проверка сервера: `https://time-to-match-web.onrender.com/api/push/config` должен отвечать
+   `"nativePush": true` (ключ из шага 4 прочитан).
+7. Проверка телефона: Настройки → Уведомления → «Отправить тестовое уведомление».
 
 Без шагов 3–4 Android-приложение работает как раньше, просто без уведомлений (сайт в Chrome на Android присылает их и без Firebase).
 
