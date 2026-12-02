@@ -2042,5 +2042,12 @@
   "blindPhotoRevealFailed": "Non è riuscito. Riprova.",
   "blindPhotoHiddenProfile": "Foto nascosta — vi siete conosciuti al buio. Potete mostrare le foto in chat se siete d'accordo entrambi.",
   "pushInviteTitle": "Notifiche di messaggi e like",
-  "pushInviteBody": "Scopri nuovi messaggi, like e match anche quando l'app è chiusa."
+  "pushInviteBody": "Scopri nuovi messaggi, like e match anche quando l'app è chiusa.",
+  "connOfflineTitle": "Nessuna connessione a internet",
+  "connOfflineBody": "Controlla il Wi‑Fi o i dati mobili. Kairo riprenderà da solo appena torna la connessione.",
+  "connServerTitle": "Kairo è temporaneamente non disponibile",
+  "connServerBody": "Il server non risponde: forse si sta riavviando. Di solito ci vuole fino a un minuto.",
+  "connRetry": "Riprova",
+  "connRetryIn": "Nuovo tentativo tra {s} s",
+  "connRestored": "Connessione ripristinata"
 }

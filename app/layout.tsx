@@ -21,6 +21,7 @@ import { MobileScreenTransition } from "@/client/components/mobile/mobile-screen
 import { ServiceWorkerRegister } from "@/client/components/pwa/service-worker-register"
 import { PushSubscriptionBootstrap } from "@/client/components/pwa/push-subscription-bootstrap"
 import { NativePushBootstrap } from "@/client/components/pwa/native-push-bootstrap"
+import { ConnectionGuard } from "@/client/components/app-mode/connection-guard"
 import { FloatingChrome } from "@/client/components/floating-chrome"
 import { ThemeProvider } from "@/client/components/theme/theme-provider"
 import { ThemeScript } from "@/client/components/theme/theme-script"
@@ -156,6 +157,7 @@ export default async function RootLayout({
                   <div className="relative z-0 min-h-screen">{children}</div>
                 </MobileScreenTransition>
                 <FloatingChrome />
+                <ConnectionGuard />
                 <Toaster position="top-center" richColors closeButton />
               </AchievementProvider>
             </QueryProvider>

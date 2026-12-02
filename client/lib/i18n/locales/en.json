@@ -2042,5 +2042,12 @@
   "blindPhotoRevealFailed": "That didn't work. Please try again.",
   "blindPhotoHiddenProfile": "Photo hidden — you met on a blind date. You can reveal photos in the chat if you both agree.",
   "pushInviteTitle": "Notifications for messages and likes",
-  "pushInviteBody": "Hear about new messages, likes and matches even when the app is closed."
+  "pushInviteBody": "Hear about new messages, likes and matches even when the app is closed.",
+  "connOfflineTitle": "No internet connection",
+  "connOfflineBody": "Check your Wi‑Fi or mobile data. Kairo will carry on by itself as soon as you're back online.",
+  "connServerTitle": "Kairo is temporarily unavailable",
+  "connServerBody": "The server isn't responding — it may be restarting. This usually takes up to a minute.",
+  "connRetry": "Try again",
+  "connRetryIn": "Retrying in {s} s",
+  "connRestored": "Connection restored"
 }

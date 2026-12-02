@@ -2042,5 +2042,12 @@
   "blindPhotoRevealFailed": "Nie udało się. Spróbuj ponownie.",
   "blindPhotoHiddenProfile": "Zdjęcie ukryte — poznaliście się na randce w ciemno. Możecie je odkryć na czacie, jeśli oboje się zgadzacie.",
   "pushInviteTitle": "Powiadomienia o wiadomościach i polubieniach",
-  "pushInviteBody": "Dowiaduj się o nowych wiadomościach, polubieniach i dopasowaniach, nawet gdy aplikacja jest zamknięta."
+  "pushInviteBody": "Dowiaduj się o nowych wiadomościach, polubieniach i dopasowaniach, nawet gdy aplikacja jest zamknięta.",
+  "connOfflineTitle": "Brak połączenia z internetem",
+  "connOfflineBody": "Sprawdź Wi‑Fi lub dane komórkowe. Kairo samo wznowi działanie, gdy tylko wróci połączenie.",
+  "connServerTitle": "Kairo jest chwilowo niedostępne",
+  "connServerBody": "Serwer nie odpowiada — możliwe, że się restartuje. Zwykle trwa to do minuty.",
+  "connRetry": "Spróbuj ponownie",
+  "connRetryIn": "Ponowna próba za {s} s",
+  "connRestored": "Połączenie przywrócone"
 }

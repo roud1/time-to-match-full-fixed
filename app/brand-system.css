@@ -664,3 +664,122 @@ a.ttm-nav-pill-login:hover,
 .ttm-location-banner__close {
   color: var(--lv-text-3, #8f88a0);
 }
+
+/* Lost connection screen (client/components/app-mode/connection-guard.tsx) — same look as
+   public/offline.html: Kairo violet-black, pale-violet accent, Kairo logo. Always dark. */
+.kr-conn {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-right, 0px))
+    calc(32px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px));
+  background: #0e0b14;
+  color: #f5f3fa;
+  text-align: center;
+  font-family: var(--font-body, "Manrope"), system-ui, sans-serif;
+  animation: kr-conn-in 0.2s ease-out;
+}
+
+.kr-conn__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 340px;
+}
+
+.kr-conn__logo {
+  width: 156px;
+  height: auto;
+  margin-bottom: 40px;
+  opacity: 0.95;
+}
+
+.kr-conn__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(201, 184, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(201, 184, 255, 0.12);
+  color: #c9b8ff;
+}
+
+.kr-conn__icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.kr-conn__spin {
+  animation: kr-conn-spin 1s linear infinite;
+}
+
+.kr-conn__title {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #f5f3fa;
+}
+
+.kr-conn__body {
+  margin: 0;
+  color: #aba5ba;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.kr-conn__retry {
+  min-width: 200px;
+  min-height: 48px;
+  margin-top: 28px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #c9b8ff;
+  color: #1b1430;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.kr-conn__retry:active {
+  transform: scale(0.98);
+}
+
+.kr-conn__retry:disabled {
+  opacity: 0.55;
+}
+
+.kr-conn__retry:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(201, 184, 255, 0.32);
+}
+
+.kr-conn__status {
+  min-height: 20px;
+  margin-top: 16px;
+  color: #8f88a0;
+  font-size: 13px;
+}
+
+@keyframes kr-conn-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes kr-conn-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kr-conn,
+  .kr-conn__spin {
+    animation: none;
+  }
+}

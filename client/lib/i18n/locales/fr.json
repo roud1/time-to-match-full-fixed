@@ -2042,5 +2042,12 @@
   "blindPhotoRevealFailed": "Cela n'a pas fonctionné. Réessayez.",
   "blindPhotoHiddenProfile": "Photo masquée — vous vous êtes rencontrés à l'aveugle. Vous pouvez dévoiler les photos dans le chat si vous êtes tous les deux d'accord.",
   "pushInviteTitle": "Notifications des messages et des likes",
-  "pushInviteBody": "Soyez prévenu des nouveaux messages, likes et matchs, même quand l'app est fermée."
+  "pushInviteBody": "Soyez prévenu des nouveaux messages, likes et matchs, même quand l'app est fermée.",
+  "connOfflineTitle": "Pas de connexion internet",
+  "connOfflineBody": "Vérifiez le Wi‑Fi ou les données mobiles. Kairo reprendra tout seul dès le retour de la connexion.",
+  "connServerTitle": "Kairo est temporairement indisponible",
+  "connServerBody": "Le serveur ne répond pas — il est peut-être en train de redémarrer. Cela prend en général jusqu’à une minute.",
+  "connRetry": "Réessayer",
+  "connRetryIn": "Nouvel essai dans {s} s",
+  "connRestored": "Connexion rétablie"
 }

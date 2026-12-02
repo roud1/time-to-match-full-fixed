@@ -2042,5 +2042,12 @@
   "blindPhotoRevealFailed": "Olmadı. Lütfen tekrar dene.",
   "blindPhotoHiddenProfile": "Fotoğraf gizli — kör randevuda tanıştınız. İkiniz de kabul ederseniz sohbette açabilirsiniz.",
   "pushInviteTitle": "Mesaj ve beğeni bildirimleri",
-  "pushInviteBody": "Uygulama kapalıyken bile yeni mesajlardan, beğenilerden ve eşleşmelerden haberdar ol."
+  "pushInviteBody": "Uygulama kapalıyken bile yeni mesajlardan, beğenilerden ve eşleşmelerden haberdar ol.",
+  "connOfflineTitle": "İnternet bağlantısı yok",
+  "connOfflineBody": "Wi‑Fi veya mobil veriyi kontrol edin. Bağlantı gelince Kairo kendiliğinden devam edecek.",
+  "connServerTitle": "Kairo geçici olarak kullanılamıyor",
+  "connServerBody": "Sunucu yanıt vermiyor; yeniden başlatılıyor olabilir. Bu genellikle bir dakikaya kadar sürer.",
+  "connRetry": "Tekrar dene",
+  "connRetryIn": "{s} sn sonra yeniden denenecek",
+  "connRestored": "Bağlantı yeniden kuruldu"
 }

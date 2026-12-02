@@ -131,7 +131,7 @@
       };
       function pickLang() {
         var saved = null;
-        try { saved = localStorage.getItem("ttm-locale"); } catch (e) {}
+        try { saved = localStorage.getItem("locale"); } catch (e) {}
         var list = [saved].concat(navigator.languages || [navigator.language]);
         for (var i = 0; i < list.length; i++) {
           var code = String(list[i] || "").slice(0, 2).toLowerCase();
