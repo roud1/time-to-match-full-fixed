@@ -783,3 +783,90 @@ a.ttm-nav-pill-login:hover,
     animation: none;
   }
 }
+
+/* Public info pages: /delete-account, /child-safety (client/components/legal/kairo-legal-page.tsx). */
+.kr-legal {
+  min-height: 100vh;
+  background: var(--lv-bg, #0e0b14);
+  color: var(--lv-text, #f5f3fa);
+}
+
+.kr-legal__inner {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: calc(6.5rem + env(safe-area-inset-top, 0px)) 1.25rem 4rem;
+}
+
+.kr-legal__title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--lv-text, #f5f3fa);
+}
+
+.kr-legal__updated {
+  margin: 0 0 1.75rem;
+  font-size: 0.8rem;
+  color: var(--lv-text-3, #8f88a0);
+}
+
+.kr-legal__lead {
+  margin: 0 0 2rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--lv-text-2, #aba5ba);
+}
+
+.kr-legal__section {
+  margin-bottom: 1.75rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--lv-border, rgba(201, 184, 255, 0.12));
+  border-radius: 18px;
+  background: var(--lv-surface, #161120);
+}
+
+.kr-legal__h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--lv-text, #f5f3fa);
+}
+
+.kr-legal__body {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--lv-text-2, #aba5ba);
+}
+
+.kr-legal__body p {
+  margin: 0;
+}
+
+.kr-legal__body a:not(.kr-legal__cta) {
+  color: var(--lv-pink, #c9b8ff);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.kr-legal__steps,
+.kr-legal__list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.kr-legal__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: 1rem;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  background: var(--lv-pink, #c9b8ff);
+  color: var(--lv-on-accent, #1b1430);
+  font-weight: 600;
+  text-decoration: none;
+}

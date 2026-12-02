@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { jsonOk, withCors } from "@/server/http"
 import { getVapidPublicKey } from "@/server/push/web-push"
+import { isFcmConfigured } from "@/server/push/fcm"
 
 export const runtime = "nodejs"
 
@@ -16,6 +17,10 @@ export async function OPTIONS(request: Request) {
 export async function GET(request: Request) {
   return withCors(
     request,
-    jsonOk({ vapidPublicKey: await getVapidPublicKey() }, { headers: { "Cache-Control": "public, max-age=300" } })
+    jsonOk(
+      // nativePush: whether the server can send to the Android app (Firebase key set). A yes/no only.
+      { vapidPublicKey: await getVapidPublicKey(), nativePush: isFcmConfigured() },
+      { headers: { "Cache-Control": "public, max-age=300" } }
+    )
   )
 }

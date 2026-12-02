@@ -1,4 +1,3 @@
-import { distanceKm } from "@/client/lib/geo"
 import { getDb } from "@/server/db"
 import type { CommonInterest } from "@/client/lib/interests/types"
 import type { DiscoverFilters } from "@/client/lib/discover/types"
@@ -42,6 +41,17 @@ function readGender(profile: Record<string, unknown>, rowGender?: string | null)
   const g = readString(profile.gender)
   if (g === "male" || g === "female") return g
   return "female"
+}
+
+/** True when the stored date of birth says the person is under 18 (never shown to anyone). */
+function isMinor(profile: Record<string, unknown>): boolean {
+  const birthdate = readString(profile.birthdate)
+  if (!birthdate) return false
+  const birth = new Date(birthdate)
+  if (Number.isNaN(birth.getTime())) return false
+  const adult = new Date(birth)
+  adult.setFullYear(adult.getFullYear() + 18)
+  return adult.getTime() > Date.now()
 }
 
 function readAge(profile: Record<string, unknown>): number {
@@ -253,6 +263,7 @@ export async function buildCandidateProfiles(input: {
 
   for (const row of rows) {
     const profile = row.profile ?? {}
+    if (isMinor(profile)) continue
     const gender = readGender(profile, row.gender)
     const age = readAge(profile)
 
@@ -263,13 +274,12 @@ export async function buildCandidateProfiles(input: {
     if (minAge != null && age < minAge) continue
     if (maxAge != null && age > maxAge) continue
 
-    // The real distance only decides the distance filter; what leaves the server is approximate.
+    // Distance filter and shown distance both use the approximate point. Filtering by the real
+    // position would leak it: the viewer's position comes from the request, so moving it and the
+    // radius step by step and watching who appears would narrow down where someone really is.
     const approx = approximatePosition(row.id, row.latitude, row.longitude)
-    if (viewerPos && approx && row.latitude != null && row.longitude != null) {
-      const realKm = distanceKm(viewerPos, { lat: row.latitude, lng: row.longitude })
-      if (maxDistance != null && realKm > maxDistance) continue
-    }
     const distanceKmVal = approximateDistanceKm(viewerPos, approx)
+    if (maxDistance != null && distanceKmVal != null && distanceKmVal > maxDistance) continue
 
     const candidateRows = interestByUser.get(row.id) ?? []
     const common = commonBetween(viewerInterestRows, candidateRows)

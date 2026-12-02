@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     process.env.NEXT_PUBLIC_APP_URL ??
     (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000")
   const payload = {
-    title: "Luvia",
+    title: "Kairo",
     body: "Тестовое push-уведомление — всё работает.",
     url: "/app",
     tag: "ttm-test-push",

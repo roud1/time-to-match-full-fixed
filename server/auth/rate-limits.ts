@@ -13,6 +13,8 @@ const m = rateLimitMultiplier()
 /** Preset rate limits for authentication endpoints. */
 export const AUTH_RATE_LIMITS = {
   login: { max: 20 * m, windowMs: WINDOW_MS },
+  /** Per e-mail address, so password guessing spread over many IPs is limited too. */
+  loginPerAccount: { max: 10 * m, windowMs: WINDOW_MS },
   register: { max: 8 * m, windowMs: WINDOW_MS },
   refresh: { max: 30 * m, windowMs: WINDOW_MS },
   forgotPassword: { max: 5 * m, windowMs: WINDOW_MS },

@@ -73,6 +73,31 @@ function applySecurityHeaders(res: NextResponse, request: NextRequest) {
   }
 }
 
+/**
+ * CSRF guard for every state-changing API call: a browser request coming from another site
+ * (its Origin is neither this host nor an allowed CORS origin) is refused before any handler
+ * runs. Server-to-server calls (webhooks, cron) send no Origin and are unaffected; Bearer-token
+ * clients carry no cookies and are exempt.
+ */
+function isCrossSiteMutation(request: NextRequest): boolean {
+  const method = request.method.toUpperCase()
+  if (method === "GET" || method === "HEAD" || method === "OPTIONS") return false
+  if (request.headers.get("authorization")?.startsWith("Bearer ")) return false
+  const origin = request.headers.get("origin")
+  if (!origin) return request.headers.get("sec-fetch-site") === "cross-site"
+  const allowed =
+    process.env.CORS_ORIGINS?.split(",")
+      .map((s) => s.trim())
+      .filter(Boolean) ?? []
+  if (allowed.includes(origin)) return false
+  const hosts = [request.headers.get("x-forwarded-host")?.split(",")[0]?.trim(), request.headers.get("host")]
+  try {
+    return !hosts.includes(new URL(origin).host)
+  } catch {
+    return true
+  }
+}
+
 function unauthorizedApiResponse(request: NextRequest): NextResponse {
   const res = NextResponse.json(
     { error: "unauthenticated", message: "Invalid or expired session" },
@@ -92,6 +117,12 @@ export async function middleware(request: NextRequest) {
 
   if (path.startsWith("/api/") && request.method === "OPTIONS") {
     return new NextResponse(null, { status: 204, headers: corsHeaders(request) })
+  }
+
+  if (path.startsWith("/api/") && isCrossSiteMutation(request)) {
+    const res = NextResponse.json({ error: "csrf_failed", message: "Cross-site request refused" }, { status: 403 })
+    applySecurityHeaders(res, request)
+    return res
   }
 
   const demoMode = isDemoModeEnv()

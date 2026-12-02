@@ -34,6 +34,7 @@ import { clearAuthCookies } from "@/server/auth/refresh"
 import { jsonError, jsonOk, withCors } from "@/server/http"
 import { log } from "@/server/log"
 import { getDb } from "@/server/db"
+import { checkRateLimit } from "@/server/rate-limit"
 import { z } from "zod"
 
 export const runtime = "nodejs"
@@ -64,6 +65,15 @@ export async function DELETE(request: Request) {
   const user = await findUserById(session.sub)
   if (!user) {
     return withCors(request, jsonError(401, { error: "unauthenticated", message: "User not found" }))
+  }
+
+  // Password guessing through this endpoint (e.g. on an unlocked phone): a few tries per 15 min.
+  const rl = await checkRateLimit(`account-delete:${user.id}`, 5, 15 * 60_000)
+  if (!rl.ok) {
+    return withCors(
+      request,
+      jsonError(429, { error: "rate_limited", message: "Too many attempts" }, { headers: { "Retry-After": String(rl.retryAfterSec) } })
+    )
   }
 
   // 2. Parse body

@@ -8,6 +8,7 @@ import { updateUserDiscoveryFields } from "@/server/repositories/discover"
 import { DATING_PURPOSES } from "@/client/lib/interests/types"
 import { restoreOwnPhotoRefs } from "@/server/photos/public-ref"
 import { deleteConnectionScoresForUser } from "@/server/repositories/ai-analysis"
+import { computeAgeFromBirthDate } from "@/server/profile/profile.service"
 
 export const runtime = "nodejs"
 
@@ -61,6 +62,18 @@ export async function PUT(request: Request) {
   }
 
   const data = parsed.data
+  // Kairo is 18+ only (also a Google Play requirement for dating apps): the server, not only the
+  // sign-up form, refuses a date of birth under 18.
+  const birthdate = data.profile?.birthdate
+  if (birthdate !== undefined && birthdate !== null && birthdate !== "") {
+    const age = typeof birthdate === "string" ? computeAgeFromBirthDate(birthdate) : null
+    if (age == null) {
+      return withCors(request, jsonError(400, { error: "invalid_birthdate", message: "Invalid date of birth" }))
+    }
+    if (age < 18) {
+      return withCors(request, jsonError(400, { error: "under_18", message: "You must be at least 18" }))
+    }
+  }
   const stored = user.profile ?? {}
   const incoming =
     data.profile !== undefined && "photoUrls" in data.profile

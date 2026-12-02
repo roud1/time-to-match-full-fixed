@@ -34,6 +34,12 @@ export function Footer() {
             <Link href="/terms" className="text-sm text-muted-foreground hover:text-foreground transition-colors font-light min-h-[44px] inline-flex items-center">
               {t("terms")}
             </Link>
+            <Link href="/child-safety" className="text-sm text-muted-foreground hover:text-foreground transition-colors font-light min-h-[44px] inline-flex items-center">
+              {t("csTitle")}
+            </Link>
+            <Link href="/delete-account" className="text-sm text-muted-foreground hover:text-foreground transition-colors font-light min-h-[44px] inline-flex items-center">
+              {t("delAccTitle")}
+            </Link>
             <a href="mailto:support@timetomatch.app" className="text-sm text-muted-foreground hover:text-foreground transition-colors font-light min-h-[44px] inline-flex items-center">
               {t("contacts")}
             </a>
