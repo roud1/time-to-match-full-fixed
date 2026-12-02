@@ -2040,5 +2040,7 @@
   "blindPhotoRevealAction": "Fotos zeigen",
   "blindPhotoCancel": "Abbrechen",
   "blindPhotoRevealFailed": "Das hat nicht geklappt. Bitte versuche es erneut.",
-  "blindPhotoHiddenProfile": "Foto verborgen — ihr habt euch beim Blind Date kennengelernt. Im Chat könnt ihr die Fotos zeigen, wenn ihr beide zustimmt."
+  "blindPhotoHiddenProfile": "Foto verborgen — ihr habt euch beim Blind Date kennengelernt. Im Chat könnt ihr die Fotos zeigen, wenn ihr beide zustimmt.",
+  "pushInviteTitle": "Benachrichtigungen zu Nachrichten und Likes",
+  "pushInviteBody": "Erfahre von neuen Nachrichten, Likes und Matches, auch wenn die App geschlossen ist."
 }

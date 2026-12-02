@@ -2040,5 +2040,7 @@
   "blindPhotoRevealAction": "Mostrar fotos",
   "blindPhotoCancel": "Cancelar",
   "blindPhotoRevealFailed": "No ha funcionado. Inténtalo de nuevo.",
-  "blindPhotoHiddenProfile": "Foto oculta: os conocisteis en una cita a ciegas. Podéis mostrar las fotos en el chat si los dos estáis de acuerdo."
+  "blindPhotoHiddenProfile": "Foto oculta: os conocisteis en una cita a ciegas. Podéis mostrar las fotos en el chat si los dos estáis de acuerdo.",
+  "pushInviteTitle": "Avisos de mensajes y likes",
+  "pushInviteBody": "Entérate de nuevos mensajes, likes y matches aunque la app esté cerrada."
 }

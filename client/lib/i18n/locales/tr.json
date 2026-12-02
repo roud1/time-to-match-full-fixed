@@ -2040,5 +2040,7 @@
   "blindPhotoRevealAction": "Fotoğrafları aç",
   "blindPhotoCancel": "İptal",
   "blindPhotoRevealFailed": "Olmadı. Lütfen tekrar dene.",
-  "blindPhotoHiddenProfile": "Fotoğraf gizli — kör randevuda tanıştınız. İkiniz de kabul ederseniz sohbette açabilirsiniz."
+  "blindPhotoHiddenProfile": "Fotoğraf gizli — kör randevuda tanıştınız. İkiniz de kabul ederseniz sohbette açabilirsiniz.",
+  "pushInviteTitle": "Mesaj ve beğeni bildirimleri",
+  "pushInviteBody": "Uygulama kapalıyken bile yeni mesajlardan, beğenilerden ve eşleşmelerden haberdar ol."
 }

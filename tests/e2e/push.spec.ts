@@ -5,7 +5,7 @@ import { pushLang, pushText } from "../../server/push/push-copy"
 /**
  * Instant notifications: device registration, likes / matches handled right away (not by the
  * scheduled job), chat-message pushes throttled per conversation, texts in every language.
- * Actual delivery needs VAPID / Firebase keys and is not part of this suite.
+ * Web Push keys are created by the server itself; delivery to Android app devices needs Firebase keys.
  */
 
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3000"
@@ -98,6 +98,23 @@ test.describe("Instant notifications @db", () => {
     }
   })
 
+  test("Web Push keys exist without host setup and never change", async () => {
+    const api = await playwrightRequest.newContext({ baseURL })
+    try {
+      const first = (await (await api.get("/api/push/config")).json()) as { vapidPublicKey: string | null }
+      // An uncompressed P-256 public key, base64url: 65 bytes → 87 characters.
+      expect(first.vapidPublicKey).toMatch(/^[A-Za-z0-9_-]{87}$/)
+      const again = (await (await api.get("/api/push/config")).json()) as { vapidPublicKey: string | null }
+      expect(again.vapidPublicKey).toBe(first.vapidPublicKey)
+      if (!process.env.VAPID_PUBLIC_KEY) {
+        const rows = await withDb((sql) => sql<{ pub: string }[]>`SELECT value->>'publicKey' AS pub FROM app_settings WHERE key = 'vapid_keys'`)
+        expect(rows[0]?.pub).toBe(first.vapidPublicKey)
+      }
+    } finally {
+      await api.dispose()
+    }
+  })
+
   test("likes and matches are handled instantly; chat pushes are throttled per conversation", async () => {
     const a = await newUser("push-a")
     const b = await newUser("push-b")
@@ -138,6 +155,60 @@ test.describe("Instant notifications @db", () => {
     } finally {
       await a.request.dispose()
       await b.request.dispose()
+    }
+  })
+})
+
+test.describe("Notification invite in the app @db", () => {
+  test.afterAll(async () => {
+    if (!created.length || !process.env.DATABASE_URL) return
+    const ids = created.splice(0)
+    await withDb((sql) => sql`DELETE FROM users WHERE id IN ${sql(ids)}`)
+  })
+
+  test("the chats screen invites to turn on notifications; dismissing it is remembered", async ({ browser }) => {
+    const probe = await playwrightRequest.newContext({ baseURL })
+    await requireProductionDb(probe)
+    await probe.dispose()
+    const a = await newUser("push-ui")
+    try {
+      await withDb((sql) => sql`UPDATE users SET profile = COALESCE(profile, '{}'::jsonb) || ${sql.json({
+        sensitiveDataConsentAt: new Date().toISOString(),
+      })} WHERE id = ${a.user.id}`)
+      const { devices } = await import("@playwright/test")
+      const phone = devices["Pixel 7"]
+      const ctx = await browser.newContext({
+        ...phone,
+        userAgent: `${phone.userAgent} TTMApp/1`,
+        storageState: await a.request.storageState(),
+        baseURL,
+        locale: "ru-RU",
+      })
+      const page = await ctx.newPage()
+      // Headless browsers differ in what they report for notifications; start from the state of a
+      // phone that has not been asked yet.
+      await page.addInitScript(() => {
+        Object.defineProperty(window, "Notification", {
+          configurable: true,
+          value: Object.assign(function Notification() {}, {
+            permission: "default",
+            requestPermission: async () => "default",
+          }),
+        })
+      })
+      await page.goto("/app?tab=chat")
+      const invite = page.getByTestId("push-invite")
+      await expect(invite).toBeVisible({ timeout: 20_000 })
+      await expect(invite).toContainText("Уведомления о сообщениях и лайках")
+      if (process.env.PUSH_INVITE_SCREENSHOT) await page.screenshot({ path: process.env.PUSH_INVITE_SCREENSHOT })
+      await invite.getByRole("button", { name: "Позже" }).click()
+      await expect(invite).toHaveCount(0)
+      await page.reload()
+      await expect(page.locator(".ttm-app-chats__title")).toBeVisible({ timeout: 20_000 })
+      await expect(page.getByTestId("push-invite")).toHaveCount(0)
+      await ctx.close()
+    } finally {
+      await a.request.dispose()
     }
   })
 })

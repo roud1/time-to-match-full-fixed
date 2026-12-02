@@ -2040,5 +2040,7 @@
   "blindPhotoRevealAction": "Odkryj zdjęcia",
   "blindPhotoCancel": "Anuluj",
   "blindPhotoRevealFailed": "Nie udało się. Spróbuj ponownie.",
-  "blindPhotoHiddenProfile": "Zdjęcie ukryte — poznaliście się na randce w ciemno. Możecie je odkryć na czacie, jeśli oboje się zgadzacie."
+  "blindPhotoHiddenProfile": "Zdjęcie ukryte — poznaliście się na randce w ciemno. Możecie je odkryć na czacie, jeśli oboje się zgadzacie.",
+  "pushInviteTitle": "Powiadomienia o wiadomościach i polubieniach",
+  "pushInviteBody": "Dowiaduj się o nowych wiadomościach, polubieniach i dopasowaniach, nawet gdy aplikacja jest zamknięta."
 }

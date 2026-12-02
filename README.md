@@ -82,7 +82,7 @@ Optional integrations (see `.env.example` for full list):
 - **Sentry** — `SENTRY_DSN` for error tracking (no-op if unset)
 - **Upstash Redis** — `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` for shared rate limits
 - **Resend** — `RESEND_API_KEY` for expiry emails and password reset
-- **Web Push** — `VAPID_*` keys for push notifications (generate via `node scripts/generate-vapid-keys.mjs`)
+- **Web Push** — works without setup: the server creates its VAPID key pair once and keeps it in `app_settings`; `VAPID_*` variables override it
 
 ## Deployment
 
@@ -102,7 +102,7 @@ Run **`npm run check:env:strict`** with production env (`NODE_ENV=production` or
 | `ADMIN_API_KEY` | Recommended | Protects `/admin` and admin APIs (`x-admin-key` header). |
 | `SENTRY_DSN` | Optional | Error tracking via `@sentry/nextjs` (no-op if unset). |
 | `RESEND_API_KEY` + `RESEND_FROM_EMAIL` | Optional | Match-expiry email and password reset. |
-| `VAPID_*` / `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Optional | Web Push notifications (`node scripts/generate-vapid-keys.mjs`). |
+| `VAPID_*` / `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Optional | Web Push keys; optional — without them the server creates and stores its own pair (`server/push/web-push.ts`). |
 | `S3_*` | Optional | Presigned photo uploads (R2/S3); base64 fallback in demo. |
 | `STRIPE_*` | Optional | Premium/VIP billing when keys are set. |
 | `OPENROUTER_API_KEY` | Optional | Server-only AI (connection analysis, Pulse chat). |
@@ -169,7 +169,7 @@ Settings → Appearance: light, dark (default) or system. Stored per device (`lo
 - someone liked you (no name — who liked you is a Premium feature), new match (both people), new chat message (no message text; at most one push per conversation every 3 minutes — `push_throttle`).
 - Texts in the 9 app languages (`server/push/push-copy.ts`), language taken from the device / browser that registered.
 - Channels (`server/push/notify.ts`):
-  1. **Web Push** — browsers and the iPhone home-screen app (iOS 16.4+). Requires `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `NEXT_PUBLIC_VAPID_PUBLIC_KEY` (same public key, needed **at build time**). Users turn it on in Settings → Notifications.
+  1. **Web Push** — browsers and the iPhone home-screen app (iOS 16.4+). Keys: `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` if set, otherwise a pair the server creates once and keeps in `app_settings` (migration 033; never rotate it — subscriptions are bound to the public key). Subscriptions the push service reports as gone (404/410) are dropped. Users turn it on from the card on the Chats screen or in Settings → Notifications.
   2. **Android app (Firebase Cloud Messaging)** — requires `FIREBASE_SERVICE_ACCOUNT` on the server (service-account JSON, raw or base64) and the `GOOGLE_SERVICES_JSON` repository secret for the APK build. The app asks for permission once after sign-in; tokens are stored in `push_devices` (`POST/DELETE /api/push/device`). Without the secret the APK is built exactly as before.
 - Setup steps for the owner: [`docs/NOTIFICATIONS_SETUP.md`](docs/NOTIFICATIONS_SETUP.md).
 
