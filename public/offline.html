@@ -3,23 +3,226 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B0F14" />
-  <title>Time to Match — нет соединения</title>
+  <meta name="theme-color" content="#0e0b14" />
+  <meta name="color-scheme" content="dark" />
+  <title>Kairo</title>
+  <!--KAIRO_APP_URL-->
   <style>
-    html,body{margin:0;height:100%;background:#0B0F14;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-    main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px calc(24px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));text-align:center}
-    img{width:96px;height:96px;border-radius:22px}
-    h1{margin:0;font-size:22px}
-    p{margin:0;max-width:320px;color:#a8b0bd;line-height:1.5}
-    button{margin-top:8px;border:0;border-radius:999px;padding:14px 28px;font-size:16px;font-weight:600;color:#fff;background:linear-gradient(135deg,#7209b7,#f72585)}
+    @font-face {
+      font-family: "Manrope";
+      font-style: normal;
+      font-weight: 200 800;
+      font-display: swap;
+      src: url("/fonts/manrope/manrope-cyrillic-wght-normal.woff2") format("woff2");
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @font-face {
+      font-family: "Manrope";
+      font-style: normal;
+      font-weight: 200 800;
+      font-display: swap;
+      src: url("/fonts/manrope/manrope-latin-ext-wght-normal.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "Manrope";
+      font-style: normal;
+      font-weight: 200 800;
+      font-display: swap;
+      src: url("/fonts/manrope/manrope-latin-wght-normal.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    :root {
+      --bg: #0e0b14;
+      --surface: #161120;
+      --text: #f5f3fa;
+      --text-2: #aba5ba;
+      --text-3: #8f88a0;
+      --accent: #c9b8ff;
+      --on-accent: #1b1430;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
+    body {
+      font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+    main {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      padding: calc(24px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
+      text-align: center;
+    }
+    .logo { width: 156px; height: auto; margin-bottom: 40px; opacity: 0.95; }
+    .icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      margin-bottom: 22px;
+      border-radius: 999px;
+      background: rgba(201, 184, 255, 0.12);
+      border: 1px solid rgba(201, 184, 255, 0.22);
+      color: var(--accent);
+    }
+    .icon svg { width: 32px; height: 32px; }
+    .icon [data-icon] { display: none; }
+    body[data-state="offline"] .icon [data-icon="offline"],
+    body[data-state="server"] .icon [data-icon="server"],
+    body[data-state="checking"] .icon [data-icon="checking"] { display: block; }
+    body[data-state="checking"] .icon [data-icon="checking"] { animation: kr-spin 1s linear infinite; }
+    h1 { margin: 0 0 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+    p { margin: 0; max-width: 320px; color: var(--text-2); font-size: 15px; line-height: 1.5; }
+    button {
+      margin-top: 28px;
+      min-width: 200px;
+      min-height: 48px;
+      padding: 0 28px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.55; }
+    button:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(201, 184, 255, 0.32); }
+    .status { min-height: 20px; margin-top: 16px; color: var(--text-3); font-size: 13px; }
+    @keyframes kr-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      body[data-state="checking"] .icon [data-icon="checking"] { animation: none; }
+    }
   </style>
 </head>
-<body>
-  <main>
-    <img src="/icons/icon-192.png" alt="" />
-    <h1>Нет соединения</h1>
-    <p>Проверьте интернет — ваши мэтчи никуда не денутся, пока тикают 24 часа.</p>
-    <button onclick="location.reload()">Повторить</button>
+<body data-state="checking">
+  <main role="main" aria-live="polite">
+    <img class="logo" src="/kairo/kairo-logo.webp" alt="Kairo" width="156" height="63" />
+    <div class="icon" aria-hidden="true">
+      <svg data-icon="offline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.7"/><path d="M19 12.9a10 10 0 0 0-2.1-1.6"/><path d="M2 8.8a15 15 0 0 1 4.2-2.6"/><path d="M22 8.8A15 15 0 0 0 10.7 5"/><path d="M12 20h.01"/></svg>
+      <svg data-icon="server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H8a6 6 0 1 1 1.4-11.8A6.5 6.5 0 0 1 21 11.5 4 4 0 0 1 17.5 19z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>
+      <svg data-icon="checking" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg>
+    </div>
+    <h1 id="title"></h1>
+    <p id="body"></p>
+    <button id="retry" type="button"></button>
+    <div class="status" id="status"></div>
   </main>
+  <script>
+    (function () {
+      var T = {
+        ru: { checking: "Подключаемся…", checkingBody: "Ещё секунду — открываем Kairo.", offline: "Нет подключения к интернету", offlineBody: "Проверьте Wi‑Fi или мобильные данные. Kairo откроется сам, как только связь появится.", server: "Kairo временно недоступен", serverBody: "Сервер не отвечает — возможно, он просыпается. Это обычно занимает до минуты.", retry: "Повторить", next: "Повторная попытка через {s} с" },
+        uk: { checking: "Підключаємося…", checkingBody: "Ще секунду — відкриваємо Kairo.", offline: "Немає підключення до інтернету", offlineBody: "Перевірте Wi‑Fi або мобільні дані. Kairo відкриється сам, щойно з’явиться зв’язок.", server: "Kairo тимчасово недоступний", serverBody: "Сервер не відповідає — можливо, він прокидається. Зазвичай це займає до хвилини.", retry: "Повторити", next: "Повторна спроба через {s} с" },
+        en: { checking: "Connecting…", checkingBody: "One moment — opening Kairo.", offline: "No internet connection", offlineBody: "Check your Wi‑Fi or mobile data. Kairo will open by itself as soon as you're back online.", server: "Kairo is temporarily unavailable", serverBody: "The server isn't responding — it may be waking up. This usually takes up to a minute.", retry: "Try again", next: "Retrying in {s} s" },
+        de: { checking: "Verbindung wird hergestellt…", checkingBody: "Einen Moment — Kairo wird geöffnet.", offline: "Keine Internetverbindung", offlineBody: "Prüfe WLAN oder mobile Daten. Kairo öffnet sich von selbst, sobald du wieder online bist.", server: "Kairo ist vorübergehend nicht erreichbar", serverBody: "Der Server antwortet nicht – vielleicht startet er gerade. Das dauert meist bis zu einer Minute.", retry: "Erneut versuchen", next: "Neuer Versuch in {s} s" },
+        es: { checking: "Conectando…", checkingBody: "Un momento: abriendo Kairo.", offline: "Sin conexión a internet", offlineBody: "Revisa el Wi‑Fi o los datos móviles. Kairo se abrirá solo en cuanto vuelva la conexión.", server: "Kairo no está disponible temporalmente", serverBody: "El servidor no responde; puede que se esté iniciando. Suele tardar hasta un minuto.", retry: "Reintentar", next: "Nuevo intento en {s} s" },
+        pl: { checking: "Łączenie…", checkingBody: "Chwileczkę — otwieramy Kairo.", offline: "Brak połączenia z internetem", offlineBody: "Sprawdź Wi‑Fi lub dane komórkowe. Kairo otworzy się samo, gdy tylko wróci połączenie.", server: "Kairo jest chwilowo niedostępne", serverBody: "Serwer nie odpowiada — możliwe, że się uruchamia. Zwykle trwa to do minuty.", retry: "Spróbuj ponownie", next: "Ponowna próba za {s} s" },
+        fr: { checking: "Connexion…", checkingBody: "Un instant — ouverture de Kairo.", offline: "Pas de connexion internet", offlineBody: "Vérifiez le Wi‑Fi ou les données mobiles. Kairo s’ouvrira tout seul dès le retour de la connexion.", server: "Kairo est temporairement indisponible", serverBody: "Le serveur ne répond pas — il est peut-être en train de démarrer. Cela prend en général jusqu’à une minute.", retry: "Réessayer", next: "Nouvel essai dans {s} s" },
+        it: { checking: "Connessione…", checkingBody: "Un attimo: stiamo aprendo Kairo.", offline: "Nessuna connessione a internet", offlineBody: "Controlla il Wi‑Fi o i dati mobili. Kairo si aprirà da solo appena torna la connessione.", server: "Kairo è temporaneamente non disponibile", serverBody: "Il server non risponde: forse si sta avviando. Di solito ci vuole fino a un minuto.", retry: "Riprova", next: "Nuovo tentativo tra {s} s" },
+        tr: { checking: "Bağlanılıyor…", checkingBody: "Bir saniye — Kairo açılıyor.", offline: "İnternet bağlantısı yok", offlineBody: "Wi‑Fi veya mobil veriyi kontrol edin. Bağlantı gelince Kairo kendiliğinden açılacak.", server: "Kairo geçici olarak kullanılamıyor", serverBody: "Sunucu yanıt vermiyor; başlatılıyor olabilir. Bu genellikle bir dakikaya kadar sürer.", retry: "Tekrar dene", next: "{s} sn sonra yeniden denenecek" }
+      };
+      function pickLang() {
+        var saved = null;
+        try { saved = localStorage.getItem("ttm-locale"); } catch (e) {}
+        var list = [saved].concat(navigator.languages || [navigator.language]);
+        for (var i = 0; i < list.length; i++) {
+          var code = String(list[i] || "").slice(0, 2).toLowerCase();
+          if (T[code]) return code;
+        }
+        return "ru";
+      }
+      var lang = pickLang();
+      var t = T[lang];
+      document.documentElement.lang = lang;
+
+      // Android app: the address of the hosted app is written here at build time. In the
+      // browser / iPhone home-screen app this page is served by the site itself.
+      var appUrl = (window.KAIRO_APP_URL || location.origin).replace(/\/+$/, "");
+      var target = window.KAIRO_APP_URL ? appUrl + "/" : (function () {
+        try {
+          var back = new URLSearchParams(location.search).get("from");
+          if (back && back.charAt(0) === "/" && back.charAt(1) !== "/") return back;
+        } catch (e) {}
+        return location.pathname === "/offline.html" ? "/" : location.href;
+      })();
+
+      var $title = document.getElementById("title");
+      var $body = document.getElementById("body");
+      var $retry = document.getElementById("retry");
+      var $status = document.getElementById("status");
+      $retry.textContent = t.retry;
+
+      var delays = [3, 5, 10, 15, 30];
+      var attempt = 0;
+      var timer = null;
+      var countdown = null;
+      var busy = false;
+
+      function show(state) {
+        document.body.setAttribute("data-state", state);
+        $title.textContent = state === "offline" ? t.offline : state === "server" ? t.server : t.checking;
+        $body.textContent = state === "offline" ? t.offlineBody : state === "server" ? t.serverBody : t.checkingBody;
+        $retry.disabled = state === "checking";
+        document.title = "Kairo — " + $title.textContent;
+      }
+
+      function schedule() {
+        clearTimeout(timer);
+        clearInterval(countdown);
+        var left = delays[Math.min(attempt, delays.length - 1)];
+        attempt++;
+        $status.textContent = t.next.replace("{s}", left);
+        countdown = setInterval(function () {
+          left--;
+          if (left > 0) $status.textContent = t.next.replace("{s}", left);
+        }, 1000);
+        timer = setTimeout(probe, left * 1000);
+      }
+
+      function probe() {
+        if (busy) return;
+        clearTimeout(timer);
+        clearInterval(countdown);
+        $status.textContent = "";
+        if (navigator.onLine === false) {
+          show("offline");
+          schedule();
+          return;
+        }
+        busy = true;
+        show("checking");
+        var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+        var abort = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
+        fetch(appUrl + "/api/ready?ts=" + Date.now(), { cache: "no-store", credentials: "omit", signal: ctrl ? ctrl.signal : undefined })
+          .then(function (res) {
+            if (!res.ok) throw new Error("status " + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (data && data.database && data.database !== "ok" && data.database !== "skipped") throw new Error("db");
+            location.replace(target);
+          })
+          .catch(function () {
+            busy = false;
+            show(navigator.onLine === false ? "offline" : "server");
+            schedule();
+          })
+          .then(function () { clearTimeout(abort); });
+      }
+
+      $retry.addEventListener("click", function () { attempt = 0; probe(); });
+      window.addEventListener("online", function () { attempt = 0; probe(); });
+      window.addEventListener("offline", function () { if (!busy) { show("offline"); schedule(); } });
+      probe();
+    })();
+  </script>
 </body>
 </html>

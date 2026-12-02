@@ -3,4 +3,4 @@
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
 
-export { GET } from "@/api/handlers/ready/handler"
+export { GET, OPTIONS } from "@/api/handlers/ready/handler"

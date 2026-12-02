@@ -1,9 +1,17 @@
-/* Time to Match — service worker (Web Push + offline shell) */
+/* Kairo — service worker (Web Push + offline shell) */
 
 /** Bump when SW logic changes so clients drop stale workers/cache. */
-const CACHE = "ttm-shell-v5"
+const CACHE = "ttm-shell-v6"
 /** Static assets only. Pages are never precached (stale HTML broke Next.js hydration). */
-const SHELL = ["/offline.html", "/icons/icon-192.png", "/icon.svg"]
+const SHELL = [
+  "/offline.html",
+  "/icons/icon-192.png",
+  "/icon.svg",
+  "/kairo/kairo-logo.webp",
+  "/fonts/manrope/manrope-cyrillic-wght-normal.woff2",
+  "/fonts/manrope/manrope-latin-wght-normal.woff2",
+  "/fonts/manrope/manrope-latin-ext-wght-normal.woff2",
+]
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -72,18 +80,23 @@ self.addEventListener("notificationclick", (event) => {
 })
 
 /* Navigation fallback only: the request always goes to the network first and is never cached.
-   If (and only if) the network call throws, show the static offline page. No other request
-   types are intercepted, so Next.js hydration/RSC/API traffic is untouched. */
+   If the network call throws (no internet) or the host answers 502/503/504 (server down or
+   waking up), show the static Kairo offline page; it re-checks /api/ready and reloads by itself.
+   No other request types are intercepted, so Next.js hydration/RSC/API traffic is untouched. */
+async function offlinePage() {
+  const cached = await caches.match("/offline.html")
+  return (
+    cached ||
+    new Response("Offline", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } })
+  )
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request
   if (req.mode !== "navigate" || req.method !== "GET") return
   event.respondWith(
-    fetch(req).catch(async () => {
-      const cached = await caches.match("/offline.html")
-      return (
-        cached ||
-        new Response("Offline", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } })
-      )
-    })
+    fetch(req)
+      .then((res) => (res.status === 502 || res.status === 503 || res.status === 504 ? offlinePage() : res))
+      .catch(offlinePage)
   )
 })

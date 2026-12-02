@@ -1,10 +1,22 @@
 name: Android APK
 
-# Builds a debug APK that loads the hosted web app (see mobile/capacitor.config.js).
-# Run it from the Actions tab ("Run workflow"). The APK is published as a pre-release
-# named "android-latest" — open the release page on your phone and tap the .apk file.
+# Builds the Kairo Android app (a native shell that loads the hosted web app, see
+# mobile/capacitor.config.js) as a RELEASE build: not debuggable, no backups, HTTPS only.
+# Run it from the Actions tab ("Run workflow").
 #
-# Optional repository secret: APP_URL (e.g. https://time-to-match-web.onrender.com)
+# Output (pre-release "android-latest" + workflow artifact):
+#   - Kairo.apk — install on a phone directly;
+#   - Kairo.aab — upload to Google Play (only when the upload key secrets below are set).
+#
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   ANDROID_KEYSTORE_BASE64    upload keystore (.jks / .keystore), base64-encoded
+#   ANDROID_KEYSTORE_PASSWORD  keystore password
+#   ANDROID_KEY_ALIAS          key alias inside the keystore
+#   ANDROID_KEY_PASSWORD       key password (often the same as the keystore password)
+#   GOOGLE_SERVICES_JSON       optional, Firebase config → native notifications
+#   APP_URL                    optional, hosted app address (default: the Render site)
+# Without the keystore secrets the APK is signed with the repository's debug key so test builds
+# keep installing over each other; that build is NOT for Google Play and no .aab is published.
 
 on:
   workflow_dispatch:
@@ -12,10 +24,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: android-build
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: mobile
@@ -31,33 +47,47 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      # The GitHub-hosted runner image already ships the Android SDK; just locate it and accept licenses.
+      # The GitHub-hosted runner image already ships the Android SDK; locate it and accept licenses.
       - name: Android SDK
         working-directory: .
         run: |
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           echo "SDK dir: $SDK"
-          ls "$SDK" || true
           SM="$(find "$SDK" -name sdkmanager -type f 2>/dev/null | head -1)"
           echo "sdkmanager: $SM"
           if [ -n "$SM" ]; then yes | "$SM" --licenses >/dev/null || true; fi
           echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
 
+      # Maven Central sometimes answers 429 (rate limit) to shared runners; keep Gradle's
+      # downloads between runs and retry a failed build once.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('mobile/package-lock.json') }}
+          restore-keys: gradle-${{ runner.os }}-
+
       - name: Install Capacitor
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
+
+      - name: Kairo start / offline screen
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+        run: node scripts/prepare-web.mjs
 
       - name: Create Android project
         run: npx cap add android
 
-      - name: Configure (permissions, icons, signing)
+      - name: Configure (permissions, backups, security, signing, icons)
         env:
           VERSION_CODE: ${{ github.run_number }}
         run: node scripts/configure-android.mjs
 
       # Optional repository secret GOOGLE_SERVICES_JSON (Firebase console → Project settings →
       # Android app → google-services.json; raw JSON or base64). With it the app gets native
-      # notifications; without it the build is the same as before.
+      # notifications; without it the build is the same, just without them.
       - name: Firebase config (notifications)
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
@@ -68,10 +98,14 @@ jobs:
             else
               printf '%s' "$GOOGLE_SERVICES_JSON" | base64 -d > android/app/google-services.json
             fi
+            PKG=$(node -e 'const j=require("./android/app/google-services.json");console.log((j.client||[]).map(c=>c.client_info&&c.client_info.android_client_info&&c.client_info.android_client_info.package_name).join(","))')
+            case ",$PKG," in
+              *,com.timetomatch.app,*) echo "Firebase config added for com.timetomatch.app: notifications enabled" ;;
+              *) echo "::error::google-services.json is for '$PKG', not com.timetomatch.app"; exit 1 ;;
+            esac
             echo "PUSH_ENABLED=1" >> "$GITHUB_ENV"
-            echo "Firebase config added: notifications enabled"
           else
-            echo "::notice::GOOGLE_SERVICES_JSON secret not set - APK built without native notifications"
+            echo "::notice::GOOGLE_SERVICES_JSON secret not set - app built without native notifications"
           fi
 
       - name: Sync web config
@@ -79,25 +113,109 @@ jobs:
           APP_URL: ${{ secrets.APP_URL }}
         run: npx cap sync android
 
-      - name: Build debug APK
-        working-directory: mobile/android
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+      # The keystore only ever exists in the runner's temp dir and is deleted at the end of the job.
+      - name: Upload key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            for v in ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+              if [ -z "${!v}" ]; then echo "::error::Secret $v is missing (needed with ANDROID_KEYSTORE_BASE64)"; exit 1; fi
+            done
+            KS="$RUNNER_TEMP/upload.keystore"
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > "$KS"
+            keytool -list -keystore "$KS" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null \
+              || { echo "::error::Keystore, password or alias is wrong"; exit 1; }
+            { echo "UPLOAD_KEYSTORE=$KS"; echo "PLAY_SIGNED=1"; } >> "$GITHUB_ENV"
+            echo "Release signing: upload key '$ANDROID_KEY_ALIAS'"
+          else
+            echo "PLAY_SIGNED=0" >> "$GITHUB_ENV"
+            echo "::warning::ANDROID_KEYSTORE_BASE64 not set - APK signed with the debug key (test build, not for Google Play); no .aab"
+          fi
 
-      - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk TimeToMatch.apk
+      - name: Build release APK (+ AAB with upload key)
+        working-directory: mobile/android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ "$PLAY_SIGNED" = "1" ]; then export ANDROID_KEYSTORE_PATH="$UPLOAD_KEYSTORE"; fi
+          TASKS="assembleRelease"
+          if [ "$PLAY_SIGNED" = "1" ]; then TASKS="assembleRelease bundleRelease"; fi
+          ./gradlew $TASKS --no-daemon --stacktrace || { echo "Retrying once (network)…"; sleep 30; ./gradlew $TASKS --no-daemon --stacktrace; }
+
+      - name: Collect outputs
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/app-release.apk out/Kairo.apk
+          if [ "$PLAY_SIGNED" = "1" ]; then cp android/app/build/outputs/bundle/release/app-release.aab out/Kairo.aab; fi
+          ls -la out
+
+      # Fails the build if the package is debuggable, backs up data, allows HTTP, targets an old SDK,
+      # asks for permissions it should not have, is signed with a debug key while claiming an upload
+      # key, or contains anything that looks like a private key / service-account credential.
+      - name: Verify package
+        run: |
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          AAPT="$BT/aapt2"; APKSIGNER="$BT/apksigner"
+          APK=out/Kairo.apk
+          "$AAPT" dump badging "$APK" > out/badging.txt
+          "$AAPT" dump xmltree --file AndroidManifest.xml "$APK" > out/manifest.txt
+          "$AAPT" dump permissions "$APK" > out/permissions.txt
+          "$APKSIGNER" verify --print-certs "$APK" > out/signature.txt
+          cat out/permissions.txt; grep -E "^package:|targetSdkVersion|sdkVersion" out/badging.txt; head -3 out/signature.txt
+          fail() { echo "::error::$1"; exit 1; }
+          if grep -q "application-debuggable" out/badging.txt; then fail "APK is debuggable"; fi
+          if grep -qE 'debuggable\(0x0101000f\)=(true|\(type 0x12\)0xffffffff)' out/manifest.txt; then fail "android:debuggable=true"; fi
+          if ! grep -qE 'allowBackup\(0x01010280\)=(false|\(type 0x12\)0x0)' out/manifest.txt; then fail "allowBackup is not false"; fi
+          if ! grep -qE 'usesCleartextTraffic\(0x010104ec\)=(false|\(type 0x12\)0x0)' out/manifest.txt; then fail "usesCleartextTraffic is not false"; fi
+          if ! grep -q "targetSdkVersion:'36'" out/badging.txt; then fail "targetSdkVersion is not 36"; fi
+          for p in ACCESS_FINE_LOCATION CAMERA RECORD_AUDIO AD_ID READ_EXTERNAL_STORAGE READ_MEDIA_IMAGES; do
+            if grep -q "\.$p'" out/permissions.txt; then fail "unexpected permission $p"; fi
+          done
+          if [ "$PLAY_SIGNED" = "1" ]; then
+            if grep -q "CN=Android Debug" out/signature.txt; then fail "signed with the debug key"; fi
+            jarsigner -verify out/Kairo.aab >/dev/null || fail "AAB signature does not verify"
+          fi
+          mkdir -p scan && (cd scan && unzip -qo ../out/Kairo.apk)
+          if grep -rIlE -- "-----BEGIN (RSA |EC )?PRIVATE KEY-----|\"private_key\"|\"type\": ?\"service_account\"" scan; then fail "credential-like content inside the APK"; fi
+          echo "Package checks passed"
+
+      - name: Remove upload key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.keystore"; rm -rf scan
 
       - uses: actions/upload-artifact@v4
         with:
-          name: TimeToMatch-apk
-          path: mobile/TimeToMatch.apk
+          name: Kairo-android-${{ github.run_number }}
+          path: |
+            mobile/out/Kairo.apk
+            mobile/out/Kairo.aab
+            mobile/out/badging.txt
+            mobile/out/permissions.txt
+            mobile/out/signature.txt
+          if-no-files-found: ignore
 
-      - name: Publish release (direct .apk download)
+      - name: Publish release (direct download)
+        if: github.ref == 'refs/heads/main'
         working-directory: .
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          FILES="mobile/out/Kairo.apk"
+          NOTE="Release build #${{ github.run_number }} (version 1.0.${{ github.run_number }}) of commit ${{ github.sha }}."
+          if [ "$PLAY_SIGNED" = "1" ]; then
+            FILES="$FILES mobile/out/Kairo.aab"
+            NOTE="$NOTE Kairo.apk — install on the phone; Kairo.aab — upload to Google Play."
+          else
+            NOTE="$NOTE Test build signed with the debug key (upload key secrets not set) — install Kairo.apk on the phone; not for Google Play."
+          fi
+          # The old file name, so links shared earlier keep working.
+          cp mobile/out/Kairo.apk mobile/out/TimeToMatch.apk
+          FILES="$FILES mobile/out/TimeToMatch.apk"
           gh release delete android-latest --yes --cleanup-tag || true
-          gh release create android-latest mobile/TimeToMatch.apk \
-            --prerelease \
-            --title "Android test build #${{ github.run_number }}" \
-            --notes "Debug build #${{ github.run_number }} of commit ${{ github.sha }}. Download TimeToMatch.apk and install it."
+          gh release create android-latest $FILES --prerelease --title "Kairo Android #${{ github.run_number }}" --notes "$NOTE"
