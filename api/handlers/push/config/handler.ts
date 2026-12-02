@@ -16,6 +16,6 @@ export async function OPTIONS(request: Request) {
 export async function GET(request: Request) {
   return withCors(
     request,
-    jsonOk({ vapidPublicKey: getVapidPublicKey() }, { headers: { "Cache-Control": "public, max-age=300" } })
+    jsonOk({ vapidPublicKey: await getVapidPublicKey() }, { headers: { "Cache-Control": "public, max-age=300" } })
   )
 }

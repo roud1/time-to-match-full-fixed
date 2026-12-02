@@ -25,6 +25,7 @@ import {
   AlertDialogTitle,
 } from "@/client/components/ui/alert-dialog"
 import { cn } from "@/client/lib/utils"
+import { PushInvite } from "@/client/components/pwa/push-invite"
 
 type AppChatsListProps = {
   threads: ChatThread[]
@@ -139,6 +140,8 @@ export function AppChatsList({
           </>
         )}
       </div>
+
+      <PushInvite />
 
       {loading ? (
         <ul className="ttm-app-chats__list" aria-busy>

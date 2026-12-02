@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     return withCors(request, jsonError(503, { error: "service_unavailable", message: "Auth not configured" }))
   }
 
-  if (!isWebPushConfigured()) {
+  if (!(await isWebPushConfigured())) {
     return withCors(
       request,
       jsonError(503, { error: "service_unavailable", message: "VAPID keys not configured" })

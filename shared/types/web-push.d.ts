@@ -4,6 +4,7 @@ declare module "web-push" {
     publicKey: string,
     privateKey: string
   ): void
+  export function generateVAPIDKeys(): { publicKey: string; privateKey: string }
   export function sendNotification(
     subscription: unknown,
     payload: string | Buffer | null,

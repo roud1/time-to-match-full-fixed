@@ -2040,5 +2040,7 @@
   "blindPhotoRevealAction": "Dévoiler les photos",
   "blindPhotoCancel": "Annuler",
   "blindPhotoRevealFailed": "Cela n'a pas fonctionné. Réessayez.",
-  "blindPhotoHiddenProfile": "Photo masquée — vous vous êtes rencontrés à l'aveugle. Vous pouvez dévoiler les photos dans le chat si vous êtes tous les deux d'accord."
+  "blindPhotoHiddenProfile": "Photo masquée — vous vous êtes rencontrés à l'aveugle. Vous pouvez dévoiler les photos dans le chat si vous êtes tous les deux d'accord.",
+  "pushInviteTitle": "Notifications des messages et des likes",
+  "pushInviteBody": "Soyez prévenu des nouveaux messages, likes et matchs, même quand l'app est fermée."
 }

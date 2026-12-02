@@ -27,8 +27,8 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("push", (event) => {
   let data = {
-    title: "Time to Match",
-    body: "У вас новый сигнал о сроке связи.",
+    title: "Kairo",
+    body: "",
     url: "/app",
     tag: "ttm-expiry",
   }

@@ -716,3 +716,81 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
 .ttm-chat-icebreakers:empty {
   display: none;
 }
+
+/* Invitation to turn on notifications (client/components/pwa/push-invite.tsx). */
+.kr-push-invite {
+  position: relative;
+  display: flex;
+  gap: 0.85rem;
+  margin: 0 1rem 0.75rem;
+  padding: 0.95rem 2.75rem 0.95rem 0.95rem;
+  border: 1px solid rgba(var(--kr-accent-rgb, 243, 92, 168), 0.22);
+  border-radius: 20px;
+  background: var(--lv-surface, #161120);
+}
+
+.kr-push-invite__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: rgba(var(--kr-accent-rgb, 243, 92, 168), 0.14);
+  color: var(--lv-pink, #f35ca8);
+}
+
+.kr-push-invite__icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.kr-push-invite__title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--lv-text, #f5f3fa);
+}
+
+.kr-push-invite__body {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--lv-text-2, #aba5ba);
+}
+
+.kr-push-invite__cta {
+  min-height: 2.5rem;
+  padding: 0 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lv-pink, #f35ca8);
+  color: var(--lv-on-accent, #fff);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.kr-push-invite__cta:disabled {
+  opacity: 0.5;
+}
+
+.kr-push-invite__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lv-text-3, #8f88a0);
+}
+
+.kr-push-invite__close svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
