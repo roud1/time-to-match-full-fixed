@@ -97,14 +97,14 @@ export function LocationBanner({ className }: LocationBannerProps) {
         className
       )}
     >
-      <motion.div className="glass rounded-2xl px-4 py-3 flex items-center justify-between gap-3 border border-foreground/10 shadow-lg">
-        <p className="text-xs text-muted-foreground font-light leading-relaxed">
+      <motion.div className="ttm-location-banner__card rounded-2xl px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
+        <p className="ttm-location-banner__text text-xs font-light leading-relaxed">
           {t("locationBannerText")}
         </p>
         <button
           type="button"
           onClick={() => location.requestLocation({ force: true })}
-          className="ttm-brand-cta shrink-0 px-3 py-1.5 text-xs font-extralight whitespace-nowrap min-h-0"
+          className="ttm-location-banner__cta shrink-0 px-3 py-1.5 text-xs whitespace-nowrap"
         >
           {t("locationEnable")}
         </button>
@@ -119,7 +119,7 @@ export function LocationBanner({ className }: LocationBannerProps) {
               /* ignore */
             }
           }}
-          className="ttm-location-banner__close shrink-0 text-muted-foreground"
+          className="ttm-location-banner__close shrink-0"
         >
           ×
         </button>
