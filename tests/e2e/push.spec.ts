@@ -183,9 +183,19 @@ test.describe("Notification invite in the app @db", () => {
         storageState: await a.request.storageState(),
         baseURL,
         locale: "ru-RU",
-        permissions: ["notifications"],
       })
       const page = await ctx.newPage()
+      // Headless browsers differ in what they report for notifications; start from the state of a
+      // phone that has not been asked yet.
+      await page.addInitScript(() => {
+        Object.defineProperty(window, "Notification", {
+          configurable: true,
+          value: Object.assign(function Notification() {}, {
+            permission: "default",
+            requestPermission: async () => "default",
+          }),
+        })
+      })
       await page.goto("/app?tab=chat")
       const invite = page.getByTestId("push-invite")
       await expect(invite).toBeVisible({ timeout: 20_000 })
