@@ -631,3 +631,36 @@ a.ttm-nav-pill-login:hover,
     animation: none !important;
   }
 }
+
+/* Location reminder ("turn on geolocation") — Kairo colours: violet-black card, pale-violet
+   accent button with dark text. Uses the app tokens where set (light theme follows them). */
+.ttm-location-banner__card {
+  border: 1px solid var(--lv-border-strong, rgba(201, 184, 255, 0.24));
+  background: var(--lv-surface, #161120);
+  color: var(--lv-text, #f5f3fa);
+}
+
+.ttm-location-banner__text {
+  color: var(--lv-text-2, #aba5ba);
+}
+
+.ttm-location-banner__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--lv-pink, #c9b8ff);
+  color: var(--lv-on-accent, #1b1430);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.ttm-location-banner__cta:active {
+  transform: scale(0.98);
+}
+
+.ttm-location-banner__close {
+  color: var(--lv-text-3, #8f88a0);
+}

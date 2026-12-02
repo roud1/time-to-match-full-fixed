@@ -116,7 +116,7 @@ html[data-lv] .ttm-location-banner > div {
   gap: 0.5rem;
   padding: 0.5rem 0.4rem 0.5rem 0.9rem;
   border-radius: 18px;
-  background: rgba(14, 14, 20, 0.94);
+  background: rgba(22, 17, 32, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -127,7 +127,7 @@ html[data-lv] .ttm-location-banner p {
   line-height: 1.3;
 }
 
-html[data-lv] .ttm-location-banner .ttm-brand-cta {
+html[data-lv] .ttm-location-banner .ttm-location-banner__cta {
   min-height: 34px !important;
   padding: 0.3rem 0.85rem !important;
   font-size: 0.75rem !important;
