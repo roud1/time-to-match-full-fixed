@@ -167,9 +167,10 @@ export async function listEligibleCandidates(input: {
         OR COALESCE(u.profile->>'photoUrl', '') <> ''
         OR EXISTS (SELECT 1 FROM user_photos up2 WHERE up2.user_id = u.id)
       )
-      -- Admin test profiles (server/repositories/admin-test-profile.ts) are only shown to admins.
+      -- Admin test profiles (server/repositories/admin-test-profile.ts) and the demo / test
+      -- profiles of scripts/db-seed-demo.mjs are only shown to admins.
       AND (
-        COALESCE(u.profile->>'adminOnly', 'false') <> 'true'
+        (COALESCE(u.profile->>'adminOnly', 'false') <> 'true' AND COALESCE(u.profile->>'demo', 'false') <> 'true')
         OR EXISTS (SELECT 1 FROM users v WHERE v.id = ${input.viewerId} AND v.role = 'admin')
       )
       AND (${cursor}::uuid IS NULL OR u.id > ${cursor})

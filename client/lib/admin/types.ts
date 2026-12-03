@@ -10,6 +10,9 @@ export type AdminReport = {
   createdAt: string
   reporterName: string | null
   reportedName: string | null
+  reportedBlocked: boolean
+  reportedReportCount: number
+  adminNotes: string | null
 }
 
 export type AdminReportsResponse = {

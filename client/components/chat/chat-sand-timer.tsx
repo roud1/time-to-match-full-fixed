@@ -25,7 +25,8 @@ export function ChatSandTimer({ profileId, bond }: { profileId: number; bond: Bo
   if (!left) return null
 
   let hint: string
-  if (frozen) hint = t("sandFrozen")
+  if (left.unlimited) hint = t("sandNoLimit")
+  else if (frozen) hint = t("sandFrozen")
   else if (bond.lastProlongedFlash) hint = t("sandProlonged").replace("{h}", String(BOND_PROLONG_HOURS))
   else if (left.expired) hint = t("sandExpired")
   else

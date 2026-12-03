@@ -6,6 +6,8 @@ import { discoverIdToNumeric } from "@/client/lib/discover/map-profile"
 export async function submitReportOnServer(input: {
   reportedUserId: string
   reasonKey: string
+  /** What happened, in the reporter's words (optional; required for "Other" in the dialog). */
+  comment?: string | null
 }): Promise<{ ok: boolean; demo?: boolean }> {
   const mode = await getAppMode()
   if (mode === "demo") return { ok: true, demo: true }

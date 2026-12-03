@@ -50,12 +50,14 @@ export function SafetyHubDialog({
   const { t } = useI18n()
   const [view, setView] = useState<View>("menu")
   const [reason, setReason] = useState<string | null>(null)
+  const [details, setDetails] = useState("")
   const [muted, setMuted] = useState(false)
 
   useEffect(() => {
     if (open) {
       setView("menu")
       setReason(null)
+      setDetails("")
       setMuted(isProfileMuted(profileId))
     }
   }, [open, profileId])
@@ -85,7 +87,7 @@ export function SafetyHubDialog({
     if (!reason) return
     submitReport(profileId, reason)
     if (serverUserId) {
-      void submitReportOnServer({ reportedUserId: serverUserId, reasonKey: reason })
+      void submitReportOnServer({ reportedUserId: serverUserId, reasonKey: reason, comment: details.trim() || null })
     }
     setView("report-done")
   }
@@ -194,8 +196,28 @@ export function SafetyHubDialog({
                     </button>
                   ))}
                 </div>
+                <label className="block mb-5">
+                  <span className="block mb-1.5 text-sm font-light text-foreground/80">
+                    {reason === "trustReportOther" ? t("trustReportDetailsRequired") : t("trustReportDetails")}
+                  </span>
+                  <textarea
+                    value={details}
+                    onChange={(e) => setDetails(e.target.value)}
+                    maxLength={500}
+                    rows={3}
+                    placeholder={t("trustReportDetailsPlaceholder")}
+                    data-testid="report-details"
+                    className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-sm font-light text-foreground/90 placeholder:text-muted-foreground/70 focus:border-white/25 focus:outline-none"
+                  />
+                  <span className="block mt-1 text-right text-xs text-muted-foreground">{details.length}/500</span>
+                </label>
                 <DialogFooter className="flex-col sm:flex-col gap-2">
-                  <PremiumButton type="button" disabled={!reason} onClick={handleReport} className="w-full rounded-2xl">
+                  <PremiumButton
+                    type="button"
+                    disabled={!reason || (reason === "trustReportOther" && !details.trim())}
+                    onClick={handleReport}
+                    className="w-full rounded-2xl"
+                  >
                     {t("trustReportSubmit")}
                   </PremiumButton>
                   <button

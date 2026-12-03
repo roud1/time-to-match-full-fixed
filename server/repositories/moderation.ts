@@ -97,7 +97,7 @@ export async function listBlockedUserIds(viewerId: string): Promise<string[]> {
   return rows.map((r) => r.blocked_id)
 }
 
-export async function listPendingReports(limit = 50): Promise<
+export async function listPendingReports(limit = 50, view: "pending" | "closed" = "pending"): Promise<
   {
     id: string
     reporterId: string
@@ -108,6 +108,9 @@ export async function listPendingReports(limit = 50): Promise<
     createdAt: Date
     reporterName: string | null
     reportedName: string | null
+    reportedBlocked: boolean
+    reportedReportCount: number
+    adminNotes: string | null
   }[]
 > {
   const db = getDb()
@@ -124,6 +127,9 @@ export async function listPendingReports(limit = 50): Promise<
       created_at: Date
       reporter_name: string | null
       reported_name: string | null
+      reported_blocked: boolean | null
+      reported_report_count: number
+      admin_notes: string | null
     }[]
   >`
     SELECT
@@ -135,12 +141,15 @@ export async function listPendingReports(limit = 50): Promise<
       r.status,
       r.created_at,
       reporter.name AS reporter_name,
-      reported.name AS reported_name
+      reported.name AS reported_name,
+      reported.is_blocked AS reported_blocked,
+      r.admin_notes,
+      (SELECT count(*)::int FROM reports x WHERE x.reported_user_id = r.reported_user_id) AS reported_report_count
     FROM reports r
     LEFT JOIN users reporter ON reporter.id = r.reporter_id
     LEFT JOIN users reported ON reported.id = r.reported_user_id
-    WHERE r.status = 'pending'
-    ORDER BY r.created_at ASC
+    WHERE ${view === "pending" ? db`r.status = 'pending'` : db`r.status <> 'pending'`}
+    ORDER BY ${view === "pending" ? db`r.created_at ASC` : db`r.updated_at DESC`}
     LIMIT ${limit}
   `
 
@@ -154,23 +163,62 @@ export async function listPendingReports(limit = 50): Promise<
     createdAt: r.created_at,
     reporterName: r.reporter_name,
     reportedName: r.reported_name,
+    reportedBlocked: Boolean(r.reported_blocked),
+    reportedReportCount: r.reported_report_count,
+    adminNotes: r.admin_notes,
   }))
 }
 
-export async function reviewReport(input: {
-  reportId: string
-  status: "reviewed" | "dismissed"
-}): Promise<boolean> {
-  const db = getDb()
-  if (!db) return false
+export type AdminReportAction = "resolve" | "dismiss" | "ban" | "unban"
 
-  const rows = await db<{ id: string }[]>`
-    UPDATE reports
-    SET status = ${input.status}
-    WHERE id = ${input.reportId} AND status = 'pending'
-    RETURNING id
-  `
-  return rows.length > 0
+/**
+ * What an admin does with a report: close it ("resolve": action taken / "dismiss": nothing wrong),
+ * or ban the reported account (also closes it as resolved). "unban" lifts a ban. A ban signs the
+ * account out everywhere (refresh tokens revoked), stops logins and hides it from discover,
+ * likes and other people's chats; matches are kept so an unban restores them.
+ */
+export async function applyReportAction(input: {
+  reportId: string
+  action: AdminReportAction
+  note?: string | null
+}): Promise<{ ok: true; status: string; reportedBlocked: boolean } | { ok: false; code: "not_found" | "no_user" }> {
+  const db = getDb()
+  if (!db) return { ok: false, code: "not_found" }
+  const note = input.note?.trim().slice(0, 500) || null
+
+  return db.begin(async (tx) => {
+    const [report] = await tx<{ id: string; reported_user_id: string | null; reason: string }[]>`
+      SELECT id, reported_user_id, reason FROM reports WHERE id = ${input.reportId} FOR UPDATE
+    `
+    if (!report) return { ok: false as const, code: "not_found" as const }
+    const userId = report.reported_user_id
+
+    if ((input.action === "ban" || input.action === "unban") && !userId) {
+      return { ok: false as const, code: "no_user" as const }
+    }
+
+    if (input.action === "ban" && userId) {
+      await tx`
+        UPDATE users SET is_blocked = true, blocked_at = now(),
+          block_reason = ${`report:${report.reason}`}
+        WHERE id = ${userId}
+      `
+      await tx`UPDATE user_refresh_tokens SET revoked_at = now() WHERE user_id = ${userId} AND revoked_at IS NULL`
+    } else if (input.action === "unban" && userId) {
+      await tx`UPDATE users SET is_blocked = false, blocked_at = NULL, block_reason = NULL WHERE id = ${userId}`
+    }
+
+    const status = input.action === "dismiss" ? "dismissed" : input.action === "unban" ? "reviewed" : "resolved"
+    await tx`
+      UPDATE reports SET status = ${status},
+        admin_notes = COALESCE(${note}, admin_notes)
+      WHERE id = ${report.id}
+    `
+    const [u] = userId
+      ? await tx<{ is_blocked: boolean }[]>`SELECT COALESCE(is_blocked, false) AS is_blocked FROM users WHERE id = ${userId}`
+      : []
+    return { ok: true as const, status, reportedBlocked: Boolean(u?.is_blocked) }
+  })
 }
 
 export async function isEitherBlocked(userA: string, userB: string): Promise<boolean> {

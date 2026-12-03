@@ -40,8 +40,21 @@ async function clearAdminSession(): Promise<void> {
   await fetch("/api/admin/session", { method: "DELETE", credentials: "include" })
 }
 
-async function loadReports(): Promise<AdminReportsResponse> {
-  const res = await fetch("/api/admin/reports", {
+type ReportView = "pending" | "closed"
+type ReportAction = "resolve" | "dismiss" | "ban" | "unban"
+
+async function sendReportAction(id: string, action: ReportAction, note: string): Promise<void> {
+  const res = await fetch(`/api/admin/reports/${encodeURIComponent(id)}`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action, note: note.trim() || null }),
+  })
+  if (!res.ok) throw new Error("fetch_failed")
+}
+
+async function loadReports(view: ReportView = "pending"): Promise<AdminReportsResponse> {
+  const res = await fetch(`/api/admin/reports${view === "closed" ? "?view=closed" : ""}`, {
     credentials: "include",
     cache: "no-store",
   })
@@ -137,49 +150,148 @@ function AdminLoginForm({
   )
 }
 
-function ReportRow({ report, locale }: { report: AdminReport; locale: string }) {
-  const { t } = useI18n()
-
-  return (
-    <tr className="ttm-admin-table__row ttm-admin-table__row--desktop">
-      <td>{displayName(report.reporterName, report.reporterId)}</td>
-      <td>{displayName(report.reportedName, report.reportedUserId)}</td>
-      <td>{t(REASON_KEYS[report.reason])}</td>
-      <td className="ttm-admin-table__comment">{report.comment?.trim() || "—"}</td>
-      <td>{formatReportTime(report.createdAt, locale)}</td>
-      <td>
-        <span className="ttm-admin-status">{t("adminStatusPending")}</span>
-      </td>
-    </tr>
-  )
+const STATUS_KEYS: Record<string, TranslationKey> = {
+  pending: "adminStatusPending",
+  reviewed: "adminStatusReviewed",
+  resolved: "adminStatusResolved",
+  dismissed: "adminStatusDismissed",
 }
 
-function ReportCard({ report, locale }: { report: AdminReport; locale: string }) {
+function ReportCard({
+  report,
+  locale,
+  onDone,
+}: {
+  report: AdminReport
+  locale: string
+  onDone: () => void
+}) {
   const { t } = useI18n()
+  const [note, setNote] = useState("")
+  const [busy, setBusy] = useState<ReportAction | null>(null)
+  const [failed, setFailed] = useState(false)
+  const pending = report.status === "pending"
+
+  const run = async (action: ReportAction) => {
+    if (action === "ban" && !window.confirm(t("adminBanConfirm").replace("{name}", displayName(report.reportedName, report.reportedUserId)))) return
+    setBusy(action)
+    setFailed(false)
+    try {
+      await sendReportAction(report.id, action, note)
+      onDone()
+    } catch {
+      setFailed(true)
+    } finally {
+      setBusy(null)
+    }
+  }
 
   return (
-    <article className="ttm-admin-report-card">
-      <div className="ttm-admin-report-card__row">
-        <span className="ttm-admin-report-card__label">{t("adminColReporter")}</span>
+    <article className="ttm-admin-rep" data-testid="admin-report" data-report-id={report.id}>
+      <div className="ttm-admin-rep__row">
+        <span className="ttm-admin-rep__label">{t("adminColReporter")}</span>
         <span>{displayName(report.reporterName, report.reporterId)}</span>
       </div>
-      <div className="ttm-admin-report-card__row">
-        <span className="ttm-admin-report-card__label">{t("adminColReported")}</span>
-        <span>{displayName(report.reportedName, report.reportedUserId)}</span>
+      <div className="ttm-admin-rep__row">
+        <span className="ttm-admin-rep__label">{t("adminColReported")}</span>
+        <span>
+          {displayName(report.reportedName, report.reportedUserId)}
+          {report.reportedReportCount > 1 ? (
+            <span className="ttm-admin-rep__count">
+              {" "}
+              · {t("adminReportsAgainst").replace("{count}", String(report.reportedReportCount))}
+            </span>
+          ) : null}
+          {report.reportedBlocked ? (
+            <span className="ttm-admin-status ttm-admin-status--banned">{t("adminBanned")}</span>
+          ) : null}
+        </span>
       </div>
-      <div className="ttm-admin-report-card__row">
-        <span className="ttm-admin-report-card__label">{t("adminColReason")}</span>
-        <span>{t(REASON_KEYS[report.reason])}</span>
+      <div className="ttm-admin-rep__row">
+        <span className="ttm-admin-rep__label">{t("adminColReason")}</span>
+        <span>{t(REASON_KEYS[report.reason] ?? "adminReasonOther")}</span>
       </div>
-      {report.comment?.trim() ? (
-        <div className="ttm-admin-report-card__row">
-          <span className="ttm-admin-report-card__label">{t("adminColComment")}</span>
-          <span className="ttm-admin-report-card__comment">{report.comment}</span>
+      <div className="ttm-admin-rep__text" data-testid="admin-report-comment">
+        <span className="ttm-admin-rep__label">{t("adminColComment")}</span>
+        <p>{report.comment?.trim() || t("adminNoComment")}</p>
+      </div>
+      {report.adminNotes?.trim() ? (
+        <div className="ttm-admin-rep__text">
+          <span className="ttm-admin-rep__label">{t("adminNoteLabel")}</span>
+          <p>{report.adminNotes}</p>
         </div>
       ) : null}
-      <div className="ttm-admin-report-card__footer">
+
+      {pending ? (
+        <label className="ttm-admin-rep__note">
+          <span className="ttm-admin-rep__label">{t("adminNoteLabel")}</span>
+          <input
+            type="text"
+            maxLength={500}
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            placeholder={t("adminNotePlaceholder")}
+          />
+        </label>
+      ) : null}
+
+      <div className="ttm-admin-rep__actions">
+        {pending ? (
+          <>
+            {report.reportedBlocked ? null : (
+              <button
+                type="button"
+                className="ttm-admin-action ttm-admin-action--danger"
+                disabled={busy !== null}
+                onClick={() => void run("ban")}
+                data-testid="admin-report-ban"
+              >
+                {t("adminActionBan")}
+              </button>
+            )}
+            <button
+              type="button"
+              className="ttm-admin-action ttm-admin-action--primary"
+              disabled={busy !== null}
+              onClick={() => void run("resolve")}
+              data-testid="admin-report-resolve"
+            >
+              {t("adminActionResolve")}
+            </button>
+            <button
+              type="button"
+              className="ttm-admin-action"
+              disabled={busy !== null}
+              onClick={() => void run("dismiss")}
+              data-testid="admin-report-dismiss"
+            >
+              {t("adminActionDismiss")}
+            </button>
+          </>
+        ) : null}
+        {report.reportedBlocked ? (
+          <button
+            type="button"
+            className="ttm-admin-action"
+            disabled={busy !== null}
+            onClick={() => void run("unban")}
+            data-testid="admin-report-unban"
+          >
+            {t("adminActionUnban")}
+          </button>
+        ) : null}
+      </div>
+      {failed ? (
+        <p className="ttm-admin-error" role="alert">
+          {t("adminErrorFetch")}
+        </p>
+      ) : null}
+
+      <div className="ttm-admin-rep__footer">
         <time dateTime={report.createdAt}>{formatReportTime(report.createdAt, locale)}</time>
-        <span className="ttm-admin-status">{t("adminStatusPending")}</span>
+        <span className={cn("ttm-admin-status", !pending && "ttm-admin-status--closed")}>
+          {t(STATUS_KEYS[report.status] ?? "adminStatusPending")}
+        </span>
       </div>
     </article>
   )
@@ -193,6 +305,7 @@ export function AdminReportsExperience() {
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [error, setError] = useState<FetchError | null>(null)
+  const [view, setView] = useState<ReportView>("pending")
 
   const dateLocale = locale === "ru" ? "ru-RU" : locale === "uk" ? "uk-UA" : "en-GB"
 
@@ -202,7 +315,7 @@ export function AdminReportsExperience() {
     setError(null)
 
     try {
-      const data = await loadReports()
+      const data = await loadReports(view)
       setReports(data.reports)
       setCount(data.count)
       setAuthenticated(true)
@@ -225,7 +338,7 @@ export function AdminReportsExperience() {
       setLoading(false)
       setRefreshing(false)
     }
-  }, [])
+  }, [view])
 
   useEffect(() => {
     void refresh()
@@ -269,7 +382,9 @@ export function AdminReportsExperience() {
           <p className="ttm-admin-eyebrow">{t("adminEyebrow")}</p>
           <h1 className="ttm-admin-title">{t("adminReportsTitle")}</h1>
           <p className="ttm-admin-subtitle">
-            {t("adminReportsCount").replace("{count}", String(count))}
+            {view === "pending"
+              ? t("adminReportsCount").replace("{count}", String(count))
+              : t("adminViewClosed")}
           </p>
         </div>
         <div className="ttm-admin-header__actions">
@@ -298,37 +413,31 @@ export function AdminReportsExperience() {
       ) : null}
 
       <section className={cn("ttm-admin-card", loading && "ttm-admin-card--loading")}>
+        <div className="ttm-admin-tabs" role="tablist" aria-label={t("adminReportsTitle")}>
+          {(["pending", "closed"] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              role="tab"
+              aria-selected={view === v}
+              className={cn("ttm-admin-tab", view === v && "ttm-admin-tab--on")}
+              onClick={() => setView(v)}
+              data-testid={`admin-reports-${v}`}
+            >
+              {t(v === "pending" ? "adminViewPending" : "adminViewClosed")}
+            </button>
+          ))}
+        </div>
         {loading ? (
           <p className="ttm-admin-empty">{t("adminLoading")}</p>
         ) : reports.length === 0 ? (
-          <p className="ttm-admin-empty">{t("adminReportsEmpty")}</p>
+          <p className="ttm-admin-empty">{t(view === "pending" ? "adminReportsEmpty" : "adminClosedEmpty")}</p>
         ) : (
-          <>
-            <div className="ttm-admin-table-wrap" role="region" aria-label={t("adminReportsTitle")}>
-              <table className="ttm-admin-table">
-                <thead>
-                  <tr>
-                    <th>{t("adminColReporter")}</th>
-                    <th>{t("adminColReported")}</th>
-                    <th>{t("adminColReason")}</th>
-                    <th>{t("adminColComment")}</th>
-                    <th>{t("adminColTime")}</th>
-                    <th>{t("adminColStatus")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {reports.map((report) => (
-                    <ReportRow key={report.id} report={report} locale={dateLocale} />
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <div className="ttm-admin-cards" aria-label={t("adminReportsTitle")}>
-              {reports.map((report) => (
-                <ReportCard key={report.id} report={report} locale={dateLocale} />
-              ))}
-            </div>
-          </>
+          <div className="ttm-admin-replist">
+            {reports.map((report) => (
+              <ReportCard key={report.id} report={report} locale={dateLocale} onDone={() => void refresh(true)} />
+            ))}
+          </div>
         )}
       </section>
 
