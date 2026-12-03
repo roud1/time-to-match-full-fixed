@@ -2074,5 +2074,15 @@
   "csReport": "In the app, open a profile or chat, tap “Report” and choose a reason. Reports are reviewed by Kairo moderators.",
   "csDangerTitle": "If a child is in danger",
   "csDanger": "Contact the police or your local emergency services immediately.",
-  "legalUpdated": "Last updated: December 2026"
+  "legalUpdated": "Last updated: December 2026",
+  "mgPlayTogether": "Play together",
+  "mgSheetTitle": "Games for two",
+  "mgIntro": "You'll see each other's answers once you've both answered. An easy way to get to know each other.",
+  "mgYourTurn": "Your turn",
+  "mgWaiting": "Waiting for {name}",
+  "mgInvite": "{name} invites you to play",
+  "mgOpen": "Open",
+  "mgClose": "Close",
+  "mgErr_match_expired": "The match has ended — the games are closed.",
+  "mgErr_contact_details": "Share contacts in the chat, not in a game answer."
 }

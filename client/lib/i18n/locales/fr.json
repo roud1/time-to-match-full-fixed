@@ -2074,5 +2074,15 @@
   "csReport": "Dans l’application, ouvrez un profil ou une conversation, touchez « Signaler » et choisissez un motif. Les signalements sont examinés par les modérateurs de Kairo.",
   "csDangerTitle": "Si un enfant est en danger",
   "csDanger": "Contactez immédiatement la police ou les services d’urgence locaux.",
-  "legalUpdated": "Dernière mise à jour : décembre 2026"
+  "legalUpdated": "Dernière mise à jour : décembre 2026",
+  "mgPlayTogether": "Jouer ensemble",
+  "mgSheetTitle": "Jeux à deux",
+  "mgIntro": "Vous verrez les réponses de l’autre quand vous aurez répondu tous les deux. Une façon simple de mieux vous connaître.",
+  "mgYourTurn": "À vous de jouer",
+  "mgWaiting": "En attente de {name}",
+  "mgInvite": "{name} vous invite à jouer",
+  "mgOpen": "Ouvrir",
+  "mgClose": "Fermer",
+  "mgErr_match_expired": "Le match est terminé : on ne peut plus jouer.",
+  "mgErr_contact_details": "Partagez vos coordonnées dans la conversation, pas dans une réponse du jeu."
 }

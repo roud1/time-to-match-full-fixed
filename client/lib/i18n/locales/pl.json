@@ -2074,5 +2074,15 @@
   "csReport": "W aplikacji otwórz profil lub czat, dotknij „Zgłoś” i wybierz powód. Zgłoszenia rozpatrują moderatorzy Kairo.",
   "csDangerTitle": "Jeśli dziecko jest w niebezpieczeństwie",
   "csDanger": "Natychmiast skontaktuj się z policją lub lokalnymi służbami ratunkowymi.",
-  "legalUpdated": "Ostatnia aktualizacja: grudzień 2026"
+  "legalUpdated": "Ostatnia aktualizacja: grudzień 2026",
+  "mgPlayTogether": "Zagrajcie razem",
+  "mgSheetTitle": "Gry dla dwojga",
+  "mgIntro": "Odpowiedzi drugiej osoby zobaczycie, gdy oboje odpowiecie. Prosty sposób, by lepiej się poznać.",
+  "mgYourTurn": "Twój ruch",
+  "mgWaiting": "Czekamy na {name}",
+  "mgInvite": "{name} zaprasza do gry",
+  "mgOpen": "Otwórz",
+  "mgClose": "Zamknij",
+  "mgErr_match_expired": "Para wygasła — gra nie jest już dostępna.",
+  "mgErr_contact_details": "Kontakty lepiej wysłać na czacie, a nie w odpowiedzi w grze."
 }

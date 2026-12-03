@@ -2074,5 +2074,15 @@
   "csReport": "Uygulamada bir profil veya sohbet aç, “Şikâyet et”e dokun ve bir neden seç. Şikâyetleri Kairo moderatörleri inceler.",
   "csDangerTitle": "Bir çocuk tehlikedeyse",
   "csDanger": "Hemen polise veya yerel acil yardım hizmetlerine başvur.",
-  "legalUpdated": "Son güncelleme: Aralık 2026"
+  "legalUpdated": "Son güncelleme: Aralık 2026",
+  "mgPlayTogether": "Birlikte oyna",
+  "mgSheetTitle": "İki kişilik oyunlar",
+  "mgIntro": "İkiniz de yanıtladığınızda birbirinizin cevaplarını göreceksiniz. Birbirinizi daha iyi tanımanın kolay bir yolu.",
+  "mgYourTurn": "Sıra sende",
+  "mgWaiting": "{name} bekleniyor",
+  "mgInvite": "{name} seni oyuna davet ediyor",
+  "mgOpen": "Aç",
+  "mgClose": "Kapat",
+  "mgErr_match_expired": "Eşleşme sona erdi — artık oynanamaz.",
+  "mgErr_contact_details": "İletişim bilgilerini oyun cevabında değil, sohbette paylaş."
 }

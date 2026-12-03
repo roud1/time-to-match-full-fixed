@@ -50,6 +50,7 @@ import { ChatFooter } from "@/client/components/chat/chat-footer"
 import { ChatMessagesPane } from "@/client/components/chat/chat-messages-pane"
 import { ChatRoomHeader } from "@/client/components/chat/chat-room-header"
 import { IcebreakerPanel } from "@/client/components/chat/icebreaker-panel"
+import { ChatGames } from "@/client/components/chat/chat-games"
 import { SyncStatsSheet } from "@/client/components/chat/sync-stats-sheet"
 import { ChatFadingBanners } from "@/client/components/chat/chat-fading-banners"
 import { cn } from "@/client/lib/utils"
@@ -384,6 +385,7 @@ export function ChatRoomScreen({
       beforeComposer={
         <>
         <BlindPhotoReveal profileId={profile.id} />
+        <ChatGames profileId={profile.id} peerName={profile.name} />
         {showIcebreakers && onSendText ? (
           <IcebreakerPanel
             variant="compact"
