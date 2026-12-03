@@ -3,7 +3,7 @@
 import "./app-likes.css"
 import Image from "@/client/components/ui/smart-image"
 import Link from "next/link"
-import { Check, ChevronRight, Crown, Heart } from "lucide-react"
+import { Check, ChevronRight, Crown, Heart, Hourglass } from "lucide-react"
 import { useI18n } from "@/client/lib/i18n"
 import type { SwipeProfile } from "@/client/lib/demo-profiles"
 import type { MatchDto } from "@/server/matches/types"
@@ -49,6 +49,23 @@ function PhotoStack({ photos, blurred }: { photos: string[]; blurred: boolean })
   )
 }
 
+/** Up to four photos of the people who liked you, as a grid of tiles (blurred without Premium). */
+function PhotoGrid({ photos, blurred }: { photos: string[]; blurred: boolean }) {
+  const shown = photos.slice(0, 4)
+  return (
+    <div className={cn("kr-likes-grid", shown.length === 1 && "is-single")} aria-hidden>
+      {shown.map((src, i) => (
+        <div key={`${src}-${i}`} className="kr-likes-grid__tile">
+          <Image src={src} alt="" fill sizes="50vw" className={cn("object-cover", blurred && "ttm-app-likes__blur")} />
+          <span className="kr-likes-grid__heart">
+            <Heart fill="currentColor" strokeWidth={0} />
+          </span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 /**
  * Likes screen of the native app / installed PWA (rendered only when html[data-ttm-app] is set).
  * Real data only: incoming likes, the newest match, premium state.
@@ -86,13 +103,17 @@ export function AppLikesView({ likes, count, premium, freshMatch, onLikeBack, on
           </Link>
         </section>
       ) : hasLikes ? (
-        <section className="ttm-app-likes__hero">
-          <PhotoStack photos={photos} blurred={!premium} />
+        <section className="ttm-app-likes__hero kr-likes-hero">
+          {photos.length > 0 ? <PhotoGrid photos={photos} blurred={!premium} /> : <PhotoStack photos={photos} blurred={!premium} />}
           <h2 className="ttm-app-likes__hero-title">{t("likesPaywallTitle")}</h2>
           <p className="ttm-app-likes__hero-body">
             {premium
               ? t("appLikesCount").replace("{count}", String(Math.max(count, likes.length)))
               : t("likesPaywallBody").replace("{count}", String(Math.max(count, likes.length)))}
+          </p>
+          <p className="kr-likes-hint">
+            <Hourglass aria-hidden strokeWidth={1.8} />
+            {t("appFeedTimeHint")}
           </p>
           {!premium && (
             <button type="button" onClick={onOpenPremium} className="ttm-app-likes__btn ttm-app-likes__btn--primary">

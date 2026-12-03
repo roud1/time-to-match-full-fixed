@@ -142,6 +142,8 @@ Sign-in (`/login`), password recovery and reset, and the sign-up wizard (`/regis
 - **Chat header:** "Time to get to know each other" with a live clock, a draining sand bar and what keeps it going ("5 more messages — and +6 hours", frozen, extended) — `chat-sand-timer.tsx` (app only; the website keeps the bond meter).
 - **Feed card (B):** photo across the full width, large light name, "age, city, distance", the bio as a quote, "In common: …", a hint that a mutual like opens 24 hours, actions floating over the photo with a wide "Like" button.
 - **Match screen:** an hourglass of the two photos with the Kairo mark as its waist (turns once), a large 24:00:00 clock, then the conversation starters.
+- **Other screens:** Profile (photo-first header, completeness bar, "Live matches" with time rings), Blind Date intro (large title, the date's minutes as a sand clock, rules as plain rows), Map (map across the width, the chosen person as a photo card), Likes (photo tiles, 24-hour hint), Settings (text tabs, plain lists), sign-in / sign-up (large title, fields as lines).
+- Profile and the welcome screen load the account from the server on a new device instead of sending a signed-in person to sign-up (test `profile-fresh-device`).
 
 ## App shell & feed (Kairo)
 

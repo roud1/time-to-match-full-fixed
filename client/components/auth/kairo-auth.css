@@ -175,3 +175,36 @@ html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__remember input {
 html[data-lv] .ttm-app-login.ttm-app-login :where(a, button, input, select, textarea):focus-visible {
   outline-color: #c9b8ff;
 }
+
+/* ── Redesign A + B: large light title, fields as lines ───────────────────────── */
+html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__title {
+  font-size: clamp(2.5rem, 12vw, 3rem);
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__logo {
+  filter: none;
+}
+
+html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__field {
+  min-height: 3.4rem;
+  padding-left: 0.15rem;
+  border-width: 0 0 1px;
+  border-color: rgba(201, 184, 255, 0.24);
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__field:focus-within {
+  border-color: #c9b8ff !important;
+  box-shadow: none !important;
+}
+
+@media (max-height: 620px) {
+  html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__title {
+    font-size: 2rem;
+  }
+}
