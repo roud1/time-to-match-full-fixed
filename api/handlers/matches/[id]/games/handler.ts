@@ -43,7 +43,12 @@ const STATUS: Record<MatchGameError, number> = {
   empty: 400,
 }
 
-const startSchema = z.object({ game: z.string().max(40).refine(isChatGameKey), category: z.string().max(20).optional() })
+const startSchema = z.object({
+  game: z.string().max(40).refine(isChatGameKey),
+  category: z.string().max(20).optional(),
+  /** The starter's app language: AI questions are written in it (and the other person's). */
+  locale: z.string().max(10).optional(),
+})
 const answerSchema = z.object({
   sessionId: z.string().uuid(),
   round: z.number().int().min(0).max(50),
@@ -104,11 +109,11 @@ export async function GET(request: Request, ctx: Ctx) {
 }
 
 export async function POST(request: Request, ctx: Ctx) {
-  const g = await guard(request, ctx, { name: "start", max: 20 })
+  const g = await guard(request, ctx, { name: "start", max: 10 })
   if (!g.ok) return g.response
   const parsed = startSchema.safeParse(await readJson(request))
   if (!parsed.success) return withCors(request, jsonError(400, { error: "invalid_body" }))
-  const r = await startMatchGame(g.matchId, g.userId, parsed.data.game as GameKey, parsed.data.category)
+  const r = await startMatchGame(g.matchId, g.userId, parsed.data.game as GameKey, parsed.data.category, parsed.data.locale)
   if (!r.ok) return fail(request, r.code)
   return snapshot(request, g)
 }

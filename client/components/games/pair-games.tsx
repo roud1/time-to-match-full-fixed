@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { Brain, Check, ChevronRight, Dices, Drama, Eye, Flag, Flame, HeartHandshake, PenLine, Scale, SkipForward, Sparkles, Split, Wine, X } from "lucide-react"
 import { useI18n, type TranslationKey } from "@/client/lib/i18n"
-import { gameText, promptText } from "@/client/lib/blind-date-games-text"
+import { gameText, roundText } from "@/client/lib/blind-date-games-text"
 import type { GameAnswer, GameResult, GameView } from "@/client/lib/blind-date-client"
 import { BLIND_GAME_KEYS, COMPAT_CATEGORY_KEYS, type GameKey } from "@/server/blind-date/games/catalog"
 
@@ -103,6 +103,11 @@ function GamePicker({
   return (
     <div className="bd-games">
       <p className="bd-games__intro">{intro ?? t("bdGamesIntro")}</p>
+      {busy && (
+        <p className="bd-games__intro bd-games__preparing" role="status">
+          <Sparkles aria-hidden /> {t("gamesPreparing")}
+        </p>
+      )}
       <ul className="bd-games__list">
         {keys.map((key) => {
           const Icon = ICONS[key]
@@ -184,7 +189,14 @@ function GamePlay({ game, now, peerName, actions, onError }: PairGamesProps & { 
   return (
     <div className="bd-games bd-play">
       <div className="bd-play__head">
-        <span className="bd-play__title">{title}</span>
+        <span className="bd-play__title">
+          {title}
+          {game.source === "ai" && (
+            <span className="bd-play__ai" title={t("gamesAiBadge")}>
+              <Sparkles aria-hidden /> {t("gamesAiShort")}
+            </span>
+          )}
+        </span>
         <span className="bd-play__step">
           {Math.min(game.current + 1, game.total)} / {game.total}
         </span>
@@ -224,14 +236,13 @@ function OptionButtons({
   disabled,
   onPick,
 }: {
-  prompt: string
+  prompt: { q: string; o: string[] }
   count: number
   selected?: number
   disabled: boolean
   onPick: (i: number) => void
 }) {
-  const { locale } = useI18n()
-  const p = promptText(locale, prompt)
+  const p = prompt
   return (
     <div className={`bd-options bd-options--${count === 2 ? "two" : "list"}`}>
       {Array.from({ length: count }, (_, i) => (
@@ -262,7 +273,7 @@ function RoundBody({
   onAnswer: (a: GameAnswer) => void
 }) {
   const { t, locale } = useI18n()
-  const p = promptText(locale, round.prompt)
+  const p = roundText(locale, round)
   const [self, setSelf] = useState<number | null>(null)
   const [text, setText] = useState("")
   const [statements, setStatements] = useState(["", "", ""])
@@ -281,7 +292,7 @@ function RoundBody({
     return (
       <>
         <p className="bd-round__q">{p.q}</p>
-        <OptionButtons prompt={round.prompt} count={round.options} selected={round.mine?.choice} disabled={busy || Boolean(round.mine)} onPick={(i) => onAnswer({ choice: i })} />
+        <OptionButtons prompt={p} count={round.options} selected={round.mine?.choice} disabled={busy || Boolean(round.mine)} onPick={(i) => onAnswer({ choice: i })} />
         {round.mine && waiting}
       </>
     )
@@ -301,9 +312,9 @@ function RoundBody({
         <p className="bd-round__q">{p.q}</p>
         <p className="bd-round__label">{self === null ? t("bdGameAboutYou") : fill(t("bdGameGuessPeer"), { name: peerName })}</p>
         {self === null ? (
-          <OptionButtons prompt={round.prompt} count={round.options} disabled={busy} onPick={(i) => setSelf(i)} />
+          <OptionButtons prompt={p} count={round.options} disabled={busy} onPick={(i) => setSelf(i)} />
         ) : (
-          <OptionButtons prompt={round.prompt} count={round.options} disabled={busy} onPick={(i) => onAnswer({ choice: self, guess: i })} />
+          <OptionButtons prompt={p} count={round.options} disabled={busy} onPick={(i) => onAnswer({ choice: self, guess: i })} />
         )}
       </>
     )
@@ -390,7 +401,7 @@ function RoundBody({
 /** The result of the round that was just completed. */
 function LastRound({ game, round, peerName }: { game: GameView; round: GameView["history"][number]; peerName: string }) {
   const { t, locale } = useI18n()
-  const p = promptText(locale, round.prompt)
+  const p = roundText(locale, round)
   if (round.skipped) {
     return <p className="bd-last bd-last--muted">{t("bdGameSkipped")}</p>
   }
@@ -459,7 +470,7 @@ function GameSummary({ peerName, game, onClose }: { peerName: string; game: Game
     game.key === "perfect_date"
       ? game.history
           .filter((h) => !h.skipped && h.mine?.choice !== undefined && h.mine.choice === h.theirs?.choice)
-          .map((h) => promptText(locale, h.prompt).o[h.mine!.choice!])
+          .map((h) => roundText(locale, h).o[h.mine!.choice!])
       : []
 
   return (
@@ -480,7 +491,7 @@ function GameSummary({ peerName, game, onClose }: { peerName: string; game: Game
           .filter((h) => !h.skipped)
           .map((h) => (
             <div key={h.index} className="bd-last">
-              <span className="bd-last__q">{promptText(locale, h.prompt).q}</span>
+              <span className="bd-last__q">{roundText(locale, h).q}</span>
               <span>{t("bdGameYou")}: “{h.mine?.text}”</span>
               <span>{name}: “{h.theirs?.text}”</span>
             </div>

@@ -12,7 +12,9 @@
 import { getDb } from "@/server/db"
 import { trackServerEvent } from "@/server/analytics/track"
 import { isPremium } from "@/server/monetization/subscription.service"
-import { GAMES, isCompatCategory, type CompatCategory, type GameKey } from "@/server/blind-date/games/catalog"
+import { GAMES, isCompatCategory, type CompatCategory, type GameKey, type RoundDef } from "@/server/blind-date/games/catalog"
+import { aiQuestionsSupported, generateAiRounds } from "@/server/match-games/ai-questions"
+import gameTexts from "@/client/lib/blind-date-games-text.json"
 import {
   applyAnswer,
   isFinished,
@@ -96,22 +98,76 @@ async function saveState(tx: Sql, row: SessionRow, state: GameState): Promise<Se
   return saved
 }
 
+/** Questions this couple already played: catalog prompt ids and every written question text. */
+async function playedQuestions(matchId: string): Promise<{ ids: Set<string>; texts: string[] }> {
+  const rows = await db()<{ state: GameState }[]>`
+    SELECT state FROM match_game_sessions WHERE match_id = ${matchId} ORDER BY created_at DESC LIMIT 40
+  `
+  const texts = gameTexts as unknown as Record<string, { prompts: Record<string, { q: string }> }>
+  const ids = new Set<string>()
+  const written: string[] = []
+  for (const { state } of rows) {
+    for (const r of (state.rounds ?? []) as RoundDef[]) {
+      if (r.text) {
+        for (const t of Object.values(r.text)) written.push(t.q)
+      } else if (r.prompt && r.prompt !== "tt") {
+        ids.add(r.prompt)
+        const q = texts.en?.prompts[r.prompt]?.q
+        if (q) written.push(q)
+      }
+    }
+  }
+  return { ids, texts: written.reverse() }
+}
+
+/** Languages to write AI questions in: the starter's app language and the other person's. */
+async function playerLangs(starterLocale: string | undefined, peerId: string): Promise<string[]> {
+  const [peer] = await db()<{ lang: string | null }[]>`
+    SELECT COALESCE(
+      u.profile->>'pushLocale',
+      (SELECT locale FROM push_devices d WHERE d.user_id = u.id ORDER BY last_seen_at DESC LIMIT 1)
+    ) AS lang
+    FROM users u WHERE u.id = ${peerId}
+  `
+  return [starterLocale ?? "", peer?.lang ?? ""].filter(Boolean)
+}
+
 export async function startMatchGame(
   matchId: string,
   userId: string,
   key: GameKey,
-  category?: string
+  category?: string,
+  locale?: string
 ): Promise<{ ok: true } | { ok: false; code: MatchGameError }> {
   const match = await loadMatch(matchId, userId)
   if (!match) return { ok: false, code: "not_found" }
   if (!isAlive(match)) return { ok: false, code: "match_expired" }
   const def = GAMES[key]
   if (def.premium && !(await isPremium(userId).catch(() => false))) return { ok: false, code: "premium_required" }
+  // Checked before asking the AI, so a second "start" does not cost a generation.
+  const [busy] = await db()`SELECT 1 FROM match_game_sessions WHERE match_id = ${matchId} AND status = 'active'`
+  if (busy) return { ok: false, code: "game_active" }
+
+  const peerId = match.user1_id === userId ? match.user2_id : match.user1_id
+  const played = await playedQuestions(matchId)
+  let rounds: RoundDef[] | null = null
+  if (aiQuestionsSupported(key)) {
+    rounds = await generateAiRounds({
+      key,
+      userId,
+      langs: await playerLangs(locale, peerId),
+      avoidTexts: played.texts,
+    })
+  }
+  const source = rounds ? "ai" : "catalog"
   const cat: CompatCategory | undefined = key === "compat" ? (isCompatCategory(category) ? category : "values") : undefined
-  const state = newGameState(def.build({ category: cat, random: Math.random }), new Date(), {
-    roundSeconds: def.roundSeconds,
-    category: cat,
-  })
+  const state: GameState = {
+    ...newGameState(rounds ?? def.build({ category: cat, random: Math.random, exclude: played.ids }), new Date(), {
+      roundSeconds: def.roundSeconds,
+      category: cat,
+    }),
+    source,
+  }
   try {
     await db()`
       INSERT INTO match_game_sessions (match_id, game_key, started_by, state)
@@ -121,8 +177,7 @@ export async function startMatchGame(
     if ((err as { code?: string }).code === "23505") return { ok: false, code: "game_active" }
     throw err
   }
-  void trackServerEvent("match_game_started", { userId, properties: { matchId, game: key } })
-  const peerId = match.user1_id === userId ? match.user2_id : match.user1_id
+  void trackServerEvent("match_game_started", { userId, properties: { matchId, game: key, source } })
   void import("@/server/push/notify")
     .then(({ pushGameInvite }) => pushGameInvite({ recipientId: peerId, senderId: userId, matchId }))
     .catch(() => null)

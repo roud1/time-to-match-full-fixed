@@ -2084,5 +2084,8 @@
   "mgOpen": "Otwórz",
   "mgClose": "Zamknij",
   "mgErr_match_expired": "Para wygasła — gra nie jest już dostępna.",
-  "mgErr_contact_details": "Kontakty lepiej wysłać na czacie, a nie w odpowiedzi w grze."
+  "mgErr_contact_details": "Kontakty lepiej wysłać na czacie, a nie w odpowiedzi w grze.",
+  "gamesPreparing": "Przygotowujemy pytania…",
+  "gamesAiBadge": "Pytania do tej gry wymyśliła AI",
+  "gamesAiShort": "AI"
 }

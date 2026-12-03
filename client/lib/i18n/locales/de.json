@@ -2084,5 +2084,8 @@
   "mgOpen": "Öffnen",
   "mgClose": "Schließen",
   "mgErr_match_expired": "Das Match ist vorbei – spielen ist nicht mehr möglich.",
-  "mgErr_contact_details": "Kontaktdaten lieber im Chat teilen, nicht in einer Spielantwort."
+  "mgErr_contact_details": "Kontaktdaten lieber im Chat teilen, nicht in einer Spielantwort.",
+  "gamesPreparing": "Fragen werden vorbereitet…",
+  "gamesAiBadge": "Die Fragen für dieses Spiel hat die KI geschrieben",
+  "gamesAiShort": "KI"
 }

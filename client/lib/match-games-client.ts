@@ -28,7 +28,8 @@ const base = (matchId: string) => `/api/matches/${encodeURIComponent(matchId)}/g
 /** Games for two in a match chat (api/handlers/matches/[id]/games). */
 export const matchGamesApi = {
   get: (matchId: string) => call(base(matchId)),
-  start: (matchId: string, game: GameKey, category?: string) => call(base(matchId), { game, category }),
+  start: (matchId: string, game: GameKey, category?: string, locale?: string) =>
+    call(base(matchId), { game, category, locale }),
   answer: (matchId: string, sessionId: string, round: number, answer: Answer) =>
     call(`${base(matchId)}/answer`, { sessionId, round, answer }),
   skip: (matchId: string, sessionId: string, round: number) => call(`${base(matchId)}/skip`, { sessionId, round }),

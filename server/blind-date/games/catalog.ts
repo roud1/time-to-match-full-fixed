@@ -22,6 +22,11 @@ export type RoundDef = {
   options: number
   /** two_truths: who writes the statements. */
   author?: "a" | "b"
+  /**
+   * Question written for this game (AI, match chat) instead of a catalog prompt: texts per
+   * language code ("ru", "en", …). The client shows its own language, else the first one.
+   */
+  text?: Record<string, { q: string; o: string[] }>
 }
 
 export const GAME_KEYS = [
@@ -100,16 +105,24 @@ export type GameDef = {
   roundSeconds?: number
   /** Premium hook: extra game packs. No game is premium today. */
   premium?: boolean
-  build: (opts: { category?: CompatCategory; random: () => number }) => RoundDef[]
+  /** `exclude`: prompt ids already played by these two — used only when enough others are left. */
+  build: (opts: { category?: CompatCategory; random: () => number; exclude?: ReadonlySet<string> }) => RoundDef[]
 }
 
-function pick<T>(list: readonly T[], n: number, random: () => number): T[] {
+function shuffle<T>(list: readonly T[], random: () => number): T[] {
   const copy = [...list]
   for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1))
     ;[copy[i], copy[j]] = [copy[j], copy[i]]
   }
-  return copy.slice(0, n)
+  return copy
+}
+
+/** `n` random items; items in `exclude` (already played) come last, so they repeat only when needed. */
+function pick<T extends string>(list: readonly T[], n: number, random: () => number, exclude?: ReadonlySet<string>): T[] {
+  const fresh = shuffle(list.filter((x) => !exclude?.has(x)), random)
+  const played = shuffle(list.filter((x) => exclude?.has(x)), random)
+  return [...fresh, ...played].slice(0, n)
 }
 
 const choice = (prompt: string): RoundDef => ({ kind: "choice", prompt, options: PROMPT_OPTIONS[prompt] })
@@ -117,12 +130,12 @@ const choice = (prompt: string): RoundDef => ({ kind: "choice", prompt, options:
 export const GAMES: Record<GameKey, GameDef> = {
   this_or_that: {
     key: "this_or_that",
-    build: ({ random }) => pick(THIS_OR_THAT_PROMPTS, 5, random).map(choice),
+    build: ({ random, exclude }) => pick(THIS_OR_THAT_PROMPTS, 5, random, exclude).map(choice),
   },
   mind_reader: {
     key: "mind_reader",
-    build: ({ random }) =>
-      pick(MIND_READER_PROMPTS, 3, random).map((prompt) => ({ kind: "predict", prompt, options: 3 })),
+    build: ({ random, exclude }) =>
+      pick(MIND_READER_PROMPTS, 3, random, exclude).map((prompt) => ({ kind: "predict", prompt, options: 3 })),
   },
   two_truths: {
     key: "two_truths",
@@ -133,8 +146,8 @@ export const GAMES: Record<GameKey, GameDef> = {
   },
   without_masks: {
     key: "without_masks",
-    build: ({ random }) =>
-      pick(WITHOUT_MASKS_PROMPTS, 2, random).map((prompt) => ({ kind: "open", prompt, options: 0 })),
+    build: ({ random, exclude }) =>
+      pick(WITHOUT_MASKS_PROMPTS, 2, random, exclude).map((prompt) => ({ kind: "open", prompt, options: 0 })),
   },
   perfect_date: {
     key: "perfect_date",
@@ -143,7 +156,7 @@ export const GAMES: Record<GameKey, GameDef> = {
   spark: {
     key: "spark",
     roundSeconds: 15,
-    build: ({ random }) => pick(SPARK_PROMPTS, 5, random).map(choice),
+    build: ({ random, exclude }) => pick(SPARK_PROMPTS, 5, random, exclude).map(choice),
   },
   compat: {
     key: "compat",
@@ -153,24 +166,24 @@ export const GAMES: Record<GameKey, GameDef> = {
   /** Finish the phrase: both complete three sentences, answers open when both wrote. */
   finish_phrase: {
     key: "finish_phrase",
-    build: ({ random }) =>
-      pick(FINISH_PHRASE_PROMPTS, 3, random).map((prompt) => ({ kind: "open", prompt, options: 0 })),
+    build: ({ random, exclude }) =>
+      pick(FINISH_PHRASE_PROMPTS, 3, random, exclude).map((prompt) => ({ kind: "open", prompt, options: 0 })),
   },
   /** Would you rather: five dilemmas, do you pick the same? */
   would_rather: {
     key: "would_rather",
-    build: ({ random }) => pick(WOULD_RATHER_PROMPTS, 5, random).map(choice),
+    build: ({ random, exclude }) => pick(WOULD_RATHER_PROMPTS, 5, random, exclude).map(choice),
   },
   /** How well do you know me: answer about yourself and guess the other (4 questions). */
   how_well: {
     key: "how_well",
-    build: ({ random }) =>
-      pick(HOW_WELL_PROMPTS, 4, random).map((prompt) => ({ kind: "predict", prompt, options: 3 })),
+    build: ({ random, exclude }) =>
+      pick(HOW_WELL_PROMPTS, 4, random, exclude).map((prompt) => ({ kind: "predict", prompt, options: 3 })),
   },
   /** Red flag or green flag: six situations, do you judge them the same way? */
   flags: {
     key: "flags",
-    build: ({ random }) => pick(FLAGS_PROMPTS, 6, random).map(choice),
+    build: ({ random, exclude }) => pick(FLAGS_PROMPTS, 6, random, exclude).map(choice),
   },
 }
 

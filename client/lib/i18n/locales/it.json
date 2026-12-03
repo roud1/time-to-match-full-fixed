@@ -2084,5 +2084,8 @@
   "mgOpen": "Apri",
   "mgClose": "Chiudi",
   "mgErr_match_expired": "Il match è finito: non si può più giocare.",
-  "mgErr_contact_details": "I contatti meglio condividerli in chat, non in una risposta del gioco."
+  "mgErr_contact_details": "I contatti meglio condividerli in chat, non in una risposta del gioco.",
+  "gamesPreparing": "Prepariamo le domande…",
+  "gamesAiBadge": "Le domande di questo gioco le ha scritte l’IA",
+  "gamesAiShort": "IA"
 }
