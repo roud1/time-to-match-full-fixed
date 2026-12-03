@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { localizeInterestName } from "@/client/lib/interest-labels"
 import { motion, type MotionValue } from "motion/react"
-import { Info, MapPin, ShieldCheck } from "lucide-react"
+import { Info, ShieldCheck } from "lucide-react"
 import { ProfilePhotoImage } from "@/client/components/ui/profile-photo-image"
 import { VerifiedBadge } from "@/client/components/ui/verified-badge"
 import type { SwipeProfile } from "@/client/lib/demo-profiles"
@@ -42,6 +42,10 @@ export function AppFeedCard({
   const [photoIndex, setPhotoIndex] = useState(0)
   const about = getProfileDisplayAbout(profile)
   const hasDistance = Boolean(profile.distance && profile.distance !== "—")
+  // What the two people share (from the server), as plain words: "горы, джаз".
+  const common = (profile.commonInterests ?? [])
+    .slice(0, 3)
+    .map((c) => localizeInterestName(c.name, locale).toLowerCase())
 
   useEffect(() => {
     setPhotoIndex(0)
@@ -118,29 +122,29 @@ export function AppFeedCard({
       <div className="ttm-app-swipe__info">
         <div className="ttm-app-swipe__text">
           <h2 className="ttm-app-swipe__name">
-            <span className="truncate">
-              {profile.name}, {profile.age}
-            </span>
+            <span className="truncate">{profile.name}</span>
             {profile.photoVerified === true && (
               <VerifiedBadge size={22} title={t("photoVerifiedLabel")} className="shrink-0" />
             )}
           </h2>
-          {(profile.location || hasDistance) && (
-            <p className="ttm-app-swipe__place">
-              <MapPin aria-hidden strokeWidth={1.8} />
-              <span className="truncate">
-                {[profile.location, hasDistance ? profile.distance : null].filter(Boolean).join(", ")}
-              </span>
+          <p className="ttm-app-swipe__place">
+            <span className="truncate">
+              {[String(profile.age), profile.location || null, hasDistance ? profile.distance : null].filter(Boolean).join(", ")}
+            </span>
+          </p>
+          {about && <p className="ttm-app-swipe__bio">«{about}»</p>}
+          {common.length > 0 ? (
+            <p className="ttm-app-swipe__common">
+              {t("appFeedCommon")} <b>{common.join(", ")}</b>
             </p>
-          )}
-          {profile.interests.length > 0 ? (
-            <ul className="ttm-app-swipe__tags" aria-label={t("profileInterests")}>
-              {profile.interests.slice(0, 3).map((it) => (
-                <li key={it}>{localizeInterestName(it, locale)}</li>
-              ))}
-            </ul>
           ) : (
-            about && <p className="ttm-app-swipe__bio">{about}</p>
+            profile.interests.length > 0 && (
+              <ul className="ttm-app-swipe__tags" aria-label={t("profileInterests")}>
+                {profile.interests.slice(0, 3).map((it) => (
+                  <li key={it}>{localizeInterestName(it, locale)}</li>
+                ))}
+              </ul>
+            )
           )}
         </div>
         {onOpenProfile && (

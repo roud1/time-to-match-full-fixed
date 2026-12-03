@@ -2087,5 +2087,21 @@
   "mgErr_contact_details": "İletişim bilgilerini oyun cevabında değil, sohbette paylaş.",
   "gamesPreparing": "Sorular hazırlanıyor…",
   "gamesAiBadge": "Bu oyunun sorularını yapay zekâ yazdı",
-  "gamesAiShort": "YZ"
+  "gamesAiShort": "YZ",
+  "appFeedCommon": "Ortak:",
+  "appFeedTimeHint": "Karşılıklı beğeni tanışmak için 24 saat açar",
+  "timeLeftHours": "{n} sa",
+  "timeLeftMinutes": "{n} dk",
+  "timeLeftWord": "kaldı",
+  "timeFrozen": "donduruldu",
+  "chatsTimeIntro": "Her eşleşmenin 24 saati var. Sohbet etmek süreyi uzatır.",
+  "chatsTimeStrip": "Zaman akıyor",
+  "sandLabel": "Tanışma süresi",
+  "sandUntilNext": "{n} mesaj daha — ve +{h} saat",
+  "sandProlonged": "+{h} saat! Sohbet devam ediyor",
+  "sandFrozen": "Eşleşme donduruldu — zaman durdu",
+  "sandExpired": "Süre doldu",
+  "krMatchTitle": "Karşılıklı",
+  "krMatchSubtitle": "Konuşmaya başlamak için 24 saat. Mesajlaşmak süreyi uzatır.",
+  "krMatchWrite": "{name} kişisine yaz"
 }

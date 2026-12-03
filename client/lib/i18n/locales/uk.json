@@ -2087,5 +2087,21 @@
   "mgErr_contact_details": "Контакти краще надіслати в чаті, а не у відповіді гри.",
   "gamesPreparing": "Готуємо питання…",
   "gamesAiBadge": "Питання для цієї гри придумав ШІ",
-  "gamesAiShort": "ШІ"
+  "gamesAiShort": "ШІ",
+  "appFeedCommon": "Спільне:",
+  "appFeedTimeHint": "Взаємний лайк відкриє 24 години на знайомство",
+  "timeLeftHours": "{n} год",
+  "timeLeftMinutes": "{n} хв",
+  "timeLeftWord": "лишилось",
+  "timeFrozen": "заморожено",
+  "chatsTimeIntro": "У кожного знайомства є 24 години. Листування продовжує час.",
+  "chatsTimeStrip": "Час іде",
+  "sandLabel": "Час знайомства",
+  "sandUntilNext": "Ще {n} повід. — і +{h} годин",
+  "sandProlonged": "+{h} годин! Розмову продовжено",
+  "sandFrozen": "Метч заморожено — час стоїть",
+  "sandExpired": "Час вийшов",
+  "krMatchTitle": "Це взаємно",
+  "krMatchSubtitle": "24 години, щоб почати розмову. Листування продовжує час.",
+  "krMatchWrite": "Написати: {name}"
 }

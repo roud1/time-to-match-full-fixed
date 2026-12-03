@@ -2087,5 +2087,21 @@
   "mgErr_contact_details": "Partagez vos coordonnées dans la conversation, pas dans une réponse du jeu.",
   "gamesPreparing": "Préparation des questions…",
   "gamesAiBadge": "L’IA a écrit les questions de ce jeu",
-  "gamesAiShort": "IA"
+  "gamesAiShort": "IA",
+  "appFeedCommon": "En commun :",
+  "appFeedTimeHint": "Un like réciproque ouvre 24 heures pour faire connaissance",
+  "timeLeftHours": "{n} h",
+  "timeLeftMinutes": "{n} min",
+  "timeLeftWord": "restant",
+  "timeFrozen": "gelé",
+  "chatsTimeIntro": "Chaque match a 24 heures. Discuter prolonge le temps.",
+  "chatsTimeStrip": "Le temps file",
+  "sandLabel": "Temps pour faire connaissance",
+  "sandUntilNext": "Encore {n} messages et +{h} heures",
+  "sandProlonged": "+{h} heures ! La conversation continue",
+  "sandFrozen": "Match gelé : le temps est suspendu",
+  "sandExpired": "Le temps est écoulé",
+  "krMatchTitle": "C’est réciproque",
+  "krMatchSubtitle": "24 heures pour commencer à parler. Écrire prolonge le temps.",
+  "krMatchWrite": "Écrire à {name}"
 }

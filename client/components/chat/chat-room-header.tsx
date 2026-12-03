@@ -11,6 +11,7 @@ import { ChatHeaderSyncBlock } from "@/client/components/chat/chat-header-sync-b
 import type { RelationshipPersonality } from "@/client/lib/relationship-identity/types"
 import type { SyncMetrics } from "@/client/lib/sync-system"
 import { BondMeter } from "@/client/components/chat/bond-meter"
+import { ChatSandTimer } from "@/client/components/chat/chat-sand-timer"
 import { ChatMatchExpiryBar } from "@/client/components/chat/chat-match-expiry-bar"
 import { RelationshipStateBadge } from "@/client/components/growth/relationship-state-badge"
 import { EmotionalPresenceBadge } from "@/client/components/world/emotional-presence-badge"
@@ -256,6 +257,7 @@ export function ChatRoomHeader({
         )}
       >
         <BondMeter bond={bond} className="ttm-chat-room-header__bond" />
+        <ChatSandTimer profileId={profile.id} bond={bond} />
         {showAnalyzing && (
           <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-2.5 py-0.5 text-[10px] font-extralight text-indigo-100/90 shrink-0">
             {!reduceMotion && (

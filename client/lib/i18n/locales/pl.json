@@ -2087,5 +2087,21 @@
   "mgErr_contact_details": "Kontakty lepiej wysłać na czacie, a nie w odpowiedzi w grze.",
   "gamesPreparing": "Przygotowujemy pytania…",
   "gamesAiBadge": "Pytania do tej gry wymyśliła AI",
-  "gamesAiShort": "AI"
+  "gamesAiShort": "AI",
+  "appFeedCommon": "Wspólne:",
+  "appFeedTimeHint": "Wzajemne polubienie otwiera 24 godziny na poznanie się",
+  "timeLeftHours": "{n} godz.",
+  "timeLeftMinutes": "{n} min",
+  "timeLeftWord": "zostało",
+  "timeFrozen": "zamrożone",
+  "chatsTimeIntro": "Każda para ma 24 godziny. Rozmowa wydłuża czas.",
+  "chatsTimeStrip": "Czas płynie",
+  "sandLabel": "Czas na poznanie się",
+  "sandUntilNext": "Jeszcze {n} wiad. — i +{h} godzin",
+  "sandProlonged": "+{h} godzin! Rozmowa trwa dalej",
+  "sandFrozen": "Para zamrożona — czas stoi",
+  "sandExpired": "Czas minął",
+  "krMatchTitle": "To wzajemne",
+  "krMatchSubtitle": "24 godziny, żeby zacząć rozmowę. Pisanie wydłuża czas.",
+  "krMatchWrite": "Napisz: {name}"
 }

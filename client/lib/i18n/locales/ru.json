@@ -2087,5 +2087,21 @@
   "mgErr_contact_details": "Контакты лучше отправить в чате, а не в ответе игры.",
   "gamesPreparing": "Готовим вопросы…",
   "gamesAiBadge": "Вопросы для этой игры придумал ИИ",
-  "gamesAiShort": "ИИ"
+  "gamesAiShort": "ИИ",
+  "appFeedCommon": "Общее:",
+  "appFeedTimeHint": "Взаимный лайк откроет 24 часа на знакомство",
+  "timeLeftHours": "{n} ч",
+  "timeLeftMinutes": "{n} мин",
+  "timeLeftWord": "осталось",
+  "timeFrozen": "заморожен",
+  "chatsTimeIntro": "У каждого знакомства есть 24 часа. Переписка продлевает время.",
+  "chatsTimeStrip": "Время идёт",
+  "sandLabel": "Время знакомства",
+  "sandUntilNext": "Ещё {n} сообщ. — и +{h} часов",
+  "sandProlonged": "+{h} часов! Разговор продлён",
+  "sandFrozen": "Мэтч заморожен — время стоит",
+  "sandExpired": "Время вышло",
+  "krMatchTitle": "Это взаимно",
+  "krMatchSubtitle": "24 часа, чтобы начать разговор. Переписка продлевает время.",
+  "krMatchWrite": "Написать: {name}"
 }

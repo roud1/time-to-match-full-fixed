@@ -2087,5 +2087,21 @@
   "mgErr_contact_details": "Share contacts in the chat, not in a game answer.",
   "gamesPreparing": "Preparing the questions…",
   "gamesAiBadge": "The AI wrote the questions for this game",
-  "gamesAiShort": "AI"
+  "gamesAiShort": "AI",
+  "appFeedCommon": "In common:",
+  "appFeedTimeHint": "A mutual like opens 24 hours to get to know each other",
+  "timeLeftHours": "{n} h",
+  "timeLeftMinutes": "{n} min",
+  "timeLeftWord": "left",
+  "timeFrozen": "frozen",
+  "chatsTimeIntro": "Every match has 24 hours. Talking extends the time.",
+  "chatsTimeStrip": "Time is running",
+  "sandLabel": "Time to get to know each other",
+  "sandUntilNext": "{n} more messages — and +{h} hours",
+  "sandProlonged": "+{h} hours! The conversation goes on",
+  "sandFrozen": "Match frozen — the clock is paused",
+  "sandExpired": "Time is up",
+  "krMatchTitle": "It's mutual",
+  "krMatchSubtitle": "24 hours to start talking. Messaging extends the time.",
+  "krMatchWrite": "Message {name}"
 }

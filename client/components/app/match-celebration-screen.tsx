@@ -19,7 +19,7 @@ import { formatExpiryCountdown } from "@/client/lib/expiry"
 import { parseTimeLeftToMs } from "@/client/lib/profile-timer-mood"
 import "@/app/match-celebration.css"
 import "./match-celebration-luvia.css"
-import { Heart, MessageCircle, X } from "lucide-react"
+import { MessageCircle, X } from "lucide-react"
 
 const MATCH_WINDOW_MS = 24 * 60 * 60 * 1000
 
@@ -108,48 +108,47 @@ export function MatchCelebrationScreen({
           </button>
 
           <div className="lv-match__body">
+            {/* Hourglass: the two of you, the Kairo mark as the waist, the 24 hours below. */}
             <motion.div
-              className="lv-match__hearts"
-              initial={reduce ? false : { scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ type: "spring", stiffness: 260, damping: 22, delay: 0.05 }}
+              className="kr-match-sandpair"
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
               aria-hidden
             >
-              <svg className="lv-match__outline" viewBox="0 0 240 210" fill="none">
-                <defs>
-                  <linearGradient id="lv-match-g" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" style={{ stopColor: "var(--lv-pink, #F35CA8)" }} />
-                    <stop offset="1" style={{ stopColor: "var(--lv-purple, #9B4DFF)" }} />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M120 196 32 112C-6 75 18 16 70 16c26 0 41 14 50 30 9-16 24-30 50-30 52 0 76 59 38 96l-88 84Z"
-                  stroke="url(#lv-match-g)"
-                  strokeWidth="5"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span className="lv-match__photo lv-match__photo--me">
+              <span className="kr-match-sandpair__photo">
                 {myPhoto ? (
-                  <Image src={myPhoto} alt="" fill className="object-cover" sizes="140px" priority />
+                  <Image src={myPhoto} alt="" fill className="object-cover" sizes="120px" priority />
                 ) : (
                   <span className="lv-match__photo-empty" />
                 )}
               </span>
-              <span className="lv-match__photo lv-match__photo--them">
-                <Image src={profile.image} alt="" fill className="object-cover" sizes="140px" priority />
-              </span>
-              <span className="lv-match__badge">
-                <Heart aria-hidden fill="currentColor" strokeWidth={0} />
+              <motion.img
+                src="/kairo/kairo-mark.webp"
+                alt=""
+                className="kr-match-sandpair__mark"
+                initial={reduce ? false : { rotate: 180 }}
+                animate={{ rotate: 0 }}
+                transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1], delay: 0.25 }}
+              />
+              <span className="kr-match-sandpair__photo">
+                <Image src={profile.image} alt="" fill className="object-cover" sizes="120px" priority />
               </span>
             </motion.div>
-
-            <h1 id="match-celebration-title" className="lv-match__title">
-              {t("lvMatchTitle")} <Heart aria-hidden className="lv-match__title-heart" strokeWidth={2} />
+            <motion.p
+              className="kr-match-clock"
+              initial={reduce ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.8 }}
+            >
+              {timerValue}
+            </motion.p>
+            <h1 id="match-celebration-title" className="lv-match__title kr-match-title">
+              {t("krMatchTitle")}
             </h1>
-            <p className="lv-match__subtitle">{t("lvMatchSubtitle")}</p>
-            <p className="lv-match__time-left">{t("lvMatchTimer").replace("{time}", timerValue)}</p>
-
+            <p className="lv-match__subtitle kr-match-subtitle">
+              {t("krMatchSubtitle")}
+            </p>
             {starters.length > 0 && (
               <div className="lv-match__starters">
                 <p className="lv-match__starters-label">{t("lvMatchStarters")}</p>
@@ -169,7 +168,7 @@ export function MatchCelebrationScreen({
           <div className="lv-match__actions">
             <button type="button" onClick={() => goToChat()} className="lv-match__primary">
               <MessageCircle aria-hidden strokeWidth={2} />
-              {t("lvMatchWrite")}
+              {t("krMatchWrite").replace("{name}", profile.name)}
             </button>
             <button type="button" onClick={onClose} className="lv-match__secondary">
               {t("lvMatchKeepSwiping")}
