@@ -172,7 +172,7 @@ export function AppProfileHome({ name, age, photo, verified, premium, expiresAt,
             <span className="kr-me__live-sub">
               {t("krMeLiveNext")}{" "}
               <b className={live[0].left!.low ? "kr-time-left is-low" : "kr-time-left"}>
-                {shortLeft(live[0].left!, { h: t("timeLeftHours"), min: t("timeLeftMinutes") })}
+                {shortLeft(live[0].left!, { h: t("timeLeftHours"), min: t("timeLeftMinutes"), none: t("timeNoLimit") })}
               </b>
             </span>
           </span>

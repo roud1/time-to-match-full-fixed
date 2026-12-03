@@ -228,6 +228,9 @@ export async function listActiveMatchesForUser(userId: string): Promise<MatchDto
       AND l.is_expired = false
       AND l.expires_at IS NOT NULL
       AND l.expires_at > now()
+      AND NOT COALESCE(peer.is_blocked, false)
+      AND (COALESCE(peer.profile->>'demo', 'false') <> 'true'
+        OR EXISTS (SELECT 1 FROM users v WHERE v.id = ${userId} AND v.role = 'admin'))
     ORDER BY l.expires_at ASC
   `
 
@@ -471,6 +474,9 @@ export async function listIncomingLikesForUser(viewerId: string): Promise<Incomi
       AND l.is_expired = false
       AND u.is_active = true
       AND COALESCE(u.is_blocked, false) = false
+      -- Demo / test profiles (scripts/db-seed-demo.mjs) and their likes are for admins only.
+      AND (COALESCE(u.profile->>'demo', 'false') <> 'true'
+        OR EXISTS (SELECT 1 FROM users v WHERE v.id = ${viewerId} AND v.role = 'admin'))
       AND NOT EXISTS (
         SELECT 1 FROM likes back
         WHERE back.from_user = ${viewerId} AND back.to_user = l.from_user
@@ -545,6 +551,9 @@ export async function listIncomingLikeTeasers(
       AND l.is_expired = false
       AND u.is_active = true
       AND COALESCE(u.is_blocked, false) = false
+      -- Demo / test profiles (scripts/db-seed-demo.mjs) and their likes are for admins only.
+      AND (COALESCE(u.profile->>'demo', 'false') <> 'true'
+        OR EXISTS (SELECT 1 FROM users v WHERE v.id = ${viewerId} AND v.role = 'admin'))
       AND NOT EXISTS (
         SELECT 1 FROM likes back
         WHERE back.from_user = ${viewerId} AND back.to_user = l.from_user
@@ -582,6 +591,9 @@ export async function countIncomingLikesForUser(viewerId: string): Promise<numbe
       AND l.is_expired = false
       AND u.is_active = true
       AND COALESCE(u.is_blocked, false) = false
+      -- Demo / test profiles (scripts/db-seed-demo.mjs) and their likes are for admins only.
+      AND (COALESCE(u.profile->>'demo', 'false') <> 'true'
+        OR EXISTS (SELECT 1 FROM users v WHERE v.id = ${viewerId} AND v.role = 'admin'))
       AND NOT EXISTS (
         SELECT 1 FROM likes back
         WHERE back.from_user = ${viewerId} AND back.to_user = l.from_user

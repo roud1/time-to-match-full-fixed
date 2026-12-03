@@ -128,7 +128,7 @@ export default async function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              '(function(){try{if(navigator.standalone!==true)return;var d=document.documentElement;var m=function(){var l=window.matchMedia("(orientation: landscape)").matches,s=window.screen,h=l?Math.min(s.width,s.height):Math.max(s.width,s.height),g=h-window.innerHeight;d.style.setProperty("--kr-ios-gap",(g>0&&g<120?g:0)+"px")};m();window.addEventListener("resize",m);window.addEventListener("orientationchange",m)}catch(e){}})();',
+              '(function(){try{if(navigator.standalone!==true)return;var d=document.documentElement;d.setAttribute("data-ios-pwa","1");var m=function(){var l=window.matchMedia("(orientation: landscape)").matches,s=window.screen,h=l?Math.min(s.width,s.height):Math.max(s.width,s.height),g=h-window.innerHeight;d.style.setProperty("--kr-ios-gap",(g>0&&g<120?g:0)+"px")};m();window.addEventListener("resize",m);window.addEventListener("orientationchange",m)}catch(e){}})();',
           }}
         />
         <ThemeScript />

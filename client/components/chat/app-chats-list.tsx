@@ -83,7 +83,7 @@ export function AppChatsList({
   const pressTimer = useRef<number | null>(null)
   const { data: serverMatches } = useMatches()
   const now = useNow(60_000)
-  const units = { h: t("timeLeftHours"), min: t("timeLeftMinutes") }
+  const units = { h: t("timeLeftHours"), min: t("timeLeftMinutes"), none: t("timeNoLimit") }
   /** Remaining time of the match behind a conversation (null: no live match, e.g. AI chat). */
   const timeFor = (profileId: number): { left: TimeLeft | null; frozen: boolean } | null => {
     const m = serverMatches ? findServerMatchForProfile(serverMatches, profileId) : undefined

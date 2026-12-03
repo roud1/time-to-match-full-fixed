@@ -10,7 +10,7 @@ export async function OPTIONS(request: Request) {
   return withCors(request, new NextResponse(null, { status: 204 }))
 }
 
-/** GET /api/admin/reports — pending moderation queue (ADMIN_API_KEY) */
+/** GET /api/admin/reports[?view=closed] — moderation queue, or the last closed reports (admin only) */
 export async function GET(request: Request) {
   const env = getServerEnv()
   if (!env.isDatabaseConfigured) {
@@ -31,7 +31,8 @@ export async function GET(request: Request) {
     return withCors(request, jsonError(403, { error: "forbidden", message: "Admin access required" }))
   }
 
-  const reports = await listPendingReports()
+  const view = new URL(request.url).searchParams.get("view") === "closed" ? "closed" : "pending"
+  const reports = await listPendingReports(50, view)
   return withCors(
     request,
     jsonOk({
@@ -45,6 +46,9 @@ export async function GET(request: Request) {
         createdAt: r.createdAt.toISOString(),
         reporterName: r.reporterName,
         reportedName: r.reportedName,
+        reportedBlocked: r.reportedBlocked,
+        reportedReportCount: r.reportedReportCount,
+        adminNotes: r.adminNotes,
       })),
       count: reports.length,
     })

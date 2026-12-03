@@ -9,6 +9,14 @@ html[data-lv] {
   --ttm-dock-height: calc(3.9rem + var(--ttm-dock-pad));
 }
 
+/* iPhone home-screen app: iOS reports the screen height differently on scrolling pages
+   (Profile) and on screens with their own scroll area (feed, chats), so the computed padding
+   made the dock jump between screens. One small fixed padding instead: the dock sits low on
+   every screen, as on Profile. */
+html[data-lv][data-ios-pwa] {
+  --ttm-dock-pad: 0.45rem;
+}
+
 html[data-lv] .ttm-app-dock {
   position: fixed;
   inset: auto 0 0 0;
