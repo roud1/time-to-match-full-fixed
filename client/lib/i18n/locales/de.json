@@ -2074,5 +2074,15 @@
   "csReport": "Öffne in der App ein Profil oder einen Chat, tippe auf „Melden“ und wähle einen Grund. Meldungen werden von Kairo-Moderatoren geprüft.",
   "csDangerTitle": "Wenn ein Kind in Gefahr ist",
   "csDanger": "Wende dich sofort an die Polizei oder den örtlichen Notruf.",
-  "legalUpdated": "Zuletzt aktualisiert: Dezember 2026"
+  "legalUpdated": "Zuletzt aktualisiert: Dezember 2026",
+  "mgPlayTogether": "Zusammen spielen",
+  "mgSheetTitle": "Spiele zu zweit",
+  "mgIntro": "Ihr seht die Antworten des anderen, sobald ihr beide geantwortet habt. Ein einfacher Weg, euch besser kennenzulernen.",
+  "mgYourTurn": "Du bist dran",
+  "mgWaiting": "Warte auf {name}",
+  "mgInvite": "{name} lädt dich zum Spielen ein",
+  "mgOpen": "Öffnen",
+  "mgClose": "Schließen",
+  "mgErr_match_expired": "Das Match ist vorbei – spielen ist nicht mehr möglich.",
+  "mgErr_contact_details": "Kontaktdaten lieber im Chat teilen, nicht in einer Spielantwort."
 }

@@ -66,3 +66,20 @@ export async function pushNewMessage(input: { recipientId: string; senderId: str
   await pushToUser({ userId: input.recipientId, kind: "message", peerUserId: input.senderId, peerName: sender?.name ?? null })
   return true
 }
+
+/** Game started in a match chat → push to the other person, at most once per match per hour. */
+export async function pushGameInvite(input: { recipientId: string; senderId: string; matchId: string }): Promise<boolean> {
+  const sql = getDb()
+  if (!sql) return false
+  const throttled = await sql<{ user_id: string }[]>`
+    INSERT INTO push_throttle (user_id, key, sent_at)
+    VALUES (${input.recipientId}, ${`game:${input.matchId}`}, now())
+    ON CONFLICT (user_id, key) DO UPDATE SET sent_at = now()
+      WHERE push_throttle.sent_at < now() - interval '1 hour'
+    RETURNING user_id
+  `
+  if (throttled.length === 0) return false
+  const [sender] = await sql<{ name: string | null }[]>`SELECT name FROM users WHERE id = ${input.senderId}`
+  await pushToUser({ userId: input.recipientId, kind: "game", peerUserId: input.senderId, peerName: sender?.name ?? null })
+  return true
+}
