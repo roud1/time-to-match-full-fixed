@@ -2103,5 +2103,9 @@
   "sandExpired": "Час вийшов",
   "krMatchTitle": "Це взаємно",
   "krMatchSubtitle": "24 години, щоб почати розмову. Листування продовжує час.",
-  "krMatchWrite": "Написати: {name}"
+  "krMatchWrite": "Написати: {name}",
+  "krMeStrength": "Профіль заповнено на {n}%.",
+  "krMeLive": "Активні знайомства: {n}",
+  "krMeLiveNext": "Найближче завершиться через",
+  "krBdClockLabel": "хвилин на розмову"
 }

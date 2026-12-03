@@ -2103,5 +2103,9 @@
   "sandExpired": "Le temps est écoulé",
   "krMatchTitle": "C’est réciproque",
   "krMatchSubtitle": "24 heures pour commencer à parler. Écrire prolonge le temps.",
-  "krMatchWrite": "Écrire à {name}"
+  "krMatchWrite": "Écrire à {name}",
+  "krMeStrength": "Profil complété à {n} %.",
+  "krMeLive": "Matchs en cours : {n}",
+  "krMeLiveNext": "Le prochain se termine dans",
+  "krBdClockLabel": "minutes pour parler"
 }

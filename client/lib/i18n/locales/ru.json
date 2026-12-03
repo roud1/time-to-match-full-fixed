@@ -2103,5 +2103,9 @@
   "sandExpired": "Время вышло",
   "krMatchTitle": "Это взаимно",
   "krMatchSubtitle": "24 часа, чтобы начать разговор. Переписка продлевает время.",
-  "krMatchWrite": "Написать: {name}"
+  "krMatchWrite": "Написать: {name}",
+  "krMeStrength": "Профиль заполнен на {n}%.",
+  "krMeLive": "Активные знакомства: {n}",
+  "krMeLiveNext": "Ближайшее закончится через",
+  "krBdClockLabel": "минут на разговор"
 }

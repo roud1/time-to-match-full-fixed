@@ -183,17 +183,29 @@ export function ProfileScreen() {
   const isDesktop = useDesktopAppNav()
 
   useEffect(() => {
+    const show = (p: StoredUserProfile) => {
+      setProfile(p)
+      setForm(profileToForm(p))
+    }
     const stored = getUserProfile()
-    if (!stored) {
-      router.replace("/register")
+    if (stored && isLoggedIn()) {
+      show(stored)
       return
     }
-    if (!isLoggedIn()) {
-      router.replace("/login")
-      return
+    // Nothing on this device yet (new phone, cleared storage, app reinstalled) but maybe signed in:
+    // load the account from the server instead of sending the person to sign-up.
+    let cancelled = false
+    void import("@/client/lib/user/api").then(({ fetchMe }) =>
+      fetchMe().then((me) => {
+        if (cancelled) return
+        const synced = me ? getUserProfile() : null
+        if (synced) show(synced)
+        else router.replace(stored ? "/login" : "/register")
+      })
+    )
+    return () => {
+      cancelled = true
     }
-    setProfile(stored)
-    setForm(profileToForm(stored))
   }, [router])
 
   useEffect(() => {
@@ -788,6 +800,8 @@ export function ProfileScreen() {
         verified={Boolean(photoVerified || meUser?.photo_verified)}
         premium={isPremiumActive(profile)}
         expiresAt={meUser?.profileExpiresAt}
+        city={profile.customCity?.trim() || (profile.cityId ? getCityLabel(profile.cityId, locale) : null)}
+        strength={strength}
         onEdit={() => setEditing(true)}
         onLogout={handleLogout}
       />

@@ -1,6 +1,7 @@
 "use client"
 
 import "./app-profile-home.css"
+import "@/client/components/app/kairo-redesign.css"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 import Image from "@/client/components/ui/smart-image"
@@ -20,6 +21,11 @@ import {
 import { useI18n } from "@/client/lib/i18n"
 import { LanguageSwitcher } from "@/client/components/language-switcher"
 import { VerifiedBadge } from "@/client/components/ui/verified-badge"
+import { TimeRing } from "@/client/components/time/time-ring"
+import { useMatches } from "@/client/hooks/use-matches"
+import { useNow } from "@/client/hooks/use-now"
+import { shortLeft, timeLeft } from "@/client/lib/match-time-left"
+import { strengthHintKey } from "@/client/components/profile/profile-strength-utils"
 
 type AppProfileHomeProps = {
   name: string
@@ -29,6 +35,10 @@ type AppProfileHomeProps = {
   premium: boolean
   /** ISO time the profile leaves the feed (null = no expiry known). */
   expiresAt: string | null | undefined
+  /** City other people see (null when not set). */
+  city?: string | null
+  /** Profile completeness 0–100. */
+  strength?: number
   onEdit: () => void
   onLogout: () => void
 }
@@ -37,8 +47,16 @@ type AppProfileHomeProps = {
  * Profile & settings ("Профиль") of the native app / installed PWA — rendered only when html[data-ttm-app] is set.
  * Every row opens an existing, working screen; nothing here is decorative.
  */
-export function AppProfileHome({ name, age, photo, verified, premium, expiresAt, onEdit, onLogout }: AppProfileHomeProps) {
+export function AppProfileHome({ name, age, photo, verified, premium, expiresAt, city, strength, onEdit, onLogout }: AppProfileHomeProps) {
   const { t } = useI18n()
+  const { data: matches } = useMatches()
+  const now = useNow(60_000)
+  // Live matches, the one with the least time first (the same sand rings as in Chats).
+  const live = (matches ?? [])
+    .filter((m) => !m.isExpired)
+    .map((m) => ({ m, left: timeLeft(m.expiresAt, now) }))
+    .filter((x) => x.left && !x.left.expired)
+    .sort((a, b) => a.left!.ms - b.left!.ms)
   const hidden = Boolean(expiresAt && new Date(expiresAt).getTime() <= Date.now())
 
   const rows: Array<{ key: string; icon: typeof Bell; label: string; href?: string; onClick?: () => void; external?: boolean }> = [
@@ -99,29 +117,68 @@ export function AppProfileHome({ name, age, photo, verified, premium, expiresAt,
   }
 
   return (
-    <div className="ttm-app-me">
-      <button type="button" className="ttm-app-me__identity" onClick={onEdit}>
-        <span className="ttm-app-me__avatar">
-          {photo ? (
-            <Image src={photo} alt="" fill sizes="80px" className="object-cover" />
-          ) : (
-            <UserRound aria-hidden strokeWidth={1.5} />
-          )}
-        </span>
-        <span className="ttm-app-me__who">
-          <span className="ttm-app-me__name">
-            <span className="truncate">
-              {name}
-              {age ? `, ${age}` : ""}
-            </span>
-            {verified && <VerifiedBadge size={18} title={t("photoVerifiedLabel")} />}
+    <div className="ttm-app-me kr-me">
+      {/* Photo-first header (as the feed card): photo across the width, large light name. */}
+      <div className="kr-me__hero">
+        {photo ? (
+          <Image src={photo} alt="" fill sizes="100vw" className="object-cover" priority />
+        ) : (
+          <span className="kr-me__nophoto" aria-hidden>
+            <UserRound strokeWidth={1.2} />
           </span>
-          <span className={hidden ? "ttm-app-me__status is-hidden" : "ttm-app-me__status"}>
+        )}
+        <span className="kr-me__veil" aria-hidden />
+        <button type="button" className="kr-me__edit" onClick={onEdit} aria-label={t("appMeEdit")}>
+          <PencilLine aria-hidden strokeWidth={1.8} />
+        </button>
+        <div className="kr-me__who">
+          <h1 className="kr-me__name">
+            <span className="truncate">{name}</span>
+            {verified && <VerifiedBadge size={22} title={t("photoVerifiedLabel")} />}
+          </h1>
+          <p className="kr-me__sub">{[age ? String(age) : null, city || null].filter(Boolean).join(", ")}</p>
+          <span className={hidden ? "kr-me__status is-hidden" : "kr-me__status"}>
             {hidden ? t("appMeHidden") : t("appMeActive")}
           </span>
-        </span>
-        <ChevronRight aria-hidden className="ttm-app-me__row-chevron" strokeWidth={1.8} />
-      </button>
+        </div>
+      </div>
+
+      {typeof strength === "number" && strength < 100 && (
+        <button type="button" className="kr-me__strength" onClick={onEdit}>
+          <span className="kr-me__strength-text">
+            {t("krMeStrength").replace("{n}", String(Math.round(strength)))} {t(strengthHintKey(strength))}
+          </span>
+          <span className="kr-me__bar" aria-hidden>
+            <i style={{ width: `${Math.max(4, Math.min(100, strength))}%` }} />
+          </span>
+        </button>
+      )}
+
+      {live.length > 0 && (
+        <Link href="/app?tab=chat" className="kr-me__live">
+          <span className="kr-me__live-rings" aria-hidden>
+            {live.slice(0, 3).map(({ m, left }) => (
+              <TimeRing key={m.id} left={left} frozen={m.isFrozen} size={36}>
+                {m.peerPhoto ? (
+                  <Image src={m.peerPhoto} alt="" fill sizes="32px" className="object-cover" />
+                ) : (
+                  <span className="kr-me__ring-empty" />
+                )}
+              </TimeRing>
+            ))}
+          </span>
+          <span className="kr-me__live-text">
+            <span className="kr-me__live-title">{t("krMeLive").replace("{n}", String(live.length))}</span>
+            <span className="kr-me__live-sub">
+              {t("krMeLiveNext")}{" "}
+              <b className={live[0].left!.low ? "kr-time-left is-low" : "kr-time-left"}>
+                {shortLeft(live[0].left!, { h: t("timeLeftHours"), min: t("timeLeftMinutes") })}
+              </b>
+            </span>
+          </span>
+          <ChevronRight aria-hidden className="ttm-app-me__row-chevron" strokeWidth={1.8} />
+        </Link>
+      )}
 
       <Link href="/profile?tab=premium" className="ttm-app-me__premium">
         <span className="ttm-app-me__crown" aria-hidden>

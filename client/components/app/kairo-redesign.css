@@ -480,3 +480,364 @@ html[data-lv] .lv-match .kr-match-subtitle {
   margin: 0.5rem auto 0;
   line-height: 1.45;
 }
+
+/* ── Profile (A + B): photo-first header, completeness, live matches ─────────── */
+html[data-lv] .ttm-app-me.kr-me {
+  gap: 0.9rem;
+}
+
+.kr-me__hero {
+  position: relative;
+  height: min(56vh, 27rem);
+  margin: 0 calc(-1 * var(--ttm-page-gutter, 1rem));
+  overflow: hidden;
+  border-radius: 0 0 32px 32px;
+  background: var(--lv-surface, #161120);
+}
+
+.kr-me__nophoto {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--lv-text-3, #8f88a0);
+}
+
+.kr-me__nophoto svg {
+  width: 5rem;
+  height: 5rem;
+}
+
+.kr-me__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(14, 11, 20, 0.95) 0%, rgba(14, 11, 20, 0.3) 38%, rgba(14, 11, 20, 0) 60%),
+    linear-gradient(to bottom, rgba(14, 11, 20, 0.45) 0%, rgba(14, 11, 20, 0) 18%);
+}
+
+.kr-me__edit {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 0.9rem);
+  right: 1.1rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(245, 243, 250, 0.22);
+  border-radius: 999px;
+  background: rgba(14, 11, 20, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #f5f3fa;
+}
+
+.kr-me__edit svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.kr-me__who {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 1.3rem;
+  z-index: 2;
+}
+
+.kr-me__name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: clamp(2.6rem, 12vw, 3.1rem);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: #fff;
+}
+
+.kr-me__sub {
+  margin: 0.45rem 0 0;
+  font-size: 1.05rem;
+  color: #ddd7ea;
+}
+
+.kr-me__status {
+  display: inline-block;
+  margin-top: 0.7rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(201, 184, 255, 0.16);
+  font-size: 0.78rem;
+  color: var(--lv-pink, #c9b8ff);
+}
+
+.kr-me__status.is-hidden {
+  background: rgba(255, 179, 138, 0.16);
+  color: var(--kr-late, #ffb38a);
+}
+
+.kr-me__strength {
+  display: block;
+  width: 100%;
+  padding: 0 0.35rem;
+  border: 0;
+  background: none;
+  color: var(--lv-text-2, #aba5ba);
+  font: inherit;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.kr-me__bar {
+  display: block;
+  height: 4px;
+  margin-top: 0.55rem;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(201, 184, 255, 0.14);
+}
+
+.kr-me__bar i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--lv-pink, #c9b8ff);
+}
+
+.kr-me__live {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: 20px;
+  background: var(--lv-surface, #161120);
+  color: var(--lv-text, #f5f3fa);
+  text-decoration: none;
+}
+
+.kr-me__live-rings {
+  display: flex;
+}
+
+.kr-me__live-rings .kr-time-ring + .kr-time-ring {
+  margin-left: -0.55rem;
+}
+
+.kr-me__live-rings .kr-time-ring__inner {
+  border-color: var(--lv-surface, #161120);
+}
+
+.kr-me__ring-empty {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--lv-surface-raised, #1d1629);
+}
+
+.kr-me__live-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.kr-me__live-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.kr-me__live-sub {
+  margin-top: 0.1rem;
+  font-size: 0.82rem;
+  color: var(--lv-text-3, #8f88a0);
+}
+
+/* The old identity card is replaced by the hero. */
+html[data-lv] .kr-me .ttm-app-me__identity {
+  display: none;
+}
+
+/* Settings rows as a plain list (no card chrome), as in the mockup. */
+html[data-lv] .kr-me .ttm-app-me__list {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+html[data-lv] .kr-me .ttm-app-me__list > li + li {
+  border-top: 1px solid rgba(201, 184, 255, 0.08);
+}
+
+html[data-lv] .kr-me .ttm-app-me__row {
+  padding-inline: 0.35rem;
+}
+
+/* ── Map (B): the map across the width, the chosen person as a photo card ─────── */
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map__title {
+  font-size: clamp(2.2rem, 10vw, 2.6rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map__stage {
+  margin-inline: calc(-1 * var(--ttm-page-gutter, 1rem));
+  border: 0;
+  border-radius: 0;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map__person.kr-map-person {
+  position: relative;
+  display: block;
+  height: 15rem;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 28px;
+}
+
+.kr-map-person__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(14, 11, 20, 0.95) 0%, rgba(14, 11, 20, 0.35) 45%, rgba(14, 11, 20, 0) 70%);
+}
+
+.kr-map-person__km {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(14, 11, 20, 0.55);
+  font-size: 0.82rem;
+  color: #f5f3fa;
+}
+
+.kr-map-person__row {
+  position: absolute;
+  left: 1.2rem;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+html[data-lv] .kr-map-person .ttm-app-map__person-name {
+  font-size: 2rem;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #fff;
+}
+
+html[data-lv] .kr-map-person .ttm-app-map__person-meta {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  color: #ddd7ea;
+}
+
+html[data-lv] .kr-map-person .ttm-app-map__open {
+  flex-shrink: 0;
+  height: 2.9rem;
+  padding: 0 1.2rem;
+  border-radius: 999px;
+  background: var(--lv-pink, #c9b8ff);
+  color: var(--lv-on-accent, #1b1430);
+  font-weight: 600;
+}
+
+/* ── Likes (A + B): large light title, photo tiles, the 24-hour hint ──────────── */
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-likes__title {
+  font-size: clamp(2.4rem, 11vw, 2.8rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+html[data-lv] .ttm-app-likes__hero.kr-likes-hero {
+  align-items: stretch;
+  text-align: left;
+}
+
+.kr-likes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 0.4rem 0 1.1rem;
+}
+
+.kr-likes-grid.is-single {
+  grid-template-columns: 1fr;
+}
+
+.kr-likes-grid__tile {
+  position: relative;
+  height: 13.5rem;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--lv-surface, #161120);
+}
+
+.kr-likes-grid.is-single .kr-likes-grid__tile {
+  height: 18rem;
+}
+
+.kr-likes-grid__heart {
+  position: absolute;
+  left: 0.7rem;
+  bottom: 0.7rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: rgba(14, 11, 20, 0.5);
+  color: var(--lv-pink, #c9b8ff);
+}
+
+.kr-likes-grid__heart svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+html[data-lv] .kr-likes-hero .ttm-app-likes__hero-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.kr-likes-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.8rem 0 1rem;
+  font-size: 0.82rem;
+  color: var(--lv-text-2, #aba5ba);
+}
+
+.kr-likes-hint svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+  color: var(--kr-sand, #2fd3b4);
+}
+
+/* Map: the stage gives way so the photo card fits above the dock. */
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map {
+  height: calc(100dvh - var(--ttm-header-height, 3rem) - var(--ttm-dock-height, 4.75rem) - 1.5rem);
+  min-height: 0;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map__stage {
+  flex: 1 1 0;
+  min-height: 9rem;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map__person.kr-map-person {
+  flex-shrink: 0;
+  height: 14.5rem;
+}

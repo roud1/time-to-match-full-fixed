@@ -35,7 +35,7 @@ test.describe("Profile photo upload @db", () => {
       await page.goto("/app")
       await page.waitForLoadState("networkidle")
       await page.goto("/profile")
-      await page.locator(".ttm-app-me__identity").click()
+      await page.locator(".kr-me__edit").click()
       await page
         .locator('input[type="file"]')
         .first()

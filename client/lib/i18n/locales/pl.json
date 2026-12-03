@@ -2103,5 +2103,9 @@
   "sandExpired": "Czas minął",
   "krMatchTitle": "To wzajemne",
   "krMatchSubtitle": "24 godziny, żeby zacząć rozmowę. Pisanie wydłuża czas.",
-  "krMatchWrite": "Napisz: {name}"
+  "krMatchWrite": "Napisz: {name}",
+  "krMeStrength": "Profil wypełniony w {n}%.",
+  "krMeLive": "Aktywne znajomości: {n}",
+  "krMeLiveNext": "Najbliższa kończy się za",
+  "krBdClockLabel": "minut na rozmowę"
 }

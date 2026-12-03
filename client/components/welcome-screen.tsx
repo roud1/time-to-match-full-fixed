@@ -85,21 +85,32 @@ export function WelcomeScreen() {
   const forceStay = searchParams.get("stay") === "1" || Boolean(searchParams.get("invite"))
 
   useEffect(() => {
+    const open = (p: NonNullable<ReturnType<typeof getUserProfile>>) => {
+      if (!forceStay && shouldSkipWelcome(p)) {
+        router.replace("/app")
+        return
+      }
+      setProfile(p)
+      enableDemoSwipeDeck()
+    }
     const stored = getUserProfile()
-    if (!stored) {
-      router.replace("/register")
+    if (stored && isLoggedIn()) {
+      open(stored)
       return
     }
-    if (!isLoggedIn()) {
-      router.replace("/login")
-      return
+    // Signed in on a new device: load the account from the server before deciding.
+    let cancelled = false
+    void import("@/client/lib/user/api").then(({ fetchMe }) =>
+      fetchMe().then((me) => {
+        if (cancelled) return
+        const synced = me ? getUserProfile() : null
+        if (synced) open(synced)
+        else router.replace(stored ? "/login" : "/register")
+      })
+    )
+    return () => {
+      cancelled = true
     }
-    if (!forceStay && shouldSkipWelcome(stored)) {
-      router.replace("/app")
-      return
-    }
-    setProfile(stored)
-    enableDemoSwipeDeck()
   }, [router, forceStay])
 
   if (!profile) {

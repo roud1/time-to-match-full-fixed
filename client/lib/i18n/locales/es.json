@@ -2103,5 +2103,9 @@
   "sandExpired": "Se acabó el tiempo",
   "krMatchTitle": "Es mutuo",
   "krMatchSubtitle": "24 horas para empezar a hablar. Escribir alarga el tiempo.",
-  "krMatchWrite": "Escribir a {name}"
+  "krMatchWrite": "Escribir a {name}",
+  "krMeStrength": "Perfil completado al {n} %.",
+  "krMeLive": "Matches activos: {n}",
+  "krMeLiveNext": "El próximo termina en",
+  "krBdClockLabel": "minutos para hablar"
 }

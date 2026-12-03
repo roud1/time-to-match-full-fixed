@@ -3,7 +3,7 @@
 import "./app-map.css"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import Image from "@/client/components/ui/smart-image"
-import { ChevronRight, LocateFixed, MapPin, SlidersHorizontal } from "lucide-react"
+import { ChevronRight, LocateFixed, SlidersHorizontal } from "lucide-react"
 import { useI18n } from "@/client/lib/i18n"
 import { fetchDiscoverProfiles, postDiscoverLike, postDiscoverPass } from "@/client/lib/discover/api"
 import { resolveDiscoverViewerPosition, hasDiscoverViewerPosition } from "@/client/lib/discover/viewer-position"
@@ -111,10 +111,7 @@ export function AppMapView() {
   return (
     <div className="ttm-app-map">
       <div className="ttm-app-map__top">
-        <h1 className="ttm-app-map__title">
-          <MapPin aria-hidden strokeWidth={2} />
-          {t("tabMap")}
-        </h1>
+        <h1 className="ttm-app-map__title">{t("tabMap")}</h1>
         <button
           type="button"
           className="ttm-app-map__icon-btn"
@@ -167,31 +164,31 @@ export function AppMapView() {
       </div>
 
       {selected && (
-        <div className="ttm-app-map__person">
-          <span className="ttm-app-map__person-photo">
-            <Image src={selected.image} alt="" fill sizes="64px" className="object-cover" />
-          </span>
-          <span className="ttm-app-map__person-text">
-            <span className="ttm-app-map__person-name">
-              <span className="truncate">
-                {selected.name}, {selected.age}
+        <div className="ttm-app-map__person kr-map-person">
+          <Image src={selected.image} alt="" fill sizes="100vw" className="object-cover kr-map-person__photo" />
+          <span className="kr-map-person__veil" aria-hidden />
+          {selected.distanceKm != null && (
+            <span className="kr-map-person__km">≈ {formatKm(selected.distanceKm, kmUnit)}</span>
+          )}
+          <span className="kr-map-person__row">
+            <span className="ttm-app-map__person-text">
+              <span className="ttm-app-map__person-name">
+                <span className="truncate">{selected.name}</span>
+                {selected.photoVerified && <VerifiedBadge size={18} title={t("photoVerifiedLabel")} />}
               </span>
-              {selected.photoVerified && <VerifiedBadge size={16} title={t("photoVerifiedLabel")} />}
+              <span className="ttm-app-map__person-meta">
+                {[String(selected.age), selected.location].filter(Boolean).join(", ")}
+              </span>
             </span>
-            <span className="ttm-app-map__person-meta">
-              {[selected.distanceKm != null ? formatKm(selected.distanceKm, kmUnit) : null, selected.location]
-                .filter(Boolean)
-                .join(" • ")}
-            </span>
+            <button
+              type="button"
+              className="ttm-app-map__open"
+              onClick={() => setDetail(discoverProfileToSwipe(selected, locale))}
+            >
+              {t("appMapOpen")}
+              <ChevronRight aria-hidden strokeWidth={2} />
+            </button>
           </span>
-          <button
-            type="button"
-            className="ttm-app-map__open"
-            onClick={() => setDetail(discoverProfileToSwipe(selected, locale))}
-          >
-            {t("appMapOpen")}
-            <ChevronRight aria-hidden strokeWidth={2} />
-          </button>
         </div>
       )}
 

@@ -2103,5 +2103,9 @@
   "sandExpired": "Süre doldu",
   "krMatchTitle": "Karşılıklı",
   "krMatchSubtitle": "Konuşmaya başlamak için 24 saat. Mesajlaşmak süreyi uzatır.",
-  "krMatchWrite": "{name} kişisine yaz"
+  "krMatchWrite": "{name} kişisine yaz",
+  "krMeStrength": "Profil %{n} dolu.",
+  "krMeLive": "Aktif eşleşmeler: {n}",
+  "krMeLiveNext": "En yakını şu sürede bitiyor:",
+  "krBdClockLabel": "dakika sohbet"
 }

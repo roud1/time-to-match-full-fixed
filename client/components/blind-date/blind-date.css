@@ -1466,3 +1466,88 @@ html[data-lv][data-lv-theme="light"] .bd-kicker {
   width: 11px;
   height: 11px;
 }
+
+/* ── Redesign A + B: intro with large light type, the date's minutes as a sand clock ── */
+.kr-bd-intro {
+  align-items: flex-start;
+  padding-inline: 4px;
+  text-align: left;
+}
+
+.kr-bd-intro .bd-orb--hero {
+  width: 64px;
+  height: 64px;
+  margin: 4px 0 22px;
+  box-shadow: none;
+  background: rgba(var(--kr-accent-rgb, 201, 184, 255), 0.14);
+  color: var(--lv-pink, #c9b8ff);
+}
+
+.kr-bd-intro .bd-kicker {
+  margin: 0 0 8px;
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--lv-text-3, #8f88a0);
+}
+
+.kr-bd-intro .bd-title--hero {
+  margin-bottom: 12px;
+  font-size: clamp(40px, 12vw, 46px);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.kr-bd-intro .bd-sub {
+  margin-bottom: 0;
+}
+
+.kr-bd-clock {
+  margin: 24px 0 20px;
+  font-size: clamp(60px, 19vw, 76px);
+  font-weight: 200;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #2fd3b4;
+  font-variant-numeric: tabular-nums;
+}
+
+.kr-bd-clock small {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--lv-text-3, #8f88a0);
+}
+
+.kr-bd-intro .bd-rules {
+  gap: 0;
+}
+
+.kr-bd-intro .bd-rules li {
+  padding: 13px 0;
+  border: 0;
+  border-top: 1px solid rgba(201, 184, 255, 0.08);
+  border-radius: 0;
+  background: none;
+  color: var(--lv-text, #f5f3fa);
+  font-size: 15px;
+}
+
+.kr-bd-intro .bd-rules__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: none;
+  color: var(--lv-text-3, #8f88a0);
+}
+
+.kr-bd-intro > .bd-btn--primary {
+  width: 100%;
+}
+
+.kr-bd-intro > .bd-meta {
+  align-self: center;
+}

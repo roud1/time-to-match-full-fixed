@@ -323,13 +323,17 @@ function BlindIntro(props: {
           <ArrowLeft aria-hidden />
         </Link>
       </header>
-      <section className="bd-intro">
+      <section className="bd-intro kr-bd-intro">
         <div className="bd-orb bd-orb--hero" aria-hidden>
           <VenetianMask />
         </div>
         <p className="bd-kicker">{t("bdTagline")}</p>
         <h1 className="bd-title bd-title--hero">{t("bdTitle")}</h1>
         <p className="bd-sub">{withMinutes(t("bdIntro"))}</p>
+        <p className="kr-bd-clock" aria-hidden>
+          {String(DATE_MINUTES).padStart(2, "0")}:00
+          <small>{t("krBdClockLabel")}</small>
+        </p>
 
         <ul className="bd-rules">
           {rules.map(({ Icon, key }) => (

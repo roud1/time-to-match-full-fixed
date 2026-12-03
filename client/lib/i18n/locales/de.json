@@ -2103,5 +2103,9 @@
   "sandExpired": "Die Zeit ist um",
   "krMatchTitle": "Es ist gegenseitig",
   "krMatchSubtitle": "24 Stunden, um ins Gespräch zu kommen. Schreiben verlängert die Zeit.",
-  "krMatchWrite": "{name} schreiben"
+  "krMatchWrite": "{name} schreiben",
+  "krMeStrength": "Profil zu {n} % ausgefüllt.",
+  "krMeLive": "Aktive Matches: {n}",
+  "krMeLiveNext": "Das nächste endet in",
+  "krBdClockLabel": "Minuten zum Reden"
 }

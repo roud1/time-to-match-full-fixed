@@ -2103,5 +2103,9 @@
   "sandExpired": "Time is up",
   "krMatchTitle": "It's mutual",
   "krMatchSubtitle": "24 hours to start talking. Messaging extends the time.",
-  "krMatchWrite": "Message {name}"
+  "krMatchWrite": "Message {name}",
+  "krMeStrength": "Profile {n}% complete.",
+  "krMeLive": "Live matches: {n}",
+  "krMeLiveNext": "The next one ends in",
+  "krBdClockLabel": "minutes to talk"
 }

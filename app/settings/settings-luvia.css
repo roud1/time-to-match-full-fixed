@@ -628,3 +628,65 @@ html[data-lv][data-lv-theme="light"] .lv-set-page .text-indigo-200\/80 {
     border-radius: 1rem;
   }
 }
+
+/* ── Redesign A + B: large light title, text tabs with an underline, plain lists ── */
+.lv-set > .lv-set__title {
+  margin-bottom: 1.1rem;
+  font-size: clamp(2.4rem, 11vw, 2.8rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.lv-set__tabs,
+.lv-set__tabs:not(.lv-set__tabs--two) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.lv-set__tab,
+.lv-set__tabs:not(.lv-set__tabs--two) .lv-set__tab,
+.lv-set__tabs--two .lv-set__tab {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0 0 0.35rem;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--lv-text-3, #8f88a0);
+  font-size: 0.95rem;
+}
+
+.lv-set__tab.is-active {
+  border-bottom-color: var(--lv-pink, #c9b8ff);
+  background: none;
+  color: var(--lv-text, #f5f3fa);
+  font-weight: 600;
+}
+
+.lv-set__group {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.lv-set__group--pad {
+  padding: 0.25rem 0;
+}
+
+.lv-set__row {
+  padding-inline: 0;
+}
+
+.lv-set__row + .lv-set__row {
+  border-top-color: rgba(201, 184, 255, 0.08);
+}
+
+.lv-set__body {
+  gap: 1.6rem;
+}
