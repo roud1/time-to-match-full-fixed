@@ -1,0 +1,482 @@
+/* Kairo redesign (concept "A + B cards"), loaded after kairo-app.css.
+   A — time is the hero: the teal "sand" from the logo (--kr-sand) marks how long a match has
+       left (chat list rings, chat timer bar, match screen clock) and nothing else.
+   B — feed card: the photo takes the whole width, the name is large and light, the bio is a
+       quote, what two people share is spelled out; the actions float over the photo.
+   Logo, violet-black palette, pale-violet accent and Manrope stay as approved.
+   Selectors repeat .ttm-native-app three times to win over the older layers (luvia / kairo-app). */
+
+html[data-lv] {
+  --kr-sand: #2fd3b4;
+  --kr-sand-deep: #1aa98f;
+  --kr-sand-soft: rgba(47, 211, 180, 0.16);
+  --kr-late: #ffb38a;
+}
+
+/* ── Feed (B) ─────────────────────────────────────────────────────────────────── */
+
+/* The card spans the full width: no side gutter on the feed. */
+html[data-lv] .ttm-native-app--discover.ttm-native-app--discover .ttm-native-app__main {
+  padding-inline: 0 !important;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed {
+  position: relative;
+  gap: 0;
+  padding: 0;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe,
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed__deck .ttm-swipe-deck-stack {
+  border: 0;
+  border-radius: 0 0 32px 32px;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__scrim {
+  background:
+    linear-gradient(to top, rgba(14, 11, 20, 0.97) 0%, rgba(14, 11, 20, 0.86) 30%, rgba(14, 11, 20, 0.2) 56%, rgba(14, 11, 20, 0) 66%),
+    linear-gradient(to bottom, rgba(14, 11, 20, 0.45) 0%, rgba(14, 11, 20, 0) 14%);
+}
+
+/* Filter button and safety shield sit on the photo, top corners. */
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed__chips {
+  top: 0.9rem;
+  right: 1.1rem;
+}
+
+/* Text block: leaves room at the bottom for the hint and the floating actions. */
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__info {
+  padding: 0 1.5rem calc(8.4rem + 0.2rem);
+  align-items: flex-end;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__name {
+  font-size: clamp(2.6rem, 12.5vw, 3.25rem);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-shadow: 0 2px 24px rgba(14, 11, 20, 0.55);
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__place {
+  margin-top: 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: #ddd7ea;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__bio {
+  display: -webkit-box;
+  margin: 0.75rem 0 0;
+  max-width: 20rem;
+  overflow: hidden;
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #ece7f5;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__common {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  color: #b9b2c9;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__common b {
+  color: var(--lv-pink, #c9b8ff);
+  font-weight: 600;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__tags {
+  margin-top: 0.65rem;
+}
+
+/* 24-hour hint and the actions float over the bottom of the photo. */
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-hint {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 5.35rem;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.8rem;
+  color: #b9b2c9;
+  pointer-events: none;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-hint svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+  color: var(--kr-sand);
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 6;
+  gap: 0.6rem;
+  padding: 0;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn {
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid rgba(245, 243, 250, 0.32);
+  background: rgba(14, 11, 20, 0.35);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #f5f3fa;
+  box-shadow: none;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--rewind {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-color: rgba(245, 243, 250, 0.18);
+  color: #cfc9dd;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--rewind svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--super {
+  color: var(--lv-pink, #c9b8ff);
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--like {
+  flex: 1;
+  width: auto;
+  height: 3.5rem;
+  gap: 0.5rem;
+  border: 0;
+  background: var(--lv-pink, #c9b8ff);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--lv-on-accent, #1b1430);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--like svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn:disabled {
+  opacity: 0.45;
+}
+
+/* The like label exists only in the app layout. */
+.ttm-app-feed-actions__label {
+  white-space: nowrap;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .discover-panel-root {
+  padding-inline: 0 !important;
+}
+
+/* The bottom corners of the card meet the dock: a little air between them. */
+html[data-lv] .ttm-native-app--discover.ttm-native-app--discover .ttm-native-app__main {
+  padding-bottom: calc(var(--ttm-dock-height) + 0.5rem) !important;
+}
+
+/* ── Time ring (A): remaining time as sand around an avatar ──────────────────── */
+.kr-time-ring {
+  --kr-ring-col: var(--kr-sand, #2fd3b4);
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: conic-gradient(var(--kr-ring-col) var(--kr-ring-p, 0%), rgba(201, 184, 255, 0.14) 0);
+}
+
+.kr-time-ring.is-low {
+  --kr-ring-col: var(--kr-late, #ffb38a);
+}
+
+.kr-time-ring.is-frozen {
+  background: rgba(201, 184, 255, 0.45);
+}
+
+.kr-time-ring.is-none {
+  background: transparent;
+}
+
+.kr-time-ring__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 3px solid var(--lv-bg, #0e0b14);
+  border-radius: 999px;
+}
+
+/* The chat list avatar fits inside its ring. */
+html[data-lv] .kr-time-ring .ttm-app-chats__avatar {
+  width: 100%;
+  height: 100%;
+}
+
+html[data-lv] .kr-time-ring .ttm-app-chats__online {
+  z-index: 2;
+}
+
+.kr-time-left {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--kr-sand, #2fd3b4);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kr-time-left.is-low {
+  color: var(--kr-late, #ffb38a);
+}
+
+.kr-time-left.is-frozen {
+  color: var(--lv-pink, #c9b8ff);
+  font-weight: 600;
+}
+
+/* Strip of live matches, the least time first. */
+.kr-time-strip {
+  margin: 0 0 0.4rem;
+}
+
+.kr-time-strip__intro {
+  margin: 0 1.25rem 0.85rem;
+  max-width: 22rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--lv-text-2, #aba5ba);
+}
+
+.kr-time-strip__list {
+  display: flex;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0 1.25rem 0.35rem;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.kr-time-strip__list::-webkit-scrollbar {
+  display: none;
+}
+
+.kr-time-strip__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  width: 4.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lv-text, #f5f3fa);
+  font: inherit;
+}
+
+.kr-time-strip__name {
+  max-width: 100%;
+  margin-top: 0.3rem;
+  overflow: hidden;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kr-time-ring.is-low {
+    animation: kr-sand-breathe 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes kr-sand-breathe {
+  50% { filter: brightness(1.25); }
+}
+
+/* ── Chat header (A): the match's sand timer ─────────────────────────────────── */
+/* Web keeps the old bond meter; the app shows the sand timer instead. */
+html:not([data-ttm-app]) .kr-sand {
+  display: none;
+}
+
+html[data-ttm-app] .ttm-chat-room-header__bond {
+  display: none !important;
+}
+
+.kr-sand {
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.85rem 0.65rem;
+  border: 1px solid rgba(47, 211, 180, 0.18);
+  border-radius: 18px;
+  background: var(--lv-surface, #161120);
+}
+
+.kr-sand.is-low {
+  border-color: rgba(255, 179, 138, 0.3);
+}
+
+.kr-sand.is-frozen {
+  border-color: rgba(201, 184, 255, 0.3);
+}
+
+.kr-sand__line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.kr-sand__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--lv-text, #f5f3fa);
+}
+
+.kr-sand__label svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--kr-sand, #2fd3b4);
+}
+
+.kr-sand__clock {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--kr-sand, #2fd3b4);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.kr-sand__track {
+  height: 6px;
+  margin-top: 0.55rem;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--kr-sand-soft, rgba(47, 211, 180, 0.16));
+}
+
+.kr-sand__track i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--kr-sand-deep, #1aa98f), var(--kr-sand, #2fd3b4));
+  transition: width 0.6s ease;
+}
+
+.kr-sand__hint {
+  margin: 0.45rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--lv-text-3, #8f88a0);
+}
+
+.kr-sand.is-low .kr-sand__clock,
+.kr-sand.is-low .kr-sand__label svg {
+  color: var(--kr-late, #ffb38a);
+}
+
+.kr-sand.is-low .kr-sand__track {
+  background: rgba(255, 179, 138, 0.16);
+}
+
+.kr-sand.is-low .kr-sand__track i {
+  background: var(--kr-late, #ffb38a);
+}
+
+.kr-sand.is-frozen .kr-sand__clock,
+.kr-sand.is-frozen .kr-sand__label svg {
+  color: var(--lv-pink, #c9b8ff);
+}
+
+.kr-sand.is-frozen .kr-sand__track i {
+  background: var(--lv-pink, #c9b8ff);
+}
+
+.kr-sand.is-prolonged .kr-sand__hint {
+  color: var(--kr-sand, #2fd3b4);
+  font-weight: 600;
+}
+
+/* ── Match screen (A): an hourglass of the two of you and the 24 hours ───────── */
+html[data-lv] .lv-match {
+  background:
+    radial-gradient(55% 38% at 50% 34%, rgba(47, 211, 180, 0.1), transparent 70%),
+    var(--lv-bg, #0e0b14);
+}
+
+.kr-match-sandpair {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1.4rem auto 0;
+}
+
+.kr-match-sandpair__photo {
+  position: relative;
+  display: block;
+  width: 7.6rem;
+  height: 7.6rem;
+  overflow: hidden;
+  border: 3px solid var(--lv-bg, #0e0b14);
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px rgba(201, 184, 255, 0.5);
+}
+
+.kr-match-sandpair__mark {
+  position: relative;
+  z-index: 2;
+  width: 3.1rem;
+  height: auto;
+  margin: -0.85rem 0;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.6));
+}
+
+.kr-match-clock {
+  margin: 1.3rem 0 0;
+  font-size: clamp(2.4rem, 11vw, 2.9rem);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: var(--kr-sand, #2fd3b4);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+html[data-lv] .lv-match .kr-match-title {
+  margin-top: 0.4rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+html[data-lv] .lv-match .kr-match-subtitle {
+  max-width: 19rem;
+  margin: 0.5rem auto 0;
+  line-height: 1.45;
+}

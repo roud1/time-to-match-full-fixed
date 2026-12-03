@@ -135,6 +135,14 @@ The start screen shows a particle animation instead of a photo (`client/componen
 
 Sign-in (`/login`), password recovery and reset, and the sign-up wizard (`/register`, all four steps) use the start page's look: Kairo logo, deep violet-black background with faint stars, pale-violet accent `#C9B8FF`, pale-violet main button with dark text (`client/components/auth/kairo-auth.css`, scoped to screens holding `.ttm-app-login`). Forms, steps, validation and API calls are unchanged.
 
+## Redesign "A + B" (time is the hero, photo-first feed)
+
+`client/components/app/kairo-redesign.css` (loaded last) plus small markup changes; logo, violet-black palette, pale-violet accent and Manrope unchanged.
+- **Teal sand** (`--kr-sand`, from the logo) marks only time: a ring of remaining time around every chat avatar and a strip of live matches (least time first) on the Chats screen (`TimeRing`, `client/lib/match-time-left.ts`); under 4 hours it turns warm (`--kr-late`), frozen matches are violet.
+- **Chat header:** "Time to get to know each other" with a live clock, a draining sand bar and what keeps it going ("5 more messages — and +6 hours", frozen, extended) — `chat-sand-timer.tsx` (app only; the website keeps the bond meter).
+- **Feed card (B):** photo across the full width, large light name, "age, city, distance", the bio as a quote, "In common: …", a hint that a mutual like opens 24 hours, actions floating over the photo with a wide "Like" button.
+- **Match screen:** an hourglass of the two photos with the Kairo mark as its waist (turns once), a large 24:00:00 clock, then the conversation starters.
+
 ## App shell & feed (Kairo)
 
 The dark theme of every app screen (feed, likes, map, chats, profile, sign-in/up) uses the Kairo tokens set in `app/typography.css`: `--lv-pink`/`--lv-purple` = `#C9B8FF`, `--lv-gradient` = flat pale violet, `--lv-on-accent` = `#1B1430` (text/icons on accent fills), violet-black surfaces; no ambient glows. The light theme keeps its own palette. The signed-in app (header, feed, bottom dock — shared by every tab) uses the Kairo palette: Kairo logo, violet-black `#0E0B14`, pale-violet accent `#C9B8FF` for the like button (dark heart), super-like outline, active tab, filters and unread counters (`client/components/app/kairo-app.css`). In an iPhone home-screen app the reported viewport is one status bar shorter than the screen and iOS leaves the bottom strip undrawn; `app/layout.tsx` sets `--kr-ios-gap` (that difference), and the dock and the start page then leave out the home-indicator inset (it already lies outside the page), so nothing ends up under that strip and there is no extra empty band. The feed is minimal like the start page: header with logo, likes and notifications only (Premium is in Profile), one filter button over the card, full-height photo with a thin name, outline pass / pale-violet like / outline super-like, rewind as a quiet side icon.

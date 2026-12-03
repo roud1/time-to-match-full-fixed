@@ -26,6 +26,11 @@ import {
 } from "@/client/components/ui/alert-dialog"
 import { cn } from "@/client/lib/utils"
 import { PushInvite } from "@/client/components/pwa/push-invite"
+import { TimeRing } from "@/client/components/time/time-ring"
+import { useMatches } from "@/client/hooks/use-matches"
+import { useNow } from "@/client/hooks/use-now"
+import { findServerMatchForProfile } from "@/client/lib/matches/resolve"
+import { shortLeft, timeLeft, type TimeLeft } from "@/client/lib/match-time-left"
 
 type AppChatsListProps = {
   threads: ChatThread[]
@@ -76,6 +81,15 @@ export function AppChatsList({
   const [query, setQuery] = useState("")
   const [deleteId, setDeleteId] = useState<number | null>(null)
   const pressTimer = useRef<number | null>(null)
+  const { data: serverMatches } = useMatches()
+  const now = useNow(60_000)
+  const units = { h: t("timeLeftHours"), min: t("timeLeftMinutes") }
+  /** Remaining time of the match behind a conversation (null: no live match, e.g. AI chat). */
+  const timeFor = (profileId: number): { left: TimeLeft | null; frozen: boolean } | null => {
+    const m = serverMatches ? findServerMatchForProfile(serverMatches, profileId) : undefined
+    if (!m || m.isExpired) return null
+    return { left: timeLeft(m.expiresAt, now), frozen: m.isFrozen }
+  }
   const longPressed = useRef(false)
 
   const rows = useMemo(() => {
@@ -142,6 +156,33 @@ export function AppChatsList({
       </div>
 
       <PushInvite />
+      {!compact && !query && !loading && rows.length > 0 && (() => {
+        const timed = rows
+          .map((r) => ({ ...r, time: timeFor(r.thread.profileId) }))
+          .filter((r) => r.time?.left && !r.time.left.expired)
+          .sort((a, b) => (a.time!.left!.ms ?? 0) - (b.time!.left!.ms ?? 0))
+        if (timed.length === 0) return null
+        return (
+          <section className="kr-time-strip" aria-label={t("chatsTimeStrip")}>
+            <p className="kr-time-strip__intro">{t("chatsTimeIntro")}</p>
+            <ul className="kr-time-strip__list">
+              {timed.map(({ thread, profile, time }) => (
+                <li key={thread.profileId}>
+                  <button type="button" className="kr-time-strip__item" onClick={() => onOpen(thread.profileId)}>
+                    <TimeRing left={time!.left} frozen={time!.frozen} size={68}>
+                      <Image src={profile.image} alt="" fill sizes="64px" className="object-cover" />
+                    </TimeRing>
+                    <span className="kr-time-strip__name">{profile.name}</span>
+                    <span className={cn("kr-time-left", time!.left!.low && "is-low", time!.frozen && "is-frozen")}>
+                      {time!.frozen ? t("timeFrozen") : shortLeft(time!.left!, units)}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      })()}
 
       {loading ? (
         <ul className="ttm-app-chats__list" aria-busy>
@@ -168,6 +209,7 @@ export function AppChatsList({
             const last = thread.messages[thread.messages.length - 1]
             const unread = unreadCount(thread)
             const online = profile.userId ? Boolean(onlineByUserId[profile.userId]) : false
+            const time = timeFor(thread.profileId)
             return (
               <li key={thread.profileId}>
                 <button
@@ -191,10 +233,12 @@ export function AppChatsList({
                     setDeleteId(thread.profileId)
                   }}
                 >
-                  <span className="ttm-app-chats__avatar">
-                    <Image src={profile.image} alt="" fill sizes="56px" className="object-cover" />
-                    {online && <span className="ttm-app-chats__online" aria-hidden />}
-                  </span>
+                  <TimeRing left={time?.left ?? null} frozen={time?.frozen} size={58} className="ttm-app-chats__ring">
+                    <span className="ttm-app-chats__avatar">
+                      <Image src={profile.image} alt="" fill sizes="56px" className="object-cover" />
+                      {online && <span className="ttm-app-chats__online" aria-hidden />}
+                    </span>
+                  </TimeRing>
                   <span className="ttm-app-chats__text">
                     <span className="ttm-app-chats__name">
                       <span className="truncate">{profile.name}</span>
@@ -212,7 +256,15 @@ export function AppChatsList({
                     <span className="ttm-app-chats__time">
                       {formatChatThreadPreviewTime(last?.at ?? thread.updatedAt, locale)}
                     </span>
-                    {unread > 0 && <span className="ttm-app-chats__count">{unread > 9 ? "9+" : unread}</span>}
+                    {unread > 0 ? (
+                      <span className="ttm-app-chats__count">{unread > 9 ? "9+" : unread}</span>
+                    ) : (
+                      time?.left && (
+                        <span className={cn("kr-time-left", time.left.low && "is-low", time.frozen && "is-frozen")}>
+                          {time.frozen ? t("timeFrozen") : shortLeft(time.left, units)}
+                        </span>
+                      )
+                    )}
                   </span>
                 </button>
               </li>

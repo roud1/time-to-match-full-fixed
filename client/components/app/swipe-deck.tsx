@@ -26,7 +26,7 @@ import { ADS_ENABLED, SwipeAdBanner } from "@/client/components/ads/swipe-ad-ban
 import { cn } from "@/client/lib/utils"
 import { postDiscoverRewind } from "@/client/lib/discover/api"
 import { useLuviaUi } from "@/client/hooks/use-ttm-app"
-import { Heart, RotateCcw, Star, X } from "lucide-react"
+import { Heart, Hourglass, RotateCcw, Star, X } from "lucide-react"
 
 const STACK_VISIBLE = 3
 
@@ -396,6 +396,11 @@ export function SwipeDeck({
   // App only: pass / hourglass (super like) / like, as in the app mockup.
   // Luvia 2.0 (reference): rewind · pass · like (main) · super like. Rewind and super like are Premium (upgrade sheet otherwise).
   const appActionButtons = (
+    <>
+    <p className="ttm-app-feed-hint">
+      <Hourglass aria-hidden strokeWidth={1.8} />
+      {t("appFeedTimeHint")}
+    </p>
     <div className="ttm-app-feed-actions">
       <motion.button
         type="button"
@@ -428,6 +433,7 @@ export function SwipeDeck({
         className="ttm-app-feed-actions__btn ttm-app-feed-actions__btn--like"
       >
         <Heart aria-hidden fill="currentColor" strokeWidth={0} />
+        <span className="ttm-app-feed-actions__label">{t("lvLikeAria")}</span>
       </motion.button>
       <motion.button
         type="button"
@@ -441,6 +447,7 @@ export function SwipeDeck({
         <Star aria-hidden fill="currentColor" strokeWidth={0} />
       </motion.button>
     </div>
+    </>
   )
 
   const actionButtons = inApp ? appActionButtons : (

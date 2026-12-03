@@ -51,6 +51,7 @@ import { SensitiveConsentGate } from "@/client/components/app/sensitive-consent-
 import { fetchSubscriptionSummary } from "@/client/lib/monetization/api"
 import { NotifyBadge } from "@/client/components/ui/notify-badge"
 import "./kairo-app.css"
+import "./kairo-redesign.css"
 
 /** How long a confirmed session lets the feed render before /api/me answers again. */
 const RECENT_ME_MAX_AGE_MS = 5 * 60_000
