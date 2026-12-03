@@ -85,8 +85,9 @@ html[data-lv] .ttm-gate__step-icon {
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  color: #ff5fa2;
-  background: rgba(243, 92, 168, 0.14);
+  /* Kairo accent (pale violet in the dark theme); the theme's own accent in the light theme. */
+  color: var(--lv-pink, #c9b8ff);
+  background: rgba(var(--kr-accent-rgb, 201, 184, 255), 0.14);
 }
 
 html[data-lv] .ttm-gate__step-label {
@@ -120,5 +121,6 @@ html[data-lv] .ttm-gate__cta {
   border-radius: 999px !important;
   background: var(--lv-gradient) !important;
   box-shadow: var(--lv-shadow-cta) !important;
-  color: var(--lv-on-accent, #fff);
+  color: var(--lv-on-accent, #fff) !important;
+  font-weight: 600 !important;
 }
