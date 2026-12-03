@@ -9,6 +9,7 @@ import {
   deleteChatThread,
   getChatsWithServerSync,
   loadServerMessagesForProfile,
+  pollServerMessagesForProfile,
   sendChatMessage,
   getProfileById,
   type ChatThread,
@@ -45,6 +46,9 @@ import type { ChatRealtimeProps } from "@/client/hooks/use-chat-realtime"
 import type { GamificationSnapshot } from "@/server/gamification/types"
 import { cn } from "@/client/lib/utils"
 
+/** How often an open chat checks for new messages when no socket is configured. */
+const CHAT_POLL_MS = 3000
+
 function parseWithParam(withParam: string | null): number | null {
   if (!withParam) return null
   const id = Number.parseInt(withParam, 10)
@@ -71,7 +75,6 @@ export function ChatPanel() {
   const [pulseThread, setPulseThread] = useState<ChatThread | null>(null)
   const [listReady, setListReady] = useState(false)
   const [draft, setDraft] = useState("")
-  const [sending, setSending] = useState(false)
   const [sendError, setSendError] = useState<string | null>(null)
   const [messagesLoading, setMessagesLoading] = useState(false)
   const { data: serverMatches } = useMatches()
@@ -240,6 +243,39 @@ export function ChatPanel() {
     }
   }, [activeId, locale, location.position])
 
+  // Without a socket, nothing pushes new messages to an open chat: check every few seconds
+  // while the page is visible (the thread only re-renders when something changed).
+  useEffect(() => {
+    if (activeId == null || isPulseProfileId(activeId) || isSocketRealtimeConfigured()) return
+    let cancelled = false
+    let busy = false
+    const tick = async () => {
+      if (busy || document.visibilityState !== "visible") return
+      busy = true
+      try {
+        const thread = await pollServerMessagesForProfile(activeId, locale, location.position)
+        if (!cancelled && thread) {
+          setThreads((prev) => {
+            const rest = prev.filter((t) => t.profileId !== activeId)
+            return [...rest, thread].sort((a, b) => b.updatedAt - a.updatedAt)
+          })
+        }
+      } finally {
+        busy = false
+      }
+    }
+    const id = window.setInterval(() => void tick(), CHAT_POLL_MS)
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void tick()
+    }
+    document.addEventListener("visibilitychange", onVisible)
+    return () => {
+      cancelled = true
+      window.clearInterval(id)
+      document.removeEventListener("visibilitychange", onVisible)
+    }
+  }, [activeId, locale, location.position])
+
   const inboxLabels = {
     title: t("tabChat"),
     subtitle: t("chatSubtitle"),
@@ -323,14 +359,13 @@ export function ChatPanel() {
   )
 
   const sendText = (text: string) => {
-    if (activeId == null || isPulseProfileId(activeId) || !text.trim() || sending) return
+    // No "sending" lock: the message shows at once and the next one can follow straight away.
+    if (activeId == null || isPulseProfileId(activeId) || !text.trim()) return
     const body = text.trim()
-    setSending(true)
     setSendError(null)
 
     const finishSocketSend = async () => {
       const ack = await socketChat.sendMessage(body)
-      setSending(false)
       if (!ack.ok) {
         setSendError(ack.message ?? ack.code)
         return
@@ -378,7 +413,6 @@ export function ChatPanel() {
     }
 
     void sendChatMessage(activeId, body, locale, location.position).then(async (result) => {
-      setSending(false)
       refresh()
 
       if (result.mode === "error") {
@@ -403,7 +437,7 @@ export function ChatPanel() {
   }
 
   const handleSend = () => {
-    if (!draft.trim() || isPulseActive || sending) return
+    if (!draft.trim() || isPulseActive) return
     const text = draft.trim()
     setDraft("")
     sendText(text)

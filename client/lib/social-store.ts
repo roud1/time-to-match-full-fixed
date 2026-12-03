@@ -552,7 +552,11 @@ export function syncServerThreadMessages(
   locale: Locale,
   position: GeoPosition | null
 ): ChatThread {
-  const messages = serverMessagesToChat(serverMessages)
+  const fromServer = serverMessagesToChat(serverMessages)
+  // Messages still on their way to the server stay visible (shown as soon as they are typed).
+  const current = load().chats.find((c) => c.profileId === profileId)
+  const pending = (current?.messages ?? []).filter((m) => pendingMessageIds.has(m.id))
+  const messages = pending.length ? [...fromServer, ...pending] : fromServer
   const next = replaceThreadMessages(load(), profileId, messages, locale, position)
   save(next)
   if (typeof window !== "undefined") {
@@ -577,6 +581,77 @@ export async function loadServerChatThreads(
     storeServerMatchId(discoverIdToNumeric(m.peerUserId), m.id)
   }
   return threadsFromServerMatches(matches, local.chats)
+}
+
+/** Ids of own messages shown before the server confirmed them. */
+const pendingMessageIds = new Set<string>()
+let sendQueue: Promise<unknown> = Promise.resolve()
+
+function updateThreadMessages(profileId: number, update: (messages: ChatMessage[]) => ChatMessage[]): void {
+  const state = load()
+  const thread = state.chats.find((c) => c.profileId === profileId)
+  if (!thread) return
+  const messages = update(thread.messages)
+  save({
+    ...state,
+    chats: state.chats.map((c) =>
+      c.profileId === profileId ? { ...c, messages, updatedAt: chatThreadUpdatedAt(messages) } : c
+    ),
+  })
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("ttm-social-updated"))
+}
+
+/** Shows an own message right away, before the server answers; returns its temporary id. */
+function addPendingMessage(profileId: number, text: string, locale: Locale, position: GeoPosition | null): string {
+  const now = Date.now()
+  const id = `pending-${now}-${Math.random().toString(36).slice(2, 8)}`
+  pendingMessageIds.add(id)
+  const state = ensureSeeded(load(), locale, position)
+  const thread = state.chats.find((c) => c.profileId === profileId) ?? { profileId, messages: [], updatedAt: now }
+  const updated: ChatThread = { ...thread, messages: [...thread.messages, { id, from: "me", text, at: now }], updatedAt: now }
+  save({
+    ...state,
+    chats: state.chats.some((c) => c.profileId === profileId)
+      ? state.chats.map((c) => (c.profileId === profileId ? updated : c))
+      : [...state.chats, updated],
+  })
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("ttm-social-updated"))
+  return id
+}
+
+function settlePendingMessage(profileId: number, pendingId: string, confirmed: { id: string; at: number } | null): void {
+  pendingMessageIds.delete(pendingId)
+  updateThreadMessages(profileId, (messages) => {
+    if (!confirmed) return messages.filter((m) => m.id !== pendingId)
+    // A poll may already have brought the confirmed copy: then just drop the temporary one.
+    if (messages.some((m) => m.id === confirmed.id)) return messages.filter((m) => m.id !== pendingId)
+    return messages.map((m) => (m.id === pendingId ? { ...m, id: confirmed.id, at: confirmed.at } : m))
+  })
+}
+
+/**
+ * Open chat without a socket: fetch the messages and update the thread only when something
+ * changed (new or removed messages). Returns the thread when it changed, else null.
+ */
+export async function pollServerMessagesForProfile(
+  profileId: number,
+  locale: Locale,
+  position: GeoPosition | null
+): Promise<ChatThread | null> {
+  const mode = await getAppMode()
+  if (mode === "demo") return null
+  const matchId = await resolveMatchIdForProfile(profileId)
+  if (isLocalMatchId(matchId)) return null
+  const detail = await fetchMatchDetail(matchId)
+  if (!detail.ok) return null
+  const local = (load().chats.find((c) => c.profileId === profileId)?.messages ?? []).filter(
+    (m) => m.from !== "system" && !pendingMessageIds.has(m.id)
+  )
+  const server = detail.match.messages
+  const same =
+    local.length === server.length && local.every((m, i) => m.id === server[i]?.id)
+  if (same) return null
+  return withoutDeletedThread(syncServerThreadMessages(profileId, server, locale, position))
 }
 
 export type SendChatMessageResult =
@@ -606,21 +681,27 @@ export async function sendChatMessage(
     return { mode: "local" }
   }
 
-  const result = await sendMatchMessage(matchId, trimmed)
+  const pendingId = addPendingMessage(profileId, trimmed, locale, position)
+  // Sends go out one after another, so quick messages keep their order.
+  const run = sendQueue.then(() => sendMatchMessage(matchId, trimmed))
+  sendQueue = run.catch(() => null)
+  const result = await run
   if (!result.ok) {
     if ("demoFallback" in result && result.demoFallback) {
+      settlePendingMessage(profileId, pendingId, null)
       sendMessage(profileId, trimmed, locale, position)
       return { mode: "local" }
     }
+    settlePendingMessage(profileId, pendingId, null)
     return { mode: "error", reason: ("error" in result ? result.error : undefined) ?? "send_failed" }
   }
 
-  const detail = await fetchMatchDetail(matchId)
-  if (detail.ok) {
-    syncServerThreadMessages(profileId, detail.match.messages, locale, position)
-  } else {
-    pushMessage(load(), profileId, "me", trimmed, locale, position)
-  }
+  // Swap the temporary message for the saved one; no need to reload the whole conversation.
+  const createdAt = Date.parse(result.message.createdAt)
+  settlePendingMessage(profileId, pendingId, {
+    id: result.message.id,
+    at: Number.isFinite(createdAt) ? createdAt : Date.now(),
+  })
 
   const payload: MessageSentResponse = {
     ...(result.bond ?? {

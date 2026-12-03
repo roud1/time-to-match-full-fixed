@@ -106,7 +106,9 @@ export async function sendMatchMessage(
       const body = (await res.json().catch(() => ({}))) as { error?: string }
       return { ok: false, status: res.status, error: body.error }
     }
-    return (await res.json()) as SendMatchMessageResult & { ok: true }
+    // The server's reply has no `ok` field: add it, or a sent message would count as failed.
+    const data = (await res.json()) as Omit<Extract<SendMatchMessageResult, { ok: true }>, "ok">
+    return { ...data, ok: true }
   } catch {
     return { ok: false, status: 0 }
   }
