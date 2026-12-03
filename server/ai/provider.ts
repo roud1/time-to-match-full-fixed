@@ -61,9 +61,32 @@ class OpenRouterProvider implements AiProvider {
  * Deterministic provider for automated tests (AI_TEST_PROVIDER=1). It never runs on Render and
  * echoes only the number of transcript lines it received, so tests can prove what was sent.
  */
+let testQuestionCounter = 0
+
+/** Test provider reply for game questions: numbered, never repeating, in the requested languages. */
+function testGameQuestions(req: AiCompletionRequest): string {
+  const rounds = Number(/Write exactly (\d+) rounds/.exec(req.user)?.[1] ?? 3)
+  const shape = /JSON shape: (.*)/.exec(req.user)?.[1] ?? ""
+  const langs = [...(/"q": \{([^}]*)\}/.exec(shape)?.[1] ?? '"en"').matchAll(/"([a-z]{2})"/g)].map((m) => m[1])
+  const optionCount = (/"o": \[(.*)\]\}\]\}$/.exec(shape)?.[1].match(/\{/g) ?? []).length
+  const all = (f: (l: string) => string) => Object.fromEntries(langs.map((l) => [l, f(l)]))
+  return JSON.stringify({
+    rounds: Array.from({ length: rounds }, () => {
+      const n = ++testQuestionCounter
+      return {
+        q: all((l) => `[${l}] AI question ${n}`),
+        o: Array.from({ length: optionCount }, (_, i) => all((l) => `[${l}] option ${n}.${i + 1}`)),
+      }
+    }),
+  })
+}
+
 class TestProvider implements AiProvider {
   readonly name = "test"
   async complete(req: AiCompletionRequest): Promise<AiCompletion> {
+    if (req.system.includes("questions for a game two adults play")) {
+      return { text: testGameQuestions(req), provider: this.name, model: "test", inputTokens: req.user.length, outputTokens: 80 }
+    }
     const lines = req.user.split("\n").filter((l) => /^(Me|Them): /.test(l)).length
     return {
       text: JSON.stringify({

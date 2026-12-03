@@ -1,4 +1,6 @@
 import { test, expect, devices, request as playwrightRequest, type APIRequestContext } from "@playwright/test"
+import { execFileSync } from "node:child_process"
+import path from "node:path"
 import { createTestUser, markEmailVerified, registerUserViaApi, type RegisteredUser } from "./helpers/test-user"
 
 /**
@@ -14,7 +16,16 @@ type Snap = {
     status: string
     current: number
     total: number
-    round: null | { index: number; kind: string; mine: unknown; theirs: unknown; peerAnswered: boolean }
+    round: null | {
+      index: number
+      kind: string
+      prompt: string
+      text: Record<string, { q: string; o: string[] }> | null
+      mine: unknown
+      theirs: unknown
+      peerAnswered: boolean
+    }
+    source: "ai" | "catalog"
     history: { index: number; mine: { choice?: number } | null; theirs: { choice?: number } | null; matched: boolean | null }[]
     result: null | { answered: number; comparable: number; matches: number }
   }
@@ -177,6 +188,77 @@ test.describe("Games for two in a match chat @db", () => {
     } finally {
       await cleanup([ua, ub], a, b)
     }
+  })
+
+  test("AI writes fresh questions in both people's languages; catalog fallback avoids repeats", async () => {
+    test.setTimeout(90_000)
+    const { a, b, ua, ub, ma } = await couple("mg-ai")
+    try {
+      // The other person uses the app in English; the starter in Russian.
+      await withDb((sql) => sql`UPDATE users SET profile = COALESCE(profile, '{}'::jsonb) || ${sql.json({ pushLocale: "en" })} WHERE id = ${ub.id}`)
+      const first = (await (await a.post(`/api/matches/${ma}/games`, { data: { game: "would_rather", locale: "ru" } })).json()) as Snap
+      test.skip(first.game?.source !== "ai", "AI provider not configured for this server (AI_TEST_PROVIDER)")
+      const r0 = first.game!.round!
+      expect(r0.prompt).toBe("ai")
+      expect(Object.keys(r0.text ?? {}).sort()).toEqual(["en", "ru"])
+      expect(r0.text!.ru.o).toHaveLength(2)
+      await a.post(`/api/matches/${ma}/games/end`, { data: { sessionId: first.game!.id } })
+
+      // A second game: different questions.
+      const second = (await (await a.post(`/api/matches/${ma}/games`, { data: { game: "would_rather", locale: "ru" } })).json()) as Snap
+      expect(second.game?.source).toBe("ai")
+      expect(second.game!.round!.text!.ru.q).not.toBe(r0.text!.ru.q)
+      await a.post(`/api/matches/${ma}/games/end`, { data: { sessionId: second.game!.id } })
+
+      // Red / green flag: the AI writes the situation, the two answers are the app's own labels.
+      const fl = (await (await a.post(`/api/matches/${ma}/games`, { data: { game: "flags", locale: "ru" } })).json()) as Snap
+      expect(fl.game?.source).toBe("ai")
+      expect(fl.game!.round!.text!.ru.o).toEqual(["🚩 Красный флаг", "💚 Зелёный флаг"])
+      expect(fl.game!.round!.text!.en.o).toEqual(["🚩 Red flag", "💚 Green flag"])
+      await a.post(`/api/matches/${ma}/games/end`, { data: { sessionId: fl.game!.id } })
+
+      // Over the daily AI limit → the built-in questions, the ones not played yet first.
+      await withDb(
+        (sql) => sql`INSERT INTO ai_usage (user_id, feature, provider, model, cached)
+                     SELECT ${ua.id}, 'match_game_questions', 'test', 'test', false FROM generate_series(1, 20)`
+      )
+      const prompts = async () => {
+        const s = (await (await a.post(`/api/matches/${ma}/games`, { data: { game: "would_rather", locale: "ru" } })).json()) as Snap
+        expect(s.game?.source).toBe("catalog")
+        const ids: string[] = []
+        for (let round = 0; round < 5; round++) {
+          const now = await snap(a, ma)
+          ids.push(now.game!.round!.prompt)
+          await a.post(`/api/matches/${ma}/games/skip`, { data: { sessionId: s.game!.id, round } })
+        }
+        return ids
+      }
+      const one = await prompts()
+      const two = await prompts()
+      // 8 built-in dilemmas, 5 per game: the second game uses all 3 not played yet.
+      const unplayed = ["wr1", "wr2", "wr3", "wr4", "wr5", "wr6", "wr7", "wr8"].filter((p) => !one.includes(p))
+      expect(unplayed).toHaveLength(3)
+      for (const p of unplayed) expect(two).toContain(p)
+    } finally {
+      await cleanup([ua, ub], a, b)
+    }
+  })
+
+  test("AI replies are checked: count, languages, repeats, links, option counts", () => {
+    const out = execFileSync(process.execPath, [require.resolve("tsx/cli"), path.join(__dirname, "helpers", "ai-questions-harness.ts")], {
+      cwd: path.join(__dirname, "..", ".."),
+      encoding: "utf8",
+      timeout: 60_000,
+    })
+    const r = JSON.parse(out) as Record<string, unknown>
+    expect(r.valid).toBe(true)
+    for (const bad of ["tooFew", "missingLanguage", "repeatsInside", "alreadyPlayed", "link", "wrongOptionCount", "sameOptions", "tooLong", "notJson"]) {
+      expect(r[bad], bad).toBe(false)
+    }
+    expect(r.flagOptions).toEqual({
+      ru: { q: "Опаздывает", o: ["🚩 Красный флаг", "💚 Зелёный флаг"] },
+      en: { q: "Late", o: ["🚩 Red flag", "💚 Green flag"] },
+    })
   })
 
   test("an expired match closes its game and cannot start a new one", async () => {

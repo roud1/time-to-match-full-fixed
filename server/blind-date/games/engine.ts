@@ -28,6 +28,8 @@ export type GameState = {
   roundSeconds?: number
   category?: string
   records: RoundRecord[]
+  /** Where the questions came from (match chat games may have AI-written ones). */
+  source?: "ai" | "catalog"
 }
 
 export type GameResult = {
@@ -200,6 +202,8 @@ export type RoundView = {
   index: number
   kind: RoundDef["kind"]
   prompt: string
+  /** Written question (AI) with texts per language; null for catalog prompts. */
+  text: RoundDef["text"] | null
   options: number
   author: "me" | "peer" | null
   skipped: boolean
@@ -225,6 +229,8 @@ export type GameView = {
   /** Finished rounds, newest last. */
   history: RoundView[]
   result: GameResult | null
+  /** "ai" when the questions were written by the AI for this game. */
+  source: "ai" | "catalog"
 }
 
 export function viewFor(
@@ -245,6 +251,7 @@ export function viewFor(
       index: i,
       kind: r.kind,
       prompt: r.prompt,
+      text: r.text ?? null,
       options: r.options,
       author: authorOf(r),
       skipped: Boolean(rec.skipped),
@@ -265,6 +272,7 @@ export function viewFor(
       index: state.current,
       kind: r.kind,
       prompt: r.prompt,
+      text: r.text ?? null,
       options: r.options,
       author,
       skipped: false,
@@ -289,5 +297,6 @@ export function viewFor(
     round,
     history,
     result: session.result,
+    source: state.source ?? "catalog",
   }
 }

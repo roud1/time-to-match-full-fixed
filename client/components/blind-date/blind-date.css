@@ -1436,3 +1436,33 @@ html[data-bd-kb] .bd--room .bd-foot {
 html[data-lv][data-lv-theme="light"] .bd-kicker {
   color: #b42a6c;
 }
+
+/* Games: "questions are being prepared" and the AI badge (AI-written questions, match chat). */
+.bd-games__preparing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--lv-pink, #c9b8ff);
+}
+.bd-games__preparing svg {
+  width: 14px;
+  height: 14px;
+  animation: bd-breathe 1.4s ease-in-out infinite;
+}
+.bd-play__ai {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(var(--kr-accent-rgb, 201, 184, 255), 0.14);
+  color: var(--lv-pink, #c9b8ff);
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+.bd-play__ai svg {
+  width: 11px;
+  height: 11px;
+}

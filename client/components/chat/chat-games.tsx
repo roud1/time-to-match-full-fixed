@@ -81,7 +81,7 @@ export function ChatGames({ profileId, peerName }: { profileId: number; peerName
     return null
   }
   const actions: PairGamesActions = {
-    start: (k, category) => apply(matchGamesApi.start(matchId, k, category)),
+    start: (k, category) => apply(matchGamesApi.start(matchId, k, category, locale)),
     answer: (sessionId, round, answer) => apply(matchGamesApi.answer(matchId, sessionId, round, answer)),
     skip: (sessionId, round) => apply(matchGamesApi.skip(matchId, sessionId, round)),
     end: (sessionId) => apply(matchGamesApi.end(matchId, sessionId)),

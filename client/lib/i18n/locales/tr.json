@@ -2084,5 +2084,8 @@
   "mgOpen": "Aç",
   "mgClose": "Kapat",
   "mgErr_match_expired": "Eşleşme sona erdi — artık oynanamaz.",
-  "mgErr_contact_details": "İletişim bilgilerini oyun cevabında değil, sohbette paylaş."
+  "mgErr_contact_details": "İletişim bilgilerini oyun cevabında değil, sohbette paylaş.",
+  "gamesPreparing": "Sorular hazırlanıyor…",
+  "gamesAiBadge": "Bu oyunun sorularını yapay zekâ yazdı",
+  "gamesAiShort": "YZ"
 }

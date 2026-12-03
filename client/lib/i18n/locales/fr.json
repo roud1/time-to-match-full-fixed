@@ -2084,5 +2084,8 @@
   "mgOpen": "Ouvrir",
   "mgClose": "Fermer",
   "mgErr_match_expired": "Le match est terminé : on ne peut plus jouer.",
-  "mgErr_contact_details": "Partagez vos coordonnées dans la conversation, pas dans une réponse du jeu."
+  "mgErr_contact_details": "Partagez vos coordonnées dans la conversation, pas dans une réponse du jeu.",
+  "gamesPreparing": "Préparation des questions…",
+  "gamesAiBadge": "L’IA a écrit les questions de ce jeu",
+  "gamesAiShort": "IA"
 }

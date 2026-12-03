@@ -2084,5 +2084,8 @@
   "mgOpen": "Open",
   "mgClose": "Close",
   "mgErr_match_expired": "The match has ended — the games are closed.",
-  "mgErr_contact_details": "Share contacts in the chat, not in a game answer."
+  "mgErr_contact_details": "Share contacts in the chat, not in a game answer.",
+  "gamesPreparing": "Preparing the questions…",
+  "gamesAiBadge": "The AI wrote the questions for this game",
+  "gamesAiShort": "AI"
 }
