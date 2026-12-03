@@ -1,11 +1,11 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Brain, Check, ChevronRight, Dices, Drama, Flame, HeartHandshake, Scale, SkipForward, Sparkles, Wine, X } from "lucide-react"
+import { Brain, Check, ChevronRight, Dices, Drama, Eye, Flag, Flame, HeartHandshake, PenLine, Scale, SkipForward, Sparkles, Split, Wine, X } from "lucide-react"
 import { useI18n, type TranslationKey } from "@/client/lib/i18n"
 import { gameText, promptText } from "@/client/lib/blind-date-games-text"
 import type { GameAnswer, GameResult, GameView } from "@/client/lib/blind-date-client"
-import { COMPAT_CATEGORY_KEYS, GAME_KEYS, type GameKey } from "@/server/blind-date/games/catalog"
+import { BLIND_GAME_KEYS, COMPAT_CATEGORY_KEYS, type GameKey } from "@/server/blind-date/games/catalog"
 
 /**
  * Games for two (This or That, Mind Reader, Two Truths and a Lie, …): picker, rounds, results.
@@ -28,6 +28,8 @@ export type PairGamesProps = {
   onError: (code: string) => void
   /** Text above the list of games (default: the Blind Date intro). */
   intro?: string
+  /** Games offered in the picker (default: the Blind Date games). */
+  keys?: readonly GameKey[]
 }
 
 type RoundView = NonNullable<GameView["round"]>
@@ -40,6 +42,10 @@ const ICONS: Record<GameKey, typeof Brain> = {
   perfect_date: Wine,
   spark: Flame,
   compat: Dices,
+  finish_phrase: PenLine,
+  would_rather: Split,
+  how_well: Eye,
+  flags: Flag,
 }
 
 function fill(text: string, vars: Record<string, string | number>): string {
@@ -62,7 +68,7 @@ export function PairGames(props: PairGamesProps) {
   if (game && game.status !== "active" && dismissedId !== game.id) {
     return <GameSummary peerName={props.peerName} game={game} onClose={() => setDismissedId(game.id)} />
   }
-  return <GamePicker gamesPlayed={props.gamesPlayed} actions={props.actions} onError={props.onError} intro={props.intro} />
+  return <GamePicker gamesPlayed={props.gamesPlayed} actions={props.actions} onError={props.onError} intro={props.intro} keys={props.keys ?? BLIND_GAME_KEYS} />
 }
 
 // ───────────────────────── picker ─────────────────────────
@@ -72,11 +78,13 @@ function GamePicker({
   actions,
   onError,
   intro,
+  keys,
 }: {
   gamesPlayed: PairGamesProps["gamesPlayed"]
   actions: PairGamesActions
   onError: (c: string) => void
   intro?: string
+  keys: readonly GameKey[]
 }) {
   const { t, locale } = useI18n()
   const text = gameText(locale)
@@ -96,7 +104,7 @@ function GamePicker({
     <div className="bd-games">
       <p className="bd-games__intro">{intro ?? t("bdGamesIntro")}</p>
       <ul className="bd-games__list">
-        {GAME_KEYS.map((key) => {
+        {keys.map((key) => {
           const Icon = ICONS[key]
           const isCompat = key === "compat"
           return (
@@ -467,7 +475,7 @@ function GameSummary({ peerName, game, onClose }: { peerName: string; game: Game
       {game.key === "perfect_date" && pdChoices.length > 0 && (
         <p className="bd-summary__extra">{fill(t("bdGamePerfectDate"), { plan: pdChoices.join(" · ") })}</p>
       )}
-      {game.key === "without_masks" &&
+      {(game.key === "without_masks" || game.key === "finish_phrase") &&
         game.history
           .filter((h) => !h.skipped)
           .map((h) => (

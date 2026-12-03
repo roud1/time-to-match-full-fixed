@@ -209,8 +209,8 @@ export async function postStartGame(request: Request, ctx: Ctx) {
   const id = await roomId(ctx)
   if (!id) return actionError(request, "not_found")
   const parsed = startGameSchema.safeParse(await readJson(request))
-  const { isGameKey } = await import("@/server/blind-date/games/catalog")
-  if (!parsed.success || !isGameKey(parsed.data.game)) return gameError(request, "invalid_answer")
+  const { isBlindGameKey } = await import("@/server/blind-date/games/catalog")
+  if (!parsed.success || !isBlindGameKey(parsed.data.game)) return gameError(request, "invalid_answer")
   try {
     const { startGame } = await import("@/server/blind-date/games/service")
     const r = await startGame(id, g.userId, parsed.data.game, parsed.data.category)

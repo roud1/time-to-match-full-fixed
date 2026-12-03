@@ -10,6 +10,7 @@ import { useI18n, type TranslationKey } from "@/client/lib/i18n"
 import { useMatchForProfile } from "@/client/hooks/use-matches"
 import { gameText } from "@/client/lib/blind-date-games-text"
 import { PairGames, type PairGamesActions } from "@/client/components/games/pair-games"
+import { CHAT_GAME_KEYS } from "@/server/blind-date/games/catalog"
 import { matchGamesApi, type MatchGamesSnapshot } from "@/client/lib/match-games-client"
 
 /**
@@ -167,6 +168,7 @@ export function ChatGames({ profileId, peerName }: { profileId: number; peerName
                   actions={actions}
                   onError={(code) => setError(errorText(code))}
                   intro={t("mgIntro")}
+                  keys={CHAT_GAME_KEYS}
                 />
               </div>
             </div>

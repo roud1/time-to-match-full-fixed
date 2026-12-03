@@ -5,7 +5,7 @@ import { requireAuth } from "@/server/auth/require-auth"
 import { jsonError, jsonOk, withCors } from "@/server/http"
 import { checkRateLimit } from "@/server/rate-limit"
 import { isValidMatchRouteId, resolveMatchRouteId } from "@/server/matches/resolve-id"
-import { GAME_KEYS } from "@/server/blind-date/games/catalog"
+import { isChatGameKey, type GameKey } from "@/server/blind-date/games/catalog"
 import {
   answerMatchGame,
   endMatchGame,
@@ -43,7 +43,7 @@ const STATUS: Record<MatchGameError, number> = {
   empty: 400,
 }
 
-const startSchema = z.object({ game: z.enum(GAME_KEYS), category: z.string().max(20).optional() })
+const startSchema = z.object({ game: z.string().max(40).refine(isChatGameKey), category: z.string().max(20).optional() })
 const answerSchema = z.object({
   sessionId: z.string().uuid(),
   round: z.number().int().min(0).max(50),
@@ -108,7 +108,7 @@ export async function POST(request: Request, ctx: Ctx) {
   if (!g.ok) return g.response
   const parsed = startSchema.safeParse(await readJson(request))
   if (!parsed.success) return withCors(request, jsonError(400, { error: "invalid_body" }))
-  const r = await startMatchGame(g.matchId, g.userId, parsed.data.game, parsed.data.category)
+  const r = await startMatchGame(g.matchId, g.userId, parsed.data.game as GameKey, parsed.data.category)
   if (!r.ok) return fail(request, r.code)
   return snapshot(request, g)
 }

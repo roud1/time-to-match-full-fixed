@@ -129,6 +129,56 @@ test.describe("Games for two in a match chat @db", () => {
     }
   })
 
+  test("chat-only games: offered and playable in the chat, refused in a blind date", async () => {
+    test.setTimeout(90_000)
+    const { a, b, ua, ub, ma, mb } = await couple("mg-new")
+    try {
+      // Red or green flag: six two-option rounds.
+      let s = (await (await a.post(`/api/matches/${ma}/games`, { data: { game: "flags" } })).json()) as Snap
+      expect(s.game).toMatchObject({ key: "flags", total: 6, status: "active" })
+      expect(s.game?.round?.kind).toBe("choice")
+      await a.post(`/api/matches/${ma}/games/end`, { data: { sessionId: s.game!.id } })
+
+      // How well do you know me: answer about yourself + guess the other.
+      s = (await (await a.post(`/api/matches/${ma}/games`, { data: { game: "how_well" } })).json()) as Snap
+      expect(s.game).toMatchObject({ key: "how_well", total: 4 })
+      const id = s.game!.id
+      for (let round = 0; round < 4; round++) {
+        await a.post(`/api/matches/${ma}/games/answer`, { data: { sessionId: id, round, answer: { choice: 0, guess: 1 } } })
+        await b.post(`/api/matches/${mb}/games/answer`, { data: { sessionId: id, round, answer: { choice: 1, guess: 0 } } })
+      }
+      const howWell = await snap(a, ma)
+      // Both guessed the other right in every round: 4 rounds × 2 guesses.
+      expect(howWell.game?.result).toEqual({ answered: 4, comparable: 8, matches: 8 })
+
+      // Finish the phrase: free text, hidden until both wrote.
+      s = (await (await b.post(`/api/matches/${mb}/games`, { data: { game: "finish_phrase" } })).json()) as Snap
+      expect(s.game).toMatchObject({ key: "finish_phrase", total: 3 })
+      expect(s.game?.round?.kind).toBe("open")
+      const fp = s.game!.id
+      await b.post(`/api/matches/${mb}/games/answer`, { data: { sessionId: fp, round: 0, answer: { text: "улыбается глазами" } } })
+      expect(JSON.stringify(await snap(a, ma))).not.toContain("улыбается глазами")
+      await a.post(`/api/matches/${ma}/games/answer`, { data: { sessionId: fp, round: 0, answer: { text: "смеётся над моими шутками" } } })
+      const fpA = await snap(a, ma)
+      expect(fpA.game?.history[0]).toMatchObject({ mine: { text: "смеётся над моими шутками" }, theirs: { text: "улыбается глазами" } })
+
+      // Unknown game key is refused.
+      expect((await a.post(`/api/matches/${ma}/games`, { data: { game: "nope" } })).status()).toBe(400)
+
+      // The chat-only games are not offered in a blind date.
+      const [room] = await withDb(
+        (sql) => sql<{ id: string }[]>`
+          INSERT INTO blind_date_rooms (user_a, user_b, status, ends_at, decide_until)
+          VALUES (${ua.id}, ${ub.id}, 'active', now() + interval '10 minutes', now() + interval '20 minutes')
+          RETURNING id`
+      )
+      expect((await a.post(`/api/blind-date/rooms/${room.id}/games`, { data: { game: "flags" } })).status()).toBe(400)
+      expect((await a.post(`/api/blind-date/rooms/${room.id}/games`, { data: { game: "this_or_that" } })).ok()).toBe(true)
+    } finally {
+      await cleanup([ua, ub], a, b)
+    }
+  })
+
   test("an expired match closes its game and cannot start a new one", async () => {
     const { a, b, ua, ub, ma } = await couple("mg-exp")
     try {
@@ -170,6 +220,10 @@ test.describe("Games for two in a match chat @db", () => {
       await bar.getByRole("button").click()
       const sheet = page.getByTestId("chat-games-sheet")
       await expect(sheet).toBeVisible()
+      for (const title of ["Продолжи фразу", "Что выберешь?", "Насколько ты меня знаешь", "Красный или зелёный флаг", "Это или то"]) {
+        await expect(sheet.getByRole("button", { name: new RegExp(title.replace("?", "\\?")) })).toBeVisible()
+      }
+      if (process.env.MG_SCREENSHOT) await page.screenshot({ path: `${process.env.MG_SCREENSHOT}-picker.png` })
       await sheet.getByRole("button", { name: /Это или то/ }).click()
       // First round: two options.
       const options = sheet.locator(".bd-option")
