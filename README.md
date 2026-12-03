@@ -217,7 +217,7 @@ Public pages Google Play asks dating apps for: [`/delete-account`](http://localh
 
 ## Games for two in a match chat
 
-The Blind Date games (This or That, Mind Reader, Two Truths and a Lie, Without Masks, Perfect Date, Spark, Compatibility) can also be played in a regular match chat. A "Play together" bar above the composer opens a sheet with the games; during a game the bar shows the progress and "Your turn" / "Waiting for …" / "… invites you to play".
+The Blind Date games (This or That, Mind Reader, Two Truths and a Lie, Without Masks, Perfect Date, Spark, Compatibility) can also be played in a regular match chat, plus four chat-only games: **Finish the phrase** (3 open sentences), **Would you rather** (5 dilemmas), **How well do you know me** (4 answer-and-guess questions) and **Red flag or green flag** (6 situations). `BLIND_GAME_KEYS` / `CHAT_GAME_KEYS` in the catalog decide where each game is offered; texts for all 9 languages are in `client/lib/blind-date-games-text.json` (a test checks every prompt). A "Play together" bar above the composer opens a sheet with the games; during a game the bar shows the progress and "Your turn" / "Waiting for …" / "… invites you to play".
 - Same catalog and engine (`server/blind-date/games/*`), shared UI (`client/components/games/pair-games.tsx`, also used by Blind Date).
 - Stored per match in `match_game_sessions` (migration 034, additive); one active game per match; only the two people of the match; answers hidden until both answered; a game of an expired match is closed and no new one can start.
 - API: `GET/POST /api/matches/:id/games`, `POST …/games/answer`, `…/skip`, `…/end` (each returns the new snapshot). The other person gets a push "… invites you to play" (at most once per match per hour).

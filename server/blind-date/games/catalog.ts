@@ -32,14 +32,43 @@ export const GAME_KEYS = [
   "perfect_date",
   "spark",
   "compat",
+  // Match chat only (not offered in Blind Date):
+  "finish_phrase",
+  "would_rather",
+  "how_well",
+  "flags",
 ] as const
 export type GameKey = (typeof GAME_KEYS)[number]
+
+/** Games offered during a Blind Date. */
+export const BLIND_GAME_KEYS: readonly GameKey[] = [
+  "this_or_that",
+  "mind_reader",
+  "two_truths",
+  "without_masks",
+  "perfect_date",
+  "spark",
+  "compat",
+]
+
+/** Games offered in a match chat: the chat-only ones first, then the Blind Date ones. */
+export const CHAT_GAME_KEYS: readonly GameKey[] = [
+  "finish_phrase",
+  "would_rather",
+  "how_well",
+  "flags",
+  ...BLIND_GAME_KEYS,
+]
 
 export const THIS_OR_THAT_PROMPTS = ["tot1", "tot2", "tot3", "tot4", "tot5", "tot6", "tot7"] as const
 export const SPARK_PROMPTS = ["sp1", "sp2", "sp3", "sp4", "sp5", "sp6", "sp7"] as const
 export const MIND_READER_PROMPTS = ["mr1", "mr2", "mr3", "mr4", "mr5"] as const
 export const WITHOUT_MASKS_PROMPTS = ["wm1", "wm2", "wm3", "wm4", "wm5", "wm6"] as const
 export const PERFECT_DATE_PROMPTS = ["pd1", "pd2", "pd3", "pd4"] as const
+export const FINISH_PHRASE_PROMPTS = ["fp1", "fp2", "fp3", "fp4", "fp5", "fp6"] as const
+export const WOULD_RATHER_PROMPTS = ["wr1", "wr2", "wr3", "wr4", "wr5", "wr6", "wr7", "wr8"] as const
+export const HOW_WELL_PROMPTS = ["hw1", "hw2", "hw3", "hw4", "hw5", "hw6"] as const
+export const FLAGS_PROMPTS = ["fl1", "fl2", "fl3", "fl4", "fl5", "fl6", "fl7", "fl8", "fl9"] as const
 
 export const COMPAT_CATEGORIES = {
   values: ["cv1", "cv2", "cv3"],
@@ -58,6 +87,10 @@ export const PROMPT_OPTIONS: Record<string, number> = {
   ...Object.fromEntries(WITHOUT_MASKS_PROMPTS.map((p) => [p, 0])),
   ...Object.fromEntries(PERFECT_DATE_PROMPTS.map((p) => [p, 4])),
   ...Object.fromEntries(Object.values(COMPAT_CATEGORIES).flat().map((p) => [p, 3])),
+  ...Object.fromEntries(FINISH_PHRASE_PROMPTS.map((p) => [p, 0])),
+  ...Object.fromEntries(WOULD_RATHER_PROMPTS.map((p) => [p, 2])),
+  ...Object.fromEntries(HOW_WELL_PROMPTS.map((p) => [p, 3])),
+  ...Object.fromEntries(FLAGS_PROMPTS.map((p) => [p, 2])),
   tt: 3,
 }
 
@@ -116,10 +149,41 @@ export const GAMES: Record<GameKey, GameDef> = {
     key: "compat",
     build: ({ category }) => COMPAT_CATEGORIES[category ?? "values"].map(choice),
   },
+  // ── Match chat only ──
+  /** Finish the phrase: both complete three sentences, answers open when both wrote. */
+  finish_phrase: {
+    key: "finish_phrase",
+    build: ({ random }) =>
+      pick(FINISH_PHRASE_PROMPTS, 3, random).map((prompt) => ({ kind: "open", prompt, options: 0 })),
+  },
+  /** Would you rather: five dilemmas, do you pick the same? */
+  would_rather: {
+    key: "would_rather",
+    build: ({ random }) => pick(WOULD_RATHER_PROMPTS, 5, random).map(choice),
+  },
+  /** How well do you know me: answer about yourself and guess the other (4 questions). */
+  how_well: {
+    key: "how_well",
+    build: ({ random }) =>
+      pick(HOW_WELL_PROMPTS, 4, random).map((prompt) => ({ kind: "predict", prompt, options: 3 })),
+  },
+  /** Red flag or green flag: six situations, do you judge them the same way? */
+  flags: {
+    key: "flags",
+    build: ({ random }) => pick(FLAGS_PROMPTS, 6, random).map(choice),
+  },
 }
 
 export function isGameKey(v: unknown): v is GameKey {
   return typeof v === "string" && (GAME_KEYS as readonly string[]).includes(v)
+}
+
+export function isBlindGameKey(v: unknown): v is GameKey {
+  return isGameKey(v) && BLIND_GAME_KEYS.includes(v)
+}
+
+export function isChatGameKey(v: unknown): v is GameKey {
+  return isGameKey(v) && CHAT_GAME_KEYS.includes(v)
 }
 
 export function isCompatCategory(v: unknown): v is CompatCategory {
