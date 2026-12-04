@@ -11,10 +11,11 @@ html[data-lv] {
 /* iPhone home-screen app. On screens with their own scroll area (feed, chats, map) iOS ends the
    viewport above the screen bottom (--kr-ios-gap, measured in app/layout.tsx) but still paints
    below it. The dock therefore reaches down to the real screen bottom on every screen, and the
-   tabs sit the home-indicator inset above it (at least 0.45rem) — the same place everywhere.
+   tabs sit a small fixed distance above it (0.45rem, not the home-indicator inset, which read as
+   an empty strip under the tabs) — the same place on every screen.
    --ttm-dock-pad is only the part of that inset inside the viewport, for page content spacing. */
 html[data-lv][data-ios-pwa] {
-  --ttm-dock-inset: max(env(safe-area-inset-bottom, 0px), 0.45rem);
+  --ttm-dock-inset: 0.45rem;
   --ttm-dock-pad: max(0px, calc(var(--ttm-dock-inset) - var(--kr-ios-gap, 0px)));
 }
 
