@@ -621,10 +621,18 @@ html[data-lv] .ttm-app-chats__row.is-active {
 }
 
 /* Keyboard open: the room fills exactly the visible area (useKeyboardViewport), the composer sits
-   right above the keys and the header stays on screen. The inset is under the keyboard then. */
+   right above the keys and the header stays on screen. The inset is under the keyboard then.
+   Fixed to the screen (not the page, which iOS scrolls under the keyboard); --kb-shift corrects
+   whatever offset is left. The tab panel's will-change would turn "fixed" back into "relative to
+   the panel", so it is dropped while typing. */
+html[data-kb] .ttm-native-app__tab-panel:has(.ttm-chat-immersive) {
+  will-change: auto !important;
+  transform: none !important;
+}
 html[data-kb] .ttm-chat-immersive {
+  position: fixed;
   inset: auto 0 auto 0;
-  top: var(--kb-vt, 0px);
+  top: calc(var(--kb-vt, 0px) + var(--kb-shift, 0px));
   height: var(--kb-vh, 100%);
   padding-bottom: 0;
 }

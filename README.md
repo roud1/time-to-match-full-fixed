@@ -253,6 +253,10 @@ Tap the other person's message (works with a finger; a swipe still replies) → 
 - `GET /api/matches/:id` returns the newest 200 messages (oldest first) — it used to return the oldest 50, so a long chat lost its newest messages on refresh.
 - Tests: `chat-reactions`.
 
+### Chat and the iPhone keyboard
+
+`useKeyboardViewport` publishes the visible area (`--kb-vh`, `--kb-vt`, `html[data-kb]`). While the keyboard is open the chat room is `position: fixed` to that area (the tab panel's `will-change` is dropped then, or "fixed" would be relative to the panel). iOS also scrolls the page under the keyboard, which used to push the room up — header under the status bar and an empty band between the message field and the keys; the hook now measures where the room really is and puts the difference into `--kb-shift`. Test: `chat-keyboard`.
+
 ## Blind Date ("Feel first. See later.") — in development
 
 Ten-minute anonymous dates between two compatible people. Plan and phase status: [`docs/BLIND_DATE_PLAN.md`](docs/BLIND_DATE_PLAN.md).
