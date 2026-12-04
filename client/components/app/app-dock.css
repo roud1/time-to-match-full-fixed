@@ -8,30 +8,28 @@ html[data-lv] {
   --ttm-dock-height: calc(3.9rem + var(--ttm-dock-pad));
 }
 
-/* iPhone home-screen app. On screens with their own scroll area (feed, chats, map) iOS ends the
-   viewport above the screen bottom (--kr-ios-gap, measured in app/layout.tsx) but still paints
-   below it. The dock therefore reaches down to the real screen bottom on every screen, and the
-   tabs sit a small fixed distance above it (0.45rem, not the home-indicator inset, which read as
-   an empty strip under the tabs) — the same place on every screen.
-   --ttm-dock-pad is only the part of that inset inside the viewport, for page content spacing. */
+/* iPhone home-screen app, iOS 26 bug (WebKit 301108 / 301994): when the document is not taller
+   than the screen (feed, chats, map lock scrolling with html { height: 100%; overflow: hidden })
+   iOS lays the page out short by about the status-bar height and paints nothing below it — the
+   empty strip under the dock, with tabs pushed up. Profile, a normal scrolling page, is fine.
+   Workaround (as in frappe-ui): let the document reach the full screen height, so iOS uses the
+   whole screen; min() keeps it from scrolling when the top inset is 0. The dock stays at the
+   bottom of what iOS shows, so nothing is cut off even where the workaround does not apply. */
 html[data-lv][data-ios-pwa] {
-  --ttm-dock-inset: 0.45rem;
-  --ttm-dock-pad: max(0px, calc(var(--ttm-dock-inset) - var(--kr-ios-gap, 0px)));
+  --ttm-dock-pad: 0.45rem;
+  min-height: min(100lvh, calc(100% + env(safe-area-inset-top, 0px)));
+  overscroll-behavior: none;
 }
 
-html[data-lv][data-ios-pwa] .ttm-app-dock {
-  bottom: calc(-1 * var(--kr-ios-gap, 0px));
-  padding-bottom: var(--ttm-dock-inset);
+html[data-lv][data-ios-pwa].ttm-native-scroll-lock,
+html[data-lv][data-ios-pwa].ttm-native-scroll-lock body {
+  height: auto;
+  overflow: visible;
 }
 
-/* Background continues past the bottom edge in case the measured gap is short. */
-html[data-lv][data-ios-pwa] .ttm-app-dock::after {
-  content: "";
-  position: absolute;
-  inset: 100% 0 auto 0;
-  height: 8rem;
-  background: inherit; /* same colour as the dock in every theme */
-  pointer-events: none;
+html[data-lv][data-ios-pwa].ttm-native-scroll-lock body {
+  min-height: 100%;
+  overscroll-behavior: none;
 }
 
 html[data-lv] .ttm-app-dock {
