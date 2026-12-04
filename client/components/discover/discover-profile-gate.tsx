@@ -36,7 +36,7 @@ export function DiscoverProfileGate({ status, children }: DiscoverProfileGatePro
           {status.missing.includes("gender") ? <li>{t("discoverGateNeedGender")}</li> : null}
           {status.missing.includes("city") ? <li>{t("discoverGateNeedCity")}</li> : null}
         </ul>
-        <Link href="/profile" className="ttm-brand-cta min-w-[200px] inline-flex justify-center">
+        <Link href="/profile" prefetch={false} className="ttm-brand-cta min-w-[200px] inline-flex justify-center">
           {t("discoverGateCta")}
         </Link>
       </div>
@@ -63,7 +63,7 @@ export function DiscoverProfileGate({ status, children }: DiscoverProfileGatePro
             )
           })}
         </ul>
-        <Link href="/profile" className="ttm-brand-cta ttm-gate__cta">
+        <Link href="/profile" prefetch={false} className="ttm-brand-cta ttm-gate__cta">
           {t("discoverGateCta")}
         </Link>
       </div>

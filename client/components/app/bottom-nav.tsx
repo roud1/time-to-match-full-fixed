@@ -1,8 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname, useSearchParams } from "next/navigation"
-import { useEffect, useState } from "react"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { useEffect, useState, type MouseEvent } from "react"
 import { motion, useReducedMotion } from "motion/react"
 import { cn } from "@/client/lib/utils"
 import { useI18n, type TranslationKey } from "@/client/lib/i18n"
@@ -43,6 +43,30 @@ const APP_NAV_ITEMS: Array<{ id: BottomNavId; href: string; labelKey: Translatio
   { id: "profile", href: "/profile", labelKey: "tabProfile", Icon: User },
 ]
 
+/**
+ * Dock links without server work up front. The feed tabs are one page (/app) that renders the tab
+ * from the URL in the browser, so switching between them only updates the address — no request.
+ * Other screens are fetched when the finger touches the tab instead of being prefetched for every
+ * dock link on each launch (each prefetch is a full server render on the small server).
+ */
+export function useDockLink(pathname: string) {
+  const router = useRouter()
+  const onPointerDown = (href: string) => {
+    if (!isSamePageTab(pathname, href)) router.prefetch(href)
+  }
+  const onClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (!isSamePageTab(pathname, href)) return
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    if (window.location.pathname + window.location.search !== href) window.history.pushState(null, "", href)
+  }
+  return { onPointerDown, onClick }
+}
+
+function isSamePageTab(pathname: string, href: string): boolean {
+  return pathname === "/app" && (href === "/app" || href.startsWith("/app?"))
+}
+
 function isTabActive(id: BottomNavId, pathname: string, tabParam: string | null): boolean {
   if (id === "profile") return pathname === "/profile" || pathname.startsWith("/profile/")
   if (id === "blind") return pathname === "/app/blind-date"
@@ -64,6 +88,7 @@ export function BottomNav({ active: activeOverride }: BottomNavProps) {
   const [likesBadge, setLikesBadge] = useState(0)
   const [chatBadge, setChatBadge] = useState(0)
   const inApp = useLuviaUi()
+  const dock = useDockLink(pathname)
 
   // Inside the app shell the shared activity feed has the server-backed counts.
   const feed = useActivityFeedOptional()
@@ -84,6 +109,9 @@ export function BottomNav({ active: activeOverride }: BottomNavProps) {
               <Link
                 key={id}
                 href={href}
+                prefetch={false}
+                onPointerDown={() => dock.onPointerDown(href)}
+                onClick={(e) => dock.onClick(e, href)}
                 className={cn("ttm-app-dock__tab", isActive && "is-active")}
                 aria-current={isActive ? "page" : undefined}
                 aria-label={t(labelKey)}
@@ -117,6 +145,9 @@ export function BottomNav({ active: activeOverride }: BottomNavProps) {
             <motion.div key={item.id} className="flex-1 min-w-0" whileTap={reduce ? undefined : tapScaleSoft}>
               <Link
                 href={item.href}
+                prefetch={false}
+                onPointerDown={() => dock.onPointerDown(item.href)}
+                onClick={(e) => dock.onClick(e, item.href)}
                 className={cn(
                   "ttm-dock-tab ttm-brand-interactive relative w-full",
                   isActive ? "ttm-dock-tab--active" : "ttm-dock-tab--idle"

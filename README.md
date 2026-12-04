@@ -305,6 +305,11 @@ Key images use `next/image` with lazy loading below the fold. Heavy app shell is
 - Back on the feed within 5 min, the app shell renders at once from the last confirmed session and re-checks `/api/me` in the background (`getRecentMe`).
 - The client router keeps dynamic screens for 30 s (`experimental.staleTimes.dynamic` in `next.config.mjs`), so tab switches stop re-requesting and re-prefetching every dock link.
 - Profile activity is synced to the server at most once a minute (explicit "extend/revive" bypasses it).
+- No screen is prefetched on launch: dock links use `prefetch={false}` and prefetch on touch (`useDockLink` in `client/components/app/bottom-nav.tsx`). Before, each launch made ~7 full server renders of screens the user might not open.
+- Feed tabs (`/app?tab=…`) are one page rendered in the browser: switching only updates the URL (`history.pushState`), with no server request; Back still walks the tabs.
+- Fonts (30 days) and brand images in `public/` (7 days) are cached by the phone (`headers()` in `next.config.mjs`) instead of being revalidated on every launch.
+- Vercel Analytics / Speed Insights render only on Vercel (`VERCEL=1`); on Render they were two 404s per page.
+- The notifications bell polls only while the app is on screen.
 - Regression test: `tests/e2e/app-requests.spec.ts`.
 
 **Download budget:**

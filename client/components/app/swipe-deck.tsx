@@ -339,7 +339,7 @@ export function SwipeDeck({
                   </Button>
                 )}
                 <Button asChild variant="outline" className="rounded-full px-6 min-h-[44px] w-full max-w-[240px]">
-                  <Link href="/profile">{t("discoverEmptyCreateProfile")}</Link>
+                  <Link href="/profile" prefetch={false}>{t("discoverEmptyCreateProfile")}</Link>
                 </Button>
               </div>
             )
