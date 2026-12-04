@@ -7,6 +7,7 @@ import {
   appendSystemMessage,
   appendServerMessage,
   deleteChatThread,
+  threadActivityAt,
   getChatsWithServerSync,
   loadServerMessagesForProfile,
   pollServerMessagesForProfile,
@@ -463,7 +464,8 @@ export function ChatPanel() {
   }
 
   const handleDeleteThread = (profileId: number) => {
-    if (!deleteChatThread(profileId)) return
+    const th = threads.find((x) => x.profileId === profileId)
+    if (!deleteChatThread(profileId, th ? threadActivityAt(th) : 0)) return
     refresh()
     if (activeId === profileId) setActiveChat(null)
   }
