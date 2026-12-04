@@ -2128,5 +2128,16 @@
   "adminActionUnban": "Débloquer",
   "adminViewPending": "Nouveaux",
   "adminViewClosed": "Fermés",
-  "adminClosedEmpty": "Aucun signalement fermé pour l’instant."
+  "adminClosedEmpty": "Aucun signalement fermé pour l’instant.",
+  "forgotPasswordNoEmail": "La réinitialisation par e-mail n'est pas encore disponible. Écris au support depuis cette adresse et nous t'enverrons un lien pour choisir un nouveau mot de passe.",
+  "forgotPasswordContactSupport": "Contacter le support",
+  "adminResetTitle": "Réinitialisation du mot de passe",
+  "adminResetHint": "Crée un lien et donne-le directement à la personne (par exemple via une messagerie). Elle choisira elle-même un nouveau mot de passe. Le lien fonctionne une fois, pendant 24 heures ; toutes ses sessions se terminent après le changement.",
+  "adminResetEmail": "E-mail du compte",
+  "adminResetCreate": "Créer le lien",
+  "adminResetFor": "Lien pour",
+  "adminResetCopy": "Copier",
+  "adminResetCopied": "Copié",
+  "adminResetNotFound": "Aucun compte avec cet e-mail.",
+  "adminResetFailed": "Impossible de créer le lien. Réessaie."
 }

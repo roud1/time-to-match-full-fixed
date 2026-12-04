@@ -2128,5 +2128,16 @@
   "adminActionUnban": "Sblocca",
   "adminViewPending": "Nuove",
   "adminViewClosed": "Chiuse",
-  "adminClosedEmpty": "Ancora nessuna segnalazione chiusa."
+  "adminClosedEmpty": "Ancora nessuna segnalazione chiusa.",
+  "forgotPasswordNoEmail": "Il ripristino via email non è ancora disponibile. Scrivi al supporto da questa email e ti invieremo un link per impostare una nuova password.",
+  "forgotPasswordContactSupport": "Scrivi al supporto",
+  "adminResetTitle": "Reimposta password",
+  "adminResetHint": "Crea un link e consegnalo direttamente alla persona (ad esempio in chat). Imposterà da sola una nuova password. Il link vale una volta, per 24 ore; dopo il cambio tutte le sue sessioni vengono chiuse.",
+  "adminResetEmail": "Email dell'account",
+  "adminResetCreate": "Crea link",
+  "adminResetFor": "Link per",
+  "adminResetCopy": "Copia",
+  "adminResetCopied": "Copiato",
+  "adminResetNotFound": "Nessun account con questa email.",
+  "adminResetFailed": "Impossibile creare il link. Riprova."
 }

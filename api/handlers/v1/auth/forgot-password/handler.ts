@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server"
 import { getServerEnv } from "@/config/env"
-import { sendEmail } from "@/server/email/send-email"
+import { isEmailConfigured, sendEmail } from "@/server/email/send-email"
+import { passwordResetTemplate } from "@/server/email/templates"
+import { buildResetUrl } from "@/server/auth/reset-link"
 import { jsonError, jsonFromZodError, jsonOk, withCors } from "@/server/http"
 import { log } from "@/server/log"
 import { checkRateLimit, getClientIp } from "@/server/rate-limit"
@@ -24,6 +26,15 @@ export async function POST(request: Request) {
         error: "service_unavailable",
         message: "Password reset is not available in demo mode.",
       })
+    )
+  }
+
+  // No email transport on this server: say so instead of promising a letter that never comes. This is
+  // a property of the whole site, so it tells nothing about whether an account exists.
+  if (!isEmailConfigured()) {
+    return withCors(
+      request,
+      jsonError(503, { error: "email_unavailable", message: "Password reset by email is not available." })
     )
   }
 
@@ -63,13 +74,8 @@ export async function POST(request: Request) {
 
   try {
     const token = await createPasswordResetToken(row.id)
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"
-    const resetUrl = `${baseUrl.replace(/\/$/, "")}/reset-password?token=${encodeURIComponent(token)}`
-    const sent = await sendEmail(
-      row.email,
-      "Reset your Luvia password",
-      `<p>Hi ${row.name},</p><p><a href="${resetUrl}">Reset your password</a></p><p>This link expires in 1 hour.</p>`
-    )
+    const { subject, html } = passwordResetTemplate({ name: row.name, resetUrl: buildResetUrl(token, request) })
+    const sent = await sendEmail(row.email, subject, html)
     log.info("auth_forgot_ok", { userId: row.id, emailSent: sent })
   } catch (e) {
     log.error("auth_forgot_err", { err: e instanceof Error ? e.message : String(e) })

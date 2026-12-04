@@ -2128,5 +2128,16 @@
   "adminActionUnban": "Разблокировать",
   "adminViewPending": "Новые",
   "adminViewClosed": "Закрытые",
-  "adminClosedEmpty": "Закрытых жалоб пока нет."
+  "adminClosedEmpty": "Закрытых жалоб пока нет.",
+  "forgotPasswordNoEmail": "Восстановление по почте пока не работает. Напишите в поддержку с этого email — мы пришлём ссылку для нового пароля.",
+  "forgotPasswordContactSupport": "Написать в поддержку",
+  "adminResetTitle": "Сброс пароля",
+  "adminResetHint": "Создайте ссылку и передайте её человеку лично (например, в мессенджере). По ссылке он сам задаст новый пароль. Ссылка действует 24 часа и только один раз; все его сеансы будут завершены после смены пароля.",
+  "adminResetEmail": "Email аккаунта",
+  "adminResetCreate": "Создать ссылку",
+  "adminResetFor": "Ссылка для",
+  "adminResetCopy": "Скопировать",
+  "adminResetCopied": "Скопировано",
+  "adminResetNotFound": "Аккаунт с таким email не найден.",
+  "adminResetFailed": "Не удалось создать ссылку. Попробуйте ещё раз."
 }

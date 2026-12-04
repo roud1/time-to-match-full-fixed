@@ -2128,5 +2128,16 @@
   "adminActionUnban": "Entsperren",
   "adminViewPending": "Neu",
   "adminViewClosed": "Geschlossen",
-  "adminClosedEmpty": "Noch keine geschlossenen Meldungen."
+  "adminClosedEmpty": "Noch keine geschlossenen Meldungen.",
+  "forgotPasswordNoEmail": "Das Zurücksetzen per E-Mail ist noch nicht verfügbar. Schreib dem Support von dieser E-Mail-Adresse – wir schicken dir einen Link für ein neues Passwort.",
+  "forgotPasswordContactSupport": "Support kontaktieren",
+  "adminResetTitle": "Passwort zurücksetzen",
+  "adminResetHint": "Erstelle einen Link und gib ihn der Person direkt (z. B. im Messenger). Sie legt selbst ein neues Passwort fest. Der Link gilt einmal und 24 Stunden; nach der Änderung werden alle Sitzungen beendet.",
+  "adminResetEmail": "E-Mail des Kontos",
+  "adminResetCreate": "Link erstellen",
+  "adminResetFor": "Link für",
+  "adminResetCopy": "Kopieren",
+  "adminResetCopied": "Kopiert",
+  "adminResetNotFound": "Kein Konto mit dieser E-Mail.",
+  "adminResetFailed": "Link konnte nicht erstellt werden. Versuch es noch einmal."
 }

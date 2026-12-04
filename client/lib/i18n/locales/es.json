@@ -2128,5 +2128,16 @@
   "adminActionUnban": "Desbloquear",
   "adminViewPending": "Nuevas",
   "adminViewClosed": "Cerradas",
-  "adminClosedEmpty": "Aún no hay denuncias cerradas."
+  "adminClosedEmpty": "Aún no hay denuncias cerradas.",
+  "forgotPasswordNoEmail": "El restablecimiento por correo aún no está disponible. Escribe a soporte desde este correo y te enviaremos un enlace para crear una nueva contraseña.",
+  "forgotPasswordContactSupport": "Escribir a soporte",
+  "adminResetTitle": "Restablecer contraseña",
+  "adminResetHint": "Crea un enlace y entrégaselo a la persona directamente (por ejemplo, por mensajería). Ella misma elegirá una nueva contraseña. El enlace sirve una vez y durante 24 horas; al cambiarla se cierran todas sus sesiones.",
+  "adminResetEmail": "Correo de la cuenta",
+  "adminResetCreate": "Crear enlace",
+  "adminResetFor": "Enlace para",
+  "adminResetCopy": "Copiar",
+  "adminResetCopied": "Copiado",
+  "adminResetNotFound": "No hay ninguna cuenta con este correo.",
+  "adminResetFailed": "No se pudo crear el enlace. Inténtalo de nuevo."
 }

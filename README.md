@@ -102,6 +102,7 @@ Run **`npm run check:env:strict`** with production env (`NODE_ENV=production` or
 | `ADMIN_API_KEY` | Recommended | Protects `/admin` and admin APIs (`x-admin-key` header). |
 | `SENTRY_DSN` | Optional | Error tracking via `@sentry/nextjs` (no-op if unset). |
 | `RESEND_API_KEY` + `RESEND_FROM_EMAIL` | Optional | Match-expiry email and password reset. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Optional | Same emails over any SMTP server (wins over Resend), e.g. a free Brevo account or a Gmail app password. |
 | `VAPID_*` / `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Optional | Web Push keys; optional — without them the server creates and stores its own pair (`server/push/web-push.ts`). |
 | `S3_*` | Optional | Presigned photo uploads (R2/S3); base64 fallback in demo. |
 | `STRIPE_*` | Optional | Premium/VIP billing when keys are set. |
@@ -200,6 +201,8 @@ Public pages Google Play asks dating apps for: [`/delete-account`](http://localh
 - Every `/api/*` route needs a session unless listed as public (`server/auth/middleware-auth.ts`); state-changing calls from another site are refused in middleware (CSRF) and again in `requireAuth`.
 - Rate limits (Upstash Redis or memory): login per IP **and** per account, registration, password reset, account-deletion password tries, AI guide per user, messages, reports.
 - Password reset revokes every refresh token (signs out all devices); reset links are one-time and stored hashed; "forgot password" answers the same for unknown addresses.
+- Password recovery without email: if neither SMTP (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, optional `SMTP_FROM`) nor Resend is configured, "forgot password" answers `503 email_unavailable` (a site-wide fact, not per account) and the page points to support. An admin creates a one-time "set a new password" link in **/admin → Password reset** (`POST /api/admin/password-reset`, valid 24 h, one use) and hands it over; the user chooses the password, the admin never sees it. Test: `tests/e2e/password-reset.spec.ts`.
+- Email templates escape user names (`escapeHtml` in `server/email/templates.ts`).
 - Redirect targets are same-site paths only (`//host` and `/\host` refused).
 - The AI guide (`/api/pulse/chat`) takes only user / assistant messages of bounded size and uses the paid AI only for signed-in users within an hourly limit.
 - Tests: `security` (IDOR on matches and blind dates, CSRF, SQL injection probes, stored XSS, open redirect, AI relay, login limits, password recovery), `fcm` (Android push token → signed send → dead-token cleanup).

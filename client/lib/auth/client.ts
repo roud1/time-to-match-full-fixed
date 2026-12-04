@@ -138,7 +138,7 @@ export async function refreshSessionOnServer(): Promise<boolean> {
 
 export async function requestPasswordReset(email: string): Promise<
   | { ok: true; message?: string }
-  | { ok: false; status: number; message?: string; demoFallback?: boolean }
+  | { ok: false; status: number; message?: string; demoFallback?: boolean; emailUnavailable?: boolean }
 > {
   const res = await fetch("/api/v1/auth/forgot-password", {
     method: "POST",
@@ -148,6 +148,9 @@ export async function requestPasswordReset(email: string): Promise<
   })
   const body = (await res.json().catch(() => ({}))) as { message?: string; error?: string }
 
+  if (res.status === 503 && body.error === "email_unavailable") {
+    return { ok: false, status: 503, emailUnavailable: true, message: body.message }
+  }
   if (res.status === 503) {
     return { ok: false, status: 503, demoFallback: true, message: body.message }
   }

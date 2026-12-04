@@ -2128,5 +2128,16 @@
   "adminActionUnban": "Unblock",
   "adminViewPending": "New",
   "adminViewClosed": "Closed",
-  "adminClosedEmpty": "No closed reports yet."
+  "adminClosedEmpty": "No closed reports yet.",
+  "forgotPasswordNoEmail": "Password reset by email isn't available yet. Write to support from this email and we'll send you a link to set a new password.",
+  "forgotPasswordContactSupport": "Contact support",
+  "adminResetTitle": "Password reset",
+  "adminResetHint": "Create a link and hand it to the person directly (for example, in a messenger). They set a new password themselves. The link works once, for 24 hours; all their sessions end after the password changes.",
+  "adminResetEmail": "Account email",
+  "adminResetCreate": "Create link",
+  "adminResetFor": "Link for",
+  "adminResetCopy": "Copy",
+  "adminResetCopied": "Copied",
+  "adminResetNotFound": "No account with this email.",
+  "adminResetFailed": "Could not create the link. Try again."
 }
