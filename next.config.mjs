@@ -47,6 +47,18 @@ const nextConfig = {
     // for 30 s only skips those repeat round trips to the (small) server.
     staleTimes: { dynamic: 30 },
   },
+  // Files in public/ are served with max-age=0, so every launch re-asks the (small) server for the
+  // fonts and brand images. They change only with a deploy, rarely: let the phone keep them.
+  async headers() {
+    const week = "public, max-age=604800, stale-while-revalidate=2592000"
+    return [
+      { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=31536000" }] },
+      ...["kairo", "brand", "icons", "images", "demo"].map((dir) => ({
+        source: `/${dir}/:path*`,
+        headers: [{ key: "Cache-Control", value: week }],
+      })),
+    ]
+  },
   images: {
     // WebP only: AVIF encoding costs several times more CPU, too slow on the small free server.
     formats: ["image/webp"],

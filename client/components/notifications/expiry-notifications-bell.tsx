@@ -34,8 +34,18 @@ export function ExpiryNotificationsBell() {
 
   useEffect(() => {
     void load()
-    const id = setInterval(() => void load(), POLL_MS)
-    return () => clearInterval(id)
+    // Only while the app is on screen; catch up as soon as it comes back.
+    const id = setInterval(() => {
+      if (document.visibilityState === "visible") void load()
+    }, POLL_MS)
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void load()
+    }
+    document.addEventListener("visibilitychange", onVisible)
+    return () => {
+      clearInterval(id)
+      document.removeEventListener("visibilitychange", onVisible)
+    }
   }, [load])
 
   const unread = data?.unreadCount ?? 0

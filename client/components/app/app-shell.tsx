@@ -6,7 +6,7 @@ import Link from "next/link"
 import dynamic from "next/dynamic"
 import { useRouter, useSearchParams } from "next/navigation"
 import { BottomNavBar } from "@/client/components/app/bottom-nav-bar"
-import type { AppTab } from "@/client/components/app/bottom-nav"
+import { useDockLink, type AppTab } from "@/client/components/app/bottom-nav"
 import { DiscoverPanel } from "@/client/components/app/discover-panel"
 import { Logo } from "@/client/components/logo"
 import { ActivityFeedProvider, useActivityFeed } from "@/client/components/activity/activity-feed-context"
@@ -367,8 +367,15 @@ export function AppShell() {
 function AppLikesLink() {
   const { t } = useI18n()
   const count = useActivityFeed().counts.likesUnread
+  const dock = useDockLink("/app")
   return (
-    <Link href="/app?tab=likes" className="ttm-app-likes-link" aria-label={t("tabLikes")}>
+    <Link
+      href="/app?tab=likes"
+      prefetch={false}
+      onClick={(e) => dock.onClick(e, "/app?tab=likes")}
+      className="ttm-app-likes-link"
+      aria-label={t("tabLikes")}
+    >
       <Heart aria-hidden strokeWidth={1.8} />
       <NotifyBadge count={count} />
     </Link>

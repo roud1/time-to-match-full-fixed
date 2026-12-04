@@ -169,8 +169,13 @@ export default async function RootLayout({
         </ThemeProvider>
         {process.env.NODE_ENV === "production" && (
           <>
-            <Analytics />
-            <SpeedInsights />
+            {/* Vercel's analytics scripts exist only on Vercel; elsewhere (Render) they are two 404s per page. */}
+            {process.env.VERCEL === "1" && (
+              <>
+                <Analytics />
+                <SpeedInsights />
+              </>
+            )}
           </>
         )}
       </body>
