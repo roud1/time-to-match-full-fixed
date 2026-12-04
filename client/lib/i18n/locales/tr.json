@@ -147,6 +147,7 @@
   "chatPartnerTypingGeneric": "Muhatap yazıyor...",
   "chatPlaceholder": "Mesaj...",
   "chatReact": "Reaksiyon",
+  "chatReactFailed": "Tepki eklenemedi. Bağlantını kontrol edip tekrar dene.",
   "chatRead": "Okumak",
   "chatReconnectHint": "Bir mesaj ve alev yeniden parlayacak",
   "chatReply": "Cevap",

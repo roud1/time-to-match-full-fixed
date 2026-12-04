@@ -147,6 +147,7 @@
   "chatPartnerTypingGeneric": "Der Gesprächspartner tippt...",
   "chatPlaceholder": "Nachricht …",
   "chatReact": "Reaktion",
+  "chatReactFailed": "Reaktion konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.",
   "chatRead": "Gelesen",
   "chatReconnectHint": "Eine Nachricht kann das Gespräch wieder aufleben lassen",
   "chatReply": "Antworten",

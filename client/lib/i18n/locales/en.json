@@ -183,6 +183,7 @@
   "chatExpires": "Left together",
   "chatVoiceHint": "Voice",
   "chatReact": "Reaction",
+  "chatReactFailed": "Couldn't add the reaction. Check your connection and try again.",
   "connectionTimerTogether": "Together",
   "connectionStageSpark": "Spark",
   "connectionStageActive": "Live connection",

@@ -1,12 +1,12 @@
 "use client"
 
 import { useRef, useState } from "react"
+import { MESSAGE_REACTIONS } from "@/shared/types/reactions"
 import { motion, AnimatePresence, animate, useMotionValue, useReducedMotion } from "motion/react"
 import type { ChatMessage } from "@/client/lib/social-store"
 import type { SyncTier } from "@/client/lib/sync-system"
 import { cn } from "@/client/lib/utils"
 
-const QUICK_REACTIONS = ["❤️", "🔥", "✨", "🙌"]
 const REPLY_DRAG_THRESHOLD = 52
 
 type Labels = {
@@ -38,7 +38,9 @@ export function ChatMessageBubble({
   showOwnReceipt,
   receiptState,
   time,
-  reaction,
+  reactions,
+  pickerOpen = false,
+  onTogglePicker,
   onPickReaction,
   onReply,
   labels,
@@ -51,18 +53,25 @@ export function ChatMessageBubble({
   showOwnReceipt: boolean
   receiptState: "delivered" | "read"
   time: string
-  reaction?: string | null
-  onPickReaction: (emoji: string) => void
+  /** Reactions on this message (mine and the other person's). */
+  reactions?: { mine: string | null; theirs: string | null }
+  /** The reaction bar under this message is open. */
+  pickerOpen?: boolean
+  /** Tap on the message: open / close its reaction bar (absent = no reactions here). */
+  onTogglePicker?: () => void
+  /** Pick a reaction; null removes mine. */
+  onPickReaction?: (emoji: string | null) => void
   onReply: () => void
   labels: Labels
 }) {
   const reduce = useReducedMotion()
-  const [hover, setHover] = useState(false)
   const [replyArmed, setReplyArmed] = useState(false)
   const replyLock = useRef(false)
   const x = useMotionValue(0)
 
-  const showReactions = !isMe && hover
+  const canReact = !isMe && Boolean(onTogglePicker && onPickReaction)
+  const showReactions = canReact && pickerOpen
+  const shown = [reactions?.theirs, reactions?.mine].filter((r): r is string => Boolean(r))
 
   const handleDragEnd = (_: unknown, info: { offset: { x: number }; velocity: { x: number } }) => {
     const offset = isMe ? -info.offset.x : info.offset.x
@@ -98,8 +107,7 @@ export function ChatMessageBubble({
         "flex flex-col gap-1.5 max-w-[min(88%,20rem)] group",
         isMe ? "ml-auto items-end" : "mr-auto items-start"
       )}
-      onPointerEnter={() => setHover(true)}
-      onPointerLeave={() => setHover(false)}
+      data-react-zone={canReact ? "" : undefined}
     >
       <div className={cn("relative flex items-center gap-2", isMe ? "flex-row-reverse" : "flex-row")}>
         {!isMe && (
@@ -132,7 +140,12 @@ export function ChatMessageBubble({
             setReplyArmed(offset >= REPLY_DRAG_THRESHOLD * 0.65)
           }}
           onDragEnd={handleDragEnd}
+          // A tap (not a swipe to reply) opens the reactions — works with a finger, not only a mouse.
+          onTap={canReact ? () => onTogglePicker?.() : undefined}
+          aria-haspopup={canReact ? "true" : undefined}
+          aria-expanded={canReact ? showReactions : undefined}
           className={cn(
+            shown.length > 0 && "ttm-chat-bubble--reacted",
             "ttm-chat-bubble relative rounded-[1.4rem] text-[15px] leading-relaxed touch-pan-y cursor-grab active:cursor-grabbing",
             isMe ? "ttm-chat-bubble--me rounded-br-md text-white" : "ttm-chat-bubble--them rounded-bl-md",
             arriveSurge && "ttm-chat-bubble--surge",
@@ -141,9 +154,11 @@ export function ChatMessageBubble({
         >
           <p className="whitespace-pre-wrap break-words select-none">{msg.text}</p>
           <span className="ttm-chat-bubble__time tabular-nums">{time}</span>
-          {reaction && (
-            <span className="absolute -bottom-2 -right-1 text-lg drop-shadow-md pointer-events-none" aria-hidden>
-              {reaction}
+          {shown.length > 0 && (
+            <span className={cn("ttm-chat-reactions", isMe ? "ttm-chat-reactions--me" : "ttm-chat-reactions--them")} data-testid="message-reactions">
+              {shown.map((r, i) => (
+                <span key={i}>{r}</span>
+              ))}
             </span>
           )}
         </motion.div>
@@ -175,19 +190,27 @@ export function ChatMessageBubble({
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 2 }}
-            className="flex flex-wrap items-center gap-1 pl-0.5 pointer-events-auto"
+            className="ttm-chat-react-bar"
+            role="group"
+            aria-label={labels.chatReact}
+            data-testid="reaction-bar"
           >
-            {QUICK_REACTIONS.map((emoji) => (
-              <button
-                key={emoji}
-                type="button"
-                onClick={() => onPickReaction(emoji)}
-                className="min-h-[40px] min-w-[40px] rounded-full border border-border bg-background text-base backdrop-blur-md hover:scale-110 active:scale-95 transition-transform touch-manipulation"
-                aria-label={`${labels.chatReact} ${emoji}`}
-              >
-                {emoji}
-              </button>
-            ))}
+            {MESSAGE_REACTIONS.map((emoji) => {
+              const picked = reactions?.mine === emoji
+              return (
+                <button
+                  key={emoji}
+                  type="button"
+                  // The same reaction again removes it.
+                  onClick={() => onPickReaction?.(picked ? null : emoji)}
+                  className={cn("ttm-chat-react-bar__btn", picked && "is-picked")}
+                  aria-pressed={picked}
+                  aria-label={`${labels.chatReact} ${emoji}`}
+                >
+                  {emoji}
+                </button>
+              )
+            })}
           </motion.div>
         )}
       </AnimatePresence>

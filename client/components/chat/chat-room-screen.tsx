@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { BlindPhotoReveal } from "@/client/components/chat/blind-photo-reveal"
 import { motion, AnimatePresence, useReducedMotion } from "motion/react"
-import type { ChatThread } from "@/client/lib/social-store"
+import { setChatReaction, type ChatThread } from "@/client/lib/social-store"
+import { toast } from "sonner"
 import type { SwipeProfile } from "@/client/lib/demo-profiles"
 import { markThreadSeen } from "@/client/lib/chat-thread-seen"
 import { ChatTypingIndicator } from "@/client/components/chat/chat-typing-indicator"
@@ -353,6 +354,11 @@ export function ChatRoomScreen({
       syncTier={syncMetrics?.tier}
       highlightLatest={justSent}
       onReplyTo={(snippet) => setReplySnippet(snippet)}
+      onReact={(messageId, emoji) => {
+        void setChatReaction(thread.profileId, messageId, emoji).then((err) => {
+          if (err) toast.error(t("chatReactFailed"))
+        })
+      }}
     />
   )
 

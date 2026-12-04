@@ -10,6 +10,7 @@ export function serverMessagesToChat(messages: ServerMatchMessage[]): ChatMessag
     from: m.isMine ? "me" : "them",
     text: m.body,
     at: new Date(m.createdAt).getTime(),
+    ...(m.reactions && (m.reactions.mine || m.reactions.theirs) ? { reactions: m.reactions } : {}),
   }))
 }
 

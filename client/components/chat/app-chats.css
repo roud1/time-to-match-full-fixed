@@ -963,3 +963,75 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
     animation: none;
   }
 }
+
+/* ── Message reactions ─────────────────────────────────────────────────────────
+   Tap the other person's message → a row of emoji under it; the chosen one sits on the
+   bubble's lower corner (both people's, when both reacted). */
+.ttm-chat-bubble--reacted {
+  margin-bottom: 0.7rem;
+}
+
+.ttm-chat-reactions {
+  position: absolute;
+  bottom: -0.85rem;
+  display: inline-flex;
+  gap: 0.1rem;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--lv-border, rgba(201, 184, 255, 0.12));
+  border-radius: 999px;
+  background: var(--lv-surface-raised, #1d1629);
+  font-size: 0.95rem;
+  line-height: 1.25;
+  pointer-events: none;
+}
+
+.ttm-chat-reactions--them {
+  right: -0.35rem;
+}
+
+.ttm-chat-reactions--me {
+  left: -0.35rem;
+}
+
+.ttm-chat-react-bar {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  border: 1px solid var(--lv-border, rgba(201, 184, 255, 0.12));
+  border-radius: 999px;
+  background: var(--lv-surface, #161120);
+  box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.6);
+}
+
+.ttm-chat-react-bar__btn {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 1.3rem;
+  line-height: 1;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.ttm-chat-react-bar__btn:active {
+  transform: scale(0.9);
+}
+
+.ttm-chat-react-bar__btn.is-picked {
+  background: color-mix(in srgb, var(--lv-pink, #c9b8ff) 22%, transparent);
+}
+
+.ttm-chat-react-bar__btn:focus-visible {
+  outline: 2px solid var(--lv-pink, #c9b8ff);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ttm-chat-react-bar__btn {
+    transition: none;
+  }
+}

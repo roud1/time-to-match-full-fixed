@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import type { ChatMessage } from "@/client/lib/social-store"
 import type { Locale } from "@/client/lib/i18n"
 import type { SyncTier } from "@/client/lib/sync-system"
@@ -21,6 +21,7 @@ export function ChatMessageList({
   syncTier,
   highlightLatest,
   onReplyTo,
+  onReact,
 }: {
   messages: ChatMessage[]
   locale: Locale
@@ -28,8 +29,19 @@ export function ChatMessageList({
   syncTier?: SyncTier
   highlightLatest?: boolean
   onReplyTo: (snippet: string) => void
+  /** Put (null = remove) my reaction on the other person's message; absent = no reactions. */
+  onReact?: (messageId: string, emoji: string | null) => void
 }) {
-  const [reactions, setReactions] = useState<Record<string, string>>({})
+  // One reaction bar at a time; a tap anywhere outside the message closes it.
+  const [pickerFor, setPickerFor] = useState<string | null>(null)
+  useEffect(() => {
+    if (!pickerFor) return
+    const close = (e: PointerEvent) => {
+      if (!(e.target as Element | null)?.closest?.("[data-react-zone]")) setPickerFor(null)
+    }
+    document.addEventListener("pointerdown", close)
+    return () => document.removeEventListener("pointerdown", close)
+  }, [pickerFor])
   const lastOwnId = useMemo(() => {
     for (let i = messages.length - 1; i >= 0; i--) {
       if (messages[i].from === "me") return messages[i].id
@@ -70,8 +82,17 @@ export function ChatMessageList({
             showOwnReceipt={isMe && msg.id === lastOwnId}
             receiptState={receipt}
             time={time}
-            reaction={reactions[msg.id] ?? null}
-            onPickReaction={(emoji) => setReactions((r) => ({ ...r, [msg.id]: emoji }))}
+            reactions={msg.reactions}
+            pickerOpen={pickerFor === msg.id}
+            onTogglePicker={onReact ? () => setPickerFor((cur) => (cur === msg.id ? null : msg.id)) : undefined}
+            onPickReaction={
+              onReact
+                ? (emoji) => {
+                    setPickerFor(null)
+                    onReact(msg.id, emoji)
+                  }
+                : undefined
+            }
             onReply={() => onReplyTo(msg.text.slice(0, 120))}
             labels={labels}
           />

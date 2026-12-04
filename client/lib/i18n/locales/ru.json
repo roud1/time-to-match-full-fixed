@@ -188,6 +188,7 @@
   "chatExpires": "Вместе осталось",
   "chatVoiceHint": "Голосовое",
   "chatReact": "Реакция",
+  "chatReactFailed": "Не удалось поставить реакцию. Проверьте интернет и попробуйте ещё раз.",
   "connectionTimerTogether": "Вместе",
   "connectionStageSpark": "Искра",
   "connectionStageActive": "Живая связь",
