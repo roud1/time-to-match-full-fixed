@@ -4,7 +4,7 @@
    Colours only — layout, gestures and logic are unchanged. Selectors repeat the class to
    outrank the Luvia rules (app-feed.css, app-dock.css) whatever order stylesheets load in. */
 
-html[data-lv] .ttm-native-app.ttm-native-app {
+html[data-lv]:not([data-lv-theme="light"]) .ttm-native-app.ttm-native-app {
   --lv-bg: #0e0b14;
   --lv-surface: #161120;
   --lv-surface-raised: #1d1629;
@@ -20,6 +20,56 @@ html[data-lv] .ttm-native-app.ttm-native-app {
   --lv-focus: 0 0 0 3px rgba(201, 184, 255, 0.32);
   --accent: #c9b8ff;
   background-color: #0e0b14;
+}
+
+/* Light theme: the Kairo tokens live on <html> (luvia-light.css), so the shell only resets the
+   colours written literally above. Overlays on photos stay dark in both themes. */
+html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app {
+  background-color: var(--lv-bg);
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-floating-header {
+  background: rgba(247, 244, 251, 0.94) !important;
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-floating-header a[href*="tab=premium"] {
+  border-color: rgba(106, 76, 212, 0.35) !important;
+  background: rgba(106, 76, 212, 0.08) !important;
+  color: #3c2a86 !important;
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-floating-header a[href*="tab=premium"] svg {
+  color: #6a4cd4 !important;
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-notify-badge {
+  border-color: #f7f4fb;
+  background: #6a4cd4;
+  color: #ffffff;
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-app-feed__chip {
+  border-color: rgba(29, 21, 40, 0.12);
+  background: #ffffff;
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-app-feed__chip.is-active {
+  border-color: rgba(106, 76, 212, 0.55);
+  background: rgba(106, 76, 212, 0.1);
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-empty-state button[data-slot="button"] {
+  background: #6a4cd4 !important;
+  color: #ffffff !important;
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-app-dock {
+  border-top-color: rgba(29, 21, 40, 0.08);
+  background: rgba(247, 244, 251, 0.96);
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-app-dock__tab.is-active {
+  color: #6a4cd4;
 }
 
 /* No pink / violet ambient glows behind the feed. */
@@ -238,4 +288,10 @@ html[data-lv] .ttm-app-dock .ttm-app-dock__label {
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1;
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map__stage {
+  background:
+    radial-gradient(60% 50% at 50% 50%, rgba(106, 76, 212, 0.1), transparent 70%),
+    #ece6f5;
 }

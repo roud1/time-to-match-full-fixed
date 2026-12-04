@@ -139,3 +139,15 @@ html[data-lv] .ttm-app-me__premium-body {
   color: #fff;
   opacity: 0.9;
 }
+
+/* Light theme: the Premium card is a pale violet tint, so its text is ink, not white. */
+html[data-lv][data-lv-theme="light"] .ttm-app-me__premium .ttm-app-me__premium-title {
+  color: var(--lv-text);
+}
+html[data-lv][data-lv-theme="light"] .ttm-app-me__premium .ttm-app-me__premium-body {
+  color: var(--lv-text-2);
+  opacity: 1;
+}
+html[data-lv][data-lv-theme="light"] .ttm-app-me__premium {
+  background: linear-gradient(135deg, rgba(106, 76, 212, 0.12), rgba(106, 76, 212, 0.04));
+}

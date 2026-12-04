@@ -495,6 +495,12 @@ html[data-lv] .ttm-app-me.kr-me {
   background: var(--lv-surface, #161120);
 }
 
+/* Labels over the photo keep the dark-theme accents in both themes (the veil is always dark). */
+html[data-lv][data-lv-theme="light"] .kr-me__hero {
+  --lv-pink: #c9b8ff;
+  --kr-late: #ffb38a;
+}
+
 .kr-me__nophoto {
   position: absolute;
   inset: 0;
