@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { getServerEnv } from "@/config/env"
 import { isEmailConfigured, sendEmail } from "@/server/email/send-email"
+import { maskEmail } from "@/server/mask-email"
 import { passwordResetTemplate } from "@/server/email/templates"
 import { buildResetUrl } from "@/server/auth/reset-link"
 import { jsonError, jsonFromZodError, jsonOk, withCors } from "@/server/http"
@@ -68,7 +69,7 @@ export async function POST(request: Request) {
   })
 
   if (!row) {
-    log.warn("auth_forgot_no_user", { email })
+    log.warn("auth_forgot_no_user", { email: maskEmail(email) })
     return withCors(request, okResponse)
   }
 

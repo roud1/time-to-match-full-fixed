@@ -1,3 +1,4 @@
+import { maskEmail } from "@/server/mask-email"
 import { NextResponse } from "next/server"
 import { verifyPassword } from "@/server/auth/password"
 import { issueAuthCookies } from "@/server/auth/refresh"
@@ -60,7 +61,7 @@ export async function POST(request: Request) {
   const valid = row && (await verifyPassword(parsed.data.password, row.password_hash))
 
   if (!valid || !row) {
-    log.warn("auth_login_fail", { email })
+    log.warn("auth_login_fail", { email: maskEmail(email) })
     return withCors(
       request,
       jsonError(401, { error: "invalid_credentials", message: "Invalid email or password" })
