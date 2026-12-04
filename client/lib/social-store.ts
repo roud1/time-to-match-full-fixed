@@ -167,10 +167,22 @@ function withoutDeleted(threads: ChatThread[]): ChatThread[] {
       continue
     }
     const messages = th.messages.filter((m) => m.at > at)
-    if (messages.length === 0 && th.updatedAt <= at) continue
-    out.push({ ...th, messages, ...(th.updatedAt > at ? {} : { lastText: undefined }) })
+    const newer = threadActivityAt(th) > at
+    if (messages.length === 0 && !newer) continue
+    out.push({ ...th, messages, ...(newer ? {} : { lastText: undefined }) })
   }
   return out
+}
+
+/**
+ * Time of the newest message in a thread (loaded here, or known from the server's match list).
+ * Not `updatedAt`: for a match without messages that is its expiry time, which is in the future,
+ * so such a chat could never be deleted.
+ */
+export function threadActivityAt(th: ChatThread): number {
+  const last = th.messages.length ? Math.max(...th.messages.map((m) => m.at)) : 0
+  const fromList = th.lastFromThem !== undefined ? th.updatedAt : 0
+  return Math.max(last, fromList)
 }
 
 function withoutDeletedThread(thread: ChatThread): ChatThread {
@@ -184,10 +196,13 @@ function withoutDeletedThread(thread: ChatThread): ChatThread {
  * rebuilt from the match list on every sync, so the deletion is remembered by time instead of
  * only dropping the local copy (which used to bring the chat straight back).
  */
-export function deleteChatThread(profileId: number): boolean {
+export function deleteChatThread(profileId: number, lastActivityAt = 0): boolean {
   if (profileId <= 0 || isPulseProfileId(profileId)) return false
   if (typeof window === "undefined") return false
-  const now = Date.now()
+  // Message times come from the server's clock: if this phone's clock is behind, an old message
+  // would look newer than the deletion and bring the chat back. Never mark it before them.
+  const local = load().chats.find((c) => c.profileId === profileId)
+  const now = Math.max(Date.now(), lastActivityAt + 1, local ? threadActivityAt(local) + 1 : 0)
   try {
     const deleted = readDeletedChats()
     deleted[String(profileId)] = now
