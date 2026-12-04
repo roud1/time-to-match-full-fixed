@@ -1434,7 +1434,7 @@ html[data-bd-kb] .bd--room .bd-foot {
 
 /* Light theme: the pink kicker on a pale background is too faint at 12 px. */
 html[data-lv][data-lv-theme="light"] .bd-kicker {
-  color: #b42a6c;
+  color: #5a3fc0;
 }
 
 /* Games: "questions are being prepared" and the AI badge (AI-written questions, match chat). */
@@ -1509,7 +1509,7 @@ html[data-lv][data-lv-theme="light"] .bd-kicker {
   font-weight: 200;
   letter-spacing: -0.02em;
   line-height: 1;
-  color: #2fd3b4;
+  color: var(--kr-sand, #2fd3b4);
   font-variant-numeric: tabular-nums;
 }
 

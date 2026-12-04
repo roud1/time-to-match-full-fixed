@@ -11,13 +11,26 @@ html[data-lv][data-lv-theme="light"] {
   --lv-text: #1d1528;
   --lv-text-2: #5d526b;
   --lv-text-3: #857a93;
-  --lv-pink: #e4458f;
-  --lv-purple: #8a3ff0;
+  /* Kairo accent: a deeper violet than the dark theme's #c9b8ff, which is too faint on white. */
+  --lv-pink: #6a4cd4;
+  --lv-purple: #6a4cd4;
+  --lv-on-accent: #ffffff;
+  --lv-gradient: linear-gradient(#6a4cd4, #6a4cd4);
+  --accent: #6a4cd4;
+  /* Teal "time left" and late orange, darkened to stay readable on light surfaces. */
+  --kr-sand: #0d8a73;
+  --kr-sand-deep: #0b7563;
+  --kr-sand-soft: rgba(13, 138, 115, 0.14);
+  --kr-late: #b4531c;
+  --kr-accent-rgb: 106, 76, 212;
+  --kr-accent2-rgb: 106, 76, 212;
+  --kr-crown: #6a4cd4;
+  --kr-crown-rgb: 106, 76, 212;
   --lv-border: rgba(29, 21, 40, 0.1);
   --lv-border-strong: rgba(29, 21, 40, 0.18);
-  --lv-shadow-cta: 0 10px 22px -12px rgba(228, 69, 143, 0.55);
+  --lv-shadow-cta: none;
   --lv-shadow-raised: 0 14px 32px -20px rgba(60, 30, 90, 0.28);
-  --lv-focus: 0 0 0 3px rgba(228, 69, 143, 0.35);
+  --lv-focus: 0 0 0 3px rgba(106, 76, 212, 0.3);
 
   /* Legacy design-system base (redesign-dark.css): most older aliases are built on these. */
   --void: #f7f4fb;
@@ -161,4 +174,12 @@ html[data-lv][data-lv-theme="light"] .ttm-app-profile__photo-fade {
 }
 :where(html[data-lv][data-lv-theme="light"]) body :is(input, textarea)::placeholder {
   color: var(--lv-text-3) !important;
+}
+
+/* Kairo (light): unread counters in the accent — beats the old rose rule in redesign-dark.css. */
+html[data-lv][data-lv-theme="light"] .ttm-notify-badge {
+  border-color: var(--lv-bg) !important;
+  background: #6a4cd4 !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
 }
