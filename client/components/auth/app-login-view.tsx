@@ -48,6 +48,7 @@ export function AppLoginView({
           width={660}
           height={268}
           priority
+          sizes="230px"
         />
       </div>
 
