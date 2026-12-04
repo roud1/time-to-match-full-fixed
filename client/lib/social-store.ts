@@ -35,6 +35,8 @@ export type ChatMessage = {
   from: "me" | "them" | "system"
   text: string
   at: number
+  /** Emoji reactions to this message: mine and the other person's. */
+  reactions?: { mine: string | null; theirs: string | null }
 }
 
 export type ChatThread = {
@@ -663,10 +665,44 @@ export async function pollServerMessagesForProfile(
     (m) => m.from !== "system" && !pendingMessageIds.has(m.id)
   )
   const server = detail.match.messages
+  const reactionKey = (r?: { mine: string | null; theirs: string | null }) => `${r?.mine ?? ""}|${r?.theirs ?? ""}`
   const same =
-    local.length === server.length && local.every((m, i) => m.id === server[i]?.id)
+    local.length === server.length &&
+    local.every((m, i) => m.id === server[i]?.id && reactionKey(m.reactions) === reactionKey(server[i]?.reactions))
   if (same) return null
   return withoutDeletedThread(syncServerThreadMessages(profileId, server, locale, position))
+}
+
+/** Replace my reaction on one message of the thread (local copy only). */
+function applyLocalReaction(profileId: number, messageId: string, emoji: string | null): string | null | undefined {
+  const state = load()
+  const thread = state.chats.find((c) => c.profileId === profileId)
+  const msg = thread?.messages.find((m) => m.id === messageId)
+  if (!thread || !msg) return undefined
+  const previous = msg.reactions?.mine ?? null
+  const theirs = msg.reactions?.theirs ?? null
+  const messages = thread.messages.map((m) =>
+    m.id === messageId ? { ...m, reactions: emoji || theirs ? { mine: emoji, theirs } : undefined } : m
+  )
+  save({ ...state, chats: state.chats.map((c) => (c.profileId === profileId ? { ...c, messages } : c)) })
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("ttm-social-updated"))
+  return previous
+}
+
+/**
+ * Put (or with null remove) my reaction on the other person's message: shown at once, saved on
+ * the server, undone when the server refuses. Returns an error code or null.
+ */
+export async function setChatReaction(profileId: number, messageId: string, emoji: string | null): Promise<string | null> {
+  const previous = applyLocalReaction(profileId, messageId, emoji)
+  if (previous === undefined) return "not_found"
+  const matchId = await resolveMatchIdForProfile(profileId)
+  if (isLocalMatchId(matchId)) return null
+  const { sendMessageReaction } = await import("@/client/lib/matches/api")
+  const res = await sendMessageReaction(matchId, messageId, emoji)
+  if (res.ok) return null
+  applyLocalReaction(profileId, messageId, previous)
+  return res.error ?? "reaction_failed"
 }
 
 export type SendChatMessageResult =

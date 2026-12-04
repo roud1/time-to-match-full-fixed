@@ -11,6 +11,8 @@ export type ServerMatchMessage = {
   body: string
   createdAt: string
   isMine: boolean
+  /** Emoji reactions (older servers may omit them). */
+  reactions?: { mine: string | null; theirs: string | null }
 }
 
 export type MatchDetail = {
@@ -87,6 +89,27 @@ export async function fetchMatchMessages(matchId: string): Promise<FetchMatchMes
   const detail = await fetchMatchDetail(matchId)
   if (!detail.ok) return detail
   return { ok: true, messages: detail.match.messages }
+}
+
+/** POST /api/matches/:id/reaction — put (or with null remove) my reaction on a message. */
+export async function sendMessageReaction(
+  matchId: string,
+  messageId: string,
+  emoji: string | null
+): Promise<{ ok: true } | { ok: false; error?: string }> {
+  try {
+    const res = await fetchWithTimeout(`/api/matches/${encodeURIComponent(matchId)}/reaction`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messageId, emoji }),
+    })
+    if (res.ok) return { ok: true }
+    const body = (await res.json().catch(() => ({}))) as { error?: string }
+    return { ok: false, error: body.error }
+  } catch {
+    return { ok: false, error: "network" }
+  }
 }
 
 /** POST /api/matches/:id/message — persist message + engine transition + bond. */

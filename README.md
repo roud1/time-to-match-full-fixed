@@ -242,7 +242,16 @@ The Blind Date games (This or That, Mind Reader, Two Truths and a Lie, Without M
 - Stored per match in `match_game_sessions` (migration 034, additive); one active game per match; only the two people of the match; answers hidden until both answered; a game of an expired match is closed and no new one can start.
 - API: `GET/POST /api/matches/:id/games`, `POST …/games/answer`, `…/skip`, `…/end` (each returns the new snapshot). The other person gets a push "… invites you to play" (at most once per match per hour).
 - **AI questions:** when a chat game starts, the AI writes fresh questions (Would you rather, This or That, Spark, Red/green flag, How well do you know me, Mind Reader, Finish the phrase, Without Masks — structured games keep their rounds) in the starter's language and the other person's (`server/match-games/ai-questions.ts`). It gets only the game type, the languages and the questions this couple already played — no names, profiles or messages. Replies are checked (round / option counts, lengths, no links or contacts, no repeats of earlier questions); red/green-flag answers are always the app's own labels. Shared AI provider and daily limits (`AI_DAILY_LIMIT_PER_USER`, `AI_DAILY_LIMIT_GLOBAL`, feature `match_game_questions`). Without AI (no `OPENROUTER_API_KEY`, over the limit, slow or invalid reply) the built-in questions are used, the ones not played yet first. The game header shows an "AI" badge when the questions are AI-written.
+- The game ends on the last answer, so the summary lists every round with both answers (the last round included), not only the score.
 - Tests: `match-games`.
+
+## Chat message reactions
+
+Tap the other person's message (works with a finger; a swipe still replies) → a row of emoji (❤️ 😂 🔥 😮 👍, `shared/types/reactions.ts`); the chosen one sits on the bubble's corner, the same emoji again removes it. One reaction per person per message, only on the other person's messages, only while the match is alive.
+- Stored in `match_message_reactions` (migration 035, additive; rows go with the message). `POST /api/matches/:id/reaction {messageId, emoji|null}` (400 own message / unknown emoji, 404 not your match, 410 expired); `GET /api/matches/:id` returns `reactions: {mine, theirs}` per message.
+- Shown at once and undone if the server refuses; the other person's open chat picks it up on its next poll (or the realtime event).
+- `GET /api/matches/:id` returns the newest 200 messages (oldest first) — it used to return the oldest 50, so a long chat lost its newest messages on refresh.
+- Tests: `chat-reactions`.
 
 ## Blind Date ("Feel first. See later.") — in development
 

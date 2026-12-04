@@ -1243,6 +1243,16 @@ html[data-bd-kb] .bd--room .bd-foot {
   font-size: 14px;
   line-height: 1.45;
 }
+/* Answers of every round under the score (the last round included). */
+.bd-summary__rounds {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+}
+.bd-summary__rounds .bd-last {
+  margin: 0;
+}
 .bd-summary__note {
   margin: 0;
   font-size: 12px;

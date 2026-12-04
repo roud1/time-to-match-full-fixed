@@ -45,6 +45,8 @@ export type MatchDetailDto = MatchEngineDto & {
     body: string
     createdAt: string
     isMine: boolean
+    /** Emoji reactions: mine and the other person's (null when none). */
+    reactions: { mine: string | null; theirs: string | null }
   }>
 }
 

@@ -147,6 +147,7 @@
   "chatPartnerTypingGeneric": "El interlocutor está escribiendo...",
   "chatPlaceholder": "Mensaje…",
   "chatReact": "Reacción",
+  "chatReactFailed": "No se pudo añadir la reacción. Comprueba tu conexión e inténtalo de nuevo.",
   "chatRead": "Leído",
   "chatReconnectHint": "Un mensaje puede reavivar la conversación",
   "chatReply": "Responder",

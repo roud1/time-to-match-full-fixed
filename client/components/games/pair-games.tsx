@@ -398,12 +398,29 @@ function RoundBody({
   )
 }
 
-/** The result of the round that was just completed. */
-function LastRound({ game, round, peerName }: { game: GameView; round: GameView["history"][number]; peerName: string }) {
+/** The result of a completed round (the one just played, or every round in the summary). */
+function LastRound({
+  game,
+  round,
+  peerName,
+  withQuestion = false,
+}: {
+  game: GameView
+  round: GameView["history"][number]
+  peerName: string
+  /** Also show the question (summary list); "open" rounds always show it. */
+  withQuestion?: boolean
+}) {
   const { t, locale } = useI18n()
   const p = roundText(locale, round)
+  const question = withQuestion && round.kind !== "open" && round.kind !== "two_truths" ? <span className="bd-last__q">{p.q}</span> : null
   if (round.skipped) {
-    return <p className="bd-last bd-last--muted">{t("bdGameSkipped")}</p>
+    return (
+      <p className="bd-last bd-last--muted">
+        {question}
+        {t("bdGameSkipped")}
+      </p>
+    )
   }
   const opt = (i?: number) => (i === undefined ? "—" : (p.o[i] ?? `#${i + 1}`))
   let body: React.ReactNode
@@ -443,6 +460,7 @@ function LastRound({ game, round, peerName }: { game: GameView; round: GameView[
   const label: TranslationKey | null = round.matched === null ? null : round.matched ? "bdGameMatch" : "bdGameDifferent"
   return (
     <div className={`bd-last${round.matched ? " bd-last--match" : ""}`} key={`${game.id}-${round.index}`}>
+      {question}
       {label && (
         <span className="bd-last__tag">
           {round.matched ? <Sparkles aria-hidden /> : null}
@@ -486,16 +504,15 @@ function GameSummary({ peerName, game, onClose }: { peerName: string; game: Game
       {game.key === "perfect_date" && pdChoices.length > 0 && (
         <p className="bd-summary__extra">{fill(t("bdGamePerfectDate"), { plan: pdChoices.join(" · ") })}</p>
       )}
-      {(game.key === "without_masks" || game.key === "finish_phrase") &&
-        game.history
-          .filter((h) => !h.skipped)
-          .map((h) => (
-            <div key={h.index} className="bd-last">
-              <span className="bd-last__q">{roundText(locale, h).q}</span>
-              <span>{t("bdGameYou")}: “{h.mine?.text}”</span>
-              <span>{name}: “{h.theirs?.text}”</span>
-            </div>
+      {/* Every round's answers, the last one included (the game ends on it, so it is never
+          shown as "the round just played"). */}
+      {game.history.length > 0 && (
+        <div className="bd-summary__rounds" data-testid="game-summary-rounds">
+          {game.history.map((h) => (
+            <LastRound key={h.index} game={game} round={h} peerName={name} withQuestion />
           ))}
+        </div>
+      )}
       <p className="bd-summary__note">{t("bdGameDisclaimer")}</p>
       <button type="button" className="bd-btn bd-btn--primary" onClick={onClose}>
         <Dices aria-hidden />

@@ -331,4 +331,58 @@ test.describe("Games for two in a match chat @db", () => {
       await cleanup([ua, ub], a, b)
     }
   })
+
+  test("the game ends on the last answer: the summary shows every round, the last one included", async ({ browser }) => {
+    test.setTimeout(120_000)
+    const { a, b, ua, ub, ma, mb } = await couple("mg-last")
+    try {
+      await a.put("/api/user/profile", { data: { profile: { sensitiveDataConsentAt: new Date().toISOString() } } })
+      const started = await a.post(`/api/matches/${ma}/games`, { data: { game: "this_or_that" } })
+      expect(started.ok()).toBe(true)
+      const gameId = ((await started.json()) as Snap).game!.id
+      // Rounds 1–4 by both people; round 5: only B so far.
+      for (let round = 0; round < 4; round++) {
+        await a.post(`/api/matches/${ma}/games/answer`, { data: { sessionId: gameId, round, answer: { choice: 0 } } })
+        await b.post(`/api/matches/${mb}/games/answer`, { data: { sessionId: gameId, round, answer: { choice: 1 } } })
+      }
+      await b.post(`/api/matches/${mb}/games/answer`, { data: { sessionId: gameId, round: 4, answer: { choice: 1 } } })
+
+      const phone = devices["Pixel 7"]
+      const ctx = await browser.newContext({
+        ...phone,
+        userAgent: `${phone.userAgent} TTMApp/1`,
+        storageState: await a.storageState(),
+        baseURL,
+        locale: "ru-RU",
+      })
+      const page = await ctx.newPage()
+      await page.goto(`/app?tab=chat&with=${discoverIdToNumeric(ub.id)}`)
+      const bar = page.getByTestId("chat-games")
+      await expect(bar).toContainText("5/5", { timeout: 25_000 })
+      await bar.getByRole("button").click()
+      const sheet = page.getByTestId("chat-games-sheet")
+      const options = sheet.locator(".bd-option")
+      await expect(options).toHaveCount(2, { timeout: 10_000 })
+      const lastQuestionOptions = await options.allInnerTexts()
+      await options.first().click()
+
+      // The last answer ends the game; the summary lists all five rounds with both answers.
+      const rounds = sheet.getByTestId("game-summary-rounds")
+      await expect(rounds).toBeVisible({ timeout: 10_000 })
+      await expect(rounds.locator(".bd-last")).toHaveCount(5)
+      const last = rounds.locator(".bd-last").last()
+      await expect(last).toContainText(`Вы: ${lastQuestionOptions[0]}`)
+      await expect(last).toContainText(lastQuestionOptions[1])
+      if (process.env.MG_SCREENSHOT) await page.screenshot({ path: `${process.env.MG_SCREENSHOT}-summary.png` })
+
+      // The other person sees the same last round in their summary.
+      const sb = await snap(b, mb)
+      expect(sb.game?.status).toBe("completed")
+      expect(sb.game?.history).toHaveLength(5)
+      expect(sb.game?.history[4]).toMatchObject({ mine: { choice: 1 }, theirs: { choice: 0 } })
+      await ctx.close()
+    } finally {
+      await cleanup([ua, ub], a, b)
+    }
+  })
 })

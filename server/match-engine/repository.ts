@@ -98,7 +98,7 @@ export async function getMatchForUser(
 export async function getMatchDetailForUser(
   likeId: string,
   userId: string,
-  messageLimit = 50
+  messageLimit = 200
 ): Promise<MatchDetailDto | null> {
   const ctx = await getMatchForUser(likeId, userId)
   if (!ctx) return null
@@ -106,12 +106,20 @@ export async function getMatchDetailForUser(
   const db = getDb()
   if (!db) return null
 
-  const messages = await db<DbMatchMessageRow[]>`
-    SELECT id, match_id, sender_id, body, created_at
-    FROM match_messages
-    WHERE match_id = ${ctx.match.id}
-    ORDER BY created_at ASC
-    LIMIT ${messageLimit}
+  // The newest `messageLimit` messages, oldest first (a long chat must still show what was
+  // just written, not only its beginning).
+  const messages = await db<(DbMatchMessageRow & { my_reaction: string | null; their_reaction: string | null })[]>`
+    SELECT m.id, m.match_id, m.sender_id, m.body, m.created_at,
+      (SELECT emoji FROM match_message_reactions r WHERE r.message_id = m.id AND r.user_id = ${userId}) AS my_reaction,
+      (SELECT emoji FROM match_message_reactions r WHERE r.message_id = m.id AND r.user_id <> ${userId} LIMIT 1) AS their_reaction
+    FROM (
+      SELECT id, match_id, sender_id, body, created_at
+      FROM match_messages
+      WHERE match_id = ${ctx.match.id}
+      ORDER BY created_at DESC, id DESC
+      LIMIT ${messageLimit}
+    ) m
+    ORDER BY m.created_at ASC, m.id ASC
   `
 
   const base = rowToDto(ctx.match, userId, ctx.like.peer_name)
@@ -123,6 +131,7 @@ export async function getMatchDetailForUser(
       body: m.body,
       createdAt: m.created_at.toISOString(),
       isMine: m.sender_id === userId,
+      reactions: { mine: m.my_reaction, theirs: m.their_reaction },
     })),
   }
 }
