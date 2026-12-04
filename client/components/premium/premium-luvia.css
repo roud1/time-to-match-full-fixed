@@ -72,31 +72,6 @@
   font-weight: 600;
 }
 
-.lv-prem__toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  width: 100%;
-  margin-top: 1rem;
-  padding: 0.85rem 1rem;
-  border-radius: var(--lv-radius-control, 16px);
-  background: var(--lv-surface-raised, #241b31);
-  text-align: left;
-}
-
-.lv-prem__toggle-label {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--lv-text, #faf7ff);
-}
-
-.lv-prem__toggle-hint {
-  margin: 0.15rem 0 0;
-  font-size: 0.8rem;
-  color: var(--lv-text-2, #b9afc5);
-}
-
 .lv-prem__features {
   display: flex;
   flex-direction: column;

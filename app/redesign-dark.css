@@ -219,14 +219,12 @@ body::before {
 }
 
 /* Prevent horizontal overflow from ambient orbs */
-.xp-root, .xp-zone, .xp-ambient { overflow-x: hidden !important; }
 
 /* ─────────────────────────────────────────────
    TYPOGRAPHY
    ───────────────────────────────────────────── */
 
 /* Display serif — for big headlines only */
-.ttm-display,
 [class*="hero__headline"],
 [class*="heroHeadline"] {
   font-family: var(--font-display) !important;
@@ -237,8 +235,7 @@ body::before {
 /* Monospace timer — precise, ticking */
 [class*="countdown"],
 [class*="timer"],
-[class*="Timer"],
-.ttm-mono {
+[class*="Timer"] {
   font-family: var(--font-mono) !important;
   letter-spacing: 0.05em !important;
 }
@@ -268,27 +265,6 @@ body::before {
    SIGNATURE: OVERSIZED 24 ELEMENT
    Used on landing as the visual anchor
    ───────────────────────────────────────────── */
-
-.ttm-signature-24 {
-  font-family: var(--font-display);
-  font-size: clamp(180px, 32vw, 340px);
-  font-weight: 700;
-  line-height: 0.85;
-  letter-spacing: -0.06em;
-  color: transparent;
-  background: linear-gradient(
-    160deg,
-    rgba(247, 37, 133, 0.12) 0%,
-    rgba(181, 23, 158, 0.07) 40%,
-    rgba(114, 9, 183, 0.04) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  user-select: none;
-  pointer-events: none;
-  /* Clip right edge — time already leaving */
-  clip-path: inset(0 8% 0 0);
-}
 
 /* ─────────────────────────────────────────────
    BUTTONS
@@ -528,8 +504,7 @@ nav[class*="landing-nav"] {
 
 /* Interest tags */
 [class*="interest-tag"],
-[class*="interestTag"],
-.swipe-profile-presence__interest {
+[class*="interestTag"] {
   background: rgba(247, 37, 133, 0.1) !important;
   border: 1px solid rgba(247, 37, 133, 0.2) !important;
   color: rgba(247, 37, 133, 0.85) !important;
@@ -539,7 +514,7 @@ nav[class*="landing-nav"] {
 }
 
 /* Swipe like/nope labels */
-[class*="like-label"], .swipe-like-label {
+[class*="like-label"] {
   color: #3ddc84 !important;
   border: 2.5px solid #3ddc84 !important;
   font-weight: 800 !important;
@@ -547,7 +522,7 @@ nav[class*="landing-nav"] {
   text-shadow: 0 0 16px rgba(61, 220, 132, 0.5) !important;
 }
 
-[class*="nope-label"], .swipe-nope-label {
+[class*="nope-label"] {
   color: var(--rose) !important;
   border: 2.5px solid var(--rose) !important;
   font-weight: 800 !important;
@@ -560,7 +535,7 @@ nav[class*="landing-nav"] {
    ───────────────────────────────────────────── */
 
 /* Like — the primary action, must dominate */
-[class*="btn-like"], [class*="btnLike"], .swipe-btn-like {
+[class*="btn-like"], [class*="btnLike"] {
   background: var(--gradient) !important;
   border: none !important;
   color: #fff !important;
@@ -579,7 +554,7 @@ nav[class*="landing-nav"] {
 }
 
 /* Pass — secondary, smaller */
-[class*="btn-pass"], [class*="btnPass"], .swipe-btn-pass {
+[class*="btn-pass"], [class*="btnPass"] {
   background: rgba(255,255,255,0.04) !important;
   border: 1px solid rgba(255,255,255,0.12) !important;
   color: var(--ink-mid) !important;
@@ -622,7 +597,7 @@ nav[class*="landing-nav"] {
   box-shadow: 0 2px 12px rgba(247, 37, 133, 0.28) !important;
 }
 
-[class*="chat-header"], [class*="chatHeader"], .ttm-chat-header {
+[class*="chat-header"], [class*="chatHeader"] {
   background: rgba(6, 5, 9, 0.88) !important;
   border-bottom: 1px solid var(--glass-border) !important;
   backdrop-filter: blur(24px) !important;
@@ -774,8 +749,7 @@ nav[class*="landing-nav"] {
    AUTH
    ───────────────────────────────────────────── */
 
-.ttm-auth-form-page .ttm-brand-glass,
-.ttm-auth-form-page .ttm-cinematic-card {
+.ttm-auth-form-page .ttm-brand-glass {
   border-radius: var(--r-xl) !important;
   border-color: rgba(247, 37, 133, 0.15) !important;
   box-shadow:
@@ -797,7 +771,6 @@ nav[class*="landing-nav"] {
    LANDING
    ───────────────────────────────────────────── */
 
-.landing-experience,
 [class*="landing-page"],
 [class*="landingPage"] {
   background: var(--void) !important;
@@ -807,9 +780,7 @@ nav[class*="landing-nav"] {
 /* Overline label */
 .ttm-overline,
 [class*="overline"],
-[class*="eyebrow"],
-.cin-overline,
-.xp-label {
+[class*="eyebrow"] {
   font-size: 10px !important;
   font-weight: 600 !important;
   letter-spacing: 0.18em !important;
@@ -818,8 +789,7 @@ nav[class*="landing-nav"] {
 }
 
 /* Feature cards */
-[class*="feature-card"], [class*="featureCard"],
-.landing-feature {
+[class*="feature-card"], [class*="featureCard"] {
   background: rgba(12,10,18,0.7) !important;
   border: 1px solid var(--glass-border) !important;
   border-radius: var(--r-lg) !important;
@@ -1054,9 +1024,6 @@ hr, [role="separator"], [class*="separator"] {
 }
 
 /* First match burst */
-.p9-first-match-burst {
-  background: radial-gradient(circle at 50% 42%, rgba(247, 37, 133, 0.25), transparent 55%) !important;
-}
 
 /* Profile aura */
 .p9-profile-aura {
@@ -1118,9 +1085,7 @@ button, a[class], [class*="dock-tab"] {
 /* Typography floor: no user-facing text below 11px.
    Overrides the micro-sizes (0.58–0.68rem) from legacy CSS. */
 @media (max-width: 768px) {
-  [class*="__hint"], [class*="__caption"], [class*="__meta"],
-  [class*="overline"], .xp-label, .ttm-overline,
-  small, .text-caption {
+  [class*="__hint"], [class*="__caption"], [class*="__meta"], [class*="overline"], .ttm-overline, small {
     font-size: 11px !important;
   }
 }
@@ -1140,13 +1105,5 @@ button, a[class], [class*="dock-tab"] {
 
 /* Signature 24: on small screens push further off-edge and dim
    so it never fights the headline for legibility. */
-@media (max-width: 640px) {
-  .ttm-signature-24 {
-    opacity: 0.45;
-    right: -12% !important;
-    font-size: clamp(140px, 38vw, 200px);
-  }
-}
 
 /* Overflow guard on landing zones */
-.xp-root, .xp-zone { overflow-x: clip; }

@@ -125,38 +125,6 @@
   color: var(--saas-muted, #a1a1aa);
 }
 
-.ttm-admin-table-wrap {
-  overflow-x: auto;
-}
-
-.ttm-admin-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-
-.ttm-admin-table th,
-.ttm-admin-table td {
-  padding: 0.75rem 0.85rem;
-  text-align: left;
-  border-bottom: 1px solid var(--saas-border, rgba(255, 255, 255, 0.06));
-  vertical-align: top;
-}
-
-.ttm-admin-table th {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--saas-muted-dim, #6b6b76);
-}
-
-.ttm-admin-table__comment {
-  max-width: 16rem;
-  color: var(--saas-muted, #a1a1aa);
-  word-break: break-word;
-}
-
 .ttm-admin-status {
   display: inline-flex;
   padding: 0.2rem 0.55rem;
@@ -195,12 +163,6 @@
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-}
-
-.ttm-admin-rep__comment {
-  text-align: right;
-  color: var(--saas-muted, #a1a1aa);
-  word-break: break-word;
 }
 
 .ttm-admin-rep__footer {

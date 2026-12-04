@@ -22,36 +22,19 @@ body {
 h1,
 h2,
 h3,
-.ttm-type-h1,
-.ttm-type-h2,
 .ttm-brand-title {
   font-size: var(--text-heading);
   font-weight: 500;
   color: var(--text-primary);
 }
 
-.ttm-brand-headline,
-.ttm-brand-display {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ttm-type-body,
-.ttm-brand-body {
-  font-size: var(--text-body);
-  color: var(--text-primary);
-  font-weight: 400;
-}
-
 .ttm-type-muted,
-.ttm-brand-caption,
-.ttm-type-subtitle {
+.ttm-brand-caption {
   font-size: var(--text-caption);
   color: var(--text-secondary);
 }
 
-small,
-.text-small {
+small {
   font-size: var(--text-small);
 }
 
@@ -59,7 +42,6 @@ small,
 .glass,
 .cin-glass,
 .ttm-brand-glass,
-.ttm-brand-glass-strong,
 .glass-card,
 .premium-profile-card,
 .ttm-brand-glass-float {
@@ -103,8 +85,7 @@ small,
   box-shadow: var(--shadow-md);
 }
 
-.cin-nav-minimal,
-.ttm-surface-nav--glass {
+.cin-nav-minimal {
   background: var(--bg-header);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -113,9 +94,7 @@ small,
   transition: var(--theme-transition);
 }
 
-.cin-nav-minimal--scrolled,
-.ttm-surface-nav--solid,
-.premium-nav-scrolled {
+.cin-nav-minimal--scrolled {
   background: var(--ttm-glass-bg-strong);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -158,10 +137,7 @@ small,
 
 /* —— Buttons —— */
 .ttm-btn-accent,
-.cin-btn-primary,
-.ttm-nav-pill-primary,
 .ttm-brand-cta,
-.ttm-nav-pill-register-cta,
 [data-slot="button"].bg-primary {
   background: var(--accent-gradient);
   background-size: 140% 140%;
@@ -175,10 +151,7 @@ small,
 }
 
 .ttm-btn-accent:hover,
-.cin-btn-primary:hover,
-.ttm-nav-pill-primary:hover,
 .ttm-brand-cta:hover,
-.ttm-nav-pill-register-cta:hover,
 [data-slot="button"].bg-primary:hover {
   opacity: 0.96;
   filter: brightness(1.03);
@@ -199,14 +172,6 @@ small,
   background: var(--accent-soft-bg);
   border-color: var(--accent-soft-border);
   color: var(--text-primary);
-}
-
-.ttm-nav-pill-login {
-  color: var(--text-primary);
-  background: var(--bg-secondary);
-  background-image: none;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
 }
 
 /* —— Inputs —— */
@@ -376,10 +341,6 @@ textarea {
   color: var(--warning);
 }
 
-.ttm-freeze-btn--flash {
-  animation: ttm-freeze-flash 0.7s ease-out;
-}
-
 @keyframes ttm-freeze-flash {
   0% {
     box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.45);
@@ -398,7 +359,6 @@ textarea {
   transition: var(--theme-transition);
 }
 
-.chat-bubble-me,
 .ttm-chat-bubble--me {
   background: var(--accent-gradient);
   color: #ffffff;
@@ -406,7 +366,6 @@ textarea {
   border: none;
 }
 
-.chat-bubble-them,
 .ttm-chat-bubble--them {
   background: var(--bg-secondary);
   color: var(--text-primary);
@@ -426,77 +385,19 @@ textarea {
   border-bottom-color: var(--border);
 }
 
-.chat-panel-backdrop {
-  background: var(--bg-primary);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
 .ttm-chat-immersive {
   background: color-mix(in srgb, var(--bg-primary) 72%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
-.site-bg-vignette {
-  background: radial-gradient(
-    ellipse 85% 75% at 50% 45%,
-    transparent 0%,
-    rgba(248, 249, 252, 0.2) 65%,
-    rgba(248, 249, 252, 0.6) 100%
-  );
-}
-
-.site-bg-grid {
-  background-image:
-    linear-gradient(rgba(45, 212, 191, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
-  opacity: 0.35;
-}
-
-.site-bg-stars {
-  opacity: 0.15;
-}
-
-.site-bg-noise {
-  opacity: 0.025;
-}
-
 /* —— Brand typography (light) —— */
-.ttm-brand-display,
-.ttm-cin-display {
-  color: var(--text-primary);
-}
 
-.ttm-brand-subtitle,
-.ttm-cin-sub {
-  color: var(--text-secondary);
-}
-
-.ttm-brand-body {
-  color: color-mix(in srgb, var(--text-primary) 88%, transparent);
-}
-
-.ttm-badge-brand,
-.ttm-badge-soft {
+.ttm-badge-brand {
   border: 1px solid var(--accent-soft-border);
   background: var(--accent-soft-bg);
   color: var(--accent);
   box-shadow: none;
-}
-
-.nav-glow-ring {
-  box-shadow: var(--shadow-md);
-}
-
-.nav-link-underline::after {
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-}
-
-.premium-timer-cell {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
 }
 
 /* —— Empty state —— */
@@ -554,11 +455,6 @@ html:not([data-theme="dark"]) .ttm-swipe-card-shell {
   box-shadow: var(--shadow-lg), 0 0 0 1px var(--tile-border) inset;
 }
 
-html:not([data-theme="dark"]) .discover-card__info {
-  background: linear-gradient(180deg, rgba(24, 24, 32, 0.92) 0%, rgba(12, 12, 18, 0.98) 100%);
-  border-top-color: rgba(255, 255, 255, 0.1);
-}
-
 html:not([data-theme="dark"]) .ttm-swipe-action-btn--rewind {
   border-color: var(--tile-border);
   background: var(--tile-surface);
@@ -587,15 +483,8 @@ html:not([data-theme="dark"]) .ttm-swipe-action-btn--like {
     0 0 0 1px rgba(255, 255, 255, 0.2) inset;
 }
 
-html:not([data-theme="dark"]) .ttm-interest-compat__chip {
-  border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.95);
-}
-
 /* Likes row: glass + tile */
-.ttm-surface-tile.ttm-brand-glass,
-.ttm-surface-tile.ttm-brand-glass-strong {
+.ttm-surface-tile.ttm-brand-glass {
   background: linear-gradient(165deg, var(--tile-surface) 0%, var(--tile-surface-elevated) 100%);
   border-color: var(--tile-border);
   box-shadow: var(--shadow-sm);
@@ -635,151 +524,10 @@ html:not([data-theme="dark"]) .ttm-interest-compat__chip {
 }
 
 /* ========== Landing (главная /) — светлая тема ========== */
-html:not([data-theme="dark"]) .landing-experience {
-  background: transparent;
-  color: var(--text-primary);
-}
-
-html:not([data-theme="dark"]) .landing-experience .ttm-cin-display,
-html:not([data-theme="dark"]) .landing-experience .ttm-cin-headline {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-html:not([data-theme="dark"]) .landing-experience .ttm-cin-sub {
-  color: var(--text-secondary);
-}
 
 /* Стекло на лендинге — не тёмная «капсула» из cinematic.css */
-html:not([data-theme="dark"]) .landing-experience .cin-glass {
-  background: var(--bg-header);
-  border-color: var(--border);
-  box-shadow: var(--shadow-sm);
-}
 
 /* Оверлай-бейджи (hero, CTA): бирюзовая плитка + контрастный текст */
-html:not([data-theme="dark"]) .landing-experience .ttm-cin-overline.cin-glass {
-  background: linear-gradient(165deg, var(--tile-surface) 0%, var(--tile-surface-elevated) 100%);
-  border: 1px solid var(--tile-border);
-  color: var(--tile-text);
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  box-shadow: var(--shadow-sm);
-}
-
-html:not([data-theme="dark"]) .landing-experience .opacity-50.ttm-cin-overline {
-  color: var(--text-secondary);
-}
-
-.landing-ambient__blob--1 {
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.14), transparent 68%);
-}
-
-.landing-ambient__blob--2 {
-  background: radial-gradient(circle, rgba(167, 139, 250, 0.11), transparent 70%);
-}
-
-.landing-ambient__blob--3 {
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.09), transparent 72%);
-}
-
-.landing-ambient__grid {
-  opacity: 0.4;
-  background-image:
-    linear-gradient(rgba(45, 212, 191, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(45, 212, 191, 0.07) 1px, transparent 1px);
-}
-
-.landing-hero__glow-core {
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.16), transparent 62%);
-}
-
-html:not([data-theme="dark"]) .live-connection-demo {
-  --landing-glow: var(--accent-soft-bg);
-  border-color: var(--tile-border);
-  background: linear-gradient(165deg, var(--tile-surface) 0%, var(--bg-secondary) 100%);
-  box-shadow: var(--shadow-md);
-}
-
-html:not([data-theme="dark"]) .live-connection-demo__avatar {
-  border-color: var(--tile-border-strong);
-  background: var(--bg-secondary);
-  box-shadow: var(--shadow-sm);
-}
-
-html:not([data-theme="dark"]) .live-connection-demo__sync-label {
-  color: var(--text-secondary);
-  font-weight: 500;
-}
-
-html:not([data-theme="dark"]) .live-connection-demo__sync-core {
-  background: color-mix(in srgb, var(--bg-secondary) 88%, var(--tile-surface-elevated));
-  box-shadow: inset 0 0 22px rgba(45, 212, 191, 0.1);
-}
-
-html:not([data-theme="dark"]) .live-connection-demo__orbit--outer {
-  border-color: rgba(45, 212, 191, 0.2);
-}
-
-html:not([data-theme="dark"]) .live-connection-demo__orbit--inner {
-  border-color: rgba(6, 182, 212, 0.2);
-}
-
-html:not([data-theme="dark"]) .live-connection-demo__metric-bar {
-  background: color-mix(in srgb, var(--text-primary) 10%, transparent);
-}
-
-html:not([data-theme="dark"]) .live-connection-demo__metric-fill {
-  box-shadow: 0 0 12px var(--accent-soft-bg);
-}
-
-html:not([data-theme="dark"]) .live-connection-demo__insight {
-  border-top-color: var(--tile-border);
-  background: color-mix(in srgb, var(--tile-surface-elevated) 80%, var(--bg-secondary));
-}
-
-html:not([data-theme="dark"]) .live-connection-demo__particle {
-  background: rgba(45, 212, 191, 0.45);
-}
-
-.landing-evolution__node {
-  border-color: var(--tile-border);
-  background: linear-gradient(165deg, var(--tile-surface) 0%, var(--tile-surface-elevated) 100%);
-  box-shadow: var(--shadow-sm);
-}
-
-.landing-evolution__node[data-intensity="1"] {
-  box-shadow: 0 2px 16px -10px rgba(45, 212, 191, 0.15);
-}
-
-.landing-evolution__node[data-intensity="2"] {
-  box-shadow: 0 4px 22px -10px rgba(45, 212, 191, 0.22);
-  border-color: color-mix(in srgb, var(--tile-border-strong) 70%, var(--tile-border));
-}
-
-.landing-evolution__node[data-intensity="3"] {
-  box-shadow: 0 6px 28px -8px rgba(13, 148, 136, 0.22);
-  border-color: var(--tile-border-strong);
-}
-
-.landing-evolution__node[data-intensity="4"] {
-  box-shadow: 0 8px 32px -6px rgba(13, 148, 136, 0.28);
-  border-color: var(--tile-border-strong);
-}
-
-.landing-evolution__line {
-  background: linear-gradient(
-    180deg,
-    transparent,
-    color-mix(in srgb, var(--tile-border-strong) 80%, transparent),
-    transparent
-  );
-}
-
-.landing-evolution__orb {
-  background: var(--tile-border-strong);
-  box-shadow: 0 0 14px rgba(45, 212, 191, 0.4);
-}
 
 .landing-nav__link::after {
   background: linear-gradient(90deg, transparent, var(--tile-border-strong), transparent);
@@ -787,8 +535,7 @@ html:not([data-theme="dark"]) .live-connection-demo__particle {
 
 @media (prefers-reduced-motion: reduce) {
   .ttm-countdown-timer--critical,
-  .ttm-countdown-timer--flash .ttm-countdown-timer__digits,
-  .ttm-freeze-btn--flash {
+  .ttm-countdown-timer--flash .ttm-countdown-timer__digits {
     animation: none;
   }
 }

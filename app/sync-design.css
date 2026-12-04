@@ -255,14 +255,6 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
-.ttm-chat-emotional-space {
-  background: radial-gradient(
-    ellipse 120% 80% at 50% 20%,
-    rgba(120, 140, 200, 0.04),
-    transparent 55%
-  );
-}
-
 .sync-ring--live .sync-ring__track {
   animation: sync-breathe 3.2s ease-in-out infinite;
 }

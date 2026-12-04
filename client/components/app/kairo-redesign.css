@@ -657,9 +657,6 @@ html[data-lv] .ttm-app-me.kr-me {
 }
 
 /* The old identity card is replaced by the hero. */
-html[data-lv] .kr-me .ttm-app-me__identity {
-  display: none;
-}
 
 /* Settings rows as a plain list (no card chrome), as in the mockup. */
 html[data-lv] .kr-me .ttm-app-me__list {

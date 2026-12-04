@@ -99,30 +99,6 @@
   color: var(--muted-foreground);
 }
 
-.activity-hub__urgency {
-  padding: 0.45rem 0.6rem;
-  border-radius: 0.75rem;
-  border: 1px solid rgba(245, 158, 11, 0.22);
-  background: rgba(245, 158, 11, 0.06);
-}
-
-.activity-hub__urgency-label {
-  margin: 0 0 0.15rem;
-  font-size: 0.55rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(253, 230, 138, 0.9);
-}
-
-.activity-hub__urgency-text {
-  margin: 0;
-  font-size: 0.65rem;
-  font-weight: 300;
-  line-height: 1.35;
-  color: rgba(254, 243, 199, 0.85);
-}
-
 .activity-hub__list {
   display: flex;
   flex-direction: column;
@@ -238,80 +214,6 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.activity-hub__hint {
-  margin: 0.25rem 0 0;
-  font-size: 0.58rem;
-  font-weight: 300;
-  color: color-mix(in srgb, var(--muted-foreground) 75%, transparent);
-}
-
-.activity-hub__matches {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.activity-hub__match-pill {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  width: 100%;
-  padding: 0.35rem 0.5rem 0.35rem 0.35rem;
-  border-radius: 0.65rem;
-  border: 1px solid rgba(var(--kr-accent2-rgb, 168, 85, 247), 0.28);
-  background: rgba(var(--kr-accent2-rgb, 168, 85, 247), 0.1);
-  font-size: 0.7rem;
-  font-weight: 400;
-  color: rgba(233, 213, 255, 0.95);
-  touch-action: manipulation;
-  transition: background 0.15s ease;
-}
-
-.activity-hub__match-pill:hover {
-  background: rgba(var(--kr-accent2-rgb, 168, 85, 247), 0.16);
-}
-
-.activity-hub__match-avatar {
-  position: relative;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 999px;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.activity-hub__empty {
-  margin: 0;
-  padding: 0.25rem 0;
-  font-size: 0.65rem;
-  font-weight: 300;
-  color: var(--muted-foreground);
-}
-
-.activity-hub__foot {
-  flex-shrink: 0;
-  padding: 0.5rem 0.75rem;
-  padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.activity-hub__close {
-  width: 100%;
-  padding: 0.55rem 1rem;
-  border-radius: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 0.8rem;
-  font-weight: 400;
-  color: color-mix(in srgb, var(--foreground) 88%, transparent);
-  background: transparent;
-  touch-action: manipulation;
-  transition: background 0.15s ease;
-}
-
-.activity-hub__close:hover {
-  background: rgba(255, 255, 255, 0.05);
-}
-
 /* ── Kairo (dark): calm full-height sheet in the app's type and palette ─────────── */
 html[data-lv]:not([data-lv-theme="light"]) .activity-hub {
   width: min(100%, 24rem);
@@ -401,9 +303,4 @@ html[data-lv]:not([data-lv-theme="light"]) .activity-hub__dot {
   background: #c9b8ff;
   color: #1b1430;
   box-shadow: none;
-}
-
-html[data-lv]:not([data-lv-theme="light"]) .activity-hub__empty {
-  font-size: 0.85rem;
-  color: #8f88a0;
 }

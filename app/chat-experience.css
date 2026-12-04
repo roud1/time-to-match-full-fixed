@@ -306,11 +306,6 @@
   opacity: 0.72;
 }
 
-.ttm-chat-immersive .ambient-chat-bg__blob {
-  filter: blur(72px);
-  animation-duration: 14s;
-}
-
 .ttm-chat-immersive .ttm-chat-scroll {
   scroll-behavior: smooth;
   overscroll-behavior-y: contain;
@@ -335,42 +330,6 @@
 
 /* Phase 11 — Real Relationship Ecosystem (in chat-experience: Tailwind dev-safe) */
 
-.eco-sync-space {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  isolation: isolate;
-}
-
-.eco-sync-space__depth {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.eco-sync-space__depth-blur {
-  position: absolute;
-  inset: -20%;
-  filter: blur(48px);
-  opacity: var(--eco-depth-opacity, 0.2);
-  background: radial-gradient(ellipse 80% 55% at 50% 20%, var(--rel-aura-from, #6366f126), transparent 65%);
-}
-
-.eco-sync-space__wave {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 28%;
-  opacity: var(--eco-wave-opacity, 0.2);
-  background: linear-gradient(0deg, var(--rel-aura-glow, #8b5cf633), transparent);
-  animation: eco-wave-drift 18s ease-in-out infinite;
-}
-
 @keyframes eco-wave-drift {
   0%,
   100% {
@@ -383,114 +342,9 @@
   }
 }
 
-.eco-sync-space__content {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
-
 /* Chat room: SYNC rail left, messages right (tablet+) */
-.eco-sync-space__content--split {
-  flex: 1;
-  min-height: 0;
-}
 
-.eco-sync-space__rail {
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-}
-
-.eco-sync-space__chat {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-}
-
-@media (min-width: 768px) {
-  .eco-sync-space__content--split {
-    flex-direction: row;
-    align-items: stretch;
-  }
-
-  .eco-sync-space__rail {
-    flex: 0 0 min(15rem, 28vw);
-    width: min(15rem, 28vw);
-    max-width: 16rem;
-    min-width: 11.5rem;
-    border-right: 1px solid rgba(255, 255, 255, 0.07);
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .eco-sync-space__rail .connection-header-v2 {
-    border-bottom: none;
-  }
-
-  .eco-sync-space__rail .connection-header {
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
-  }
-
-  .eco-sync-space__chat {
-    flex: 1;
-  }
-}
-
-.ttm-chat-immersive .eco-sync-space__content--split .eco-sync-space__chat {
-  min-height: 0;
-}
-
-.eco-stage-ribbon {
-  flex-shrink: 0;
-  padding: 0.5rem 0.75rem 0.35rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent);
-}
-
-.eco-stage-ribbon__track {
-  height: 2px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-  margin-top: 0.5rem;
-}
-
-.eco-stage-ribbon__fill {
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #6366f1, #8b5cf6);
-  box-shadow: 0 0 12px var(--ttm-glow-sync-soft);
-  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.eco-stage-ribbon__label {
-  font-size: 0.65rem;
-  font-weight: 300;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
-}
-
-.eco-stage-ribbon__name {
-  font-size: 0.8rem;
-  font-weight: 200;
-  color: rgba(255, 255, 255, 0.88);
-  margin-top: 0.15rem;
-}
-
-[data-eco-stage="new_connection"] .eco-sync-space__depth-blur {
-  opacity: 0.25;
-}
-
-[data-eco-stage="growing_energy"] .connection-aura__glow,
-[data-eco-stage="growing_energy"] .eco-sync-space__wave {
+[data-eco-stage="growing_energy"] .connection-aura__glow {
   animation-duration: 14s;
 }
 
@@ -500,44 +354,8 @@
   opacity: var(--eco-particle-opacity, 0.45);
 }
 
-[data-eco-stage="high_sync"] .eco-sync-space__depth-blur {
-  opacity: 0.75;
-  filter: blur(56px);
-}
-
-[data-eco-stage="high_sync"] .ttm-chat-emotional-space {
-  --chat-atmosphere-glow: var(--eco-chat-glow, 0.7);
-}
-
 [data-eco-stage="high_sync"] .connection-aura__glow {
   animation-duration: 5s;
-}
-
-[data-eco-trend="cooling"] .eco-sync-space__wave {
-  opacity: 0.2;
-  animation: none;
-}
-
-.eco-space-header {
-  text-align: center;
-  padding: 0.35rem 1rem 0.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.eco-space-header__eyebrow {
-  font-size: 0.55rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.35);
-  font-weight: 300;
-}
-
-.eco-world-field {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
 }
 
 .eco-world-field__orb {
@@ -576,32 +394,7 @@
   }
 }
 
-.eco-ecology-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.65rem;
-  font-weight: 300;
-  color: rgba(255, 255, 255, 0.42);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.eco-ecology-strip span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.eco-ecology-strip__dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: rgba(167, 139, 250, 0.7);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .eco-sync-space__wave,
   .eco-world-field__orb,
   [data-eco-stage="high_sync"] .connection-aura__glow {
     animation: none !important;

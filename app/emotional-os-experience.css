@@ -139,10 +139,6 @@
 }
 
 /* Immersion frame */
-.eo-immersion-frame {
-  position: relative;
-  isolation: isolate;
-}
 
 [data-emotional-os="true"] .ttm-chat-room {
   transition:
@@ -169,26 +165,6 @@
 }
 
 /* Memory atmosphere */
-.eo-memory-atmo {
-  position: relative;
-  padding: 0.75rem 0;
-  margin-bottom: 1.5rem;
-  border-left: 1px solid rgba(129, 140, 248, 0.25);
-  padding-left: 0.75rem;
-  opacity: calc(0.5 + var(--eo-memory-recall, 0.5) * 0.5);
-}
-
-.eo-memory-atmo--live .eo-memory-atmo__line {
-  animation: eo-memory-fade 8s ease-in-out infinite;
-}
-
-.eo-memory-atmo__line {
-  font-size: 0.68rem;
-  font-weight: 200;
-  font-style: italic;
-  color: rgba(199, 210, 254, 0.65);
-  line-height: 1.5;
-}
 
 @keyframes eo-memory-fade {
   0%,
@@ -198,10 +174,6 @@
   50% {
     opacity: 0.9;
   }
-}
-
-.eo-whisper {
-  animation: eo-whisper-in 1.4s ease-out;
 }
 
 @keyframes eo-whisper-in {
@@ -224,7 +196,6 @@
 @media (prefers-reduced-motion: reduce) {
   .eo-network-layer__wave,
   .eo-continuity-breath,
-  .eo-memory-atmo--live .eo-memory-atmo__line,
   [data-eo-pacing="surge"] .ttm-native-app__tab-panel {
     animation: none !important;
   }

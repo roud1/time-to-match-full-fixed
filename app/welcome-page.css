@@ -253,38 +253,6 @@ html[data-theme="light"] .ttm-welcome-page__eyebrow {
   min-width: 0;
 }
 
-.ttm-welcome-page__swipe-actions {
-  flex-shrink: 0;
-  display: flex;
-  justify-content: center;
-  padding-bottom: 0.15rem;
-}
-
-.ttm-welcome-page__swipe-actions .ttm-swipe-actions {
-  flex-direction: row;
-  gap: 0.75rem;
-  width: 100%;
-  max-width: 26rem;
-  margin-inline: auto;
-}
-
-@media (min-width: 1024px) {
-  .ttm-welcome-page__swipe-actions .ttm-swipe-actions {
-    gap: 0.85rem;
-  }
-}
-
-.ttm-welcome-page__toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.ttm-welcome-page__footer--mobile .ttm-welcome-page__toolbar {
-  margin-bottom: 0.15rem;
-}
-
 .ttm-welcome-page__card {
   display: flex;
   flex-direction: column;
