@@ -29,6 +29,7 @@ import {
 import {
   loadLocaleMessages,
   rememberLocaleMessages,
+  readInitialMessages,
   type LocaleMessages,
   type TranslationKey,
 } from "@/client/lib/i18n/messages"
@@ -87,30 +88,46 @@ interface I18nContextType {
 
 const I18nContext = createContext<I18nContextType | null>(null)
 
+/** Placeholder while the page language could not be read from its file (see readInitialMessages). */
+const NO_MESSAGES = {} as LocaleMessages
+
 export function I18nProvider({
   children,
   initialLocale = DEFAULT_LOCALE,
-  initialMessages,
 }: {
   children: ReactNode
   /** Resolved on the server (choice cookie or Accept-Language), so the first paint is in that language. */
   initialLocale?: Locale
-  /** The merged dictionary for `initialLocale`, sent by the server so no language bundle blocks the first paint. */
-  initialMessages: LocaleMessages
 }) {
   // Locale and dictionary always change together: a new language is shown once its pack has loaded.
+  // The first dictionary comes from the cached language file in <head> (see messages-server.ts).
   const [state, setState] = useState<{ locale: Locale; dict: LocaleMessages }>(() => {
-    rememberLocaleMessages(initialLocale, initialMessages)
-    return { locale: initialLocale, dict: initialMessages }
+    const initial = readInitialMessages(initialLocale)
+    if (initial) rememberLocaleMessages(initialLocale, initial)
+    return { locale: initialLocale, dict: initial ?? NO_MESSAGES }
   })
   const { locale, dict: localeDict } = state
+  const missing = localeDict === NO_MESSAGES
+
+  // The language file did not load (blocked or offline at that moment): fetch the language here and
+  // show the page once it is in (the server-rendered page is replaced, not left without texts).
+  useEffect(() => {
+    if (!missing) return
+    void loadLocaleMessages(initialLocale).then(
+      (dict) => setState((prev) => (prev.dict === NO_MESSAGES ? { locale: initialLocale, dict } : prev)),
+      () => {
+        /* offline: the connection screen takes over */
+      }
+    )
+  }, [missing, initialLocale])
   const wanted = useRef<Locale>(initialLocale)
 
   const setLocale = useCallback((next: Locale) => {
     wanted.current = next
     void loadLocaleMessages(next).then(
       (dict) => {
-        if (wanted.current === next) setState((prev) => (prev.locale === next ? prev : { locale: next, dict }))
+        if (wanted.current === next)
+          setState((prev) => (prev.locale === next && prev.dict === dict ? prev : { locale: next, dict }))
       },
       () => {
         /* offline: keep the current language */
@@ -176,8 +193,8 @@ export function I18nProvider({
   )
 
   const profileCards = useMemo(
-    () => buildProfileCards(localeDict, locale, userPosition),
-    [localeDict, locale, userPosition]
+    () => (missing ? [] : buildProfileCards(localeDict, locale, userPosition)),
+    [missing, localeDict, locale, userPosition]
   )
 
   const location = useMemo(
@@ -202,7 +219,7 @@ export function I18nProvider({
         location,
       }}
     >
-      {children}
+      {missing ? null : children}
     </I18nContext.Provider>
   )
 }

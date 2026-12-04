@@ -309,7 +309,7 @@ Key images use `next/image` with lazy loading below the fold. Heavy app shell is
 
 **Download budget:**
 
-- Translations: the server passes only the page language (merged with its fallbacks) to `I18nProvider` (`client/lib/i18n/messages-server.ts`). Another language is downloaded on demand as its own chunk (`client/lib/i18n/messages.ts`). Previously all 9 languages (~320 KB gzipped) were in one chunk that changed with every text edit. Test: `tests/e2e/i18n-lazy.spec.ts`.
+- Translations: the page language (merged with its fallbacks) is a separate file, `/i18n/<locale>.<content-hash>.js` (`app/i18n/[file]/route.ts`, generated at build time), loaded in `<head>` and cached by the browser for good; its name changes only when a text changes. It is no longer inlined into every page (HTML ~194 KB → ~32 KB). Server rendering reads the same dictionary via `client/lib/i18n/messages-server.ts`. If the file fails to load, `I18nProvider` downloads the language itself before showing the page. Another language is downloaded on demand as its own chunk (`client/lib/i18n/messages.ts`). Test: `tests/e2e/i18n-lazy.spec.ts`.
 - Sentry in the browser is downloaded only when `NEXT_PUBLIC_SENTRY_DSN` is set at build time (`instrumentation-client.ts`). Server-side Sentry still uses `SENTRY_DSN`.
 - Feed tabs: `/app` ships with the swipe feed only; chats, likes and the map are separate chunks loaded on demand and warmed up when the browser is idle (`usePreloadTabs` in `client/components/app/app-shell.tsx`). Components behind `NEXT_PUBLIC_TTM_EMOTIONAL_OS` load only when the flag is on.
 - `socket.io-client` is downloaded only when `NEXT_PUBLIC_SOCKET_URL` is set (`client/lib/realtime/socket/socket-client.ts`); without it chat uses REST + polling.
