@@ -13,7 +13,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 import "./globals.css"
 import "./typography.css"
 import { I18nProvider } from "@/client/lib/i18n"
-import { getLocaleMessages } from "@/client/lib/i18n/messages-server"
+import { getLocaleScriptPath } from "@/client/lib/i18n/messages-server"
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/client/lib/i18n/config"
 import { QueryProvider } from "@/client/components/providers/query-provider"
 import { SiteBackground } from "@/client/components/site-background"
@@ -131,6 +131,10 @@ export default async function RootLayout({
               '(function(){try{if(navigator.standalone!==true)return;var d=document.documentElement;d.setAttribute("data-ios-pwa","1");var m=function(){var l=window.matchMedia("(orientation: landscape)").matches,s=window.screen,h=l?Math.min(s.width,s.height):Math.max(s.width,s.height),g=h-window.innerHeight;d.style.setProperty("--kr-ios-gap",(g>0&&g<120?g:0)+"px")};m();window.addEventListener("resize",m);window.addEventListener("orientationchange",m);window.addEventListener("pageshow",m);if(window.visualViewport)window.visualViewport.addEventListener("resize",m)}catch(e){}})();',
           }}
         />
+        {/* The page language's texts: a separate file the browser caches (its name changes with the
+            texts), read by I18nProvider before hydration — not inlined into every page. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src={getLocaleScriptPath(lang)} />
         <ThemeScript />
         {/* Must run after the apple status-bar meta is in <head> (Next renders metadata above). */}
         <script dangerouslySetInnerHTML={{ __html: lvThemeInitScript }} />
@@ -146,7 +150,7 @@ export default async function RootLayout({
             <NavHistoryTracker />
           </Suspense>
           <LvThemeSync />
-          <I18nProvider initialLocale={lang} initialMessages={getLocaleMessages(lang)}>
+          <I18nProvider initialLocale={lang}>
             <QueryProvider>
               <AchievementProvider>
                 <ServiceWorkerRegister />
