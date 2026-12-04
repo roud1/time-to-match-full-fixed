@@ -40,18 +40,6 @@ html[data-theme="light"] .ttm-profile-page {
 }
 
 /* Panel titles — bold display headlines */
-.ttm-app-panel-title {
-  font-family: var(--app-font-display);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  color: var(--app-text);
-}
-
-.ttm-app-panel-subtitle {
-  font-family: var(--app-font-body);
-  font-weight: 400;
-  color: var(--app-muted);
-}
 
 /* Floating header — dark glass */
 .ttm-native-app .ttm-floating-header {
@@ -373,18 +361,6 @@ html[data-theme="light"] .ttm-profile-page {
 /* Profile page in app route */
 .ttm-profile-page .ttm-profile-page__title {
   font-family: var(--app-font-display);
-}
-
-.ttm-profile-page .ttm-profile-band {
-  border-color: var(--app-border);
-  background: var(--app-surface-strong);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-}
-
-.ttm-profile-page .ttm-profile-band__title {
-  font-family: var(--app-font-display);
-  color: var(--app-text);
 }
 
 /* Loading shell */

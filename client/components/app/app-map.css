@@ -246,16 +246,6 @@ html[data-lv] .ttm-app-map__person {
   background: var(--lv-surface);
 }
 
-html[data-lv] .ttm-app-map__person-photo {
-  position: relative;
-  width: 3.6rem;
-  height: 3.6rem;
-  flex-shrink: 0;
-  overflow: hidden;
-  border: 2px solid rgba(216, 180, 254, 0.6);
-  border-radius: 999px;
-}
-
 html[data-lv] .ttm-app-map__person-text {
   display: flex;
   flex-direction: column;

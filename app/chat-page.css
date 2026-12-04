@@ -170,16 +170,6 @@
   min-height: 0;
 }
 
-.ttm-chat-room--embedded .eco-sync-space__content--split {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.ttm-chat-room--embedded .eco-sync-space__sidebar {
-  display: none;
-}
-
 .ttm-chat-area--embedded .ttm-chat-composer__inner,
 .ttm-chat-area--embedded .ttm-chat-icebreakers {
   max-width: none;

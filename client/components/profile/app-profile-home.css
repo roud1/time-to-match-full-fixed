@@ -20,67 +20,6 @@ html[data-lv] .ttm-app-me {
   color: var(--lv-text);
 }
 
-html[data-lv] .ttm-app-me__identity {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  width: 100%;
-  padding: 0.25rem 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  text-align: left;
-}
-
-html[data-lv] .ttm-app-me__avatar {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 4.75rem;
-  height: 4.75rem;
-  flex-shrink: 0;
-  overflow: hidden;
-  border: 2px solid rgba(216, 180, 254, 0.7);
-  border-radius: 999px;
-  background: #1d1629;
-  box-shadow: var(--lv-shadow-cta);
-  color: var(--lv-text-2);
-}
-
-html[data-lv] .ttm-app-me__avatar svg {
-  width: 2.2rem;
-  height: 2.2rem;
-}
-
-html[data-lv] .ttm-app-me__who {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  flex: 1;
-  min-width: 0;
-}
-
-html[data-lv] .ttm-app-me__name {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-width: 0;
-  font-family: var(--font-sans, inherit);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #fff;
-}
-
-html[data-lv] .ttm-app-me__status {
-  font-size: 0.92rem;
-  color: var(--lv-text-2);
-}
-
-html[data-lv] .ttm-app-me__status.is-hidden {
-  color: #fbbf24;
-}
-
 html[data-lv] .ttm-app-me__premium {
   display: flex;
   align-items: center;

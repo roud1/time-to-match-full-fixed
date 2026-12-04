@@ -148,31 +148,6 @@ html[data-lv] .ttm-location-banner__close {
 }
 
 /* Settings tabs: one scrollable row, no overlapping labels. */
-html[data-lv] .ttm-settings-tabs {
-  flex-wrap: nowrap;
-  gap: 0.25rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-html[data-lv] .ttm-settings-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-html[data-lv] .ttm-settings-tabs > * {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  padding-inline: 0.95rem;
-  font-size: 0.85rem;
-  font-weight: 400;
-}
-
-html[data-lv] .ttm-settings-tabs button[aria-current="page"] {
-  background: linear-gradient(135deg, rgba(247, 37, 133, 0.22), rgba(114, 9, 183, 0.3));
-  color: #fff;
-  font-weight: 500;
-}
 
 /* Profile header: avatar and name side by side, edit button on the right. */
 html[data-lv] .profile-presence__identity:not(.profile-presence__identity--cover) {
@@ -374,27 +349,6 @@ html[data-lv] .ttm-chat-composer__row > button:not(.ttm-brand-cta) {
 }
 
 /* Notifications: brand colours (not indigo) and rounded glass cards. */
-html[data-lv] .ttm-notif-tabs button[class*="bg-indigo-500"] {
-  background: linear-gradient(135deg, rgba(247, 37, 133, 0.22), rgba(114, 9, 183, 0.3));
-  color: #fff;
-  font-weight: 500;
-}
-
-html[data-lv] .ttm-notif-icon {
-  background: rgba(247, 37, 133, 0.14);
-  color: #ff5fa2;
-}
-
-html[data-lv] .ttm-notif-list .p9-notif-card {
-  padding: 0.85rem 1rem;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.04);
-}
-
-html[data-lv] .ttm-notif-list .p9-notif-card--unread {
-  border-color: rgba(247, 37, 133, 0.35);
-  box-shadow: 0 0 24px rgba(247, 37, 133, 0.1);
-}
 
 /* Birth date: input and calendar button are the same comfortable size (44px); 16px text avoids iOS zoom. */
 html[data-lv] .ttm-birthdate-picker__row {
@@ -508,9 +462,6 @@ html[data-lv] .ttm-native-app--discover .ttm-welcome-page__actions-bar-tools .tt
 }
 
 /* First-match screen: breathing room between the avatars and the "spark" label. */
-html[data-lv] .match-moment__avatars {
-  margin-bottom: 2.75rem;
-}
 
 /* ── Chat room: the conversation gets the space ─────────────────────────────── */
 
@@ -528,8 +479,6 @@ html[data-lv]:has(.ttm-chat-immersive) .ttm-native-app {
 }
 
 /* Status panels that repeat information from the header toolbar are dropped on phones. */
-html[data-lv] .ttm-chat-immersive .eco-space-header,
-html[data-lv] .ttm-chat-immersive .eco-stage-ribbon,
 html[data-lv] .ttm-chat-immersive .connection-header-v2 {
   display: none;
 }
@@ -789,7 +738,6 @@ html[data-lv] .ec-realism-veil,
 html[data-lv] .world-live-field,
 html[data-lv] .p16-world-ambient,
 html[data-lv] .p17-time-ambient,
-html[data-lv] .eco-world-field,
 html[data-lv] .er-soul-field,
 html[data-lv] .er-weather-layer,
 html[data-lv] .discover-ambient {

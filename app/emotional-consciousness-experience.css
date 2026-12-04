@@ -44,12 +44,6 @@
   }
 }
 
-.ec-silence-field--chat {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
 /* Relationship tension */
 .ec-tension-veil {
   pointer-events: none;
@@ -96,11 +90,6 @@
   }
 }
 
-.ec-tension-veil--chat {
-  position: absolute;
-  inset: 0;
-}
-
 /* Atmospheric consciousness */
 .ec-atmosphere-veil {
   pointer-events: none;
@@ -133,19 +122,6 @@
 }
 
 /* Space evolution (chat) */
-.ec-space-evolution {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: calc(0.08 + var(--ec-space-maturity, 0.4) * 0.2);
-  background: radial-gradient(
-    ellipse 100% 80% at 50% 100%,
-    rgba(79, 70, 229, calc(0.06 * var(--ec-space-aura, 0.5))) 0%,
-    transparent 55%
-  );
-  filter: brightness(calc(0.92 + var(--ec-space-light, 0.5) * 0.08));
-}
 
 /* Memory echoes */
 .ec-memory-echo-layer {
@@ -171,27 +147,6 @@
 }
 
 /* Reflections v2 */
-.ec-reflection-whisper {
-  font-size: 11px;
-  font-weight: 200;
-  letter-spacing: 0.02em;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.42);
-  text-align: center;
-}
-
-.ec-reflection-whisper__dismiss {
-  margin-left: 0.35rem;
-  color: rgba(255, 255, 255, 0.25);
-  font-size: 14px;
-  line-height: 1;
-  padding: 0 2px;
-  touch-action: manipulation;
-}
-
-.ec-reflection-whisper__dismiss:hover {
-  color: rgba(255, 255, 255, 0.5);
-}
 
 /* Unified platform insight (shell) — one line max */
 .p22-platform-insight {

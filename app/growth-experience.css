@@ -99,30 +99,6 @@
   box-shadow: 0 0 40px var(--ttm-glow-sync-soft);
 }
 
-.p10-memory-cinematic {
-  position: relative;
-  overflow: hidden;
-  border-radius: 1.35rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.35));
-}
-
-.p10-memory-cinematic::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 80% 60% at 50% 0%, var(--ttm-glow-cinematic), transparent 70%);
-  pointer-events: none;
-  opacity: 0.5;
-}
-
-.p10-insight-panel {
-  border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
-  padding: 0.875rem 1rem;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .p10-rel-badge[data-state="fading"] {
     animation: none;

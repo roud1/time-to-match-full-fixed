@@ -42,17 +42,6 @@ html[data-lv] .ttm-floating-header {
 }
 
 /* Visually hidden but available to screen readers (icon-only tab bar). */
-html[data-lv] .lv-sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
 
 @media (prefers-reduced-motion: reduce) {
   html[data-lv] *,
@@ -90,8 +79,7 @@ html[data-lv] body {
 
 html[data-lv] [class*="countdown"],
 html[data-lv] [class*="timer"],
-html[data-lv] [class*="Timer"],
-html[data-lv] .ttm-mono {
+html[data-lv] [class*="Timer"] {
   letter-spacing: 0 !important;
   font-variant-numeric: tabular-nums;
 }

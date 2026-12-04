@@ -135,12 +135,6 @@ html.ttm-native-scroll-lock body {
     0 0 20px -6px rgba(234, 88, 12, 0.28);
 }
 
-.ttm-dock-tab__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .ttm-dock-tab__label {
   font-size: 9px;
   font-weight: 600;
@@ -261,18 +255,8 @@ html.ttm-native-scroll-lock body {
   }
 }
 
-.ttm-bond-meter-flash {
-  animation: ttm-bond-meter-flash 1.1s ease-out;
-}
-
 /* Edge-to-edge mobile panels */
 @media (max-width: 639px) {
-  .ttm-native-edge {
-    margin-left: calc(-1 * var(--ttm-page-gutter));
-    margin-right: calc(-1 * var(--ttm-page-gutter));
-    padding-left: var(--ttm-page-gutter);
-    padding-right: var(--ttm-page-gutter);
-  }
 
   .ttm-page--app {
     --ttm-page-gutter: clamp(0.75rem, 3.5vw, 1rem);

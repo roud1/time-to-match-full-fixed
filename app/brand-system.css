@@ -129,49 +129,12 @@
 }
 
 /* —— Typography (brand hierarchy) —— */
-.ttm-brand-display,
-.ttm-cin-display,
-.ttm-type-display {
-  font-size: clamp(2.75rem, 8vw, 5.5rem);
-  font-weight: 200;
-  letter-spacing: -0.045em;
-  line-height: 0.98;
-  color: rgba(255, 255, 255, 0.92);
-}
 
-.ttm-brand-headline,
-.ttm-cin-headline,
-.ttm-type-hero {
-  font-size: clamp(2rem, 6vw, 4.25rem);
-  font-weight: 200;
-  letter-spacing: -0.04em;
-  line-height: 1.02;
-}
-
-.ttm-brand-title,
-.ttm-type-h1 {
+.ttm-brand-title {
   font-size: clamp(1.5rem, 3vw, 1.875rem);
   font-weight: 200;
   letter-spacing: -0.025em;
   line-height: 1.15;
-}
-
-.ttm-brand-subtitle,
-.ttm-cin-sub,
-.ttm-type-subtitle {
-  font-size: clamp(0.9375rem, 1.8vw, 1.125rem);
-  font-weight: 300;
-  letter-spacing: 0.01em;
-  line-height: 1.6;
-  color: var(--ttm-brand-mist);
-}
-
-.ttm-brand-body,
-.ttm-type-body {
-  font-size: 0.9375rem;
-  font-weight: 300;
-  line-height: 1.65;
-  color: color-mix(in oklch, var(--foreground) 88%, transparent);
 }
 
 .ttm-brand-caption,
@@ -180,17 +143,6 @@
   font-weight: 300;
   line-height: 1.5;
   color: var(--muted-foreground);
-}
-
-.ttm-brand-overline,
-.ttm-cin-overline,
-.ttm-type-overline {
-  font-size: 0.625rem;
-  font-weight: 300;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  line-height: 1.4;
-  color: var(--ttm-brand-fog);
 }
 
 .ttm-brand-gradient-text {
@@ -210,15 +162,6 @@
   box-shadow: var(--ttm-depth-1);
 }
 
-.ttm-brand-glass-strong,
-.cin-glass-strong {
-  background: var(--ttm-glass-bg-strong);
-  backdrop-filter: blur(var(--ttm-glass-blur-deep)) saturate(1.2);
-  -webkit-backdrop-filter: blur(var(--ttm-glass-blur-deep)) saturate(1.2);
-  border: 1px solid var(--ttm-brand-line-strong);
-  box-shadow: var(--ttm-depth-2);
-}
-
 .ttm-brand-glass-float {
   background: rgba(5, 2, 8, 0.78);
   backdrop-filter: blur(32px) saturate(1.22);
@@ -228,25 +171,9 @@
 }
 
 /* —— Glow utilities —— */
-.ttm-brand-glow-sync {
-  box-shadow: 0 0 32px -8px var(--ttm-glow-sync);
-}
 
 .ttm-brand-glow-chemistry {
   box-shadow: 0 0 36px -6px var(--ttm-glow-chemistry);
-}
-
-.ttm-brand-glow-bond {
-  box-shadow: 0 0 28px -10px var(--ttm-glow-bond);
-}
-
-.ttm-brand-glow-aura {
-  box-shadow: inset 0 0 48px -16px var(--ttm-glow-aura);
-}
-
-.ttm-brand-headline-glow,
-.cin-headline-glow {
-  text-shadow: 0 0 48px var(--ttm-glow-cinematic);
 }
 
 /* —— Depth cards —— */
@@ -269,76 +196,6 @@
 }
 
 /* —— Relationship visual language —— */
-.ttm-brand-sync-ring-host {
-  position: relative;
-  border-radius: 50%;
-  isolation: isolate;
-}
-
-.ttm-brand-connection-line {
-  background: linear-gradient(
-    180deg,
-    transparent,
-    var(--ttm-glow-sync) 45%,
-    transparent
-  );
-  box-shadow: 0 0 16px var(--ttm-glow-sync-soft);
-}
-
-.ttm-brand-timeline-node {
-  border-radius: var(--ttm-radius-lg, 1.25rem);
-  border: 1px solid var(--ttm-brand-line);
-  background: rgba(10, 10, 12, 0.55);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow: var(--ttm-depth-1);
-  transition:
-    border-color var(--ttm-brand-duration) var(--ttm-brand-ease),
-    box-shadow var(--ttm-brand-duration) var(--ttm-brand-ease);
-}
-
-.ttm-brand-timeline-node[data-intensity="2"] {
-  box-shadow: var(--ttm-depth-1), 0 0 24px -12px var(--ttm-glow-sync-soft);
-}
-
-.ttm-brand-timeline-node[data-intensity="3"] {
-  border-color: var(--ttm-brand-line-strong);
-  box-shadow: var(--ttm-depth-2), 0 0 32px -10px var(--ttm-glow-chemistry);
-}
-
-.ttm-brand-timeline-node[data-intensity="4"] {
-  box-shadow: var(--ttm-depth-float), 0 0 40px -8px var(--ttm-glow-chemistry-peak);
-}
-
-.ttm-brand-state-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--ttm-radius-pill, 9999px);
-  font-size: 0.625rem;
-  font-weight: 300;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  border: 1px solid var(--ttm-brand-line);
-  background: rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(12px);
-}
-
-.ttm-brand-state-pill[data-state="warm"] {
-  color: rgba(255, 230, 210, 0.85);
-  box-shadow: inset 0 0 16px -6px var(--ttm-state-warm);
-}
-
-.ttm-brand-state-pill[data-state="electric"] {
-  color: rgba(230, 225, 255, 0.9);
-  box-shadow: inset 0 0 16px -6px var(--ttm-state-electric);
-}
-
-.ttm-brand-state-pill[data-state="aligned"] {
-  color: rgba(220, 230, 255, 0.92);
-  box-shadow: inset 0 0 18px -6px var(--ttm-state-aligned);
-}
 
 /* —— Icon system —— */
 .ttm-brand-icon {
@@ -375,17 +232,6 @@
 }
 
 /* —— Motion utilities —— */
-.ttm-brand-breathe {
-  animation: ttm-brand-breathe var(--ttm-brand-duration-breathe) ease-in-out infinite;
-}
-
-.ttm-brand-float {
-  animation: ttm-brand-float var(--ttm-brand-duration-ambient) ease-in-out infinite;
-}
-
-.ttm-brand-fade-in {
-  animation: ttm-brand-fade-in var(--ttm-brand-duration-slow) var(--ttm-brand-ease) both;
-}
 
 @keyframes ttm-brand-breathe {
   0%,
@@ -482,35 +328,6 @@
 }
 
 /* Aliases — legacy utilities → brand */
-.cin-btn-primary,
-.ttm-nav-pill-primary,
-.ttm-nav-pill-register-cta {
-  color: #1a0909;
-  background: linear-gradient(
-    125deg,
-    rgba(253, 164, 175, 0.95) 0%,
-    rgba(244, 63, 94, 0.92) 38%,
-    rgba(232, 168, 124, 0.88) 68%,
-    rgba(120, 40, 50, 0.85) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 8px 32px -10px rgba(244, 63, 94, 0.45);
-  transition:
-    filter var(--ttm-brand-duration-fast) var(--ttm-brand-ease),
-    box-shadow var(--ttm-brand-duration) var(--ttm-brand-ease),
-    transform var(--ttm-brand-duration-fast) var(--ttm-brand-ease);
-}
-
-.cin-btn-primary:hover,
-.ttm-nav-pill-primary:hover,
-.ttm-nav-pill-register-cta:hover {
-  filter: brightness(1.08);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 12px 40px -8px rgba(139, 92, 246, 0.5);
-}
 
 .glass-card,
 .premium-profile-card {
@@ -530,8 +347,7 @@
   box-shadow: var(--ttm-depth-2);
 }
 
-.ttm-badge-brand,
-.ttm-badge-soft {
+.ttm-badge-brand {
   display: inline-block;
   padding: 0.25rem 0.75rem;
   border-radius: var(--ttm-radius-pill, 9999px);
@@ -545,8 +361,7 @@
   box-shadow: inset 0 0 12px -4px var(--ttm-glow-sync-soft);
 }
 
-.cin-nav-minimal,
-.ttm-surface-nav--glass {
+.cin-nav-minimal {
   background: var(--ttm-glass-bg);
   backdrop-filter: blur(var(--ttm-glass-blur)) saturate(1.12);
   -webkit-backdrop-filter: blur(var(--ttm-glass-blur)) saturate(1.12);
@@ -554,49 +369,10 @@
   box-shadow: var(--ttm-depth-1);
 }
 
-.cin-nav-minimal--scrolled,
-.ttm-surface-nav--solid {
+.cin-nav-minimal--scrolled {
   background: var(--ttm-glass-bg-strong);
   border-color: var(--ttm-brand-line-strong);
   box-shadow: var(--ttm-depth-2);
-}
-
-a.ttm-nav-pill-login,
-.ttm-nav-pill-login {
-  color: rgba(244, 242, 252, 0.92);
-  background-color: var(--ttm-brand-surface);
-  background-image: linear-gradient(
-    155deg,
-    rgba(30, 28, 42, 0.95) 0%,
-    rgba(45, 42, 68, 0.9) 42%,
-    rgba(99, 102, 241, 0.35) 55%,
-    rgba(22, 20, 32, 0.95) 100%
-  );
-  border: 1px solid var(--ttm-brand-line-strong);
-  box-shadow: var(--ttm-depth-1);
-}
-
-a.ttm-nav-pill-login:hover,
-.ttm-nav-pill-login:hover {
-  color: #fff;
-  border-color: rgba(160, 175, 255, 0.45);
-  filter: brightness(1.06);
-  box-shadow: var(--ttm-depth-2), 0 0 28px -8px var(--ttm-glow-sync-soft);
-}
-
-.ttm-nav-auth-hero-wrap {
-  border-radius: var(--ttm-radius-pill, 9999px);
-  padding: 0.25rem;
-  gap: 0.35rem;
-  background: var(--ttm-glass-bg-strong);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--ttm-brand-line-strong);
-  box-shadow: var(--ttm-depth-float);
-}
-
-.ttm-nav-avatar {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.7), rgba(139, 92, 246, 0.65));
 }
 
 .ttm-connection-aura-1 {
@@ -611,9 +387,6 @@ a.ttm-nav-pill-login:hover,
 .ttm-connection-aura-4 {
   box-shadow: inset 0 0 48px -6px var(--ttm-glow-bond);
 }
-.ttm-connection-banner-glow {
-  background: radial-gradient(ellipse 80% 100% at 50% 0%, var(--ttm-glow-chemistry), transparent 70%);
-}
 .ttm-life-glow {
   background: radial-gradient(ellipse 90% 80% at 50% 0%, var(--ttm-glow-cinematic), transparent 65%);
 }
@@ -622,14 +395,6 @@ a.ttm-nav-pill-login:hover,
 .ttm-brand-universe {
   background-color: transparent;
   color: var(--foreground);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ttm-brand-breathe,
-  .ttm-brand-float,
-  .ttm-brand-fade-in {
-    animation: none !important;
-  }
 }
 
 /* Location reminder ("turn on geolocation") — Kairo colours: violet-black card, pale-violet

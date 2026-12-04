@@ -78,18 +78,6 @@ html[data-lv][data-lv-theme="light"] :is(.bd-btn--primary, .bd-send, .bd-option.
   color: #fff;
 }
 
-html[data-lv][data-lv-theme="light"] .xp-root {
-  --xp-base: #f7f4fb;
-  --xp-surface-1: #ffffff;
-  --xp-surface-2: #f3eef8;
-  --xp-surface-3: #ebe3f3;
-  --xp-text: #1d1528;
-  --xp-text-muted: rgba(29, 21, 40, 0.62);
-  --xp-text-dim: rgba(29, 21, 40, 0.42);
-  --xp-glass: rgba(255, 255, 255, 0.9);
-  --xp-glass-border: rgba(29, 21, 40, 0.09);
-}
-
 /* Wordmark with dark letters (the default logo has white "Luvia"). */
 html[data-lv][data-lv-theme="light"] img[src="/brand/luvia/logo.svg"] {
   content: url("/brand/luvia/logo-light.svg");

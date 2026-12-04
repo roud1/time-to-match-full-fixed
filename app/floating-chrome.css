@@ -1,7 +1,6 @@
 /* Floating chrome — theme + language (bottom-right), loaded on all routes */
 
-.ttm-floating-chrome,
-.ttm-dating-floating-chrome {
+.ttm-floating-chrome {
   position: fixed;
   right: max(0.75rem, env(safe-area-inset-right, 0px));
   bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
@@ -13,13 +12,11 @@
   pointer-events: none;
 }
 
-.ttm-floating-chrome > *,
-.ttm-dating-floating-chrome > * {
+.ttm-floating-chrome > * {
   pointer-events: auto;
 }
 
-.ttm-floating-chrome .ttm-lang-switcher,
-.ttm-dating-floating-chrome .ttm-lang-switcher {
+.ttm-floating-chrome .ttm-lang-switcher {
   position: static;
   right: auto;
   bottom: auto;

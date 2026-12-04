@@ -134,13 +134,6 @@
   --cin-border: var(--border);
 }
 
-.ttm-hero-accent-line {
-  background-image: var(--hero-highlight-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 [data-theme="dark"],
 .dark {
   --bg-primary: var(--saas-bg);
