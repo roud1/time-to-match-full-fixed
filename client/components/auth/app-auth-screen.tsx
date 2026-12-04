@@ -29,6 +29,7 @@ export function AppAuthScreen({ title, subtitle, notice, children, footer }: App
           width={660}
           height={268}
           priority
+          sizes="230px"
         />
       </div>
       <h1 className="ttm-app-login__title">{title}</h1>

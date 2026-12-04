@@ -311,6 +311,9 @@ Key images use `next/image` with lazy loading below the fold. Heavy app shell is
 
 - Translations: the server passes only the page language (merged with its fallbacks) to `I18nProvider` (`client/lib/i18n/messages-server.ts`). Another language is downloaded on demand as its own chunk (`client/lib/i18n/messages.ts`). Previously all 9 languages (~320 KB gzipped) were in one chunk that changed with every text edit. Test: `tests/e2e/i18n-lazy.spec.ts`.
 - Sentry in the browser is downloaded only when `NEXT_PUBLIC_SENTRY_DSN` is set at build time (`instrumentation-client.ts`). Server-side Sentry still uses `SENTRY_DSN`.
+- Feed tabs: `/app` ships with the swipe feed only; chats, likes and the map are separate chunks loaded on demand and warmed up when the browser is idle (`usePreloadTabs` in `client/components/app/app-shell.tsx`). Components behind `NEXT_PUBLIC_TTM_EMOTIONAL_OS` load only when the flag is on.
+- `socket.io-client` is downloaded only when `NEXT_PUBLIC_SOCKET_URL` is set (`client/lib/realtime/socket/socket-client.ts`); without it chat uses REST + polling.
+- Logos pass `sizes`, so phones get a ~384 px image instead of the 1200 px one.
 - Keep-alive: an external pinger (e.g. cron-job.org) calls `GET /api/health` every 5 min so the free instance does not sleep.
 
 **Lighthouse targets (mobile, production build on 4G):**

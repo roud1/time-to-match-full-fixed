@@ -303,6 +303,7 @@ export function RegisterForm() {
               width={660}
               height={268}
               priority
+              sizes="200px"
             />
             <h1 className="ttm-app-login__title">{t("regPageTitle")}</h1>
             <p className="ttm-app-login__subtitle">{t("regPageSubtitle")}</p>

@@ -3,13 +3,11 @@
 import { Suspense, useEffect, useMemo, useState } from "react"
 import Image from "@/client/components/ui/smart-image"
 import Link from "next/link"
+import dynamic from "next/dynamic"
 import { useRouter, useSearchParams } from "next/navigation"
 import { BottomNavBar } from "@/client/components/app/bottom-nav-bar"
 import type { AppTab } from "@/client/components/app/bottom-nav"
 import { DiscoverPanel } from "@/client/components/app/discover-panel"
-import { LikesPanel } from "@/client/components/app/likes-panel"
-import { ChatPanel } from "@/client/components/app/chat-panel"
-import { MapPanel } from "@/client/components/app/map-panel"
 import { Logo } from "@/client/components/logo"
 import { ActivityFeedProvider, useActivityFeed } from "@/client/components/activity/activity-feed-context"
 import { ActivityAppChrome } from "@/client/components/activity/activity-app-chrome"
@@ -27,18 +25,12 @@ import { fetchMe, getRecentMe } from "@/client/lib/user/api"
 import { getUserProfile, isLoggedIn, isPremiumActive } from "@/client/lib/user-profile"
 import { cn } from "@/client/lib/utils"
 import { recordProfileActivity } from "@/client/lib/profile-life-store"
-import { DailyReturnBanner } from "@/client/components/growth/daily-return-banner"
 import { useGrowthSession } from "@/client/hooks/use-growth-session"
 import { useConnectionCloudSync } from "@/client/hooks/use-connection-cloud-sync"
 import { EmotionalWorldRoot } from "@/client/components/world/emotional-world-root"
-import { EmotionalRetentionStrip } from "@/client/components/network/emotional-retention-strip"
-import { EvolutionEventCelebration } from "@/client/components/network/evolution-event-celebration"
 import { useEvolutionEventScanner } from "@/client/hooks/use-evolution-event-scanner"
-import { PresencePlatformAmbient } from "@/client/components/presence/presence-platform-ambient"
 import { useEmotionalRealityExpansion } from "@/client/hooks/use-emotional-reality-expansion"
 import { useEnergyFeed } from "@/client/hooks/use-energy-feed"
-import { PlatformSoulField } from "@/client/components/reality-expansion/platform-soul-field"
-import { PlatformInsightWhisper } from "@/client/components/product/platform-insight-whisper"
 import { pickPlatformInsight } from "@/client/lib/product-platform-insight"
 import { GeolocationBootstrap } from "@/client/components/geolocation-bootstrap"
 import { LocationBanner } from "@/client/components/location-control"
@@ -50,6 +42,52 @@ import { Heart } from "lucide-react"
 import { SensitiveConsentGate } from "@/client/components/app/sensitive-consent-gate"
 import { fetchSubscriptionSummary } from "@/client/lib/monetization/api"
 import { NotifyBadge } from "@/client/components/ui/notify-badge"
+
+// The feed tab ships with the page; the other tabs load on demand (and are warmed up once the
+// browser is idle, so switching stays instant). Components behind the emotional-OS flag (off in
+// production) load only when it is on.
+const loadLikesPanel = () => import("@/client/components/app/likes-panel")
+const loadChatPanel = () => import("@/client/components/app/chat-panel")
+const loadMapPanel = () => import("@/client/components/app/map-panel")
+const LikesPanel = dynamic(() => loadLikesPanel().then((m) => m.LikesPanel))
+const ChatPanel = dynamic(() => loadChatPanel().then((m) => m.ChatPanel))
+const MapPanel = dynamic(() => loadMapPanel().then((m) => m.MapPanel))
+const DailyReturnBanner = dynamic(() =>
+  import("@/client/components/growth/daily-return-banner").then((m) => m.DailyReturnBanner)
+)
+const EmotionalRetentionStrip = dynamic(() =>
+  import("@/client/components/network/emotional-retention-strip").then((m) => m.EmotionalRetentionStrip)
+)
+const EvolutionEventCelebration = dynamic(() =>
+  import("@/client/components/network/evolution-event-celebration").then((m) => m.EvolutionEventCelebration)
+)
+const PresencePlatformAmbient = dynamic(() =>
+  import("@/client/components/presence/presence-platform-ambient").then((m) => m.PresencePlatformAmbient)
+)
+const PlatformSoulField = dynamic(() =>
+  import("@/client/components/reality-expansion/platform-soul-field").then((m) => m.PlatformSoulField)
+)
+const PlatformInsightWhisper = dynamic(() =>
+  import("@/client/components/product/platform-insight-whisper").then((m) => m.PlatformInsightWhisper)
+)
+
+/** Fetch the other tabs' code in the background after the first screen is up. */
+function usePreloadTabs() {
+  useEffect(() => {
+    const warm = () => {
+      void loadChatPanel()
+      void loadLikesPanel()
+      void loadMapPanel()
+    }
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(warm, { timeout: 4000 })
+      return () => (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(id)
+    }
+    const id = window.setTimeout(warm, 2500)
+    return () => window.clearTimeout(id)
+  }, [])
+}
 import "./kairo-app.css"
 import "./kairo-redesign.css"
 
@@ -71,6 +109,7 @@ export function AppShell() {
   const [scrolled, setScrolled] = useState(false)
   const isDesktopNav = useDesktopAppNav()
   const inApp = useLuviaUi()
+  usePreloadTabs()
 
   useEffect(() => {
     document.documentElement.classList.add("ttm-native-scroll-lock")
@@ -236,7 +275,7 @@ export function AppShell() {
               >
                 {inApp ? (
                   <Link href="/app" className="ttm-app-topbar-logo ttm-tactile" aria-label="Kairo">
-                    <Image src="/kairo/kairo-logo.webp" alt="Kairo" width={660} height={268} priority />
+                    <Image src="/kairo/kairo-logo.webp" alt="Kairo" width={660} height={268} priority sizes="112px" />
                   </Link>
                 ) : (
                   <Link href="/" className="flex items-center gap-2 group min-w-0 ttm-tactile" aria-label="Kairo">

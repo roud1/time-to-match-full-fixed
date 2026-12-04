@@ -1,6 +1,6 @@
 "use client"
 
-import { io, type Socket } from "socket.io-client"
+import type { Socket } from "socket.io-client"
 import type { ClientToServerEvents, ServerToClientEvents } from "@/client/lib/realtime/socket/types"
 
 export type SocketClient = Socket<ServerToClientEvents, ClientToServerEvents>
@@ -57,7 +57,9 @@ export async function getSocketClient(): Promise<SocketClient | null> {
   }
 
   if (!socket) {
-    socket = io(getSocketUrl(), {
+    // Loaded only when a socket server is configured: keeps socket.io out of the app bundle otherwise.
+    const { io } = await import("socket.io-client")
+    socket ??= io(getSocketUrl(), {
       path: "/socket.io",
       withCredentials: true,
       auth,
@@ -70,11 +72,12 @@ export async function getSocketClient(): Promise<SocketClient | null> {
     socket.auth = auth
   }
 
-  if (!socket.connected) {
-    socket.connect()
+  const client = socket
+  if (!client.connected) {
+    client.connect()
   }
 
-  return socket
+  return client
 }
 
 export function disconnectSocket(): void {
