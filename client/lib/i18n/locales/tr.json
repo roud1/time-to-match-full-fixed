@@ -2128,5 +2128,16 @@
   "adminActionUnban": "Engeli kaldır",
   "adminViewPending": "Yeni",
   "adminViewClosed": "Kapalı",
-  "adminClosedEmpty": "Henüz kapalı şikâyet yok."
+  "adminClosedEmpty": "Henüz kapalı şikâyet yok.",
+  "forgotPasswordNoEmail": "E-posta ile sıfırlama henüz kullanılamıyor. Bu e-posta adresinden desteğe yaz, yeni şifre belirlemen için bir bağlantı gönderelim.",
+  "forgotPasswordContactSupport": "Destekle iletişime geç",
+  "adminResetTitle": "Şifre sıfırlama",
+  "adminResetHint": "Bir bağlantı oluştur ve kişiye doğrudan ilet (örneğin mesajlaşma uygulamasında). Yeni şifreyi kendisi belirler. Bağlantı 24 saat boyunca bir kez çalışır; şifre değişince tüm oturumları kapanır.",
+  "adminResetEmail": "Hesap e-postası",
+  "adminResetCreate": "Bağlantı oluştur",
+  "adminResetFor": "Bağlantı:",
+  "adminResetCopy": "Kopyala",
+  "adminResetCopied": "Kopyalandı",
+  "adminResetNotFound": "Bu e-postayla hesap yok.",
+  "adminResetFailed": "Bağlantı oluşturulamadı. Tekrar dene."
 }

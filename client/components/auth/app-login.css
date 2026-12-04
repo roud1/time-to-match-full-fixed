@@ -327,3 +327,11 @@ html[data-lv] .ttm-app-login__form-ok {
 html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-auth-shell__mobile-pitch {
   display: none;
 }
+
+/* Forgot password, when email is not set up: the support link under the button. */
+html[data-lv] .ttm-app-login__support {
+  align-self: center;
+  justify-content: center;
+  margin-top: 0.6rem;
+  text-align: center;
+}

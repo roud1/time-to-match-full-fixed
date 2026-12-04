@@ -3,6 +3,16 @@
  * All templates are inline-CSS for email client compatibility.
  */
 
+/** User-supplied text (names) goes into HTML: escape it. */
+export function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+}
+
 const BASE = (content: string) => `
 <!DOCTYPE html>
 <html lang="en">
@@ -71,7 +81,7 @@ export function emailVerifyTemplate(opts: {
     subject: "Confirm your Kairo email",
     html: BASE(`
       ${H1("Confirm your email")}
-      ${P(`Hi ${opts.name}, welcome to Kairo.`)}
+      ${P(`Hi ${escapeHtml(opts.name)}, welcome to Kairo.`)}
       ${P("Click the button below to verify your email address and activate your account. The link expires in 24 hours.")}
       ${BTN(opts.verifyUrl, "Confirm email")}
       ${SMALL(`Or copy this link: <a href="${opts.verifyUrl}" style="color:rgba(247,37,133,0.8);">${opts.verifyUrl}</a>`)}
@@ -87,7 +97,7 @@ export function passwordResetTemplate(opts: {
     subject: "Reset your Kairo password",
     html: BASE(`
       ${H1("Reset your password")}
-      ${P(`Hi ${opts.name}, we received a request to reset your password.`)}
+      ${P(`Hi ${escapeHtml(opts.name)}, we received a request to reset your password.`)}
       ${P("Click the button below to choose a new password. This link expires in 1 hour.")}
       ${BTN(opts.resetUrl, "Reset password")}
       ${SMALL("If you didn't request this, you can safely ignore this email. Your password won't change.")}
@@ -105,7 +115,7 @@ export function matchExpiringSoonTemplate(opts: {
     subject: `⏳ Your match with ${opts.peerName} expires in ${opts.hoursLeft}h`,
     html: BASE(`
       ${H1(`${opts.hoursLeft} hours left.`)}
-      ${P(`Hi ${opts.name}, your match with <strong style="color:#f5f5f7;">${opts.peerName}</strong> is expiring soon.`)}
+      ${P(`Hi ${escapeHtml(opts.name)}, your match with <strong style="color:#f5f5f7;">${escapeHtml(opts.peerName)}</strong> is expiring soon.`)}
       ${P("Say what matters before the window closes.")}
       ${BTN(opts.chatUrl, "Open chat")}
       ${SMALL("After 24 hours the conversation disappears forever.")}
@@ -122,7 +132,7 @@ export function newMatchTemplate(opts: {
     subject: `✦ You matched with ${opts.peerName}`,
     html: BASE(`
       ${H1("It's a match.")}
-      ${P(`Hi ${opts.name}, you and <strong style="color:#f5f5f7;">${opts.peerName}</strong> liked each other.`)}
+      ${P(`Hi ${escapeHtml(opts.name)}, you and <strong style="color:#f5f5f7;">${escapeHtml(opts.peerName)}</strong> liked each other.`)}
       ${P("Your 24 hours just started. Say something real before it runs out.")}
       ${BTN(opts.chatUrl, "Say something real")}
       ${SMALL("After 24 hours this conversation disappears forever.")}

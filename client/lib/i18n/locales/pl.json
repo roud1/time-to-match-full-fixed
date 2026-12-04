@@ -2128,5 +2128,16 @@
   "adminActionUnban": "Odblokuj",
   "adminViewPending": "Nowe",
   "adminViewClosed": "Zamknięte",
-  "adminClosedEmpty": "Nie ma jeszcze zamkniętych zgłoszeń."
+  "adminClosedEmpty": "Nie ma jeszcze zamkniętych zgłoszeń.",
+  "forgotPasswordNoEmail": "Resetowanie hasła przez e-mail jeszcze nie działa. Napisz do wsparcia z tego adresu – wyślemy link do ustawienia nowego hasła.",
+  "forgotPasswordContactSupport": "Napisz do wsparcia",
+  "adminResetTitle": "Reset hasła",
+  "adminResetHint": "Utwórz link i przekaż go tej osobie bezpośrednio (np. w komunikatorze). Sama ustawi nowe hasło. Link działa raz, przez 24 godziny; po zmianie hasła wszystkie sesje zostaną zakończone.",
+  "adminResetEmail": "E-mail konta",
+  "adminResetCreate": "Utwórz link",
+  "adminResetFor": "Link dla",
+  "adminResetCopy": "Kopiuj",
+  "adminResetCopied": "Skopiowano",
+  "adminResetNotFound": "Brak konta z tym adresem e-mail.",
+  "adminResetFailed": "Nie udało się utworzyć linku. Spróbuj ponownie."
 }
