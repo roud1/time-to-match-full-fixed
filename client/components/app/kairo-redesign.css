@@ -780,7 +780,8 @@ html[data-lv] .ttm-app-likes__hero.kr-likes-hero {
 
 .kr-likes-grid__tile {
   position: relative;
-  height: 13.5rem;
+  /* Scales with the screen height so the Premium button stays above the dock on phones. */
+  height: clamp(8.5rem, 19svh, 13.5rem);
   overflow: hidden;
   border-radius: 22px;
   background: var(--lv-surface, #161120);
