@@ -111,8 +111,15 @@
   position: sticky;
   bottom: 0;
   margin-top: auto;
-  padding: 1.25rem 0 max(0.5rem, env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(to top, var(--lv-bg, #0d0a17) 70%, rgba(13, 10, 23, 0));
+  /* A taller fade in the page colour (also in the light theme), so the chips scrolling under the
+     button dissolve instead of showing as a half-cut row. */
+  padding: 2.25rem 0 max(0.75rem, env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(
+    to top,
+    var(--lv-bg, #0d0a17) 55%,
+    color-mix(in srgb, var(--lv-bg, #0d0a17) 85%, transparent) 75%,
+    color-mix(in srgb, var(--lv-bg, #0d0a17) 0%, transparent)
+  );
 }
 
 .lv-onboard__cta {

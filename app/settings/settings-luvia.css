@@ -639,10 +639,12 @@ html[data-lv][data-lv-theme="light"] .lv-set-page .text-indigo-200\/80 {
 }
 
 .lv-set__tabs,
-.lv-set__tabs:not(.lv-set__tabs--two) {
+.lv-set__tabs:not(.lv-set__tabs--two),
+html[data-lv][data-lv-theme="light"] .lv-set-page .lv-set__tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 1.1rem;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 1.1rem;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -662,14 +664,16 @@ html[data-lv][data-lv-theme="light"] .lv-set-page .text-indigo-200\/80 {
   font-size: 0.95rem;
 }
 
-.lv-set__tab.is-active {
+/* Same weight as the rules above (the 0,3,0 phone rule used to hide which tab is open). */
+.lv-set__tabs .lv-set__tab.is-active.is-active {
   border-bottom-color: var(--lv-pink, #c9b8ff);
   background: none;
   color: var(--lv-text, #f5f3fa);
   font-weight: 600;
 }
 
-.lv-set__group {
+.lv-set__group,
+html[data-lv][data-lv-theme="light"] .lv-set-page .lv-set__group {
   border: 0;
   border-radius: 0;
   background: none;
@@ -689,4 +693,21 @@ html[data-lv][data-lv-theme="light"] .lv-set-page .text-indigo-200\/80 {
 
 .lv-set__body {
   gap: 1.6rem;
+}
+
+/* Phones: all four section tabs fit on one line; on very narrow screens the row scrolls and fades
+   at the edge so it is clear there is more. */
+@media (max-width: 520px) {
+  .lv-set-page .lv-set__tabs {
+    gap: 0.7rem;
+  }
+  .lv-set-page .lv-set__tabs .lv-set__tab {
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 360px) {
+  .lv-set-page .lv-set__tabs {
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
 }

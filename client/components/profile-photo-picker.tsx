@@ -116,7 +116,7 @@ export function ProfilePhotoPicker({
               >
                 <Image src={url} alt="" fill className="object-cover" sizes="(max-width: 640px) 33vw, 200px" unoptimized />
                 {index === 0 && !isPending && (
-                  <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-light bg-white/20 text-white">
+                  <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[11px] font-medium bg-black/55 text-white backdrop-blur-sm">
                     {t("profilePhotoPrimary")}
                   </span>
                 )}

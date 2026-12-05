@@ -230,3 +230,9 @@ html[data-theme="light"] .ttm-profile-section-card {
     grid-template-columns: 1fr;
   }
 }
+
+/* Editing: the page already shows a large "Edit profile" title, so the header does not repeat
+   "My profile" above it (the back link and settings stay). */
+.ttm-profile-page:has(.lv-edit__title) .ttm-profile-page__title {
+  visibility: hidden;
+}

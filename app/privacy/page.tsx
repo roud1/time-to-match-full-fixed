@@ -17,9 +17,6 @@ export default function PrivacyPage() {
     <main className="min-h-screen bg-transparent">
       <Navbar />
       <div className="max-w-2xl mx-auto px-6 pt-28 pb-24">
-        <p className="text-[10px] uppercase tracking-[0.2em] text-[rgba(247,37,133,0.6)] font-medium mb-3">
-          Legal
-        </p>
         <h1 className="text-3xl font-bold tracking-tight text-white/90 mb-2">
           Privacy Policy
         </h1>
@@ -50,7 +47,7 @@ export default function PrivacyPage() {
         </Section>
 
         <Section title="6. Contact">
-          <p>For privacy questions: <a href="mailto:privacy@timetomatch.app" className="text-[rgba(247,37,133,0.7)] hover:text-[rgba(247,37,133,0.9)]">privacy@timetomatch.app</a></p>
+          <p>For privacy questions: <a href="mailto:privacy@timetomatch.app" className="text-[var(--lv-pink,#c9b8ff)] underline underline-offset-2">privacy@timetomatch.app</a></p>
         </Section>
 
         <p className="mt-10">

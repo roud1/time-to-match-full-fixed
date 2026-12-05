@@ -257,6 +257,15 @@ Tap the other person's message (works with a finger; a swipe still replies) → 
 
 `useKeyboardViewport` publishes the visible area (`--kb-vh`, `--kb-vt`, `html[data-kb]`). While the keyboard is open the chat room is `position: fixed` to that area (the tab panel's `will-change` is dropped then, or "fixed" would be relative to the panel). iOS also scrolls the page under the keyboard, which used to push the room up — header under the status bar and an empty band between the message field and the keys; the hook now measures where the room really is and puts the difference into `--kb-shift`. Test: `chat-keyboard`.
 
+## Design audit fixes (batch 1)
+
+- **Settings tabs:** on a phone all four tabs sit on one line. The open tab has an underline and stronger ink. A narrower phone rule used to override the active style. The light theme no longer draws boxes around the tabs and lists. Covered by `tests/e2e/settings-tabs.spec.ts`.
+- **Inner page header** (settings, notifications, privacy, terms): a full-width strip with a hairline, like the app screens, instead of a floating bordered box.
+- **Privacy / Terms:** the pink "LEGAL" label is removed, and links use the theme accent. The legal text itself is still English only.
+- **Interests step (/welcome):** a taller fade in the page colour under the "Next" button, so chips no longer show as a half-cut row.
+- **Profile edit:** the header does not repeat "My profile" above "Edit profile". The "Main" label on the first photo sits on a dark pill and is readable on any photo.
+- **Likes tab:** photo tiles scale with the screen height, so "Open Premium" stays above the dock.
+
 ## Blind Date ("Feel first. See later.") — in development
 
 Ten-minute anonymous dates between two compatible people. Plan and phase status: [`docs/BLIND_DATE_PLAN.md`](docs/BLIND_DATE_PLAN.md).
