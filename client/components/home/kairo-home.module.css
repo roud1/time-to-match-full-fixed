@@ -114,6 +114,9 @@
   max-width: 13em;
   font-size: max(21px, calc(27 * var(--u))) !important;
   font-weight: 300 !important;
+  /* Always light ink: this screen stays dark in the light theme, where the global heading colour
+     is dark ink (the headline was almost invisible). */
+  color: var(--lvh-text) !important;
   line-height: 1.18;
   letter-spacing: -0.02em !important;
   text-wrap: balance;

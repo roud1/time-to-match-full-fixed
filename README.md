@@ -266,6 +266,12 @@ Tap the other person's message (works with a finger; a swipe still replies) → 
 - **Profile edit:** the header does not repeat "My profile" above "Edit profile". The "Main" label on the first photo sits on a dark pill and is readable on any photo.
 - **Likes tab:** photo tiles scale with the screen height, so "Open Premium" stays above the dock.
 
+## Design audit fixes (batch 2)
+
+- **Start page, sign-in, sign-up, password reset in the light theme:** these screens stay dark on purpose. The start-page headline, the back arrow and the logo link keep light ink, and the language switcher keeps its dark pill. Before, they took the light-theme colours and almost vanished on the dark background. Covered by `tests/e2e/theme-auth.spec.ts`.
+- **Chat header, light theme:** the AI button is violet on a soft tint instead of white on pale lilac.
+- **Map, light theme:** the "you" marker is in Kairo violet, so it is easy to find on the lilac map.
+
 ## Blind Date ("Feel first. See later.") — in development
 
 Ten-minute anonymous dates between two compatible people. Plan and phase status: [`docs/BLIND_DATE_PLAN.md`](docs/BLIND_DATE_PLAN.md).
