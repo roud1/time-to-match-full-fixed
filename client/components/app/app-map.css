@@ -291,3 +291,15 @@ html[data-lv] .ttm-app-map__open svg {
   width: 1.05rem;
   height: 1.05rem;
 }
+
+/* Light theme: "you" marker in the Kairo violet — white on the lilac map was hard to find. */
+html[data-lv][data-lv-theme="light"] .ttm-app-map__me {
+  border-color: #6a4cd4;
+  background: rgba(106, 76, 212, 0.14);
+}
+html[data-lv][data-lv-theme="light"] .ttm-app-map__me span {
+  background: #6a4cd4;
+}
+html[data-lv][data-lv-theme="light"] .ttm-app-map__me::after {
+  border-color: rgba(106, 76, 212, 0.45);
+}

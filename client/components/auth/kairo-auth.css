@@ -208,3 +208,32 @@ html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__field:focus-within {
     font-size: 2rem;
   }
 }
+
+/* These screens stay dark in the light theme too, so the top bar must not take the light-theme
+   colours: the back arrow and the logo link were dark ink on the dark background and the language
+   switcher a white pill. Same treatment as the start page. */
+html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-app-back.ttm-app-back,
+html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-auth-nav__brand {
+  color: #f5f3fa;
+}
+html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-app-back.ttm-app-back {
+  border-color: rgba(201, 184, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+}
+html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-lang-switcher > div > button {
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #f5f3fa !important;
+  box-shadow: none !important;
+}
+html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-lang-switcher [role="listbox"] {
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: #17121f !important;
+}
+html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-lang-switcher [role="option"],
+html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-lang-switcher [role="option"] span {
+  color: #f5f3fa !important;
+}
+html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-lang-switcher [role="option"][aria-selected="true"] {
+  color: #c9b8ff !important;
+}
