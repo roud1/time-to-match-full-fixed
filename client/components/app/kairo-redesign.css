@@ -571,13 +571,54 @@ html[data-lv] .kr-sutki-match .lv-match__secondary {
    The sky behind the page, as on the other tabs. Your photo across the top with the screen
    title over it, then your name and age in Unbounded, the city, your story and interests
    centred under it, and an outline button to edit. Settings, Premium and the rest follow. */
-html[data-lv] .ttm-profile-page.ttm-profile-page:has(.kr-me) {
+html[data-lv] .ttm-profile-page.ttm-profile-page {
   background: var(--kr-sky) !important;
 }
 
-html[data-lv]:has(.kr-me),
-html[data-lv]:has(.kr-me) body {
+html[data-lv]:has(.ttm-profile-page),
+html[data-lv]:has(.ttm-profile-page) body {
   background-color: var(--kr-sky-end) !important;
+}
+
+/* Edit and Premium (same page): the theme's ink, soft panels on the sky, the solid pill. */
+html[data-lv] body .ttm-profile-page.ttm-profile-page:not(:has(.kr-me)) {
+  /* The fixed Save bar fades into the bottom of the sky. */
+  --lv-bg: var(--kr-sky-end);
+  --lv-text: #fff2d6;
+  --lv-text-2: rgba(255, 242, 214, 0.72);
+  --lv-text-3: rgba(255, 242, 214, 0.55);
+  --lv-surface: rgba(255, 242, 214, 0.07);
+  --lv-surface-raised: rgba(255, 242, 214, 0.12);
+  --lv-border: rgba(255, 242, 214, 0.14);
+  --lv-border-strong: rgba(255, 242, 214, 0.26);
+  --lv-pink: #ffd9b0;
+  --lv-purple: #ffd9b0;
+  --lv-gradient: #fff2d6;
+  --lv-on-accent: #1b1644;
+  --lv-shadow-cta: none;
+  color: var(--lv-text);
+}
+
+html[data-lv][data-lv-theme="light"] body .ttm-profile-page.ttm-profile-page:not(:has(.kr-me)) {
+  --lv-text: #2a1633;
+  --lv-text-2: rgba(42, 22, 51, 0.72);
+  --lv-text-3: rgba(42, 22, 51, 0.55);
+  --lv-surface: rgba(255, 249, 242, 0.62);
+  --lv-surface-raised: rgba(255, 249, 242, 0.8);
+  --lv-border: rgba(42, 22, 51, 0.12);
+  --lv-border-strong: rgba(42, 22, 51, 0.22);
+  --lv-pink: #b0476a;
+  --lv-purple: #b0476a;
+  --lv-gradient: #2a1633;
+  --lv-on-accent: #fff2d6;
+}
+
+html[data-lv] .ttm-profile-page:not(:has(.kr-me)) > .ttm-floating-header {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 html[data-lv] .ttm-profile-page:has(.kr-me) .ttm-profile-page__main,
@@ -1604,4 +1645,297 @@ html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__chevron {
 html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__crown {
   background: rgba(255, 217, 176, 0.25) !important;
   color: #f3a55f !important;
+}
+
+/* ── "Сутки" design: map ───────────────────────────────────────────────────────
+   The sky behind the screen, as on the other tabs; title in Unbounded. The radar sits on the
+   sky itself: thin warm rings, you as a warm dot, people as photos with a light rim. The
+   chosen person stays a photo card; «Открыть» is the solid pill of the feed. */
+html[data-lv] .ttm-native-app--map.ttm-native-app--map.ttm-native-app--map.ttm-native-app {
+  background: var(--kr-sky) !important;
+}
+
+html[data-lv]:has(.ttm-native-app--map),
+html[data-lv]:has(.ttm-native-app--map) body {
+  background-color: var(--kr-sky-end) !important;
+}
+
+html[data-lv][data-lv-theme] .ttm-native-app--map.ttm-native-app--map .ttm-floating-header {
+  border-bottom-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-map.ttm-app-map {
+  --kr-mp-ink: #fff2d6;
+  --kr-mp-soft: rgba(255, 242, 214, 0.72);
+  --kr-mp-panel: rgba(255, 242, 214, 0.08);
+  --kr-mp-line: rgba(255, 242, 214, 0.16);
+  --kr-mp-sun: #ffd9b0;
+  color: var(--kr-mp-ink);
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-native-app .ttm-app-map.ttm-app-map {
+  --kr-mp-ink: #2a1633;
+  --kr-mp-soft: rgba(42, 22, 51, 0.7);
+  --kr-mp-panel: rgba(255, 249, 242, 0.62);
+  --kr-mp-line: rgba(42, 22, 51, 0.14);
+  --kr-mp-sun: #ff8a65;
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map .ttm-app-map__title {
+  font-size: clamp(1.9rem, 9vw, 2.3rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.035em !important;
+  color: var(--kr-mp-ink) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-map .ttm-app-map__icon-btn,
+html[data-lv] .ttm-native-app .ttm-app-map .ttm-app-map__locate {
+  border: 0 !important;
+  background: var(--kr-mp-panel) !important;
+  color: var(--kr-mp-ink) !important;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map .ttm-app-map__stage {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-map .ttm-app-map__grid {
+  opacity: 0;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-map .ttm-app-map__ring--outer {
+  border-color: var(--kr-mp-line) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-map .ttm-app-map__ring--inner {
+  border-color: var(--kr-mp-line) !important;
+  background: radial-gradient(circle, var(--kr-mp-panel), transparent 70%) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-map .ttm-app-map__scale {
+  border: 0 !important;
+  background: var(--kr-mp-panel) !important;
+  color: var(--kr-mp-ink) !important;
+}
+
+html[data-lv][data-lv-theme] .ttm-native-app .ttm-app-map .ttm-app-map__me {
+  border-color: var(--kr-mp-sun) !important;
+  background: color-mix(in srgb, var(--kr-mp-sun) 22%, transparent) !important;
+}
+
+html[data-lv][data-lv-theme] .ttm-native-app .ttm-app-map .ttm-app-map__me span {
+  background: var(--kr-mp-sun) !important;
+}
+
+html[data-lv][data-lv-theme] .ttm-native-app .ttm-app-map .ttm-app-map__me::after {
+  border-color: color-mix(in srgb, var(--kr-mp-sun) 45%, transparent) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-map .ttm-app-map__pin {
+  border-color: rgba(255, 246, 234, 0.85) !important;
+  box-shadow: 0 8px 18px -10px rgba(42, 22, 51, 0.6);
+}
+
+html[data-lv] .ttm-native-app .ttm-app-map .ttm-app-map__pin.is-selected {
+  border-color: var(--kr-mp-sun) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-map .ttm-app-map__empty {
+  border: 0 !important;
+  background: var(--kr-mp-panel) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-map .ttm-app-map__empty-title {
+  color: var(--kr-mp-ink) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-map .ttm-app-map__empty-body {
+  color: var(--kr-mp-soft) !important;
+}
+
+/* On the photo's dark veil the button is warm-light in both themes. */
+html[data-lv] .ttm-native-app .ttm-app-map .kr-map-person .ttm-app-map__open {
+  border: 0 !important;
+  background: #fff2d6 !important;
+  box-shadow: none !important;
+  color: #1b1644 !important;
+}
+
+/* ── "Сутки" design: conversation ──────────────────────────────────────────────
+   The open conversation on the same sky as the list. The time you have left reads as the sky
+   too: the clock in Unbounded and a thin warm line that shortens towards sunset. Your messages
+   are the solid pill colour of the feed's main button; theirs are soft panels on the sky. */
+html[data-lv] .ttm-native-app--chat.ttm-native-app--chat.ttm-native-app--chat.ttm-native-app:has(.ttm-chat-room) {
+  background: var(--kr-sky) !important;
+}
+
+html[data-lv]:has(.ttm-chat-room),
+html[data-lv]:has(.ttm-chat-room) body {
+  background-color: var(--kr-sky-end) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive:has(.ttm-chat-room) {
+  --kr-t-ink: #fff2d6;
+  --kr-t-soft: rgba(255, 242, 214, 0.66);
+  --kr-t-panel: rgba(255, 242, 214, 0.09);
+  --kr-t-line: rgba(255, 242, 214, 0.14);
+  --kr-t-mine: #fff2d6;
+  --kr-t-mine-ink: #1b1644;
+  --kr-t-sun: #ffb48e;
+  color: var(--kr-t-ink);
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-native-app .ttm-chat-immersive:has(.ttm-chat-room) {
+  --kr-t-ink: #2a1633;
+  --kr-t-soft: rgba(42, 22, 51, 0.66);
+  --kr-t-panel: rgba(255, 249, 242, 0.7);
+  --kr-t-line: rgba(42, 22, 51, 0.12);
+  --kr-t-mine: #2a1633;
+  --kr-t-mine-ink: #fff2d6;
+  --kr-t-sun: #e0607e;
+}
+
+/* Every layer of the room lets the sky through. */
+html[data-lv] .ttm-native-app .ttm-chat-immersive:has(.ttm-chat-room),
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-immersive__ambient,
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-room,
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-area,
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-area__header,
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-room-header,
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-area__body,
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-area__footer,
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-composer-wrap,
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-composer__inner {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-room::before,
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-room::after {
+  display: none !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-room-header__name {
+  font-weight: 500 !important;
+  letter-spacing: -0.02em;
+  color: var(--kr-t-ink) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-room-header__city {
+  color: var(--kr-t-soft) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-room-header__icon-btn,
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-room-header__ai,
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-room-header__burger {
+  border: 0 !important;
+  background: var(--kr-t-panel) !important;
+  box-shadow: none !important;
+  color: var(--kr-t-ink) !important;
+}
+
+/* Time left: the clock in Unbounded, a thin warm line. */
+html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-sand {
+  border: 0 !important;
+  border-radius: 1.2rem;
+  background: var(--kr-t-panel) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-sand__label {
+  color: var(--kr-t-soft) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-sand__label svg,
+html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-sand__clock {
+  color: var(--kr-t-ink) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-sand__clock {
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-sand__track {
+  height: 4px;
+  background: var(--kr-t-line) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-sand__track i {
+  background: linear-gradient(90deg, #ffd9b0, var(--kr-t-sun)) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-sand.is-low .kr-sand__clock {
+  color: var(--kr-t-sun) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-sand__hint {
+  color: var(--kr-t-soft) !important;
+}
+
+/* Messages. */
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-bubble.ttm-chat-bubble--me {
+  border: 0 !important;
+  background: var(--kr-t-mine) !important;
+  box-shadow: none !important;
+  color: var(--kr-t-mine-ink) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-bubble.ttm-chat-bubble--them {
+  border: 0 !important;
+  background: var(--kr-t-panel) !important;
+  box-shadow: none !important;
+  color: var(--kr-t-ink) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-bubble--me .ttm-chat-bubble__time {
+  color: color-mix(in srgb, var(--kr-t-mine-ink) 62%, transparent) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-bubble--them .ttm-chat-bubble__time {
+  color: var(--kr-t-soft) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-messages svg {
+  color: var(--kr-t-soft) !important;
+}
+
+/* Composer. */
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-composer__input {
+  border: 0 !important;
+  background: var(--kr-t-panel) !important;
+  box-shadow: none !important;
+  color: var(--kr-t-ink) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-composer__input::placeholder {
+  color: var(--kr-t-soft) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-send.ttm-chat-send {
+  border: 0 !important;
+  background: var(--kr-t-mine) !important;
+  box-shadow: none !important;
+  color: var(--kr-t-mine-ink) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-send:disabled {
+  opacity: 0.45;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-chat-games__btn {
+  border: 0 !important;
+  background: var(--kr-t-panel) !important;
+  box-shadow: none !important;
+  color: var(--kr-t-ink) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-chat-games__icon {
+  background: transparent !important;
+  color: var(--kr-t-ink) !important;
 }

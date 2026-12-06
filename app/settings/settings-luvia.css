@@ -711,3 +711,110 @@ html[data-lv][data-lv-theme="light"] .lv-set-page .lv-set__group {
     -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
   }
 }
+
+/* ── "Сутки" design: settings, notifications and the other plain app pages ──────
+   The same sky as the app tabs, title in Unbounded, the theme's ink for text, soft panels on
+   the sky; the chosen tab and option take the solid pill colour of the feed's main button. */
+html[data-lv] body .lv-set-page.lv-set-page {
+  --lv-text: #fff2d6;
+  --lv-text-2: rgba(255, 242, 214, 0.72);
+  --lv-text-3: rgba(255, 242, 214, 0.55);
+  --lv-surface: rgba(255, 242, 214, 0.08);
+  --lv-surface-raised: rgba(255, 242, 214, 0.12);
+  --lv-border: rgba(255, 242, 214, 0.14);
+  --lv-border-strong: rgba(255, 242, 214, 0.24);
+  --lv-pink: #ffb48e;
+  --lv-gradient: #fff2d6;
+  --lv-on-accent: #1b1644;
+  --lv-shadow-cta: none;
+  background: var(--kr-sky) !important;
+  color: var(--lv-text);
+}
+
+html[data-lv][data-lv-theme="light"] body .lv-set-page.lv-set-page {
+  --lv-text: #2a1633;
+  --lv-text-2: rgba(42, 22, 51, 0.72);
+  --lv-text-3: rgba(42, 22, 51, 0.55);
+  --lv-surface: rgba(255, 249, 242, 0.62);
+  --lv-surface-raised: rgba(255, 249, 242, 0.8);
+  --lv-border: rgba(42, 22, 51, 0.12);
+  --lv-border-strong: rgba(42, 22, 51, 0.22);
+  --lv-pink: #d9607f;
+  --lv-gradient: #2a1633;
+  --lv-on-accent: #fff2d6;
+}
+
+html[data-lv]:has(.lv-set-page),
+html[data-lv]:has(.lv-set-page) body {
+  background-color: var(--kr-sky-end) !important;
+}
+
+/* The website's ambient blobs stay out of the app pages. */
+html[data-lv] body:has(.lv-set-page) .site-bg-root {
+  display: none !important;
+}
+
+html[data-lv] .lv-set-page .ttm-nav-bar,
+html[data-lv] .lv-set-page .ttm-nav-bar * {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-lv] .lv-set-page .ttm-app-back {
+  border: 0 !important;
+  background: var(--lv-surface) !important;
+  color: var(--lv-text) !important;
+}
+
+html[data-lv] body .lv-set-page .lv-set__title.lv-set__title {
+  font-size: clamp(1.9rem, 9vw, 2.3rem);
+  font-weight: 500;
+  color: var(--lv-text);
+}
+
+html[data-lv] .lv-set-page .lv-set__tabs .lv-set__tab.is-active.is-active {
+  border-bottom-color: var(--lv-text);
+}
+
+html[data-lv] .lv-set-page .lv-set__row + .lv-set__row,
+html[data-lv] .lv-set-page .lv-set__list > * + * {
+  border-top-color: var(--lv-border) !important;
+}
+
+html[data-lv] .lv-set-page .lv-set__icon {
+  background: var(--lv-surface) !important;
+  color: var(--lv-text) !important;
+}
+
+html[data-lv] .lv-set-page .ttm-brand-glass {
+  border-color: transparent !important;
+  background: var(--lv-surface) !important;
+  box-shadow: none !important;
+  color: var(--lv-text) !important;
+}
+
+html[data-lv] .lv-set-page .lv-seg {
+  border: 0 !important;
+  background: var(--lv-surface) !important;
+}
+
+html[data-lv] .lv-set-page .lv-seg__opt.is-on {
+  background: var(--lv-gradient) !important;
+  color: var(--lv-on-accent) !important;
+}
+
+html[data-lv] .lv-set-page .lv-set__link {
+  color: var(--lv-text) !important;
+}
+
+html[data-lv] .lv-set-page .lv-set__row--danger,
+html[data-lv] .lv-set-page .lv-set__row--danger .lv-set__icon {
+  color: #e0607e !important;
+}
+
+html[data-lv] .lv-set-page .ttm-brand-glass a {
+  color: var(--lv-pink) !important;
+}

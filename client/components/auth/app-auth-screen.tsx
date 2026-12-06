@@ -32,7 +32,7 @@ export function AppAuthScreen({ title, subtitle, notice, children, footer }: App
           sizes="230px"
         />
       </div>
-      <h1 className="ttm-app-login__title">{title}</h1>
+      <h1 className="ttm-app-login__title kr-sky-display">{title}</h1>
       {subtitle && <p className="ttm-app-login__subtitle">{subtitle}</p>}
       <div className="ttm-app-login__form">
         {notice && (

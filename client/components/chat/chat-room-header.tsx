@@ -133,7 +133,7 @@ export function ChatRoomHeader({
               evolutionProgress={evolutionProgress}
             />
             <div className="ttm-chat-room-header__identity min-w-0">
-              <p className="ttm-chat-room-header__name">
+              <p className="ttm-chat-room-header__name kr-sky-display">
                 <span className="truncate">{profile.name}</span>
                 {profile.age > 0 && (
                   <span className="ttm-chat-room-header__age">, {profile.age}</span>

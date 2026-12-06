@@ -27,7 +27,7 @@ function BillingSuccessContent() {
       <span className="lv-result__icon" aria-hidden>
         <CheckCircle2 strokeWidth={1.6} />
       </span>
-      <h1 className="lv-set__title">{isBoost ? t("lvBoostPaidTitle") : t("billingSuccessTitle")}</h1>
+      <h1 className="lv-set__title kr-sky-display">{isBoost ? t("lvBoostPaidTitle") : t("billingSuccessTitle")}</h1>
       <p className="lv-set__hint">{isBoost ? t("lvBoostPaidBody") : t("billingSuccessBody")}</p>
       <Link href="/app" className="lv-result__cta">
         {t("billingSuccessCta")}
