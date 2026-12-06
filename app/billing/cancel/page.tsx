@@ -16,7 +16,7 @@ export default function BillingCancelPage() {
         <span className="lv-result__icon lv-result__icon--muted" aria-hidden>
           <XCircle strokeWidth={1.6} />
         </span>
-        <h1 className="lv-set__title kr-sky-display">{t("billingCancelTitle")}</h1>
+        <h1 className="lv-set__title">{t("billingCancelTitle")}</h1>
         <p className="lv-set__hint">{t("billingCancelBody")}</p>
         <Link href="/profile?tab=premium" className="lv-result__cta">
           {t("billingCancelCta")}

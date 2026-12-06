@@ -47,7 +47,7 @@ export default function NotificationsPage() {
       <Navbar />
       <div className="lv-set">
         <div className="lv-set__head">
-          <h1 className="lv-set__title kr-sky-display">{t("lvNotifTitle")}</h1>
+          <h1 className="lv-set__title">{t("lvNotifTitle")}</h1>
           {items.length > 0 && (
             <button
               type="button"

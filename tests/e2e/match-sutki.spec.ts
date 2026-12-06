@@ -100,7 +100,7 @@ test.describe("Match screen: Сутки design @db", () => {
         }
         await expect(dialog).toBeVisible()
 
-        // Headline in Cormorant Garamond, both photos, the clock in hours and minutes.
+        // Headline in the brand serif (an emotional moment), both photos, the clock in hours and minutes.
         const title = dialog.locator("#match-celebration-title")
         await expect(title).toHaveText("Над вами взошло солнце")
         expect(await title.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Cormorant Garamond")
@@ -119,13 +119,13 @@ test.describe("Match screen: Сутки design @db", () => {
         await expect(cta).toContainText(peerName)
         const ctaBg = await cta.evaluate((el) => getComputedStyle(el).backgroundColor)
         if (theme === "light") {
-          expect(bg).toContain("rgb(255, 231, 207)")
-          expect(ink).toBe("rgb(42, 22, 51)")
-          expect(ctaBg).toBe("rgb(42, 22, 51)")
+          expect(bg).toContain("rgb(247, 243, 238)")
+          expect(ink).toBe("rgb(33, 28, 56)")
+          expect(ctaBg).toBe("rgb(42, 35, 70)")
         } else {
-          expect(bg).toContain("rgb(20, 18, 56)")
-          expect(ink).toBe("rgb(255, 242, 214)")
-          expect(ctaBg).toBe("rgb(255, 242, 214)")
+          expect(bg).toContain("rgb(21, 19, 43)")
+          expect(ink).toBe("rgb(245, 235, 221)")
+          expect(ctaBg).toBe("rgb(245, 235, 221)")
         }
 
         if (process.env.SHOT_DIR) {

@@ -86,7 +86,7 @@ html[data-lv] .ttm-gate__step-icon {
   height: 38px;
   border-radius: 12px;
   /* Kairo accent (pale violet in the dark theme); the theme's own accent in the light theme. */
-  color: var(--lv-pink, #c9b8ff);
+  color: var(--lv-pink, var(--ql-lilac));
   background: rgba(var(--kr-accent-rgb, 201, 184, 255), 0.14);
 }
 

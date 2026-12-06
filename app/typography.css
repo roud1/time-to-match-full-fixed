@@ -184,21 +184,21 @@
 /* Dark theme (the default): Kairo text colours and background. */
 html[data-lv]:not([data-lv-theme="light"]) {
   /* Kairo palette for every app screen (as the start page): violet-black, pale-violet accent
-     #C9B8FF instead of the Luvia pink→violet gradient, dark text/icons on accent fills. */
-  --lv-bg: #0e0b14;
-  --lv-surface: #161120;
+     var(--ql-lilac) instead of the Luvia pink→violet gradient, dark text/icons on accent fills. */
+  --lv-bg: #15132b;
+  --lv-surface: #1b1834;
   --lv-surface-raised: #1d1629;
-  --lv-text: #f5f3fa;
-  --lv-text-2: #aba5ba;
-  --lv-text-3: #8f88a0;
-  --lv-border: rgba(201, 184, 255, 0.12);
-  --lv-border-strong: rgba(201, 184, 255, 0.24);
-  --lv-pink: #c9b8ff;
-  --lv-purple: #c9b8ff;
-  --lv-gradient: linear-gradient(#c9b8ff, #c9b8ff);
-  --lv-on-accent: #1b1430;
+  --lv-text: #f5ebdd;
+  --lv-text-2: #a39db3;
+  --lv-text-3: #a39db3;
+  --lv-border: rgba(185,167,224, 0.12);
+  --lv-border-strong: rgba(185,167,224, 0.24);
+  --lv-pink: var(--ql-lilac);
+  --lv-purple: var(--ql-lilac);
+  --lv-gradient: linear-gradient(var(--ql-lilac), var(--ql-lilac));
+  --lv-on-accent: #15132b;
   --lv-shadow-cta: none;
-  --lv-focus: 0 0 0 3px rgba(201, 184, 255, 0.32);
+  --lv-focus: 0 0 0 3px rgba(185,167,224, 0.32);
 }
 
 html,
@@ -359,15 +359,15 @@ html[data-lv]:not([data-lv-theme="light"]) {
 /* Kairo (dark): unread counters in the accent with dark digits — beats the old rose rule
    (redesign-dark.css paints every *notify-badge* rose with !important). */
 html[data-lv]:not([data-lv-theme="light"]) .ttm-notify-badge {
-  border-color: #0e0b14 !important;
-  background: #c9b8ff !important;
+  border-color: #15132b !important;
+  background: var(--ql-lilac) !important;
   box-shadow: none !important;
-  color: #1b1430 !important;
+  color: #15132b !important;
   font-weight: 500 !important;
 }
 
 /* Kairo (dark): Premium crowns in the accent instead of a third (gold) colour. */
 html[data-lv]:not([data-lv-theme="light"]) {
-  --kr-crown: #c9b8ff;
+  --kr-crown: var(--ql-lilac);
   --kr-crown-rgb: 201, 184, 255;
 }

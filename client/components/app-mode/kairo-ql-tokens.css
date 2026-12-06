@@ -1,0 +1,133 @@
+/* Kairo design system — "Quiet Luxury × Romantic Tech".
+   The single source of colour, type and geometry for the app (html[data-lv]). Older token
+   families (--lv-*, --kr-*) are mapped onto these, so every screen draws from one palette.
+   The repeated [data-lv] raises specificity above the older token blocks, whatever the order in
+   which the CSS chunks load. */
+
+html[data-lv][data-lv][data-lv] {
+  /* Colour — dark (default). */
+  --ql-bg: #15132b;
+  --ql-bg-2: #1b1834;
+  --ql-surface: #211c38;
+  --ql-surface-2: #302746;
+  --ql-line: #383149;
+  --ql-line-soft: rgba(245, 235, 221, 0.08);
+  --ql-text: #f5ebdd;
+  --ql-text-2: #a39db3;
+  --ql-text-3: #8a839c;
+  --ql-accent: #f5ebdd; /* primary action: cream on night */
+  --ql-accent-ink: #15132b;
+  --ql-lilac: #b9a7e0; /* secondary accent: links, active marks, rings */
+  --ql-lilac-rgb: 185, 167, 224;
+  --ql-ok: #83b5a0;
+  --ql-err: #d88c91;
+  --ql-scrim: rgba(21, 19, 43, 0.72);
+  --ql-on-photo: #f5ebdd;
+
+  /* Type — one UI family (Manrope); the serif only for brand / emotional headlines. */
+  --ql-font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ql-serif: "Cormorant Garamond", Georgia, serif;
+  --ql-fs-screen: 28px;
+  --ql-fs-name: 26px;
+  --ql-fs-sub: 19px;
+  --ql-fs-body: 15.5px;
+  --ql-fs-meta: 13.5px;
+  --ql-fs-btn: 15.5px;
+  --ql-fs-timer: 44px;
+  --ql-fs-tab: 11px;
+
+  /* Geometry. */
+  --ql-gutter: 20px;
+  --ql-s1: 4px;
+  --ql-s2: 8px;
+  --ql-s3: 12px;
+  --ql-s4: 16px;
+  --ql-s5: 20px;
+  --ql-s6: 24px;
+  --ql-s8: 32px;
+  --ql-btn-h: 50px;
+  --ql-r-btn: 15px;
+  --ql-r-card: 18px;
+  --ql-r-small: 10px;
+  --ql-icon: 22px;
+  --ql-stroke: 1.6;
+  --ql-tap: 48px;
+  --ql-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Older tokens follow the palette. */
+  --lv-bg: var(--ql-bg);
+  --lv-surface: var(--ql-surface);
+  --lv-surface-raised: var(--ql-surface-2);
+  --lv-text: var(--ql-text);
+  --lv-text-2: var(--ql-text-2);
+  --lv-text-3: var(--ql-text-3);
+  --lv-pink: var(--ql-lilac);
+  --lv-purple: var(--ql-lilac);
+  --lv-border: var(--ql-line);
+  --lv-border-strong: rgba(245, 235, 221, 0.2);
+  --lv-gradient: linear-gradient(var(--ql-accent), var(--ql-accent));
+  --lv-on-accent: var(--ql-accent-ink);
+  --lv-shadow-cta: none;
+  --lv-focus: 0 0 0 3px rgba(185, 167, 224, 0.45);
+  --lv-radius-card: var(--ql-r-card);
+  --lv-radius-control: var(--ql-r-btn);
+  --kr-accent-rgb: var(--ql-lilac-rgb);
+  --kr-accent2-rgb: var(--ql-lilac-rgb);
+  --kr-sky: linear-gradient(180deg, #15132b 0%, #1a1734 100%);
+  --kr-sky-end: #1a1734;
+  --kr-warm: var(--ql-accent);
+  --kr-warm-ink: var(--ql-accent-ink);
+  --kr-sun: var(--ql-lilac);
+  --kr-sand: var(--ql-lilac);
+  --kr-sand-soft: rgba(185, 167, 224, 0.22);
+  --kr-sand-deep: #8f7cc4;
+  --kr-late: var(--ql-err);
+  --kr-crown: var(--ql-lilac);
+
+  color-scheme: dark;
+}
+
+html[data-lv][data-lv][data-lv][data-lv-theme="light"] {
+  --ql-bg: #f7f3ee;
+  --ql-bg-2: #f2ede8;
+  --ql-surface: #ffffff;
+  --ql-surface-2: #efe9f3;
+  --ql-line: #e4dde8;
+  --ql-line-soft: rgba(33, 28, 56, 0.07);
+  --ql-text: #211c38;
+  --ql-text-2: #645d78;
+  --ql-text-3: #7d7690;
+  --ql-accent: #2a2346;
+  --ql-accent-ink: #f5ebdd;
+  --ql-lilac: #6b58a8;
+  --ql-lilac-rgb: 107, 88, 168;
+  --ql-ok: #4f8a72;
+  --ql-err: #b85c63;
+  --ql-scrim: rgba(247, 243, 238, 0.8);
+
+  --lv-border-strong: rgba(33, 28, 56, 0.18);
+  --lv-focus: 0 0 0 3px rgba(107, 88, 168, 0.35);
+  --kr-sky: linear-gradient(180deg, #f7f3ee 0%, #f1ecf2 100%);
+  --kr-sky-end: #f1ecf2;
+  --kr-sand-soft: rgba(107, 88, 168, 0.18);
+  --kr-sand-deep: #54448a;
+
+  color-scheme: light;
+}
+
+/* The light sky no longer changes colour with the time of day: one calm ivory. */
+html[data-lv][data-lv][data-lv][data-lv-theme="light"][data-kr-sky] {
+  --kr-sky: linear-gradient(180deg, #f7f3ee 0%, #f1ecf2 100%);
+  --kr-sky-end: #f1ecf2;
+}
+
+html[data-lv][data-lv] body {
+  background-color: var(--ql-bg);
+  color: var(--ql-text);
+}
+
+/* Timers: fixed-width digits so the clock does not jitter. */
+html[data-lv] :is([class*="timer"], [class*="clock"], [class*="countdown"], [class*="Timer"]) {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}

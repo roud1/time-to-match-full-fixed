@@ -155,7 +155,7 @@ html[data-lv] .ttm-app-reg [class*="text-red-400"] {
 /* Bottom actions: violet primary like "Войти", glass secondary "Назад". Sticky over the picture. */
 html[data-lv] .ttm-app-reg .ttm-reg-actions {
   margin-top: 1.5rem;
-  background: linear-gradient(to top, var(--lv-bg) 60%, rgba(13, 10, 23, 0));
+  background: linear-gradient(to top, var(--lv-bg) 60%, rgba(21,19,43, 0));
 }
 
 html[data-lv] .ttm-app-reg .ttm-reg-actions > button {
@@ -239,7 +239,7 @@ html[data-lv] .ttm-app-reg .ttm-app-login__signup {
 
 /* Links to the Terms / Privacy Policy the user agrees to at sign-up. */
 .lv-legal-link {
-  color: var(--lv-pink, #f35ca8);
+  color: var(--lv-pink, var(--ql-lilac));
   text-decoration: underline;
   text-underline-offset: 2px;
 }

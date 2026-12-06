@@ -62,10 +62,12 @@ test.describe("Profile: Сутки design @db", () => {
         await page.goto("/profile")
 
         const me = page.locator(".kr-me")
-        await expect(me.locator(".kr-me__screen")).toHaveText("Профиль", { timeout: 25_000 })
+        // No big screen title: the photo, then the name with the age beside it, in the UI font.
+        await expect(me.locator(".kr-me__screen")).toHaveCount(0)
         const name = me.locator(".kr-me__name")
-        await expect(name).toContainText("Саша, 29")
-        expect(await name.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Cormorant Garamond")
+        await expect(name.locator(".kr-me__first")).toHaveText("Саша", { timeout: 25_000 })
+        await expect(name.locator(".kr-me__age")).toHaveText("29")
+        expect(await name.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Manrope")
         await expect(me.locator(".kr-me__bio")).toHaveText(bio)
         // Interests saved only on the server are shown by name.
         await expect(me.locator(".kr-me__tag")).toHaveText(["Кино", "Музыка", "Путешествия"], { timeout: 15_000 })
@@ -75,15 +77,15 @@ test.describe("Profile: Сутки design @db", () => {
         const top = await me.locator(".kr-me__hero").evaluate((el) => el.getBoundingClientRect().top)
         expect(top).toBeLessThanOrEqual(1)
 
-        // Sky behind the page, ink by theme.
+        // Calm background, ink by theme (Quiet Luxury palette).
         const bg = await page.locator(".ttm-profile-page").evaluate((el) => getComputedStyle(el).backgroundImage)
         const ink = await name.evaluate((el) => getComputedStyle(el).color)
         if (theme === "light") {
           expect(bg).toContain("linear-gradient")
-          expect(ink).toBe("rgb(42, 22, 51)")
+          expect(ink).toBe("rgb(33, 28, 56)")
         } else {
-          expect(bg).toContain("rgb(20, 18, 56)")
-          expect(ink).toBe("rgb(255, 242, 214)")
+          expect(bg).toContain("rgb(21, 19, 43)")
+          expect(ink).toBe("rgb(245, 235, 221)")
         }
 
         if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/profile-${theme}.png` })

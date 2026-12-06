@@ -87,7 +87,7 @@ test.describe("Likes: Сутки design @db", () => {
         await expect(page.locator(".kr-likes__name")).toHaveCount(0)
         await expect(page.locator(".kr-likes__cta")).toBeVisible()
         expect(await page.locator(".ttm-app-likes__title").evaluate((el) => getComputedStyle(el).fontFamily)).toContain(
-          "Cormorant Garamond",
+          "Manrope",
         )
         const bg = await page.locator(".ttm-native-app--likes").evaluate((el) => getComputedStyle(el).backgroundImage)
         expect(bg).toContain("linear-gradient")

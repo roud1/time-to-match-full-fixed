@@ -133,7 +133,7 @@ export function MatchCelebrationScreen({
               </span>
             </motion.div>
             <motion.p
-              className="kr-sutki-match__clock kr-sky-display"
+              className="kr-sutki-match__clock"
               initial={reduce ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.5 }}
@@ -158,7 +158,7 @@ export function MatchCelebrationScreen({
           </div>
 
           <div className="lv-match__actions">
-            <button type="button" onClick={() => goToChat()} className="lv-match__primary kr-sky-display">
+            <button type="button" onClick={() => goToChat()} className="lv-match__primary">
               {t("krMatchWrite").replace("{name}", profile.name)}
             </button>
             <button type="button" onClick={onClose} className="lv-match__secondary">

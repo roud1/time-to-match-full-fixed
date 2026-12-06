@@ -8,7 +8,7 @@ export const LV_THEME_KEY = "lv-theme"
 export type LvThemePref = "dark" | "light" | "system"
 export type LvTheme = "dark" | "light"
 
-const BG: Record<LvTheme, string> = { dark: "#0d0a17", light: "#f7f4fb" }
+const BG: Record<LvTheme, string> = { dark: "#15132b", light: "#f7f3ee" }
 
 /** "Сутки" design: the part of the day by the phone's clock. The light theme paints the sky for it
  *  (dawn → day → evening); the dark theme is always the night sky. Stored on html[data-kr-sky]. */

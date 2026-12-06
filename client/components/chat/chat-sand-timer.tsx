@@ -44,7 +44,7 @@ export function ChatSandTimer({ profileId, bond }: { profileId: number; bond: Bo
           {frozen ? <Snowflake aria-hidden /> : <Hourglass aria-hidden />}
           {t("sandLabel")}
         </span>
-        <span className="kr-sand__clock kr-sky-display" aria-label={t("sandLabel")}>
+        <span className="kr-sand__clock" aria-label={t("sandLabel")}>
           {clockLeft(left)}
         </span>
       </div>

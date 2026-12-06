@@ -31,13 +31,6 @@ import { useNow } from "@/client/hooks/use-now"
 import { findServerMatchForProfile } from "@/client/lib/matches/resolve"
 import { shortLeft, timeLeft, type TimeLeft } from "@/client/lib/match-time-left"
 
-/** The sky of the hours left: night under 4 h, evening under 12 h, day before that. */
-function skyOf(left: TimeLeft): "night" | "dusk" | "day" {
-  if (left.unlimited) return "day"
-  if (left.low) return "night"
-  return left.hours < 12 ? "dusk" : "day"
-}
-
 type AppChatsListProps = {
   threads: ChatThread[]
   profilesByThread: Map<number, SwipeProfile>
@@ -181,14 +174,17 @@ export function AppChatsList({
             {time?.left ? (
               <span
                 className={cn(
-                  "kr-sky-disc",
-                  `kr-sky-disc--${skyOf(time.left)}`,
+                  "ql-left",
+                  time.left.unlimited && "is-unlimited",
+                  time.left.low && !time.frozen && "is-low",
                   time.frozen && "is-frozen"
                 )}
-                title={time.frozen ? t("timeFrozen") : undefined}
+                title={time.frozen ? t("timeFrozen") : time.left.unlimited ? t("timeNoLimit") : undefined}
               >
                 {time.frozen ? (
-                  <Snowflake aria-label={t("timeFrozen")} strokeWidth={1.8} />
+                  <Snowflake aria-label={t("timeFrozen")} strokeWidth={1.6} />
+                ) : time.left.unlimited ? (
+                  <span aria-label={t("timeNoLimit")}>∞</span>
                 ) : (
                   shortLeft(time.left, units)
                 )}
@@ -250,7 +246,6 @@ export function AppChatsList({
       </div>
 
       <PushInvite />
-      {!compact && <p className="ttm-app-chats__intro">{t("chatsTimeIntro")}</p>}
 
       {loading ? (
         <ul className="ttm-app-chats__list" aria-busy>
@@ -266,7 +261,7 @@ export function AppChatsList({
           <p className="ttm-app-chats__empty-title">
             {query ? t("appChatsNothingFound") : t("chatEmptyTitle")}
           </p>
-          {!query && <p className="ttm-app-chats__empty-body">{t("chatEmptyBody")}</p>}
+          {!query && <p className="ttm-app-chats__empty-body">{t("chatsTimeIntro")}</p>}
           {!query && (
             <Link href="/app" className="ttm-app-chats__empty-cta">
               {t("likesDiscoverCta")}
@@ -291,11 +286,18 @@ export function AppChatsList({
               <ul className="ttm-app-chats__list">{ahead.map(renderRow)}</ul>
             </section>
           )}
-          {(other.length > 0 || (showPulse && pulseThread)) && (
+          {other.length > 0 && (
             <section className="ttm-app-chats__group">
+              <ul className="ttm-app-chats__list">{other.map(renderRow)}</ul>
+            </section>
+          )}
+          {showPulse && pulseThread && (
+            <section className="ttm-app-chats__group ttm-app-chats__group--ai" aria-labelledby="chats-ai">
+              <h2 id="chats-ai" className="ttm-app-chats__group-title">
+                {t("chatsAssistant")}
+              </h2>
               <ul className="ttm-app-chats__list">
-                {other.map(renderRow)}
-                {showPulse && pulseThread && (
+                {(
                   <li>
                     <button
                       type="button"

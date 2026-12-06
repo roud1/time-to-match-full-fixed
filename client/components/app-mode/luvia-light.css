@@ -11,12 +11,12 @@ html[data-lv][data-lv-theme="light"] {
   --lv-text: #1d1528;
   --lv-text-2: #5d526b;
   --lv-text-3: #857a93;
-  /* Kairo accent: a deeper violet than the dark theme's #c9b8ff, which is too faint on white. */
-  --lv-pink: #6a4cd4;
-  --lv-purple: #6a4cd4;
+  /* Kairo accent: a deeper violet than the dark theme's var(--ql-lilac), which is too faint on white. */
+  --lv-pink: var(--ql-lilac);
+  --lv-purple: var(--ql-lilac);
   --lv-on-accent: #ffffff;
-  --lv-gradient: linear-gradient(#6a4cd4, #6a4cd4);
-  --accent: #6a4cd4;
+  --lv-gradient: linear-gradient(var(--ql-lilac), var(--ql-lilac));
+  --accent: var(--ql-lilac);
   /* Teal "time left" and late orange, darkened to stay readable on light surfaces. */
   --kr-sand: #0d8a73;
   --kr-sand-deep: #0b7563;
@@ -24,13 +24,13 @@ html[data-lv][data-lv-theme="light"] {
   --kr-late: #b4531c;
   --kr-accent-rgb: 106, 76, 212;
   --kr-accent2-rgb: 106, 76, 212;
-  --kr-crown: #6a4cd4;
+  --kr-crown: var(--ql-lilac);
   --kr-crown-rgb: 106, 76, 212;
-  --lv-border: rgba(29, 21, 40, 0.1);
-  --lv-border-strong: rgba(29, 21, 40, 0.18);
+  --lv-border: rgba(33,28,56, 0.1);
+  --lv-border-strong: rgba(33,28,56, 0.18);
   --lv-shadow-cta: none;
   --lv-shadow-raised: 0 14px 32px -20px rgba(60, 30, 90, 0.28);
-  --lv-focus: 0 0 0 3px rgba(106, 76, 212, 0.3);
+  --lv-focus: 0 0 0 3px rgba(185,167,224, 0.3);
 
   /* Legacy design-system base (redesign-dark.css): most older aliases are built on these. */
   --void: #f7f4fb;
@@ -38,22 +38,22 @@ html[data-lv][data-lv-theme="light"] {
   --surface-2: #f3eef8;
   --surface-3: #ebe3f3;
   --ink: #1d1528;
-  --ink-mid: rgba(29, 21, 40, 0.64);
-  --ink-low: rgba(29, 21, 40, 0.44);
-  --ink-faint: rgba(29, 21, 40, 0.14);
+  --ink-mid: rgba(33,28,56, 0.64);
+  --ink-low: rgba(33,28,56, 0.44);
+  --ink-faint: rgba(33,28,56, 0.14);
   --glass: rgba(255, 255, 255, 0.9);
-  --glass-border: rgba(29, 21, 40, 0.09);
-  --input: rgba(29, 21, 40, 0.04);
+  --glass-border: rgba(33,28,56, 0.09);
+  --input: rgba(33,28,56, 0.04);
   --bg-header: rgba(247, 244, 251, 0.94);
   --glass-strong: rgba(255, 255, 255, 0.96);
   --saas-bg-deep: #efe9f6;
   --ttm-brand-deep: #efe9f6;
-  --ttm-brand-line-strong: rgba(29, 21, 40, 0.14);
+  --ttm-brand-line-strong: rgba(33,28,56, 0.14);
   --ttm-glass-bg-strong: rgba(255, 255, 255, 0.96);
   --ttm-glass-highlight: rgba(255, 255, 255, 0.6);
   --app-bg-soft: #efe9f6;
-  --app-surface: rgba(29, 21, 40, 0.03);
-  --app-surface-strong: rgba(29, 21, 40, 0.06);
+  --app-surface: rgba(33,28,56, 0.03);
+  --app-surface-strong: rgba(33,28,56, 0.06);
   --app-glass: rgba(255, 255, 255, 0.9);
   --app-glass-strong: rgba(255, 255, 255, 0.97);
   --shadow-card: 0 1px 2px rgba(60, 30, 90, 0.06), 0 14px 34px -22px rgba(60, 30, 90, 0.3);
@@ -78,8 +78,8 @@ html[data-lv][data-lv-theme="light"] body {
 html[data-lv][data-lv-theme="light"] body::before {
   background-color: var(--lv-bg) !important;
   background-image:
-    radial-gradient(90% 45% at 50% -8%, rgba(155, 77, 255, 0.1), transparent 70%),
-    radial-gradient(70% 40% at 100% 105%, rgba(243, 92, 168, 0.08), transparent 70%) !important;
+    radial-gradient(90% 45% at 50% -8%, rgba(185,167,224, 0.1), transparent 70%),
+    radial-gradient(70% 40% at 100% 105%, rgba(185,167,224, 0.08), transparent 70%) !important;
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-floating-header {
@@ -179,7 +179,7 @@ html[data-lv][data-lv-theme="light"] .ttm-app-profile__photo-fade {
 /* Kairo (light): unread counters in the accent — beats the old rose rule in redesign-dark.css. */
 html[data-lv][data-lv-theme="light"] .ttm-notify-badge {
   border-color: var(--lv-bg) !important;
-  background: #6a4cd4 !important;
+  background: var(--ql-lilac) !important;
   box-shadow: none !important;
   color: #ffffff !important;
 }

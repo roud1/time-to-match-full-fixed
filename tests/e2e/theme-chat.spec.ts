@@ -32,11 +32,12 @@ async function bgLuminance(page: Page, selector: string): Promise<number> {
     .first()
     .evaluate(
       (el) => {
-        const m = getComputedStyle(el)
-          .backgroundColor.match(/[\d.]+/g)!
-          .map(Number)
+        const css = getComputedStyle(el).backgroundColor
+        const m = css.match(/[\d.]+/g)!.map(Number)
+        // color-mix() is reported as color(srgb r g b / a) with 0–1 channels.
+        const scale = css.startsWith("color(") ? 1 : 255
         const [r, g, b] = m.slice(0, 3).map((v) => {
-          const c = v / 255
+          const c = v / scale
           return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
         })
         return 0.2126 * r + 0.7152 * g + 0.0722 * b
@@ -105,23 +106,23 @@ test.describe("Light theme in the app @db", () => {
         // "Сутки": the room lets the sky through — dawn/day/evening in the light theme, the
         // night sky in the dark one; messages, timer and field are soft panels in the theme's ink.
         const sky = async () => page.locator(".ttm-native-app").first().evaluate((el) => getComputedStyle(el).backgroundImage)
-        if (theme === "light") expect(await sky()).not.toContain("rgb(20, 18, 56)")
-        else expect(await sky()).toContain("rgb(20, 18, 56)")
+        if (theme === "light") expect(await sky()).not.toContain("rgb(21, 19, 43)")
+        else expect(await sky()).toContain("rgb(21, 19, 43)")
         expect(await sky()).toContain("linear-gradient")
         for (const sel of [".ttm-chat-bubble--them", ".ttm-chat-composer__input", ".kr-sand__clock"]) {
           const ink = await page.locator(sel).first().evaluate((el) => getComputedStyle(el).color)
-          expect(ink, `${sel} ink`).toBe(theme === "light" ? "rgb(42, 22, 51)" : "rgb(255, 242, 214)")
+          expect(ink, `${sel} ink`).toBe(theme === "light" ? "rgb(33, 28, 56)" : "rgb(245, 235, 221)")
         }
         // My messages: the solid pill of the feed's main button.
         const mine = await page.locator(".ttm-chat-send").evaluate((el) => getComputedStyle(el).backgroundColor)
-        expect(mine).toBe(theme === "light" ? "rgb(42, 22, 51)" : "rgb(255, 242, 214)")
+        expect(mine).toBe(theme === "light" ? "rgb(42, 35, 70)" : "rgb(245, 235, 221)")
 
         await page.goto("/app?tab=map")
         await expect(page.locator(".ttm-app-map__stage")).toBeVisible({ timeout: 20_000 })
-        // The map sits on the sky too; the dock is a floating pill: its colour is on the inner row.
-        if (theme === "light") expect(await sky()).not.toContain("rgb(20, 18, 56)")
-        else expect(await sky()).toContain("rgb(20, 18, 56)")
-        for (const sel of [".ttm-app-dock__inner"]) {
+        // The map sits on the same background; the tab bar spans the width and follows the theme.
+        if (theme === "light") expect(await sky()).not.toContain("rgb(21, 19, 43)")
+        else expect(await sky()).toContain("rgb(21, 19, 43)")
+        for (const sel of [".ttm-app-dock"]) {
           const lum = await bgLuminance(page, sel)
           if (theme === "light") expect(lum, `${sel} should be light`).toBeGreaterThan(0.6)
           else expect(lum, `${sel} should stay dark`).toBeLessThan(0.1)

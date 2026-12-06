@@ -4,7 +4,8 @@ import "./settings-luvia.css"
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { Bell, ChevronRight, Download, KeyRound, LogOut, Share2, Trash2, UserRound } from "lucide-react"
+import { Bell, ChevronRight, Download, Globe, HelpCircle, Info, KeyRound, LogOut, Share2, Trash2, UserRound } from "lucide-react"
+import { LanguageSwitcher } from "@/client/components/language-switcher"
 import { Navbar } from "@/client/components/navbar"
 import { useI18n } from "@/client/lib/i18n"
 import { cn } from "@/client/lib/utils"
@@ -121,7 +122,7 @@ export default function SettingsPage() {
     <main className="lv-set-page">
       <Navbar />
       <div className="lv-set">
-        <h1 className="lv-set__title kr-sky-display">{t("settingsTitle")}</h1>
+        <h1 className="lv-set__title">{t("settingsTitle")}</h1>
 
         <nav className="lv-set__tabs" aria-label={t("settingsTitle")}>
           {nav.map((item) => (
@@ -175,6 +176,37 @@ export default function SettingsPage() {
               </section>
 
               <AppearanceSettings />
+
+              {/* Language, help and information (moved here from the profile screen). */}
+              <section className="lv-set__group" aria-label={t("appMeLanguage")}>
+                <div className="lv-set__row lv-set__row--lang">
+                  <span className="lv-set__icon" aria-hidden>
+                    <Globe strokeWidth={1.8} />
+                  </span>
+                  <span className="lv-set__text">
+                    <span className="lv-set__label">{t("appMeLanguage")}</span>
+                  </span>
+                  <LanguageSwitcher embedded />
+                </div>
+                <a href="mailto:support@timetomatch.app" className="lv-set__row">
+                  <span className="lv-set__icon" aria-hidden>
+                    <HelpCircle strokeWidth={1.8} />
+                  </span>
+                  <span className="lv-set__text">
+                    <span className="lv-set__label">{t("appMeSupport")}</span>
+                  </span>
+                  <ChevronRight className="lv-set__chevron" aria-hidden strokeWidth={1.8} />
+                </a>
+                <Link href="/about" className="lv-set__row">
+                  <span className="lv-set__icon" aria-hidden>
+                    <Info strokeWidth={1.8} />
+                  </span>
+                  <span className="lv-set__text">
+                    <span className="lv-set__label">{t("appMeAbout")}</span>
+                  </span>
+                  <ChevronRight className="lv-set__chevron" aria-hidden strokeWidth={1.8} />
+                </Link>
+              </section>
               <AdminLink />
 
               <section className="lv-set__group">

@@ -24,7 +24,7 @@ test.describe("Chats: Сутки design @db", () => {
     test.skip(ready.mode !== "production" || ready.database !== "ok", "Requires Postgres")
   })
 
-  test("grouped by hours left, sky discs, Cormorant Garamond title", async ({ browser }) => {
+  test("grouped by hours left, compact time left, title in the UI font", async ({ browser }) => {
     test.setTimeout(150_000)
     const ctx = () => playwrightRequest.newContext({ baseURL, extraHTTPHeaders: { origin: baseURL } })
     const me = await ctx()
@@ -86,25 +86,26 @@ test.describe("Chats: Сутки design @db", () => {
         const page = await browserCtx.newPage()
         await page.goto("/app?tab=chat")
 
-        const soon = page.locator(".ttm-app-chats__group", { has: page.getByRole("heading", { name: "Скоро закат" }) })
-        const ahead = page.locator(".ttm-app-chats__group", { has: page.getByRole("heading", { name: "Впереди ещё день" }) })
+        const soon = page.locator(".ttm-app-chats__group", { has: page.getByRole("heading", { name: "Скоро закончатся" }) })
+        const ahead = page.locator(".ttm-app-chats__group", { has: page.getByRole("heading", { name: "Активные знакомства" }) })
         await expect(soon.locator(".ttm-app-chats__row", { hasText: "Кирилл" })).toBeVisible({ timeout: 25_000 })
         await expect(ahead.locator(".ttm-app-chats__row", { hasText: "Дима" })).toBeVisible()
         await expect(ahead.locator(".ttm-app-chats__row", { hasText: "Марк" })).toBeVisible()
 
-        // The small sky follows the hours left.
+        // A compact time-left label; the last hours are marked.
         for (const p of peers) {
-          const disc = page.locator(".ttm-app-chats__row", { hasText: p.name }).locator(".kr-sky-disc")
-          await expect(disc).toHaveClass(new RegExp(`kr-sky-disc--${p.sky}`))
-          await expect(disc).toHaveText(/\d+ ч/)
+          const left = page.locator(".ttm-app-chats__row", { hasText: p.name }).locator(".ql-left")
+          await expect(left).toHaveText(/\d+ ч/)
+          if (p.hours <= 2) await expect(left).toHaveClass(/is-low/)
+          else await expect(left).not.toHaveClass(/is-low/)
         }
 
-        // Title in Cormorant Garamond; the sky behind the list.
+        // Title in the UI font; the calm background behind the list.
         const title = page.locator(".ttm-app-chats__title")
-        expect(await title.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Cormorant Garamond")
+        expect(await title.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Manrope")
         const bg = await page.locator(".ttm-native-app--chat").evaluate((el) => getComputedStyle(el).backgroundImage)
         expect(bg).toContain("linear-gradient")
-        if (theme === "dark") expect(bg).toContain("rgb(20, 18, 56)")
+        if (theme === "dark") expect(bg).toContain("rgb(21, 19, 43)")
 
         // A row still opens the conversation.
         await page.locator(".ttm-app-chats__row", { hasText: "Дима" }).click()

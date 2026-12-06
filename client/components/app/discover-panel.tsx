@@ -221,6 +221,7 @@ export function DiscoverPanel() {
       profiles={profiles}
       emptyReason={deckEmptyReason}
       onProfilesChange={handleProfilesChange}
+      onOpenFilters={() => setFiltersOpen(true)}
       onResetFilters={() => {
         setFilters({})
         saveDiscoverFilters({})

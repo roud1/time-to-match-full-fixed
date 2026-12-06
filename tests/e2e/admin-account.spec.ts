@@ -49,7 +49,7 @@ test.describe("Admin account @db", () => {
     }
   })
 
-  test("the profile screen links to the admin panel for admins only", async ({ browser }) => {
+  test("settings link to the admin panel for admins only", async ({ browser }) => {
     const api = await playwrightRequest.newContext({ baseURL, extraHTTPHeaders: { origin: baseURL } })
     const user = await registerUserViaApi(api, createTestUser("adm-row"))
     try {
@@ -68,13 +68,14 @@ test.describe("Admin account @db", () => {
       // Sign the client in (local session) by opening the feed once.
       await page.goto("/app")
       await page.waitForLoadState("networkidle")
-      await page.goto("/profile")
+      // The profile screen leads to Settings; the admin entry lives there.
+      await page.goto("/settings")
       await page.waitForLoadState("networkidle")
-      await expect(page.locator('.ttm-app-me a[href="/admin"]')).toHaveCount(0)
+      await expect(page.locator('main a[href="/admin"]')).toHaveCount(0)
 
       await withDb((sql) => sql`UPDATE users SET role = 'admin' WHERE id = ${user.id}`)
       await page.reload()
-      await expect(page.locator('.ttm-app-me a[href="/admin"]')).toBeVisible({ timeout: 15_000 })
+      await expect(page.locator('main a[href="/admin"]')).toBeVisible({ timeout: 15_000 })
       await ctx.close()
     } finally {
       await withDb((sql) => sql`DELETE FROM users WHERE id = ${user.id}`)

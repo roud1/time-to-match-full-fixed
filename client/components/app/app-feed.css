@@ -425,7 +425,7 @@ html[data-lv] .ttm-app-swipe__tags li {
   padding: 0.3rem 0.7rem;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
-  background: rgba(13, 10, 23, 0.55);
+  background: rgba(21,19,43, 0.55);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   font-size: 0.82rem;
