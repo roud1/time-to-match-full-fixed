@@ -132,3 +132,49 @@ html[data-lv] .ttm-desktop-nav__item--active {
   background: var(--lv-surface-raised) !important;
   color: var(--lv-pink) !important;
 }
+
+/* ── "Сутки" design: bottom dock ───────────────────────────────────────────────
+   Night-sky dock in the dark theme, warm light dock in the light theme; the active tab sits in
+   a soft pill. Size and position are unchanged (iPhone home-screen app layout depends on them). */
+html[data-lv] body .ttm-app-dock.ttm-app-dock.ttm-app-dock.ttm-app-dock {
+  border-top-color: rgba(255, 242, 214, 0.1);
+  background: rgba(20, 18, 56, 0.94);
+}
+
+html[data-lv] body .ttm-app-dock.ttm-app-dock .ttm-app-dock__tab.ttm-app-dock__tab {
+  color: rgba(255, 242, 214, 0.62);
+}
+
+html[data-lv] body .ttm-app-dock.ttm-app-dock .ttm-app-dock__tab.ttm-app-dock__tab.is-active {
+  color: #fff2d6;
+}
+
+html[data-lv] body .ttm-app-dock.ttm-app-dock .ttm-app-dock__tab.is-active .ttm-app-dock__icon {
+  padding: 0.15rem 0.85rem;
+  margin-block: -0.15rem;
+  border-radius: 999px;
+  background: rgba(255, 242, 214, 0.14);
+}
+
+html[data-lv] body .ttm-app-dock.ttm-app-dock .ttm-notify-badge {
+  border-color: transparent;
+  background: #ff6a4d;
+  color: #ffffff;
+}
+
+html[data-lv][data-lv-theme="light"] body .ttm-app-dock.ttm-app-dock.ttm-app-dock.ttm-app-dock {
+  border-top-color: rgba(42, 22, 51, 0.06);
+  background: rgba(255, 248, 240, 0.94);
+}
+
+html[data-lv][data-lv-theme="light"] body .ttm-app-dock.ttm-app-dock .ttm-app-dock__tab.ttm-app-dock__tab {
+  color: rgba(42, 22, 51, 0.58);
+}
+
+html[data-lv][data-lv-theme="light"] body .ttm-app-dock.ttm-app-dock .ttm-app-dock__tab.ttm-app-dock__tab.is-active {
+  color: #2a1633;
+}
+
+html[data-lv][data-lv-theme="light"] body .ttm-app-dock.ttm-app-dock .ttm-app-dock__tab.is-active .ttm-app-dock__icon {
+  background: rgba(42, 22, 51, 0.09);
+}

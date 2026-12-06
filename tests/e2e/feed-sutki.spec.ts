@@ -1,0 +1,121 @@
+import { test, expect, devices, request as playwrightRequest } from "@playwright/test"
+import { createTestUser, markEmailVerified, registerUserViaApi } from "./helpers/test-user"
+
+/**
+ * Feed in the "Сутки" design: the sky behind the card follows the theme (night) or, in the light
+ * theme, the time of day (dawn / day / evening); the name and the like button use Unbounded; the
+ * hourglass hint is no longer painted as a white square in the light theme; the active dock tab
+ * sits in a pill.
+ */
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3000"
+
+async function withDb<T>(fn: (sql: import("postgres").Sql) => Promise<T>): Promise<T> {
+  const { default: postgres } = await import("postgres")
+  const sql = postgres(process.env.DATABASE_URL!, { max: 1 })
+  try {
+    return await fn(sql)
+  } finally {
+    await sql.end()
+  }
+}
+
+test.describe("Feed: Сутки design @db", () => {
+  test.beforeEach(async ({ request }) => {
+    const ready = (await (await request.get("/api/ready")).json()) as { mode?: string; database?: string }
+    test.skip(ready.mode !== "production" || ready.database !== "ok", "Requires Postgres")
+  })
+
+  test("sky by theme and time of day, Unbounded name and button, readable hint", async ({ browser }) => {
+    test.setTimeout(120_000)
+    const ctx = () => playwrightRequest.newContext({ baseURL, extraHTTPHeaders: { origin: baseURL } })
+    const a = await ctx()
+    const b = await ctx()
+    const ua = await registerUserViaApi(a, createTestUser("sky-a"))
+    const ub = await registerUserViaApi(b, createTestUser("sky-b"))
+    try {
+      await markEmailVerified(ua.email)
+      await markEmailVerified(ub.email)
+      await withDb(async (sql) => {
+        for (const [u, name, gender, lookingFor, photo] of [
+          [ua, "Анна", "female", "men", "/demo/people/demo-3.jpg"],
+          [ub, "Максим", "male", "women", "/demo/people/demo-10.jpg"],
+        ] as const) {
+          await sql`UPDATE users SET name=${name}, gender=${gender}, location_city='Berlin', location_country='DE',
+            latitude=52.52, longitude=13.4, location_updated_at=now(),
+            profile = COALESCE(profile,'{}'::jsonb) || ${sql.json({
+              name,
+              age: 27,
+              city: "Berlin",
+              photoUrls: [photo],
+              lookingFor,
+              sensitiveDataConsentAt: new Date().toISOString(),
+            })} WHERE id=${u.id}`
+        }
+      })
+
+      const phone = devices["Pixel 7"]
+      for (const theme of ["dark", "light"] as const) {
+        const browserCtx = await browser.newContext({
+          ...phone,
+          userAgent: `${phone.userAgent} TTMApp/1`,
+          storageState: await a.storageState(),
+          baseURL,
+          locale: "ru-RU",
+          geolocation: { latitude: 52.52, longitude: 13.4 },
+          permissions: ["geolocation"],
+        })
+        await browserCtx.addInitScript((t) => localStorage.setItem("lv-theme", t), theme)
+        const page = await browserCtx.newPage()
+        await page.goto("/app")
+        const name = page.locator(".ttm-app-swipe__name").first()
+        await expect(name).toBeVisible({ timeout: 25_000 })
+
+        // The sky phase follows the clock.
+        const phase = await page.evaluate(() => document.documentElement.getAttribute("data-kr-sky"))
+        expect(["dawn", "day", "dusk"]).toContain(phase)
+
+        // Sky behind the feed: night in the dark theme, by time of day in the light theme.
+        const sky = () =>
+          page.locator(".ttm-native-app--discover").evaluate((el) => getComputedStyle(el).backgroundImage)
+        if (theme === "dark") {
+          expect(await sky()).toContain("rgb(20, 18, 56)")
+        } else {
+          for (const [ph, top] of [
+            ["dawn", "rgb(255, 231, 207)"],
+            ["day", "rgb(255, 244, 228)"],
+            ["dusk", "rgb(255, 210, 180)"],
+          ] as const) {
+            await page.evaluate((v) => document.documentElement.setAttribute("data-kr-sky", v), ph)
+            expect(await sky(), ph).toContain(top)
+          }
+        }
+
+        // Unbounded for the name (on its inner span too) and the like button.
+        const nameFont = await name.locator("span").first().evaluate((el) => getComputedStyle(el).fontFamily)
+        expect(nameFont).toContain("Unbounded")
+        const like = page.locator(".ttm-app-feed-actions__btn--like").first()
+        expect(await like.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Unbounded")
+        expect(await like.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(255, 242, 214)")
+
+        // The hourglass hint has no background square.
+        const hintBg = await page
+          .locator(".ttm-app-feed-hint svg")
+          .first()
+          .evaluate((el) => getComputedStyle(el).backgroundColor)
+        expect(hintBg).toBe("rgba(0, 0, 0, 0)")
+
+        // Active dock tab sits in a pill.
+        const pill = await page
+          .locator(".ttm-app-dock__tab.is-active .ttm-app-dock__icon")
+          .first()
+          .evaluate((el) => getComputedStyle(el).backgroundColor)
+        expect(pill).not.toBe("rgba(0, 0, 0, 0)")
+        await browserCtx.close()
+      }
+    } finally {
+      await withDb((sql) => sql`DELETE FROM users WHERE id IN ${sql([ua.id, ub.id])}`)
+      await a.dispose()
+      await b.dispose()
+    }
+  })
+})

@@ -379,8 +379,10 @@ GitHub Actions (`.github/workflows/ci.yml`) runs on push/PR to `main`: install �
 New visual direction: the 24 hours of a match shown as the sky, from dawn to night. Screens move to it one by one.
 
 - **Start page (`/`)** — the night sky just before dawn in both themes: deep indigo with stars, a warm glow rising behind the buttons. The particle animation (faces → kiss → Kairo mark) is kept and now glows warm, like sunlight. The approved Kairo logo is unchanged.
+- **Feed (`/app`)** — the page behind the photo card is the sky: the night sky in the dark theme; in the light theme it follows the phone's clock (`html[data-kr-sky]`: dawn 4–11, day 11–17, evening otherwise; set before first paint and rechecked every 5 minutes in `lv-theme.ts`). The card keeps its shape (full width, rounded bottom). Name and like button in Unbounded, warm-light like button, the top bar floats on the sky. Light-theme fixes: the hourglass hint is no longer a white square (its class `lucide-hourglass` matched an old `[class*="glass"]` rule) and the filter button is visible.
+- **Bottom dock (all app tabs)** — night-sky dock in the dark theme, warm light dock in the light theme, the active tab in a soft pill, coral badges. Size and position unchanged.
 - **Type** — Unbounded (SIL OFL, self-hosted in `public/fonts/unbounded`, Latin + Cyrillic) for headlines, big numbers and main buttons via the `kr-sky-display` class; Manrope stays for body text.
-- **Test** — `tests/e2e/home-sutki.spec.ts`: night sky behind the page in both themes, Unbounded actually loaded for the Russian headline, button colours.
+- **Tests** — `tests/e2e/feed-sutki.spec.ts` (sky per theme and per time of day, Unbounded name and button, hint, dock pill); `tests/e2e/home-sutki.spec.ts`: night sky behind the page in both themes, Unbounded actually loaded for the Russian headline, button colours.
 
 ## Post-P1 roadmap
 
