@@ -1195,3 +1195,199 @@ html[data-lv][data-lv-theme="light"] body .ttm-native-app.ttm-native-app.ttm-nat
   background: transparent;
   color: #2a1633;
 }
+
+/* ── "Сутки" design: chats ─────────────────────────────────────────────────────
+   The list sits on the same sky as the feed. Conversations are grouped by their sky: "sunset
+   soon" (under 4 hours) and "a day still ahead"; on the right of each row a small sky shows the
+   hours left (night under 4 h, evening under 12 h, day before that). Only while the list is shown:
+   an open conversation keeps its own room. */
+html[data-lv] .ttm-native-app--chat.ttm-native-app--chat.ttm-native-app--chat.ttm-native-app:has(.ttm-app-chats) {
+  background: var(--kr-sky) !important;
+}
+
+html[data-lv]:has(.ttm-app-chats),
+html[data-lv]:has(.ttm-app-chats) body {
+  background-color: var(--kr-sky-end) !important;
+}
+
+html[data-lv][data-lv-theme] .ttm-native-app--chat.ttm-native-app--chat:has(.ttm-app-chats) .ttm-floating-header {
+  border-bottom-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-chats.ttm-app-chats {
+  --kr-c-ink: #fff2d6;
+  --kr-c-soft: rgba(255, 242, 214, 0.68);
+  --kr-c-panel: rgba(255, 242, 214, 0.07);
+  --kr-c-line: rgba(255, 242, 214, 0.1);
+  --kr-c-ring: rgba(255, 242, 214, 0.24);
+  gap: 0.7rem;
+  color: var(--kr-c-ink);
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-native-app .ttm-app-chats.ttm-app-chats {
+  --kr-c-ink: #2a1633;
+  --kr-c-soft: rgba(42, 22, 51, 0.68);
+  --kr-c-panel: rgba(255, 249, 242, 0.62);
+  --kr-c-line: rgba(42, 22, 51, 0.08);
+  --kr-c-ring: rgba(255, 255, 255, 0.7);
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__title {
+  font-family: var(--kr-font-sky) !important;
+  font-size: clamp(2rem, 9.5vw, 2.4rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.035em !important;
+  color: var(--kr-c-ink) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__icon-btn {
+  border-color: var(--kr-c-line) !important;
+  background: var(--kr-c-panel) !important;
+  color: var(--kr-c-ink) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__intro {
+  max-width: 24rem;
+  margin: -0.35rem 0 0.35rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--kr-c-soft);
+}
+
+html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__group-title {
+  margin: 0 0 0.55rem 0.25rem;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.3;
+  color: var(--kr-c-ink) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__list {
+  gap: 0;
+  padding: 0 0.85rem;
+  border: 1px solid var(--kr-c-line);
+  border-radius: 1.75rem;
+  background: var(--kr-c-panel);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__list > li + li {
+  border-top: 1px solid var(--kr-c-line);
+}
+
+html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__row,
+html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__row.is-unread {
+  min-height: 4.75rem;
+  padding: 0.75rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--kr-c-ink);
+}
+
+html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__row:active {
+  background: transparent;
+  opacity: 0.75;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__avatar {
+  width: 3.35rem;
+  height: 3.35rem;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__name {
+  gap: 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--kr-c-ink);
+}
+
+html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__preview {
+  font-size: 0.95rem;
+  color: var(--kr-c-soft);
+}
+
+html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__row.is-unread .ttm-app-chats__preview {
+  color: var(--kr-c-ink);
+}
+
+html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__time {
+  color: var(--kr-c-soft);
+}
+
+/* Unread: a small warm dot by the name, with the number inside. */
+html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__count {
+  min-width: 1.15rem;
+  height: 1.15rem;
+  padding: 0 0.3rem;
+  background: #ff7a59;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+/* The small sky with the hours left. */
+.kr-sky-disc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px var(--kr-c-ring, rgba(255, 255, 255, 0.5));
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kr-sky-disc--day {
+  background: linear-gradient(180deg, #ffe7cf 0%, #ffb48e 100%);
+  color: #2a1633;
+}
+
+.kr-sky-disc--dusk {
+  background: linear-gradient(180deg, #b77a95 0%, #d9607f 100%);
+  color: #fff6ee;
+}
+
+.kr-sky-disc--night {
+  background: linear-gradient(180deg, #141238 0%, #3b2a6b 100%);
+  color: #fff2d6;
+}
+
+.kr-sky-disc.is-frozen {
+  background: linear-gradient(180deg, #e8f0ff 0%, #b9c9f0 100%);
+  color: #1b1644;
+}
+
+.kr-sky-disc svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Premium line: a quiet row on the sky. */
+html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__premium {
+  border-color: var(--kr-c-line);
+  background: var(--kr-c-panel);
+  color: var(--kr-c-ink);
+}
+
+html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__crown {
+  background: rgba(255, 217, 176, 0.25);
+  color: #f3a55f;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__premium > svg {
+  color: var(--kr-c-soft);
+}
