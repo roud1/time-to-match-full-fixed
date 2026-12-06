@@ -74,6 +74,13 @@
   background: #141238 !important;
 }
 
+/* iPhone home-screen app: iOS leaves the bottom strip under the page undrawn and shows the html
+   colour there. Paint it with the dawn glow at the page's bottom edge so no dark band appears. */
+:global(html[data-ios-pwa]):has(.page),
+:global(html[data-ios-pwa][data-lv][data-lv-theme]):has(.page) {
+  background: #8d5274 linear-gradient(90deg, #633a70 0%, #824973 20%, #905573 40%, #925674 50%, #905573 60%, #824973 80%, #633a70 100%) !important;
+}
+
 /* Leaving for the feed (signed-in user): a soft fade and a slight lift. */
 .page {
   transition: opacity 0.7s ease, transform 0.7s ease, filter 0.7s ease;

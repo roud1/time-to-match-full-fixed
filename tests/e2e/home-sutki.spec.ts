@@ -30,6 +30,16 @@ test.describe("Start page: Сутки design", () => {
       const [fg, btn] = await cta.evaluate((el) => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor])
       expect(btn).toBe("rgb(255, 242, 214)")
       expect(fg).toBe("rgb(27, 22, 68)")
+
+      // iPhone home-screen app: the strip iOS leaves under the page gets the dawn colour, not a dark band.
+      await page.evaluate(() => document.documentElement.setAttribute("data-ios-pwa", "1"))
+      // (html fades its colour on theme changes, so wait for the end of the fade)
+      await expect
+        .poll(() => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor))
+        .toBe("rgb(141, 82, 116)")
+      expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundImage)).toContain(
+        "linear-gradient",
+      )
     })
   }
 })
