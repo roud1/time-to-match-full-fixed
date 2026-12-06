@@ -567,24 +567,52 @@ html[data-lv] .kr-sutki-match .lv-match__secondary {
   font-weight: 400;
 }
 
-/* ── Profile (A + B): photo-first header, completeness, live matches ─────────── */
+/* ── "Сутки" design: profile ───────────────────────────────────────────────────
+   The sky behind the page, as on the other tabs. Your photo across the top with the screen
+   title over it, then your name and age in Unbounded, the city, your story and interests
+   centred under it, and an outline button to edit. Settings, Premium and the rest follow. */
+html[data-lv] .ttm-profile-page.ttm-profile-page:has(.kr-me) {
+  background: var(--kr-sky) !important;
+}
+
+html[data-lv]:has(.kr-me),
+html[data-lv]:has(.kr-me) body {
+  background-color: var(--kr-sky-end) !important;
+}
+
+html[data-lv] .ttm-profile-page:has(.kr-me) .ttm-profile-page__main,
+html[data-lv] .ttm-profile-page:has(.kr-me) .ttm-profile-page__content {
+  padding-top: 0 !important;
+}
+
 html[data-lv] .ttm-app-me.kr-me {
+  --kr-p-ink: #fff2d6;
+  --kr-p-soft: rgba(255, 242, 214, 0.72);
+  --kr-p-faint: rgba(255, 242, 214, 0.5);
+  --kr-p-panel: rgba(255, 242, 214, 0.07);
+  --kr-p-line: rgba(255, 242, 214, 0.14);
+  --kr-p-accent: #ffb48e;
   gap: 0.9rem;
+  color: var(--kr-p-ink);
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-app-me.kr-me {
+  --kr-p-ink: #2a1633;
+  --kr-p-soft: rgba(42, 22, 51, 0.72);
+  --kr-p-faint: rgba(42, 22, 51, 0.5);
+  --kr-p-panel: rgba(255, 249, 242, 0.62);
+  --kr-p-line: rgba(42, 22, 51, 0.12);
+  --kr-p-accent: #d9607f;
 }
 
 .kr-me__hero {
   position: relative;
-  height: min(56vh, 27rem);
+  height: min(46vh, 24rem);
   margin: 0 calc(-1 * var(--ttm-page-gutter, 1rem));
   overflow: hidden;
-  border-radius: 0 0 32px 32px;
-  background: var(--lv-surface, #161120);
-}
-
-/* Labels over the photo keep the dark-theme accents in both themes (the veil is always dark). */
-html[data-lv][data-lv-theme="light"] .kr-me__hero {
-  --lv-pink: #c9b8ff;
-  --kr-late: #ffb38a;
+  border-radius: 0 0 2rem 2rem;
+  background: rgba(42, 22, 51, 0.18);
+  box-shadow: 0 24px 40px -28px rgba(42, 22, 51, 0.55);
 }
 
 .kr-me__nophoto {
@@ -592,7 +620,7 @@ html[data-lv][data-lv-theme="light"] .kr-me__hero {
   inset: 0;
   display: grid;
   place-items: center;
-  color: var(--lv-text-3, #8f88a0);
+  color: rgba(255, 242, 214, 0.6);
 }
 
 .kr-me__nophoto svg {
@@ -600,84 +628,136 @@ html[data-lv][data-lv-theme="light"] .kr-me__hero {
   height: 5rem;
 }
 
+/* Only the top is darkened: the title sits there; the photo itself stays clear. */
 .kr-me__veil {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(to top, rgba(14, 11, 20, 0.95) 0%, rgba(14, 11, 20, 0.3) 38%, rgba(14, 11, 20, 0) 60%),
-    linear-gradient(to bottom, rgba(14, 11, 20, 0.45) 0%, rgba(14, 11, 20, 0) 18%);
+  background: linear-gradient(to bottom, rgba(42, 22, 51, 0.55) 0%, rgba(42, 22, 51, 0) 32%);
 }
 
-.kr-me__edit {
+html[data-lv] .kr-me .kr-me__screen {
   position: absolute;
-  top: calc(env(safe-area-inset-top, 0px) + 0.9rem);
-  right: 1.1rem;
+  top: calc(env(safe-area-inset-top, 0px) + 1.4rem);
+  left: 1.5rem;
+  z-index: 2;
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #fff6ea;
+}
+
+.kr-me__settings {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 1.1rem);
+  right: 1.2rem;
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid rgba(245, 243, 250, 0.22);
+  width: 2.9rem;
+  height: 2.9rem;
   border-radius: 999px;
-  background: rgba(14, 11, 20, 0.45);
+  background: rgba(42, 22, 51, 0.32);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  color: #f5f3fa;
+  color: #fff6ea;
 }
 
-.kr-me__edit svg {
-  width: 1.15rem;
-  height: 1.15rem;
+.kr-me__settings svg {
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
 .kr-me__who {
-  position: absolute;
-  left: 1.5rem;
-  right: 1.5rem;
-  bottom: 1.3rem;
-  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.6rem 0.5rem 0.4rem;
+  text-align: center;
 }
 
-.kr-me__name {
+html[data-lv] .kr-me .kr-me__name {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
   margin: 0;
-  font-size: clamp(2.6rem, 12vw, 3.1rem);
-  font-weight: 300;
-  letter-spacing: -0.035em;
-  line-height: 1;
-  color: #fff;
+  font-size: clamp(1.9rem, 9vw, 2.35rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--kr-p-ink);
 }
 
 .kr-me__sub {
-  margin: 0.45rem 0 0;
-  font-size: 1.05rem;
-  color: #ddd7ea;
+  margin: 0.4rem 0 0;
+  font-size: 1rem;
+  color: var(--kr-p-soft);
 }
 
 .kr-me__status {
   display: inline-block;
-  margin-top: 0.7rem;
-  padding: 0.3rem 0.7rem;
+  margin-top: 0.65rem;
+  padding: 0.25rem 0.7rem;
   border-radius: 999px;
-  background: rgba(201, 184, 255, 0.16);
+  background: var(--kr-p-panel);
   font-size: 0.78rem;
-  color: var(--lv-pink, #c9b8ff);
+  color: var(--kr-p-soft);
 }
 
 .kr-me__status.is-hidden {
-  background: rgba(255, 179, 138, 0.16);
-  color: var(--kr-late, #ffb38a);
+  color: var(--kr-p-accent);
+}
+
+.kr-me__bio {
+  max-width: 22rem;
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--kr-p-ink);
+  white-space: pre-line;
+}
+
+.kr-me__tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 24rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kr-me__tag {
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--kr-p-line);
+  border-radius: 999px;
+  background: var(--kr-p-panel);
+  font-size: 0.92rem;
+  color: var(--kr-p-ink);
+}
+
+html[data-lv] .kr-me .kr-me__edit {
+  margin-top: 1.4rem;
+  padding: 0.95rem 2.1rem;
+  border: 1.5px solid var(--kr-p-ink);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--kr-p-ink);
 }
 
 .kr-me__strength {
   display: block;
   width: 100%;
+  margin-top: 0.4rem;
   padding: 0 0.35rem;
   border: 0;
   background: none;
-  color: var(--lv-text-2, #aba5ba);
+  color: var(--kr-p-soft);
   font: inherit;
   font-size: 0.88rem;
   line-height: 1.4;
@@ -690,14 +770,14 @@ html[data-lv][data-lv-theme="light"] .kr-me__hero {
   margin-top: 0.55rem;
   overflow: hidden;
   border-radius: 2px;
-  background: rgba(201, 184, 255, 0.14);
+  background: var(--kr-p-line);
 }
 
 .kr-me__bar i {
   display: block;
   height: 100%;
   border-radius: 2px;
-  background: var(--lv-pink, #c9b8ff);
+  background: var(--kr-p-accent);
 }
 
 .kr-me__live {
@@ -705,9 +785,9 @@ html[data-lv][data-lv-theme="light"] .kr-me__hero {
   align-items: center;
   gap: 0.85rem;
   padding: 0.85rem 1rem;
-  border-radius: 20px;
-  background: var(--lv-surface, #161120);
-  color: var(--lv-text, #f5f3fa);
+  border-radius: 1.4rem;
+  background: var(--kr-p-panel);
+  color: var(--kr-p-ink);
   text-decoration: none;
 }
 
@@ -719,15 +799,11 @@ html[data-lv][data-lv-theme="light"] .kr-me__hero {
   margin-left: -0.55rem;
 }
 
-.kr-me__live-rings .kr-time-ring__inner {
-  border-color: var(--lv-surface, #161120);
-}
-
 .kr-me__ring-empty {
   display: block;
   width: 100%;
   height: 100%;
-  background: var(--lv-surface-raised, #1d1629);
+  background: var(--kr-p-line);
 }
 
 .kr-me__live-text {
@@ -745,12 +821,29 @@ html[data-lv][data-lv-theme="light"] .kr-me__hero {
 .kr-me__live-sub {
   margin-top: 0.1rem;
   font-size: 0.82rem;
-  color: var(--lv-text-3, #8f88a0);
+  color: var(--kr-p-soft);
 }
 
-/* The old identity card is replaced by the hero. */
+html[data-lv] .kr-me .ttm-app-me__premium {
+  border: 0;
+  border-radius: 1.4rem;
+  background: var(--kr-p-panel);
+  box-shadow: none;
+  color: var(--kr-p-ink);
+}
 
-/* Settings rows as a plain list (no card chrome), as in the mockup. */
+html[data-lv] .kr-me .ttm-app-me__crown {
+  background: rgba(255, 180, 142, 0.22);
+  color: var(--kr-p-accent);
+}
+
+html[data-lv] .kr-me .ttm-app-me__premium-body,
+html[data-lv] .kr-me .ttm-app-me__row-chevron,
+html[data-lv] .kr-me .ttm-app-me__row-icon {
+  color: var(--kr-p-soft) !important;
+}
+
+/* Settings rows: a plain list on the sky, thin lines between rows. */
 html[data-lv] .kr-me .ttm-app-me__list {
   padding: 0;
   border: 0;
@@ -758,11 +851,22 @@ html[data-lv] .kr-me .ttm-app-me__list {
 }
 
 html[data-lv] .kr-me .ttm-app-me__list > li + li {
-  border-top: 1px solid rgba(201, 184, 255, 0.08);
+  border-top: 1px solid var(--kr-p-line);
 }
 
 html[data-lv] .kr-me .ttm-app-me__row {
   padding-inline: 0.35rem;
+  color: var(--kr-p-ink) !important;
+}
+
+html[data-lv] .kr-me .ttm-app-me__premium-title {
+  color: var(--kr-p-ink) !important;
+}
+
+html[data-lv] .kr-me .ttm-app-me__row--logout,
+html[data-lv] .kr-me .ttm-app-me__row--logout .ttm-app-me__row-icon,
+html[data-lv] .kr-me .ttm-app-me__row--logout .ttm-app-me__row-label {
+  color: var(--kr-p-accent) !important;
 }
 
 /* ── Map (B): the map across the width, the chosen person as a photo card ─────── */
