@@ -3,7 +3,7 @@
 import "./app-likes.css"
 import Image from "@/client/components/ui/smart-image"
 import Link from "next/link"
-import { Check, ChevronRight, Crown, Heart, Hourglass } from "lucide-react"
+import { Check, ChevronRight, Crown, Heart } from "lucide-react"
 import { useI18n } from "@/client/lib/i18n"
 import type { SwipeProfile } from "@/client/lib/demo-profiles"
 import type { MatchDto } from "@/server/matches/types"
@@ -33,9 +33,18 @@ function PhotoStack({ photos, blurred }: { photos: string[]; blurred: boolean })
         shown.map((src, i) => (
           <div
             key={`${src}-${i}`}
-            className={cn("ttm-app-likes__stack-photo", `ttm-app-likes__stack-photo--${shown.length}-${i}`)}
+            className={cn(
+              "ttm-app-likes__stack-photo",
+              `ttm-app-likes__stack-photo--${shown.length}-${i}`
+            )}
           >
-            <Image src={src} alt="" fill sizes="180px" className={cn("object-cover", blurred && "ttm-app-likes__blur")} />
+            <Image
+              src={src}
+              alt=""
+              fill
+              sizes="180px"
+              className={cn("object-cover", blurred && "ttm-app-likes__blur")}
+            />
           </div>
         ))
       )}
@@ -49,37 +58,34 @@ function PhotoStack({ photos, blurred }: { photos: string[]; blurred: boolean })
   )
 }
 
-/** Up to four photos of the people who liked you, as a grid of tiles (blurred without Premium). */
-function PhotoGrid({ photos, blurred }: { photos: string[]; blurred: boolean }) {
-  const shown = photos.slice(0, 4)
-  return (
-    <div className={cn("kr-likes-grid", shown.length === 1 && "is-single")} aria-hidden>
-      {shown.map((src, i) => (
-        <div key={`${src}-${i}`} className="kr-likes-grid__tile">
-          <Image src={src} alt="" fill sizes="50vw" className={cn("object-cover", blurred && "ttm-app-likes__blur")} />
-          <span className="kr-likes-grid__heart">
-            <Heart fill="currentColor" strokeWidth={0} />
-          </span>
-        </div>
-      ))}
-    </div>
-  )
-}
-
 /**
  * Likes screen of the native app / installed PWA (rendered only when html[data-ttm-app] is set).
  * Real data only: incoming likes, the newest match, premium state.
  */
-export function AppLikesView({ likes, count, premium, freshMatch, onLikeBack, onOpenPremium }: AppLikesViewProps) {
+export function AppLikesView({
+  likes,
+  count,
+  premium,
+  freshMatch,
+  onLikeBack,
+  onOpenPremium,
+}: AppLikesViewProps) {
   const { t } = useI18n()
   const photos = likes.map((p) => p.image).filter(Boolean)
   const hasLikes = count > 0 || likes.length > 0
+  // "Сутки": the people who liked you as a grid of tall photo cards (blurred without Premium).
+  const showGrid = !freshMatch && hasLikes
+  const total = Math.max(count, likes.length)
 
   return (
     <div className="ttm-app-likes">
       <header className="ttm-app-likes__head">
-        <h1 className="ttm-app-likes__title">{t("tabLikes")}</h1>
-        <p className="ttm-app-likes__subtitle">{t("likesSubtitle")}</p>
+        <h1 className="ttm-app-likes__title kr-sky-display">
+          {showGrid ? t("krLikesTitle") : t("tabLikes")}
+        </h1>
+        <p className="ttm-app-likes__subtitle">
+          {showGrid ? t("krLikesSubtitle") : t("likesSubtitle")}
+        </p>
       </header>
 
       {freshMatch ? (
@@ -103,20 +109,64 @@ export function AppLikesView({ likes, count, premium, freshMatch, onLikeBack, on
           </Link>
         </section>
       ) : hasLikes ? (
-        <section className="ttm-app-likes__hero kr-likes-hero">
-          {photos.length > 0 ? <PhotoGrid photos={photos} blurred={!premium} /> : <PhotoStack photos={photos} blurred={!premium} />}
-          <h2 className="ttm-app-likes__hero-title">{t("likesPaywallTitle")}</h2>
-          <p className="ttm-app-likes__hero-body">
+        <section className="kr-likes" aria-label={t("likesSubtitle")}>
+          {premium && likes.length > 0 ? (
+            <ul className="kr-likes__grid">
+              {likes.map((p) => (
+                <li key={p.userId ?? p.id} className="kr-likes__tile">
+                  <Image
+                    src={p.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 640px) 50vw, 15rem"
+                    className="object-cover"
+                  />
+                  <span className="kr-likes__name">
+                    {p.name}
+                    {p.age ? `, ${p.age}` : ""}
+                  </span>
+                  <button
+                    type="button"
+                    className="kr-likes__like-back"
+                    onClick={() => onLikeBack(p)}
+                    aria-label={`${t("likesLikeBack")}: ${p.name}`}
+                  >
+                    <Heart aria-hidden fill="currentColor" strokeWidth={0} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : photos.length > 0 ? (
+            <ul className="kr-likes__grid" aria-hidden>
+              {photos.slice(0, 4).map((src, i) => (
+                <li key={`${src}-${i}`} className="kr-likes__tile is-hidden">
+                  <Image
+                    src={src}
+                    alt=""
+                    fill
+                    sizes="50vw"
+                    className="object-cover ttm-app-likes__blur"
+                  />
+                  <span className="kr-likes__heart">
+                    <Heart fill="currentColor" strokeWidth={0} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <PhotoStack photos={[]} blurred={false} />
+          )}
+          <p className="kr-likes__count">
             {premium
-              ? t("appLikesCount").replace("{count}", String(Math.max(count, likes.length)))
-              : t("likesPaywallBody").replace("{count}", String(Math.max(count, likes.length)))}
-          </p>
-          <p className="kr-likes-hint">
-            <Hourglass aria-hidden strokeWidth={1.8} />
-            {t("appFeedTimeHint")}
+              ? t("appLikesCount").replace("{count}", String(total))
+              : t("likesPaywallBody").replace("{count}", String(total))}
           </p>
           {!premium && (
-            <button type="button" onClick={onOpenPremium} className="ttm-app-likes__btn ttm-app-likes__btn--primary">
+            <button
+              type="button"
+              onClick={onOpenPremium}
+              className="ttm-app-likes__btn ttm-app-likes__btn--primary kr-likes__cta"
+            >
               {t("likesPaywallCta")}
             </button>
           )}
@@ -132,33 +182,6 @@ export function AppLikesView({ likes, count, premium, freshMatch, onLikeBack, on
         </section>
       )}
 
-      {premium && likes.length > 0 && (
-        <ul className="ttm-app-likes__list" aria-label={t("likesSubtitle")}>
-          {likes.map((p) => (
-            <li key={p.userId ?? p.id} className="ttm-app-likes__row">
-              <span className="ttm-app-likes__avatar">
-                <Image src={p.image} alt="" fill sizes="56px" className="object-cover" />
-              </span>
-              <span className="ttm-app-likes__row-text">
-                <span className="ttm-app-likes__row-name">
-                  {p.name}
-                  {p.age ? `, ${p.age}` : ""}
-                </span>
-                {p.location && p.location !== "—" && <span className="ttm-app-likes__row-meta">{p.location}</span>}
-              </span>
-              <button
-                type="button"
-                className="ttm-app-likes__like-back"
-                onClick={() => onLikeBack(p)}
-                aria-label={t("likesLikeBack")}
-              >
-                <Heart aria-hidden fill="currentColor" strokeWidth={0} />
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-
       {!premium && (
         <button type="button" className="ttm-app-likes__premium" onClick={onOpenPremium}>
           <span className="ttm-app-likes__crown" aria-hidden>
@@ -166,7 +189,9 @@ export function AppLikesView({ likes, count, premium, freshMatch, onLikeBack, on
           </span>
           <span className="ttm-app-likes__premium-text">
             <span className="ttm-app-likes__premium-title">{t("appLikesPremiumTitle")}</span>
-            {(["appLikesPremiumPerk1", "appLikesPremiumPerk2", "appLikesPremiumPerk3"] as const).map((k) => (
+            {(
+              ["appLikesPremiumPerk1", "appLikesPremiumPerk2", "appLikesPremiumPerk3"] as const
+            ).map((k) => (
               <span key={k} className="ttm-app-likes__perk">
                 <Check aria-hidden strokeWidth={2.4} />
                 {t(k)}

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react"
 import Image from "@/client/components/ui/smart-image"
 import Link from "next/link"
 import { useI18n } from "@/client/lib/i18n"
-import { getLikedYouProfiles, getSocialState, likeBack } from "@/client/lib/social-store"
+import { getLikedYouProfiles, getSocialState, likeBack, recordSwipe } from "@/client/lib/social-store"
 import type { SwipeProfile } from "@/client/lib/demo-profiles"
 import { PresenceBadge, presenceFromProfileId } from "@/client/components/activity/presence-badge"
 import { MatchCelebrationScreen } from "@/client/components/app/match-celebration-screen"
@@ -188,7 +188,12 @@ export function LikesPanel() {
       openUpgrade("likedYou")
       return
     }
-    void likeBack(profile.id, locale, location.position).then((matched) => {
+    // Real people who liked you are not in the local demo list: like the profile itself (server
+    // like with its user id); demo profiles keep the local path.
+    const like = profile.userId
+      ? recordSwipe(profile, "right", locale, location.position).then((r) => r.matched)
+      : likeBack(profile.id, locale, location.position)
+    void like.then((matched) => {
       if (matched) {
         setFirstMatchMode(isFirstMatchPending())
         setMatchedProfile(profile)

@@ -848,74 +848,6 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-likes__titl
   line-height: 1.05;
 }
 
-html[data-lv] .ttm-app-likes__hero.kr-likes-hero {
-  align-items: stretch;
-  text-align: left;
-}
-
-.kr-likes-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-  margin: 0.4rem 0 1.1rem;
-}
-
-.kr-likes-grid.is-single {
-  grid-template-columns: 1fr;
-}
-
-.kr-likes-grid__tile {
-  position: relative;
-  /* Scales with the screen height so the Premium button stays above the dock on phones. */
-  height: clamp(8.5rem, 19svh, 13.5rem);
-  overflow: hidden;
-  border-radius: 22px;
-  background: var(--lv-surface, #161120);
-}
-
-.kr-likes-grid.is-single .kr-likes-grid__tile {
-  height: 18rem;
-}
-
-.kr-likes-grid__heart {
-  position: absolute;
-  left: 0.7rem;
-  bottom: 0.7rem;
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 999px;
-  background: rgba(14, 11, 20, 0.5);
-  color: var(--lv-pink, #c9b8ff);
-}
-
-.kr-likes-grid__heart svg {
-  width: 0.95rem;
-  height: 0.95rem;
-}
-
-html[data-lv] .kr-likes-hero .ttm-app-likes__hero-title {
-  font-size: 1.35rem;
-  font-weight: 600;
-}
-
-.kr-likes-hint {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0.8rem 0 1rem;
-  font-size: 0.82rem;
-  color: var(--lv-text-2, #aba5ba);
-}
-
-.kr-likes-hint svg {
-  width: 0.95rem;
-  height: 0.95rem;
-  flex-shrink: 0;
-  color: var(--kr-sand, #2fd3b4);
-}
-
 /* Map: the stage gives way so the photo card fits above the dock. */
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map {
   height: calc(100dvh - var(--ttm-header-height, 3rem) - var(--ttm-dock-height, 4.75rem) - 1.5rem);
@@ -1390,4 +1322,182 @@ html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__crown {
 
 html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__premium > svg {
   color: var(--kr-c-soft);
+}
+
+/* ── "Сутки" design: likes ─────────────────────────────────────────────────────
+   The sky behind the screen, as in the feed and the chats. The people who liked you are tall
+   photo cards in two columns: name and age on the photo, a warm heart to like back (Premium);
+   without Premium the same cards, blurred, and the button to open Premium below. */
+html[data-lv] .ttm-native-app--likes.ttm-native-app--likes.ttm-native-app--likes.ttm-native-app {
+  background: var(--kr-sky) !important;
+}
+
+html[data-lv]:has(.ttm-native-app--likes),
+html[data-lv]:has(.ttm-native-app--likes) body {
+  background-color: var(--kr-sky-end) !important;
+}
+
+html[data-lv][data-lv-theme] .ttm-native-app--likes.ttm-native-app--likes .ttm-floating-header {
+  border-bottom-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-likes.ttm-app-likes {
+  --kr-l-ink: #fff2d6;
+  --kr-l-soft: rgba(255, 242, 214, 0.72);
+  --kr-l-panel: rgba(255, 242, 214, 0.07);
+  --kr-l-line: rgba(255, 242, 214, 0.12);
+  --kr-l-cta: #fff2d6;
+  --kr-l-cta-ink: #1b1644;
+  color: var(--kr-l-ink);
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-native-app .ttm-app-likes.ttm-app-likes {
+  --kr-l-ink: #2a1633;
+  --kr-l-soft: rgba(42, 22, 51, 0.7);
+  --kr-l-panel: rgba(255, 249, 242, 0.62);
+  --kr-l-line: rgba(42, 22, 51, 0.1);
+  --kr-l-cta: #2a1633;
+  --kr-l-cta-ink: #ffe7cf;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-likes .ttm-app-likes__title {
+  font-size: clamp(2rem, 9.5vw, 2.4rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.05;
+  letter-spacing: -0.035em !important;
+  color: var(--kr-l-ink) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__subtitle,
+html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__hero-body {
+  color: var(--kr-l-soft) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__subtitle {
+  max-width: 22rem;
+  margin-top: 0.5rem;
+  line-height: 1.45;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__hero-title {
+  color: var(--kr-l-ink) !important;
+}
+
+.kr-likes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.kr-likes__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kr-likes__tile {
+  position: relative;
+  aspect-ratio: 0.78;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: rgba(255, 159, 122, 0.3);
+  box-shadow: 0 18px 36px -24px rgba(20, 12, 28, 0.55);
+}
+
+/* Name and age on a soft dusk at the bottom of the photo. */
+.kr-likes__tile::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(to top, rgba(30, 16, 40, 0.82), rgba(30, 16, 40, 0));
+  pointer-events: none;
+}
+
+html[data-lv] .kr-likes__name {
+  position: absolute;
+  left: 0.95rem;
+  right: 3.6rem;
+  bottom: 1rem;
+  z-index: 1;
+  overflow: hidden;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff7ee;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-lv] .kr-likes__like-back,
+.kr-likes__heart {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe7cf 0%, #ffb48e 100%);
+  box-shadow: 0 0 0 3px rgba(255, 242, 214, 0.35);
+  color: #c2405f;
+}
+
+.kr-likes__like-back svg,
+.kr-likes__heart svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.kr-likes__like-back:active {
+  transform: scale(0.94);
+}
+
+html[data-lv] .kr-likes__count {
+  margin: 0.15rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--kr-l-soft);
+}
+
+html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__btn--primary {
+  border: 0;
+  background: var(--kr-l-cta) !important;
+  box-shadow: none !important;
+  color: var(--kr-l-cta-ink) !important;
+  font-family: var(--kr-font-sky) !important;
+  font-weight: 500 !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__btn--primary * {
+  font-family: inherit !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__btn--ghost {
+  border-color: var(--kr-l-line) !important;
+  background: transparent !important;
+  color: var(--kr-l-ink) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__premium {
+  border-color: var(--kr-l-line) !important;
+  background: var(--kr-l-panel) !important;
+  color: var(--kr-l-ink) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__perk,
+html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__chevron {
+  color: var(--kr-l-soft) !important;
+}
+
+html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__crown {
+  background: rgba(255, 217, 176, 0.25) !important;
+  color: #f3a55f !important;
 }

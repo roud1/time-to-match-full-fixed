@@ -2107,6 +2107,8 @@
   "sandExpired": "Time is up",
   "krMatchTitle": "It's mutual",
   "krMatchSunrise": "The sun has risen over you two",
+  "krLikesTitle": "They like you",
+  "krLikesSubtitle": "Like them back and your shared 24 hours begin.",
   "krMatchSubtitle": "24 hours to start talking. Messaging extends the time.",
   "krMatchWrite": "Message {name}",
   "krMeStrength": "Profile {n}% complete.",
