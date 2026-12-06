@@ -1590,5 +1590,6 @@
   "adminResetCopy": "Скопировать",
   "adminResetCopied": "Скопировано",
   "adminResetNotFound": "Аккаунт с таким email не найден.",
-  "adminResetFailed": "Не удалось создать ссылку. Попробуйте ещё раз."
+  "adminResetFailed": "Не удалось создать ссылку. Попробуйте ещё раз.",
+  "feedTagline": "Успей влюбиться"
 }
