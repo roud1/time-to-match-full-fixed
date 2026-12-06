@@ -258,20 +258,6 @@ html[data-lv] body :is(h1.kr-display, .bd-title--hero, .xp-mobile-home__title) {
 }
 
 /* People's names (profile header, chat header, cards, celebration). */
-html[data-lv] body :is(
-    .ttm-app-me__name,
-    .ttm-app-detail__name,
-    .ttm-app-swipe__name,
-    .ttm-chat-room-header__name,
-    .ttm-match-celebration__name,
-    .lv-profile__name
-  ) {
-  font-weight: var(--kr-w-light) !important;
-  letter-spacing: var(--kr-tracking-title) !important;
-}
-html[data-lv] body :is(.ttm-app-me__name, .ttm-app-detail__name, .ttm-app-swipe__name, .lv-profile__name) {
-  font-size: var(--kr-fs-name) !important;
-}
 
 /* Body text sizes inside the app. */
 html[data-lv] body :is(p, li, dd, label, td) {
@@ -288,22 +274,6 @@ html[data-lv] body .bd-msg {
 }
 
 /* Timers: extra light, tabular digits. */
-html[data-lv] body :is(
-    .ttm-countdown-timer__digits,
-    .ttm-timer-block__value,
-    .ttm-welcome-match-timer__value,
-    .ttm-dating-onboarding__clock-value,
-    .ttm-hero__countdown-num,
-    .bd-timer,
-    .kr-timer
-  ) {
-  font-weight: var(--kr-w-xlight) !important;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em !important;
-}
-html[data-lv] body :is(.ttm-timer-block__value, .ttm-welcome-match-timer__value, .kr-timer) {
-  font-size: var(--kr-fs-timer) !important;
-}
 
 /* Buttons: Regular. Primary actions 16 px. */
 html[data-lv] body :is(button, [role="button"], input[type="submit"], input[type="button"]),

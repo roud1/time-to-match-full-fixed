@@ -327,7 +327,10 @@ Set `NEXT_PUBLIC_ANALYTICS_DISABLED=1` to silence beacons in local dev.
 | `/api/billing/webhook` | POST | Stripe signature | `{ received: true }` |
 
 Webhook events handled: `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`.
-- **Mobile** — shared types in `lib/shared`; Expo app post–Phase 3 ([docs/MOBILE_SHARED.md](docs/MOBILE_SHARED.md))
+
+## Housekeeping
+
+Code from earlier designs is removed rather than kept around: files that no screen imports, CSS rules for classes no longer in the markup, translation keys no code reads (in all 9 languages), unused npm packages and outdated phase notes in `docs/`. To repeat the check, build the import graph from the route files (`app/**/page|layout|route…`, `middleware.ts`, `scripts/`, `tests/`) and look for files outside it.
 
 ## Performance
 

@@ -258,54 +258,6 @@ html[data-lv] .kr-time-ring .ttm-app-chats__online {
 }
 
 /* Strip of live matches, the least time first. */
-.kr-time-strip {
-  margin: 0 0 0.4rem;
-}
-
-.kr-time-strip__intro {
-  margin: 0 1.25rem 0.85rem;
-  max-width: 22rem;
-  font-size: 0.86rem;
-  line-height: 1.4;
-  color: var(--lv-text-2, #aba5ba);
-}
-
-.kr-time-strip__list {
-  display: flex;
-  gap: 0.9rem;
-  margin: 0;
-  padding: 0 1.25rem 0.35rem;
-  overflow-x: auto;
-  list-style: none;
-  scrollbar-width: none;
-}
-
-.kr-time-strip__list::-webkit-scrollbar {
-  display: none;
-}
-
-.kr-time-strip__item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-  width: 4.6rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--lv-text, #f5f3fa);
-  font: inherit;
-}
-
-.kr-time-strip__name {
-  max-width: 100%;
-  margin-top: 0.3rem;
-  overflow: hidden;
-  font-size: 0.82rem;
-  font-weight: 600;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .kr-time-ring.is-low {

@@ -239,7 +239,7 @@ Leave `DATABASE_URL` empty in `.env.local` to stay in **demo mode**.
 
 ## Realtime
 
-WebSockets are **not** embedded in this Next process. Use a managed realtime layer (Ably, Pusher, Supabase Realtime, Liveblocks) or a separate Node **ws** / **Socket.IO** service behind Redis — see `lib/server/realtime.ts`.
+WebSockets are **not** embedded in this Next process. Use a managed realtime layer (Ably, Pusher, Supabase Realtime, Liveblocks) or a separate Node **ws** / **Socket.IO** service behind Redis — see `server/realtime/`.
 
 ---
 
