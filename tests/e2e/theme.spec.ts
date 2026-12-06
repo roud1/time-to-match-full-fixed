@@ -12,8 +12,8 @@ test.describe("Light / dark appearance", () => {
     await page.goto("/login")
     await expect(page.locator("html")).toHaveAttribute("data-lv-theme", "light")
     const bg = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)
-    expect(bg).toBe("rgb(247, 243, 238)")
-    await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute("content", "#f7f3ee")
+    expect(bg).toBe("rgb(238, 243, 249)")
+    await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute("content", "#eef3f9")
   })
 
   test("'system' follows the phone setting", async ({ browser }) => {

@@ -82,7 +82,7 @@ test.describe("Feed: Сутки design @db", () => {
         } else {
           for (const ph of ["dawn", "day", "dusk"] as const) {
             await page.evaluate((v) => document.documentElement.setAttribute("data-kr-sky", v), ph)
-            expect(await sky(), ph).toContain("rgb(247, 243, 238)")
+            expect(await sky(), ph).toContain("rgb(238, 243, 249)")
           }
         }
 
