@@ -1,16 +1,5 @@
 /* ─── Premium dark landing (homepage only) ─── */
 
-html:has(.ttm-premium-landing) .site-bg-root,
-html:has(.ttm-premium-landing) .ttm-lang-switcher {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-html:has(.ttm-premium-landing) {
-  color-scheme: dark;
-}
-
 @keyframes ttm-premium-ambient-shift {
   0% {
     opacity: 0.85;

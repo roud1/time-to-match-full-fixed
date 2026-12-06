@@ -3,7 +3,7 @@ import { createTestUser, markEmailVerified, registerUserViaApi } from "./helpers
 
 /**
  * Profile in the "Сутки" design: the photo across the top with «Профиль» over it and a link to
- * settings, then name and age in Unbounded, the city, the story and the interests (saved on the
+ * settings, then name and age in Cormorant Garamond, the city, the story and the interests (saved on the
  * server, as for anyone who signed in on a new phone), and «Редактировать профиль».
  */
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3000"
@@ -38,7 +38,7 @@ test.describe("Profile: Сутки design @db", () => {
             birthdate: `${new Date().getFullYear() - 29}-01-01`,
             customCity: "Москва",
             bio,
-            photoUrls: ["/demo/people/demo-3.jpg"],
+            photoUrls: ["/demo/people/demo-3.jpg", "/demo/people/demo-1.jpg", "/demo/people/demo-2.jpg"],
             sensitiveDataConsentAt: new Date().toISOString(),
           })} WHERE id=${u.id}`
           await sql`INSERT INTO user_interests (user_id, interest_id)
@@ -65,7 +65,7 @@ test.describe("Profile: Сутки design @db", () => {
         await expect(me.locator(".kr-me__screen")).toHaveText("Профиль", { timeout: 25_000 })
         const name = me.locator(".kr-me__name")
         await expect(name).toContainText("Саша, 29")
-        expect(await name.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Unbounded")
+        expect(await name.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Cormorant Garamond")
         await expect(me.locator(".kr-me__bio")).toHaveText(bio)
         // Interests saved only on the server are shown by name.
         await expect(me.locator(".kr-me__tag")).toHaveText(["Кино", "Музыка", "Путешествия"], { timeout: 15_000 })
@@ -87,6 +87,25 @@ test.describe("Profile: Сутки design @db", () => {
         }
 
         if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/profile-${theme}.png` })
+
+        // All photos can be browsed: one bar per photo; a tap on the right half or a swipe moves on.
+        const hero = me.locator(".kr-me__hero")
+        await expect(hero.locator(".kr-me__slide")).toHaveCount(3)
+        const dots = hero.locator(".kr-me__dot")
+        await expect(dots).toHaveCount(3)
+        await expect(dots.nth(0)).toHaveAttribute("aria-current", "true")
+        const box = (await hero.boundingBox())!
+        await page.mouse.click(box.x + box.width * 0.8, box.y + box.height * 0.6)
+        await expect(dots.nth(1)).toHaveAttribute("aria-current", "true")
+        const track = hero.locator(".kr-me__track")
+        await expect
+          .poll(() => track.evaluate((el) => Math.round(el.scrollLeft / el.clientWidth)))
+          .toBe(1)
+        // Swipe (scroll) to the last photo.
+        await track.evaluate((el) => el.scrollTo({ left: el.clientWidth * 2 }))
+        await expect(dots.nth(2)).toHaveAttribute("aria-current", "true")
+        await page.mouse.click(box.x + box.width * 0.2, box.y + box.height * 0.6)
+        await expect(dots.nth(1)).toHaveAttribute("aria-current", "true")
 
         // «Редактировать профиль» opens the form.
         await me.locator(".kr-me__edit").click()

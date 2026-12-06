@@ -807,7 +807,7 @@ export function ProfileScreen() {
       <AppProfileHome
         name={profile.name}
         age={profile.birthdate ? getAgeFromBirthdate(profile.birthdate) : null}
-        photo={photos[0] ?? null}
+        photos={photos}
         verified={Boolean(photoVerified || meUser?.photo_verified)}
         premium={isPremiumActive(profile)}
         expiresAt={meUser?.profileExpiresAt}

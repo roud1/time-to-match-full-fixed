@@ -4,7 +4,7 @@ import { createTestUser, markEmailVerified, registerUserViaApi } from "./helpers
 /**
  * Chat list in the "Сутки" design: conversations grouped by their sky ("Скоро закат" under 4 hours,
  * "Впереди ещё день" otherwise), a small sky on the right with the hours left (night / evening /
- * day), the title in Unbounded and the sky behind the list.
+ * day), the title in Cormorant Garamond and the sky behind the list.
  */
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3000"
 
@@ -24,7 +24,7 @@ test.describe("Chats: Сутки design @db", () => {
     test.skip(ready.mode !== "production" || ready.database !== "ok", "Requires Postgres")
   })
 
-  test("grouped by hours left, sky discs, Unbounded title", async ({ browser }) => {
+  test("grouped by hours left, sky discs, Cormorant Garamond title", async ({ browser }) => {
     test.setTimeout(150_000)
     const ctx = () => playwrightRequest.newContext({ baseURL, extraHTTPHeaders: { origin: baseURL } })
     const me = await ctx()
@@ -99,9 +99,9 @@ test.describe("Chats: Сутки design @db", () => {
           await expect(disc).toHaveText(/\d+ ч/)
         }
 
-        // Title in Unbounded; the sky behind the list.
+        // Title in Cormorant Garamond; the sky behind the list.
         const title = page.locator(".ttm-app-chats__title")
-        expect(await title.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Unbounded")
+        expect(await title.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Cormorant Garamond")
         const bg = await page.locator(".ttm-native-app--chat").evaluate((el) => getComputedStyle(el).backgroundImage)
         expect(bg).toContain("linear-gradient")
         if (theme === "dark") expect(bg).toContain("rgb(20, 18, 56)")

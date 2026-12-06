@@ -3,7 +3,7 @@
 import "./app-profile-home.css"
 import "@/client/components/app/kairo-redesign.css"
 import Link from "next/link"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "@/client/components/ui/smart-image"
 import {
   Bell,
@@ -30,7 +30,8 @@ import { strengthHintKey } from "@/client/components/profile/profile-strength-ut
 type AppProfileHomeProps = {
   name: string
   age: number | null
-  photo: string | null
+  /** All of the user's photos, main one first. */
+  photos: string[]
   verified: boolean
   premium: boolean
   /** ISO time the profile leaves the feed (null = no expiry known). */
@@ -51,8 +52,18 @@ type AppProfileHomeProps = {
  * Profile & settings ("Профиль") of the native app / installed PWA — rendered only when html[data-ttm-app] is set.
  * Every row opens an existing, working screen; nothing here is decorative.
  */
-export function AppProfileHome({ name, age, photo, verified, premium, expiresAt, city, strength, bio, interests, onEdit, onLogout }: AppProfileHomeProps) {
+export function AppProfileHome({ name, age, photos, verified, premium, expiresAt, city, strength, bio, interests, onEdit, onLogout }: AppProfileHomeProps) {
   const { t } = useI18n()
+  // Photo hero: swipe (scroll-snap) or tap the left/right side to move between photos.
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [photoIndex, setPhotoIndex] = useState(0)
+  const showPhoto = (i: number) => {
+    const el = trackRef.current
+    if (!el || photos.length === 0) return
+    const next = Math.max(0, Math.min(photos.length - 1, i))
+    el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" })
+    setPhotoIndex(next)
+  }
   const { data: matches } = useMatches()
   const now = useNow(60_000)
   // Live matches, the one with the least time first (the same sand rings as in Chats).
@@ -124,14 +135,46 @@ export function AppProfileHome({ name, age, photo, verified, premium, expiresAt,
       {/* "Сутки": the photo across the top with the screen title over it, then the name, the
           story and the interests centred under it, and the button to edit. */}
       <div className="kr-me__hero">
-        {photo ? (
-          <Image src={photo} alt="" fill sizes="100vw" className="object-cover" priority />
+        {photos.length > 0 ? (
+          <div
+            ref={trackRef}
+            className="kr-me__track"
+            onScroll={(e) => {
+              const el = e.currentTarget
+              if (el.clientWidth > 0) setPhotoIndex(Math.round(el.scrollLeft / el.clientWidth))
+            }}
+            onClick={(e) => {
+              if (photos.length < 2) return
+              const box = e.currentTarget.getBoundingClientRect()
+              showPhoto(e.clientX - box.left < box.width / 2 ? photoIndex - 1 : photoIndex + 1)
+            }}
+          >
+            {photos.map((src, i) => (
+              <div key={`${src}-${i}`} className="kr-me__slide">
+                <Image src={src} alt="" fill sizes="100vw" className="object-cover" priority={i === 0} />
+              </div>
+            ))}
+          </div>
         ) : (
           <span className="kr-me__nophoto" aria-hidden>
             <UserRound strokeWidth={1.2} />
           </span>
         )}
         <span className="kr-me__veil" aria-hidden />
+        {photos.length > 1 && (
+          <div className="kr-me__dots">
+            {photos.map((src, i) => (
+              <button
+                key={`${src}-${i}`}
+                type="button"
+                className={i === photoIndex ? "kr-me__dot is-on" : "kr-me__dot"}
+                aria-label={`${i + 1} / ${photos.length}`}
+                aria-current={i === photoIndex ? "true" : undefined}
+                onClick={() => showPhoto(i)}
+              />
+            ))}
+          </div>
+        )}
         <p className="kr-me__screen kr-sky-display">{t("tabProfile")}</p>
         <Link href="/settings" className="kr-me__settings" aria-label={t("settingsTitle")}>
           <Settings aria-hidden strokeWidth={1.8} />

@@ -108,9 +108,6 @@ html[data-lv][data-lv-theme="light"] .ttm-app-profile[role="dialog"] {
 }
 
 /* ── client/components/app/match-celebration-luvia.css ── */
-html[data-lv][data-lv-theme="light"] .lv-match__title {
-  color: var(--lv-text);
-}
 
 html[data-lv][data-lv-theme="light"] .lv-match__starters button {
   border: 1px solid var(--lv-border, rgba(29, 21, 40, 0.1));

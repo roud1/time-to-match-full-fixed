@@ -3,7 +3,7 @@ import { createTestUser, markEmailVerified, registerUserViaApi } from "./helpers
 
 /**
  * Feed in the "Сутки" design: the sky behind the card follows the theme (night) or, in the light
- * theme, the time of day (dawn / day / evening); the name and the like button use Unbounded; the
+ * theme, the time of day (dawn / day / evening); the name and the like button use Cormorant Garamond; the
  * hourglass hint is no longer painted as a white square in the light theme; greeting instead of
  * the logo bar; buttons below the card; floating dock with the active tab as a named pill.
  */
@@ -25,7 +25,7 @@ test.describe("Feed: Сутки design @db", () => {
     test.skip(ready.mode !== "production" || ready.database !== "ok", "Requires Postgres")
   })
 
-  test("sky by theme and time of day, Unbounded name and button, readable hint", async ({ browser }) => {
+  test("sky by theme and time of day, Cormorant Garamond name and button, readable hint", async ({ browser }) => {
     test.setTimeout(120_000)
     const ctx = () => playwrightRequest.newContext({ baseURL, extraHTTPHeaders: { origin: baseURL } })
     const a = await ctx()
@@ -90,11 +90,11 @@ test.describe("Feed: Сутки design @db", () => {
           }
         }
 
-        // Unbounded for the name (on its inner span too) and the like button.
+        // Cormorant Garamond for the name (on its inner span too) and the like button.
         const nameFont = await name.locator("span").first().evaluate((el) => getComputedStyle(el).fontFamily)
-        expect(nameFont).toContain("Unbounded")
+        expect(nameFont).toContain("Cormorant Garamond")
         const like = page.locator(".ttm-app-feed-actions__btn--like").first()
-        expect(await like.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Unbounded")
+        expect(await like.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Cormorant Garamond")
         // Warm-light pill on the night sky, night-ink pill on the bright sky.
         expect(await like.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
           theme === "dark" ? "rgb(255, 242, 214)" : "rgb(42, 22, 51)"
@@ -108,8 +108,8 @@ test.describe("Feed: Сутки design @db", () => {
         expect(hintBg).toBe("rgba(0, 0, 0, 0)")
 
         // Greeting for the time of day instead of the logo bar.
-        await expect(page.locator(".kr-sky-greeting")).toHaveText(/\S/)
-        expect(await page.locator(".kr-sky-greeting").evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Unbounded")
+        await expect(page.locator(".kr-sky-greeting")).toHaveText("Kairo")
+        expect(await page.locator(".kr-sky-greeting").evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Cormorant Garamond")
 
         // Only pass and like below the card (as in the mockup).
         await expect(page.locator(".ttm-app-feed-actions__btn--rewind")).toBeHidden()

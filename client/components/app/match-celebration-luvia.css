@@ -61,26 +61,6 @@ html[data-lv] .lv-match[role="dialog"] {
   background: linear-gradient(135deg, rgba(var(--kr-accent-rgb, 243, 92, 168), 0.35), rgba(var(--kr-accent2-rgb, 155, 77, 255), 0.35));
 }
 
-.lv-match__title {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0;
-  font-family: var(--font-sans, inherit);
-  font-size: clamp(2rem, 9vw, 2.4rem);
-  font-weight: 700;
-  line-height: 1.1;
-  color: #fff;
-}
-
-.lv-match__subtitle {
-  max-width: 19rem;
-  margin: 0.75rem 0 0;
-  font-size: 1rem;
-  line-height: 1.45;
-  color: var(--lv-text-2, #b9afc5);
-}
-
 .lv-match__starters {
   width: 100%;
   margin-top: clamp(1rem, 3dvh, 1.5rem);
