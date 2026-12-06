@@ -1195,7 +1195,7 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--disc
     linear-gradient(to bottom, rgba(14, 11, 20, 0.55) 0%, rgba(14, 11, 20, 0) 18%);
 }
 
-/* The app's name (instead of the logo bar on the feed), over the photo. */
+/* A short line about the shared day (instead of the logo bar on the feed), over the photo. */
 html[data-lv] body .kr-sky-greeting.kr-sky-greeting {
   display: inline-flex;
   align-items: center;
@@ -1203,10 +1203,11 @@ html[data-lv] body .kr-sky-greeting.kr-sky-greeting {
   margin: 0;
   padding-left: 0.35rem;
   color: #fff2d6;
-  font-size: 2rem !important;
+  min-width: 0;
+  font-size: clamp(1.35rem, 6.4vw, 1.75rem) !important;
   font-weight: 300 !important;
   line-height: 1.1;
-  letter-spacing: 0.04em !important;
+  letter-spacing: 0.01em !important;
   white-space: nowrap;
 }
 
@@ -1231,6 +1232,13 @@ html[data-lv][data-lv-theme="light"] .kr-sky-greeting::after {
   background: #fff6e8;
   box-shadow: 0 0 0 0.45rem rgba(255, 255, 255, 0.35), 0 0 2.2rem 0.8rem rgba(255, 255, 255, 0.45);
   transform: none;
+}
+
+/* On narrow phones the longer lines (e.g. French) need the room the moon/sun would take. */
+@media (max-width: 380px) {
+  .kr-sky-greeting.kr-sky-greeting::after {
+    display: none;
+  }
 }
 
 /* Pass and like as in the mockup: a 4rem ring and a 4rem pill. */

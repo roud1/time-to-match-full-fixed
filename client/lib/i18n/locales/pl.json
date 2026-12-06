@@ -1590,5 +1590,6 @@
   "adminResetCopy": "Kopiuj",
   "adminResetCopied": "Skopiowano",
   "adminResetNotFound": "Brak konta z tym adresem e-mail.",
-  "adminResetFailed": "Nie udało się utworzyć linku. Spróbuj ponownie."
+  "adminResetFailed": "Nie udało się utworzyć linku. Spróbuj ponownie.",
+  "feedTagline": "Miłość nie czeka"
 }

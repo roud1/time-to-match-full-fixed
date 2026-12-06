@@ -1590,5 +1590,6 @@
   "adminResetCopy": "Kopieren",
   "adminResetCopied": "Kopiert",
   "adminResetNotFound": "Kein Konto mit dieser E-Mail.",
-  "adminResetFailed": "Link konnte nicht erstellt werden. Versuch es noch einmal."
+  "adminResetFailed": "Link konnte nicht erstellt werden. Versuch es noch einmal.",
+  "feedTagline": "Liebe wartet nicht"
 }

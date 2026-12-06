@@ -1590,5 +1590,6 @@
   "adminResetCopy": "Copia",
   "adminResetCopied": "Copiato",
   "adminResetNotFound": "Nessun account con questa email.",
-  "adminResetFailed": "Impossibile creare il link. Riprova."
+  "adminResetFailed": "Impossibile creare il link. Riprova.",
+  "feedTagline": "L’amore non aspetta"
 }

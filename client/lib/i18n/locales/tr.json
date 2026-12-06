@@ -1590,5 +1590,6 @@
   "adminResetCopy": "Kopyala",
   "adminResetCopied": "Kopyalandı",
   "adminResetNotFound": "Bu e-postayla hesap yok.",
-  "adminResetFailed": "Bağlantı oluşturulamadı. Tekrar dene."
+  "adminResetFailed": "Bağlantı oluşturulamadı. Tekrar dene.",
+  "feedTagline": "Aşk beklemez"
 }

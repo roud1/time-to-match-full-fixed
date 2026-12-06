@@ -108,7 +108,7 @@ test.describe("Feed: Сутки design @db", () => {
         expect(hintBg).toBe("rgba(0, 0, 0, 0)")
 
         // Greeting for the time of day instead of the logo bar.
-        await expect(page.locator(".kr-sky-greeting")).toHaveText("Kairo")
+        await expect(page.locator(".kr-sky-greeting")).toHaveText("Успей влюбиться")
         expect(await page.locator(".kr-sky-greeting").evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Cormorant Garamond")
 
         // Only pass and like below the card (as in the mockup).

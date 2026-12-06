@@ -1590,5 +1590,6 @@
   "adminResetCopy": "Copy",
   "adminResetCopied": "Copied",
   "adminResetNotFound": "No account with this email.",
-  "adminResetFailed": "Could not create the link. Try again."
+  "adminResetFailed": "Could not create the link. Try again.",
+  "feedTagline": "Love won’t wait"
 }
