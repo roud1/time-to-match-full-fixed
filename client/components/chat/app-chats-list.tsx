@@ -4,7 +4,7 @@ import "./app-chats.css"
 import { useMemo, useRef, useState } from "react"
 import Image from "@/client/components/ui/smart-image"
 import Link from "next/link"
-import { ChevronRight, Crown, MessageCircle, Search, Sparkles, X } from "lucide-react"
+import { ChevronRight, Crown, MessageCircle, Search, Snowflake, Sparkles, X } from "lucide-react"
 import type { ChatThread } from "@/client/lib/social-store"
 import type { SwipeProfile } from "@/client/lib/demo-profiles"
 import type { Locale } from "@/client/lib/i18n"
@@ -26,11 +26,17 @@ import {
 } from "@/client/components/ui/alert-dialog"
 import { cn } from "@/client/lib/utils"
 import { PushInvite } from "@/client/components/pwa/push-invite"
-import { TimeRing } from "@/client/components/time/time-ring"
 import { useMatches } from "@/client/hooks/use-matches"
 import { useNow } from "@/client/hooks/use-now"
 import { findServerMatchForProfile } from "@/client/lib/matches/resolve"
 import { shortLeft, timeLeft, type TimeLeft } from "@/client/lib/match-time-left"
+
+/** The sky of the hours left: night under 4 h, evening under 12 h, day before that. */
+function skyOf(left: TimeLeft): "night" | "dusk" | "day" {
+  if (left.unlimited) return "day"
+  if (left.low) return "night"
+  return left.hours < 12 ? "dusk" : "day"
+}
 
 type AppChatsListProps = {
   threads: ChatThread[]
@@ -114,7 +120,95 @@ export function AppChatsList({
   }
 
   const pulseLast = pulseThread?.messages[pulseThread.messages.length - 1]
-  const showPulse = Boolean(pulseThread) && (!query || "luvia ai".includes(query.trim().toLowerCase()))
+  const showPulse =
+    Boolean(pulseThread) && (!query || "luvia ai".includes(query.trim().toLowerCase()))
+
+  const renderRow = ({ thread, profile }: { thread: ChatThread; profile: SwipeProfile }) => {
+    const last = thread.messages[thread.messages.length - 1]
+    const unread = unreadCount(thread)
+    const online = profile.userId ? Boolean(onlineByUserId[profile.userId]) : false
+    const time = timeFor(thread.profileId)
+    return (
+      <li key={thread.profileId}>
+        <button
+          type="button"
+          className={cn(
+            "ttm-app-chats__row",
+            unread > 0 && "is-unread",
+            activeProfileId === thread.profileId && "is-active"
+          )}
+          aria-current={activeProfileId === thread.profileId ? "true" : undefined}
+          onClick={() => {
+            if (longPressed.current) return
+            onOpen(thread.profileId)
+          }}
+          onPointerDown={() => startPress(thread.profileId)}
+          onPointerUp={endPress}
+          onPointerLeave={endPress}
+          onContextMenu={(e) => {
+            if (!onDeleteThread) return
+            e.preventDefault()
+            setDeleteId(thread.profileId)
+          }}
+        >
+          <span className="ttm-app-chats__avatar">
+            <Image src={profile.image} alt="" fill sizes="56px" className="object-cover" />
+            {online && <span className="ttm-app-chats__online" aria-hidden />}
+          </span>
+          <span className="ttm-app-chats__text">
+            <span className="ttm-app-chats__name">
+              <span className="truncate">{profile.name}</span>
+              {profile.photoVerified === true && (
+                <VerifiedBadge size={15} title={t("photoVerifiedLabel")} className="shrink-0" />
+              )}
+              {unread > 0 && (
+                <span
+                  className="ttm-app-chats__count"
+                  aria-label={t("chatsUnreadCount").replace("{n}", String(unread))}
+                >
+                  {unread > 9 ? "9+" : unread}
+                </span>
+              )}
+            </span>
+            <span className="ttm-app-chats__preview">
+              {/* The server's newer message (not loaded on this device yet) wins over the cached one. */}
+              {(thread.lastText && (!last || last.at < thread.updatedAt)
+                ? thread.lastText
+                : last?.text) ?? t("appChatsSayHi")}
+            </span>
+          </span>
+          <span className="ttm-app-chats__meta">
+            {time?.left ? (
+              <span
+                className={cn(
+                  "kr-sky-disc",
+                  `kr-sky-disc--${skyOf(time.left)}`,
+                  time.frozen && "is-frozen"
+                )}
+                title={time.frozen ? t("timeFrozen") : undefined}
+              >
+                {time.frozen ? (
+                  <Snowflake aria-label={t("timeFrozen")} strokeWidth={1.8} />
+                ) : (
+                  shortLeft(time.left, units)
+                )}
+              </span>
+            ) : (
+              <span className="ttm-app-chats__time">
+                {formatChatThreadPreviewTime(last?.at ?? thread.updatedAt, locale)}
+              </span>
+            )}
+          </span>
+        </button>
+      </li>
+    )
+  }
+
+  // Grouped by the sky of each conversation: about to end first, then the ones with a day ahead.
+  const grouped = rows.map((r) => ({ ...r, time: timeFor(r.thread.profileId) }))
+  const soon = grouped.filter((r) => r.time?.left && r.time.left.low && !r.time.frozen)
+  const ahead = grouped.filter((r) => r.time?.left && !(r.time.left.low && !r.time.frozen))
+  const other = grouped.filter((r) => !r.time?.left)
 
   return (
     <div className={cn("ttm-app-chats", compact && "ttm-app-chats--compact")}>
@@ -156,33 +250,7 @@ export function AppChatsList({
       </div>
 
       <PushInvite />
-      {!compact && !query && !loading && rows.length > 0 && (() => {
-        const timed = rows
-          .map((r) => ({ ...r, time: timeFor(r.thread.profileId) }))
-          .filter((r) => r.time?.left && !r.time.left.expired)
-          .sort((a, b) => (a.time!.left!.ms ?? 0) - (b.time!.left!.ms ?? 0))
-        if (timed.length === 0) return null
-        return (
-          <section className="kr-time-strip" aria-label={t("chatsTimeStrip")}>
-            <p className="kr-time-strip__intro">{t("chatsTimeIntro")}</p>
-            <ul className="kr-time-strip__list">
-              {timed.map(({ thread, profile, time }) => (
-                <li key={thread.profileId}>
-                  <button type="button" className="kr-time-strip__item" onClick={() => onOpen(thread.profileId)}>
-                    <TimeRing left={time!.left} frozen={time!.frozen} size={68}>
-                      <Image src={profile.image} alt="" fill sizes="64px" className="object-cover" />
-                    </TimeRing>
-                    <span className="kr-time-strip__name">{profile.name}</span>
-                    <span className={cn("kr-time-left", time!.left!.low && "is-low", time!.frozen && "is-frozen")}>
-                      {time!.frozen ? t("timeFrozen") : shortLeft(time!.left!, units)}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )
-      })()}
+      {!compact && <p className="ttm-app-chats__intro">{t("chatsTimeIntro")}</p>}
 
       {loading ? (
         <ul className="ttm-app-chats__list" aria-busy>
@@ -195,7 +263,9 @@ export function AppChatsList({
           <span className="ttm-app-chats__empty-icon" aria-hidden>
             <MessageCircle strokeWidth={1.6} />
           </span>
-          <p className="ttm-app-chats__empty-title">{query ? t("appChatsNothingFound") : t("chatEmptyTitle")}</p>
+          <p className="ttm-app-chats__empty-title">
+            {query ? t("appChatsNothingFound") : t("chatEmptyTitle")}
+          </p>
           {!query && <p className="ttm-app-chats__empty-body">{t("chatEmptyBody")}</p>}
           {!query && (
             <Link href="/app" className="ttm-app-chats__empty-cta">
@@ -204,104 +274,72 @@ export function AppChatsList({
           )}
         </div>
       ) : (
-        <ul className="ttm-app-chats__list">
-          {rows.map(({ thread, profile }) => {
-            const last = thread.messages[thread.messages.length - 1]
-            const unread = unreadCount(thread)
-            const online = profile.userId ? Boolean(onlineByUserId[profile.userId]) : false
-            const time = timeFor(thread.profileId)
-            return (
-              <li key={thread.profileId}>
-                <button
-                  type="button"
-                  className={cn(
-                    "ttm-app-chats__row",
-                    unread > 0 && "is-unread",
-                    activeProfileId === thread.profileId && "is-active"
-                  )}
-                  aria-current={activeProfileId === thread.profileId ? "true" : undefined}
-                  onClick={() => {
-                    if (longPressed.current) return
-                    onOpen(thread.profileId)
-                  }}
-                  onPointerDown={() => startPress(thread.profileId)}
-                  onPointerUp={endPress}
-                  onPointerLeave={endPress}
-                  onContextMenu={(e) => {
-                    if (!onDeleteThread) return
-                    e.preventDefault()
-                    setDeleteId(thread.profileId)
-                  }}
-                >
-                  <TimeRing left={time?.left ?? null} frozen={time?.frozen} size={58} className="ttm-app-chats__ring">
-                    <span className="ttm-app-chats__avatar">
-                      <Image src={profile.image} alt="" fill sizes="56px" className="object-cover" />
-                      {online && <span className="ttm-app-chats__online" aria-hidden />}
-                    </span>
-                  </TimeRing>
-                  <span className="ttm-app-chats__text">
-                    <span className="ttm-app-chats__name">
-                      <span className="truncate">{profile.name}</span>
-                      {profile.photoVerified === true && (
-                        <VerifiedBadge size={15} title={t("photoVerifiedLabel")} className="shrink-0" />
-                      )}
-                    </span>
-                    <span className="ttm-app-chats__preview">
-                      {/* The server's newer message (not loaded on this device yet) wins over the cached one. */}
-                      {(thread.lastText && (!last || last.at < thread.updatedAt) ? thread.lastText : last?.text) ??
-                        t("appChatsSayHi")}
-                    </span>
-                  </span>
-                  <span className="ttm-app-chats__meta">
-                    <span className="ttm-app-chats__time">
-                      {formatChatThreadPreviewTime(last?.at ?? thread.updatedAt, locale)}
-                    </span>
-                    {unread > 0 ? (
-                      <span className="ttm-app-chats__count">{unread > 9 ? "9+" : unread}</span>
-                    ) : (
-                      time?.left && (
-                        <span className={cn("kr-time-left", time.left.low && "is-low", time.frozen && "is-frozen")}>
-                          {time.frozen ? t("timeFrozen") : shortLeft(time.left, units)}
-                        </span>
-                      )
-                    )}
-                  </span>
-                </button>
-              </li>
-            )
-          })}
-
-          {showPulse && pulseThread && (
-            <li>
-              <button
-                type="button"
-                className={cn("ttm-app-chats__row", activeProfileId === pulseThread.profileId && "is-active")}
-                onClick={() => onOpen(pulseThread.profileId)}
-              >
-                <span className="ttm-app-chats__avatar ttm-app-chats__avatar--ai" aria-hidden>
-                  <Sparkles strokeWidth={1.8} />
-                </span>
-                <span className="ttm-app-chats__text">
-                  <span className="ttm-app-chats__name">
-                    <span className="truncate">Kairo AI</span>
-                    <span className="ttm-app-chats__ai-chip">{t("pulseInboxBadge")}</span>
-                  </span>
-                  <span className="ttm-app-chats__preview">{pulseLast?.text ?? t("pulseInboxPreview")}</span>
-                </span>
-                <span className="ttm-app-chats__meta">
-                  {pulseLast && (
-                    <span className="ttm-app-chats__time">{formatChatThreadPreviewTime(pulseLast.at, locale)}</span>
-                  )}
-                </span>
-              </button>
-            </li>
+        <div className="ttm-app-chats__groups">
+          {soon.length > 0 && (
+            <section className="ttm-app-chats__group" aria-labelledby="chats-soon">
+              <h2 id="chats-soon" className="ttm-app-chats__group-title">
+                {t("chatsSoonSunset")}
+              </h2>
+              <ul className="ttm-app-chats__list">{soon.map(renderRow)}</ul>
+            </section>
           )}
-        </ul>
+          {ahead.length > 0 && (
+            <section className="ttm-app-chats__group" aria-labelledby="chats-ahead">
+              <h2 id="chats-ahead" className="ttm-app-chats__group-title">
+                {t("chatsDayAhead")}
+              </h2>
+              <ul className="ttm-app-chats__list">{ahead.map(renderRow)}</ul>
+            </section>
+          )}
+          {(other.length > 0 || (showPulse && pulseThread)) && (
+            <section className="ttm-app-chats__group">
+              <ul className="ttm-app-chats__list">
+                {other.map(renderRow)}
+                {showPulse && pulseThread && (
+                  <li>
+                    <button
+                      type="button"
+                      className={cn(
+                        "ttm-app-chats__row",
+                        activeProfileId === pulseThread.profileId && "is-active"
+                      )}
+                      onClick={() => onOpen(pulseThread.profileId)}
+                    >
+                      <span className="ttm-app-chats__avatar ttm-app-chats__avatar--ai" aria-hidden>
+                        <Sparkles strokeWidth={1.8} />
+                      </span>
+                      <span className="ttm-app-chats__text">
+                        <span className="ttm-app-chats__name">
+                          <span className="truncate">Kairo AI</span>
+                          <span className="ttm-app-chats__ai-chip">{t("pulseInboxBadge")}</span>
+                        </span>
+                        <span className="ttm-app-chats__preview">
+                          {pulseLast?.text ?? t("pulseInboxPreview")}
+                        </span>
+                      </span>
+                      <span className="ttm-app-chats__meta">
+                        {pulseLast && (
+                          <span className="ttm-app-chats__time">
+                            {formatChatThreadPreviewTime(pulseLast.at, locale)}
+                          </span>
+                        )}
+                      </span>
+                    </button>
+                  </li>
+                )}
+              </ul>
+            </section>
+          )}
+        </div>
       )}
 
       <ExpiredMatches />
 
-      <button type="button" className="ttm-app-chats__premium" onClick={() => openUpgrade("likedYou")}>
+      <button
+        type="button"
+        className="ttm-app-chats__premium"
+        onClick={() => openUpgrade("likedYou")}
+      >
         <span className="ttm-app-chats__crown" aria-hidden>
           <Crown strokeWidth={1.8} />
         </span>

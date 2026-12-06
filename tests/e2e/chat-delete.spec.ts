@@ -116,7 +116,6 @@ test.describe("Delete chat @db", () => {
       await expect(page.locator(".ttm-app-chats__list, .ttm-app-chats__empty").first()).toBeVisible({ timeout: 20_000 })
       await page.waitForTimeout(1500)
       await expect(page.locator(".ttm-app-chats__row", { hasText: "Echo" })).toHaveCount(0)
-      await expect(page.locator(".kr-time-strip__item", { hasText: "Echo" })).toHaveCount(0)
       await browserCtx.close()
     } finally {
       await sql`DELETE FROM users WHERE id IN ${sql([ua.id, ub.id])}`
