@@ -9,6 +9,15 @@ import { createTestUser, markEmailVerified, registerUserViaApi } from "./helpers
  */
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3000"
 
+/**
+ * The session cookies are Secure (production build). Playwright's API client keeps them but
+ * does not send them over plain http to 127.0.0.1 (CI's address), so pass them by hand.
+ */
+async function sessionCookieHeader(api: import("@playwright/test").APIRequestContext) {
+  const cookies = (await api.storageState()).cookies
+  return { cookie: cookies.map((c) => `${c.name}=${c.value}`).join("; ") }
+}
+
 test.describe("Profile photo upload @db", () => {
   test("a photo added in Edit profile is saved on the server right away", async ({ browser }) => {
     test.setTimeout(90_000)
@@ -43,7 +52,7 @@ test.describe("Profile photo upload @db", () => {
 
       await expect
         .poll(async () => {
-          const res = await api.get("/api/profile/photos")
+          const res = await api.get("/api/profile/photos", { headers: await sessionCookieHeader(api) })
           return ((await res.json()) as { photos?: unknown[] }).photos?.length ?? 0
         }, { timeout: 15_000 })
         .toBe(1)
@@ -93,7 +102,7 @@ test.describe("Profile photo upload @db", () => {
       await page.goto("/app")
       await expect
         .poll(async () => {
-          const res = await api.get("/api/profile/photos")
+          const res = await api.get("/api/profile/photos", { headers: await sessionCookieHeader(api) })
           return ((await res.json()) as { photos?: unknown[] }).photos?.length ?? 0
         }, { timeout: 20_000 })
         .toBe(1)

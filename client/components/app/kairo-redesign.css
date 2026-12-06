@@ -608,6 +608,78 @@ html[data-lv][data-lv-theme="light"] .ttm-app-me.kr-me {
   box-shadow: 0 24px 40px -28px rgba(42, 22, 51, 0.55);
 }
 
+.kr-me__track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+
+.kr-me__track::-webkit-scrollbar {
+  display: none;
+}
+
+.kr-me__slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* One short bar per photo along the bottom of the photo; the current one is solid. */
+.kr-me__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 0.4rem;
+  z-index: 2;
+  display: flex;
+  gap: 0.35rem;
+  transform: translateX(-50%);
+}
+
+/* The button is a tall, easy-to-hit strip; the bar itself is drawn by ::before. */
+.kr-me .kr-me__dots .kr-me__dot {
+  position: relative;
+  width: 1.4rem;
+  min-width: 0;
+  height: 1.5rem;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  transition: width 0.2s;
+}
+
+.kr-me .kr-me__dots .kr-me__dot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 0.22rem;
+  border-radius: 999px;
+  background: rgba(255, 246, 234, 0.45);
+  transform: translateY(-50%);
+  transition: background 0.2s;
+}
+
+.kr-me .kr-me__dots .kr-me__dot.is-on {
+  width: 2.2rem;
+}
+
+.kr-me .kr-me__dots .kr-me__dot.is-on::before {
+  background: #fff6ea;
+}
+
 .kr-me__nophoto {
   position: absolute;
   inset: 0;
@@ -626,6 +698,7 @@ html[data-lv][data-lv-theme="light"] .ttm-app-me.kr-me {
   position: absolute;
   inset: 0;
   background: linear-gradient(to bottom, rgba(42, 22, 51, 0.55) 0%, rgba(42, 22, 51, 0) 32%);
+  pointer-events: none;
 }
 
 html[data-lv] .kr-me .kr-me__screen {
