@@ -2103,6 +2103,7 @@
   "sandFrozen": "Match frozen — the clock is paused",
   "sandExpired": "Time is up",
   "krMatchTitle": "It's mutual",
+  "krMatchSunrise": "The sun has risen over you two",
   "krMatchSubtitle": "24 hours to start talking. Messaging extends the time.",
   "krMatchWrite": "Message {name}",
   "krMeStrength": "Profile {n}% complete.",

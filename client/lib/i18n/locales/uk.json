@@ -2103,6 +2103,7 @@
   "sandFrozen": "Метч заморожено — час стоїть",
   "sandExpired": "Час вийшов",
   "krMatchTitle": "Це взаємно",
+  "krMatchSunrise": "Над вами зійшло сонце",
   "krMatchSubtitle": "24 години, щоб почати розмову. Листування продовжує час.",
   "krMatchWrite": "Написати: {name}",
   "krMeStrength": "Профіль заповнено на {n}%.",

@@ -15,19 +15,20 @@ import { markFirstMatchCelebrated } from "@/client/lib/product-experience"
 import { PushPromptBanner } from "@/client/components/pwa/push-prompt-banner"
 import { trackProductEvent } from "@/client/lib/analytics-client"
 import { trackFunnelOnce } from "@/client/lib/analytics-funnel"
-import { formatExpiryCountdown } from "@/client/lib/expiry"
 import { parseTimeLeftToMs } from "@/client/lib/profile-timer-mood"
 import "@/app/match-celebration.css"
 import "./match-celebration-luvia.css"
-import { MessageCircle, X } from "lucide-react"
+import { X } from "lucide-react"
 
 const MATCH_WINDOW_MS = 24 * 60 * 60 * 1000
 
+/** Hours and minutes left, e.g. "24:00" (the big clock of the screen). */
 function formatMatchTimer(timeLeft: string): string {
-  const ms = parseTimeLeftToMs(timeLeft)
-  // A brand-new match always starts a full 24h window; an unparsable or expired profile timer must not show 00:00:00.
-  if (ms <= 0) return formatExpiryCountdown(MATCH_WINDOW_MS)
-  return formatExpiryCountdown(Math.min(ms, MATCH_WINDOW_MS))
+  const parsed = parseTimeLeftToMs(timeLeft)
+  // A brand-new match always starts a full 24h window; an unparsable or expired profile timer must not show 0:00.
+  const ms = parsed <= 0 ? MATCH_WINDOW_MS : Math.min(parsed, MATCH_WINDOW_MS)
+  const minutes = Math.floor(ms / 60_000)
+  return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`
 }
 
 type MatchCelebrationScreenProps = {
@@ -87,7 +88,7 @@ export function MatchCelebrationScreen({
 
   if (!mounted) return null
 
-  const timerValue = profile ? formatMatchTimer(profile.timeLeft) : "24:00:00"
+  const timerValue = profile ? formatMatchTimer(profile.timeLeft) : "24:00"
 
   return createPortal(
     <AnimatePresence>
@@ -97,7 +98,7 @@ export function MatchCelebrationScreen({
           role="dialog"
           aria-modal
           aria-labelledby="match-celebration-title"
-          className="lv-match"
+          className="lv-match kr-sutki-match"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -108,47 +109,38 @@ export function MatchCelebrationScreen({
           </button>
 
           <div className="lv-match__body">
-            {/* Hourglass: the two of you, the Kairo mark as the waist, the 24 hours below. */}
+            {/* "Сутки": the sun has risen over the two of you; the day ahead is the 24 hours. */}
+            <p className="kr-sutki-match__eyebrow">{t("krMatchTitle")}</p>
+            <h1 id="match-celebration-title" className="kr-sutki-match__title kr-sky-display">
+              {t("krMatchSunrise")}
+            </h1>
             <motion.div
-              className="kr-match-sandpair"
-              initial={reduce ? false : { opacity: 0, y: 12 }}
+              className="kr-sutki-match__pair"
+              initial={reduce ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
               aria-hidden
             >
-              <span className="kr-match-sandpair__photo">
+              <span className="kr-sutki-match__photo">
+                <Image src={profile.image} alt="" fill className="object-cover" sizes="170px" priority />
+              </span>
+              <span className="kr-sutki-match__photo">
                 {myPhoto ? (
-                  <Image src={myPhoto} alt="" fill className="object-cover" sizes="120px" priority />
+                  <Image src={myPhoto} alt="" fill className="object-cover" sizes="170px" priority />
                 ) : (
                   <span className="lv-match__photo-empty" />
                 )}
               </span>
-              <motion.img
-                src="/kairo/kairo-mark.webp"
-                alt=""
-                className="kr-match-sandpair__mark"
-                initial={reduce ? false : { rotate: 180 }}
-                animate={{ rotate: 0 }}
-                transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1], delay: 0.25 }}
-              />
-              <span className="kr-match-sandpair__photo">
-                <Image src={profile.image} alt="" fill className="object-cover" sizes="120px" priority />
-              </span>
             </motion.div>
             <motion.p
-              className="kr-match-clock"
+              className="kr-sutki-match__clock kr-sky-display"
               initial={reduce ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.8 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
             >
               {timerValue}
             </motion.p>
-            <h1 id="match-celebration-title" className="lv-match__title kr-match-title">
-              {t("krMatchTitle")}
-            </h1>
-            <p className="lv-match__subtitle kr-match-subtitle">
-              {t("krMatchSubtitle")}
-            </p>
+            <p className="kr-sutki-match__subtitle">{t("krMatchSubtitle")}</p>
             {starters.length > 0 && (
               <div className="lv-match__starters">
                 <p className="lv-match__starters-label">{t("lvMatchStarters")}</p>
@@ -166,8 +158,7 @@ export function MatchCelebrationScreen({
           </div>
 
           <div className="lv-match__actions">
-            <button type="button" onClick={() => goToChat()} className="lv-match__primary">
-              <MessageCircle aria-hidden strokeWidth={2} />
+            <button type="button" onClick={() => goToChat()} className="lv-match__primary kr-sky-display">
               {t("krMatchWrite").replace("{name}", profile.name)}
             </button>
             <button type="button" onClick={onClose} className="lv-match__secondary">

@@ -305,6 +305,18 @@ export function SwipeDeck({
     return <SwipeDeckSkeleton centered={centered} />
   }
 
+  // Rendered with the empty feed too: a match on the last card must still open its screen.
+  const matchScreen = (
+    <MatchCelebrationScreen
+      profile={matchedProfile}
+      isFirstMatch={firstMatchMode}
+      onClose={() => {
+        setMatchedProfile(null)
+        setFirstMatchMode(false)
+      }}
+    />
+  )
+
   if (profiles.length === 0) {
     const filtersEmpty = emptyReason === "filters"
     const emptyState = (
@@ -350,11 +362,16 @@ export function SwipeDeck({
     if (useWelcomeSlots && children) {
       return (
         <>
-          {children({ card: emptyState, actions: null, dialogs: null })}
+          {children({ card: emptyState, actions: null, dialogs: matchScreen })}
         </>
       )
     }
-    return emptyState
+    return (
+      <>
+        {emptyState}
+        {matchScreen}
+      </>
+    )
   }
 
   const stack = profiles.slice(0, cardOnly ? 1 : STACK_VISIBLE)
@@ -645,14 +662,7 @@ export function SwipeDeck({
           setSafetyOpen(true)
         }}
       />
-      <MatchCelebrationScreen
-        profile={matchedProfile}
-        isFirstMatch={firstMatchMode}
-        onClose={() => {
-          setMatchedProfile(null)
-          setFirstMatchMode(false)
-        }}
-      />
+      {matchScreen}
     </>
   )
 

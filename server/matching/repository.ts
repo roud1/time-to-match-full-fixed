@@ -2,7 +2,7 @@ import { getDb } from "@/server/db"
 import type { CommonInterest } from "@/client/lib/interests/types"
 import type { DiscoverFilters } from "@/client/lib/discover/types"
 import type { CandidateProfile } from "@/server/matching/types"
-import { getInterestIdsByUser, getInterestsForUsers } from "@/server/repositories/interests"
+import { getInterestIdsByUser, getInterestsForUsers, type DbInterestRow } from "@/server/repositories/interests"
 import { NO_PHOTO_URL, photoRefsArraySql, toPublicPhotoUrls } from "@/server/photos/public-ref"
 import { approximateDistanceKm, approximatePosition } from "@/server/geo/fuzz"
 
@@ -237,16 +237,37 @@ export async function buildCandidateProfiles(input: {
   cursor?: string | null
   limit?: number
 }): Promise<Array<CandidateProfile & ActivitySignals>> {
-  const rows = await listEligibleCandidates({
-    viewerId: input.viewerId,
-    filters: input.filters,
-    cursor: input.cursor,
-    limit: input.limit,
-  })
-  if (rows.length === 0) return []
+  // Gender, age and distance are checked below, after the page is read. One page can therefore
+  // hold nobody who fits while people who fit come later (the order is by id): keep reading
+  // pages until there are enough cards, within a fixed number of pages per request.
+  const wanted = Math.min(Math.max(input.limit ?? 40, 1), 120)
+  const maxPages = 10
+  const result: Array<CandidateProfile & ActivitySignals> = []
+  let cursor = input.cursor ?? null
+  let viewerInterestRows: DbInterestRow[] | null = null
 
-  const viewerInterestMap = await getInterestsForUsers([input.viewerId])
-  const viewerInterestRows = viewerInterestMap.get(input.viewerId) ?? []
+  for (let page = 0; page < maxPages && result.length < wanted; page++) {
+    const rows = await listEligibleCandidates({
+      viewerId: input.viewerId,
+      filters: input.filters,
+      cursor,
+      limit: wanted,
+    })
+    if (rows.length === 0) break
+    viewerInterestRows ??= (await getInterestsForUsers([input.viewerId])).get(input.viewerId) ?? []
+    result.push(...(await candidatesFromRows(rows, input, viewerInterestRows)))
+    if (rows.length < wanted) break
+    cursor = rows[rows.length - 1].id
+  }
+
+  return result
+}
+
+async function candidatesFromRows(
+  rows: DiscoverCandidateRow[],
+  input: { filters: DiscoverFilters; viewerLat?: number | null; viewerLng?: number | null },
+  viewerInterestRows: DbInterestRow[],
+): Promise<Array<CandidateProfile & ActivitySignals>> {
   const interestByUser = await getInterestsForUsers(rows.map((r) => r.id))
   const swipeCounts = await getRecentSwipeCounts(rows.map((r) => r.id))
   const likesReceived = await getLikesReceivedCounts(rows.map((r) => r.id))
