@@ -2107,6 +2107,8 @@
   "sandExpired": "Süre doldu",
   "krMatchTitle": "Karşılıklı",
   "krMatchSunrise": "Üzerinize güneş doğdu",
+  "krLikesTitle": "Sizi beğendiler",
+  "krLikesSubtitle": "Karşılık verin, ortak 24 saatiniz başlasın.",
   "krMatchSubtitle": "Konuşmaya başlamak için 24 saat. Mesajlaşmak süreyi uzatır.",
   "krMatchWrite": "{name} kişisine yaz",
   "krMeStrength": "Profil %{n} dolu.",

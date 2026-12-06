@@ -2107,6 +2107,8 @@
   "sandExpired": "Le temps est écoulé",
   "krMatchTitle": "C’est réciproque",
   "krMatchSunrise": "Le soleil s’est levé sur vous deux",
+  "krLikesTitle": "Vous leur plaisez",
+  "krLikesSubtitle": "Likez en retour et vos 24 heures communes commencent.",
   "krMatchSubtitle": "24 heures pour commencer à parler. Écrire prolonge le temps.",
   "krMatchWrite": "Écrire à {name}",
   "krMeStrength": "Profil complété à {n} %.",
