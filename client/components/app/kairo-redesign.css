@@ -845,3 +845,104 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map__person
   flex-shrink: 0;
   height: 14.5rem;
 }
+
+/* ── "Сутки" design: feed ──────────────────────────────────────────────────────
+   The page behind the card is the sky. Dark theme: the night sky. Light theme: the sky for the
+   time of day by the phone's clock (html[data-kr-sky], set in lv-theme.ts): dawn, day, evening.
+   Name in Unbounded, warm-light like button; the photo card keeps its shape (full width,
+   rounded bottom corners). Four repeated classes win over the older feed layers. */
+
+html[data-lv] {
+  --kr-sky: linear-gradient(180deg, #141238 0%, #221a4e 55%, #3b2a6b 100%);
+  --kr-sky-end: #3b2a6b;
+  --kr-warm: #fff2d6;
+  --kr-warm-ink: #1b1644;
+  --kr-sun: #ffd9b0;
+}
+
+html[data-lv][data-lv-theme="light"][data-kr-sky="dawn"] {
+  --kr-sky: linear-gradient(180deg, #ffe7cf 0%, #ffc4a2 60%, #ff9f7a 100%);
+  --kr-sky-end: #ff9f7a;
+}
+
+html[data-lv][data-lv-theme="light"][data-kr-sky="day"] {
+  --kr-sky: linear-gradient(180deg, #fff4e4 0%, #ffe3c2 60%, #ffcf9e 100%);
+  --kr-sky-end: #ffcf9e;
+}
+
+html[data-lv][data-lv-theme="light"][data-kr-sky="dusk"] {
+  --kr-sky: linear-gradient(180deg, #ffd2b4 0%, #f3a6a0 60%, #d9849c 100%);
+  --kr-sky-end: #d9849c;
+}
+
+html[data-lv] .ttm-native-app--discover.ttm-native-app--discover.ttm-native-app--discover.ttm-native-app {
+  background: var(--kr-sky) !important;
+}
+
+html[data-lv]:has(.ttm-native-app--discover),
+html[data-lv]:has(.ttm-native-app--discover) body {
+  background-color: var(--kr-sky-end) !important;
+}
+
+/* The top bar floats on the sky. */
+html[data-lv][data-lv-theme] .ttm-native-app--discover.ttm-native-app--discover .ttm-floating-header {
+  border-bottom-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__name {
+  font-family: var(--kr-font-sky) !important;
+  font-size: clamp(2.2rem, 10.5vw, 2.75rem) !important;
+  font-weight: 300 !important;
+  letter-spacing: -0.04em !important;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-hint svg {
+  color: var(--kr-sun);
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--super {
+  color: var(--kr-sun);
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--like {
+  background: var(--kr-warm);
+  color: var(--kr-warm-ink);
+  font-family: var(--kr-font-sky) !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em !important;
+  box-shadow: 0 10px 30px -12px rgba(255, 180, 140, 0.55);
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--like * {
+  font-family: inherit !important;
+}
+
+/* The name itself sits in a child span (the global type rule would set Manrope on it). */
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__name * {
+  font-family: inherit !important;
+  font-weight: inherit !important;
+  letter-spacing: inherit !important;
+}
+
+/* Light theme: the hourglass and the filter button sit on the dark photo scrim, as in the dark
+   theme. The hourglass was a white square: its class "lucide-hourglass" matched the old
+   [class*="glass"] glass-card rule. */
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-hint svg {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed__chip--icon {
+  border-color: transparent;
+  background: rgba(14, 11, 20, 0.38);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #f5f3fa;
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed__chip--icon svg {
+  color: #f5f3fa;
+}

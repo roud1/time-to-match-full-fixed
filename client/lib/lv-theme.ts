@@ -10,6 +10,20 @@ export type LvTheme = "dark" | "light"
 
 const BG: Record<LvTheme, string> = { dark: "#0d0a17", light: "#f7f4fb" }
 
+/** "Сутки" design: the part of the day by the phone's clock. The light theme paints the sky for it
+ *  (dawn → day → evening); the dark theme is always the night sky. Stored on html[data-kr-sky]. */
+export type SkyPhase = "dawn" | "day" | "dusk"
+
+export function skyPhaseAt(hour: number): SkyPhase {
+  if (hour >= 4 && hour < 11) return "dawn"
+  if (hour >= 11 && hour < 17) return "day"
+  return "dusk"
+}
+
+export function applySkyPhase(date = new Date()): void {
+  document.documentElement.setAttribute("data-kr-sky", skyPhaseAt(date.getHours()))
+}
+
 export function readLvThemePref(): LvThemePref {
   try {
     const v = localStorage.getItem(LV_THEME_KEY)
@@ -44,4 +58,4 @@ export function setLvThemePref(pref: LvThemePref): void {
 }
 
 /** Inline <head> script: applies the stored appearance before the first paint (no flash). */
-export const lvThemeInitScript = `(function(){try{var p=localStorage.getItem('${LV_THEME_KEY}');var l=p==='light'||(p==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches);var d=document.documentElement;d.setAttribute('data-lv-theme',l?'light':'dark');if(l){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','${BG.light}');var a=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(a)a.setAttribute('content','default')}}catch(e){}})();`
+export const lvThemeInitScript = `(function(){try{var p=localStorage.getItem('${LV_THEME_KEY}');var l=p==='light'||(p==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches);var d=document.documentElement;d.setAttribute('data-lv-theme',l?'light':'dark');var h=new Date().getHours();d.setAttribute('data-kr-sky',h>=4&&h<11?'dawn':h>=11&&h<17?'day':'dusk');if(l){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','${BG.light}');var a=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(a)a.setAttribute('content','default')}}catch(e){}})();`
