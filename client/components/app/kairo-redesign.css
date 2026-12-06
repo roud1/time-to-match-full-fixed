@@ -403,7 +403,7 @@ html[data-lv][data-lv-theme="light"] .lv-match.kr-sutki-match[role="dialog"] {
   --kr-m-chip-line: rgba(33,28,56, 0.16);
   background:
     radial-gradient(70% 34% at 50% 82%, #f5ebdd 0%, rgba(245,235,221, 0.55) 24%, rgba(245,235,221, 0) 62%),
-    linear-gradient(180deg, #f7f3ee 0%, #efe9f3 60%, #e2d9f0 100%) !important;
+    linear-gradient(180deg, #eef3f9 0%, #e3eaf4 60%, #d9e0f0 100%) !important;
 }
 
 html[data-lv] .kr-sutki-match .lv-match__close {
