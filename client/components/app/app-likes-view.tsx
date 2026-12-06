@@ -1,6 +1,7 @@
 "use client"
 
 import "./app-likes.css"
+import { KairoMark } from "@/client/components/brand/kairo-mark"
 import Image from "@/client/components/ui/smart-image"
 import Link from "next/link"
 import { Check, ChevronRight, Crown, Heart } from "lucide-react"
@@ -27,7 +28,7 @@ function PhotoStack({ photos, blurred }: { photos: string[]; blurred: boolean })
     <div className="ttm-app-likes__stack" aria-hidden>
       {shown.length === 0 ? (
         <div className="ttm-app-likes__stack-photo ttm-app-likes__stack-photo--empty">
-          <Image src="/kairo/kairo-mark.webp" alt="" width={86} height={96} />
+          <KairoMark size={44} />
         </div>
       ) : (
         shown.map((src, i) => (
@@ -80,7 +81,7 @@ export function AppLikesView({
   return (
     <div className="ttm-app-likes">
       <header className="ttm-app-likes__head">
-        <h1 className="ttm-app-likes__title kr-sky-display">
+        <h1 className="ttm-app-likes__title">
           {showGrid ? t("krLikesTitle") : t("tabLikes")}
         </h1>
         <p className="ttm-app-likes__subtitle">

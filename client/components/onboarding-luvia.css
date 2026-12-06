@@ -2,7 +2,7 @@
    left-aligned title and subtitle, content, gradient "Continue →" at the bottom. Website and app. */
 
 .lv-onboard {
-  color: var(--lv-text, #faf7ff);
+  color: var(--lv-text, #f5ebdd);
 }
 
 /* The old glass card / glow around the slides is not part of Luvia. */
@@ -42,7 +42,7 @@
 
 .lv-onboard__bars > span.is-done,
 .lv-onboard__bars .ttm-dating-onboarding__progress-fill {
-  background: var(--lv-gradient, linear-gradient(105deg, #f35ca8, #9b4dff));
+  background: var(--lv-gradient, linear-gradient(105deg, var(--ql-lilac), var(--ql-lilac)));
 }
 
 .lv-onboard__skip {
@@ -53,7 +53,7 @@
   padding: 0 0.25rem;
   border: 0;
   background: transparent;
-  color: var(--lv-text-2, #b9afc5);
+  color: var(--lv-text-2, #a39db3);
   font-size: 0.95rem;
 }
 
@@ -81,7 +81,7 @@
   max-width: 26rem;
   font-size: 1rem;
   line-height: 1.45;
-  color: var(--lv-text-2, #b9afc5);
+  color: var(--lv-text-2, #a39db3);
 }
 
 /* Slides keep their centred illustration; the text block sits under it. */
@@ -96,14 +96,14 @@
 .lv-onboard__label {
   margin-bottom: 0.4rem;
   font-size: 0.95rem;
-  color: var(--lv-text-2, #b9afc5);
+  color: var(--lv-text-2, #a39db3);
 }
 
 .lv-onboard .lv-onboard__field input {
   min-height: 3.25rem;
   border: 1px solid var(--lv-border, rgba(255, 255, 255, 0.1)) !important;
   border-radius: var(--lv-radius-control, 16px) !important;
-  background: var(--lv-surface, #171222) !important;
+  background: var(--lv-surface, #1b1834) !important;
   font-size: 1rem;
 }
 
@@ -116,9 +116,9 @@
   padding: 2.25rem 0 max(0.75rem, env(safe-area-inset-bottom, 0px));
   background: linear-gradient(
     to top,
-    var(--lv-bg, #0d0a17) 55%,
-    color-mix(in srgb, var(--lv-bg, #0d0a17) 85%, transparent) 75%,
-    color-mix(in srgb, var(--lv-bg, #0d0a17) 0%, transparent)
+    var(--lv-bg, #15132b) 55%,
+    color-mix(in srgb, var(--lv-bg, #15132b) 85%, transparent) 75%,
+    color-mix(in srgb, var(--lv-bg, #15132b) 0%, transparent)
   );
 }
 
@@ -132,7 +132,7 @@
   padding: 0 3.25rem;
   border: 0;
   border-radius: 999px;
-  background: var(--lv-gradient, linear-gradient(105deg, #f35ca8, #9b4dff));
+  background: var(--lv-gradient, linear-gradient(105deg, var(--ql-lilac), var(--ql-lilac)));
   box-shadow: var(--lv-shadow-cta, none);
   color: var(--lv-on-accent, #fff);
   font-size: 1.08rem;
@@ -226,9 +226,9 @@ html[data-lv] .ttm-auth-shell__content > .ttm-card-shell:has(> .lv-onboard) {
 
 .lv-onboard .ttm-dating-onboarding__clock-label {
   font-size: 0.85rem;
-  color: var(--lv-text-2, #b9afc5);
+  color: var(--lv-text-2, #a39db3);
 }
 
 .lv-onboard .ttm-dating-onboarding__visual svg {
-  color: var(--lv-pink, #f35ca8);
+  color: var(--lv-pink, var(--ql-lilac));
 }

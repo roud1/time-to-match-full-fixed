@@ -10,7 +10,7 @@ html[data-lv] .ttm-chat-room-header__ai {
   padding: 0;
   border: 1px solid rgba(233, 213, 255, 0.45);
   border-radius: 12px;
-  background: linear-gradient(135deg, rgba(201, 184, 255, 0.28), rgba(201, 184, 255, 0.17));
+  background: linear-gradient(135deg, rgba(185,167,224, 0.28), rgba(185,167,224, 0.17));
   box-shadow: var(--lv-shadow-cta);
   color: #fff;
   touch-action: manipulation;
@@ -26,16 +26,16 @@ html[data-lv] .ttm-app-ai {
   overflow-y: auto;
   color: var(--lv-text);
   background:
-    radial-gradient(70% 45% at 50% 30%, rgba(201, 184, 255, 0.15), transparent 70%),
-    #0e0b14;
+    radial-gradient(70% 45% at 50% 30%, rgba(185,167,224, 0.15), transparent 70%),
+    #15132b;
 }
 
 html[data-lv] .ttm-app-ai[role="dialog"] {
   border: 0 !important;
   border-radius: 0 !important;
   background:
-    radial-gradient(70% 45% at 50% 30%, rgba(201, 184, 255, 0.15), transparent 70%),
-    #0e0b14 !important;
+    radial-gradient(70% 45% at 50% 30%, rgba(185,167,224, 0.15), transparent 70%),
+    #15132b !important;
 }
 
 html[data-lv] .ttm-app-ai__top {
@@ -86,7 +86,7 @@ html[data-lv] .ttm-app-ai__heading h1 {
 html[data-lv] .ttm-app-ai__chip {
   padding: 0.1rem 0.4rem;
   border-radius: 0.4rem;
-  background: rgba(201, 184, 255, 0.17);
+  background: rgba(185,167,224, 0.17);
   color: #ece6ff;
   font-size: 0.72rem;
   font-weight: 700;
@@ -249,7 +249,7 @@ html[data-lv] .ttm-app-ai__link {
 
 /* Light theme: the pale lilac button with a white icon all but disappeared on the white header. */
 html[data-lv][data-lv-theme="light"] .ttm-chat-room-header__ai {
-  border-color: rgba(106, 76, 212, 0.28);
-  background: rgba(106, 76, 212, 0.1);
-  color: #6a4cd4;
+  border-color: rgba(185,167,224, 0.28);
+  background: rgba(185,167,224, 0.1);
+  color: var(--ql-lilac);
 }

@@ -377,7 +377,7 @@ Run `npm run build && npm run start`, then audit with Chrome DevTools → Lighth
 
 GitHub Actions (`.github/workflows/ci.yml`) runs on push/PR to `main`: install → lint → typecheck → build → Playwright smoke tests.
 
-## "Сутки" design (in progress)
+## "Сутки" design (previous; superseded where it differs from the section below)
 
 New visual direction: the 24 hours of a match shown as the sky, from dawn to night. Screens move to it one by one.
 
@@ -397,6 +397,23 @@ New visual direction: the 24 hours of a match shown as the sky, from dawn to nig
 - **Sign-in, sign-up, password recovery** — the night sky of the start page in both themes, title in Cormorant Garamond, the start page's warm-light pill button with dark text and warm links; the sticky step buttons fade into the sky.
 - **Feed paging** — gender, age and distance are checked after a page of candidates is read, so the server keeps reading pages (up to 10 per request) until it has enough cards; before, a page with nobody who fits ended the feed even when people who fit came later.
 - **Tests** — `tests/e2e/feed-sutki.spec.ts` (sky per theme and per time of day, Cormorant Garamond name and button, hint, dock pill); `tests/e2e/home-sutki.spec.ts`: night sky behind the page in both themes, Cormorant Garamond actually loaded for the Russian headline, button colours, no dark band under the page in the iPhone home-screen app; `tests/e2e/match-sutki.spec.ts`: mutual like through the feed UI opens the sunrise screen in both themes (headline, photos, clock, colours, everything fits the screen) and «Написать» opens the chat; `tests/e2e/chats-sutki.spec.ts`: three conversations with 2, 8 and 22 hours left land in the right groups with the right sky in both themes, and a row opens the conversation; `tests/e2e/likes-sutki.spec.ts`: three incoming likes are blurred without Premium and shown by name with Premium in both themes, and liking one back opens the match screen; `tests/e2e/profile-sutki.spec.ts`: profile layout, server-saved interests, colours in both themes, and the edit button opens the form; `tests/e2e/theme-chat.spec.ts` checks the sky and the ink of the open chat and the map in both themes.
+
+## "Quiet Luxury × Romantic Tech" design (current)
+
+Replaces the "Сутки" sky look below wherever the two differ. Business logic, API, database and features are unchanged.
+
+- **Tokens** — `client/components/app-mode/kairo-ql-tokens.css` is the single source of colour, type and geometry (`--ql-*`); the older `--lv-*` / `--kr-*` families are mapped onto it. Dark: background `#15132B`, surfaces `#211C38` / `#302746`, lines `#383149`, text `#F5EBDD` / `#A39DB3`, primary action cream `#F5EBDD`, secondary accent lilac `#B9A7E0`, success `#83B5A0`, error `#D88C91`. Light: ivory `#F7F3EE`, white surfaces, ink `#211C38`, primary `#2A2346`, lilac `#6B58A8`. One calm background in each theme (no time-of-day sky, no neon gradients). Browser bar colour follows (`lv-theme.ts`, manifest).
+- **Type** — Manrope for everything functional (titles 28, names 26–28, body 15.5, meta 13.5, buttons 15.5/600, tab labels 11); timers use tabular digits. Cormorant Garamond only for emotional lines: the feed tagline, the blind-date title, the match headline, the start page, Premium.
+- **Geometry** — 20 px gutter, 4/8/12/16/20/24/32 spacing, buttons 50 px / radius 15, cards radius 18, icons 22 px, tap targets ≥ 44–48 px.
+- **Logo** — `client/components/brand/kairo-mark.tsx`: a flat one-colour version of the heart-hourglass mark (`currentColor`) used inside the interface (top bar, settings navbar via `Logo`, empty states). The metallic artwork stays on the start, sign-in and loading screens.
+- **Top bar / tab bar** — one top bar: mark (+ tagline on the feed), likes and notifications as 44 px outlined buttons. The bottom bar is five equal tabs with labels always shown and a thin lilac line over the active one (`app-dock.css`).
+- **Feed** — photo first; the empty state is «Пока нет новых анкет» with «Изменить параметры поиска» (opens the filters) and «Дополнить профиль» / «Сбросить фильтры».
+- **Chats** — compact rows (52 px avatar, hairline dividers), a small time-left label (`.ql-left`: hours, `∞` for matches without a deadline, a snowflake when frozen, marked in the last hours); groups «Скоро закончатся» / «Активные знакомства»; Kairo AI in its own «Ассистент» group; Premium as one outlined line, not a chat row. The 24-hour explanation shows only in the empty state.
+- **Profile** — no big «Профиль» title; photo, then name + age, city and status, a small «Изменить» button, «О себе», interests as small chips, a plain completeness bar with one next step, then one row to **Settings**. Settings (`/settings`) holds account, language, support, about, privacy, notifications, subscription, admin (admins only) and logout.
+- **Blind date** — compact intro: tagline, serif title, one paragraph, the 30:00 minutes in Manrope next to their label, four short rules, English option and the free-dates count; the start button is sticky so it is on screen on short phones.
+- **Map** — hairline radar rings, smaller photo pins with a thin rim, a compact card for the chosen person; positions stay approximate.
+- **Copy** — consistent «вы» in Russian and Ukrainian; marketing phrases replaced by plain ones; all strings in the 9 locale files.
+- **Tests** — the design specs (`feed-sutki`, `chats-sutki`, `likes-sutki`, `match-sutki`, `profile-sutki`, `home-sutki`, `theme`, `theme-chat`, `location-banner`) check the new colours, fonts, the five-tab bar and the compact time labels; `admin-account` checks the admin link in Settings.
 
 ## Post-P1 roadmap
 

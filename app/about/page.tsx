@@ -22,7 +22,7 @@ export default function AboutPage() {
       <Navbar />
       <div className="lv-set">
         <div className="lv-about__hero">
-          <h1 className="lv-set__title kr-sky-display">{t("lvAboutTitle")}</h1>
+          <h1 className="lv-set__title">{t("lvAboutTitle")}</h1>
           <p className="lv-set__hint">{t("lvAboutBody")}</p>
         </div>
 

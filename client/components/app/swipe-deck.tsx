@@ -1,5 +1,7 @@
 "use client"
 
+import { KairoMark } from "@/client/components/brand/kairo-mark"
+
 import { useCallback, useRef, useState, type ReactNode } from "react"
 import { motion, animate } from "motion/react"
 import { useReducedMotion } from "motion/react"
@@ -14,13 +16,10 @@ import { CinematicParticles } from "@/client/components/ui/cinematic-particles"
 import { SwipeProfileCard, type SwipeCardLabels } from "@/client/components/app/swipe-profile-card"
 import { SwipeProfileDetailScreen } from "@/client/components/app/swipe-profile-detail-screen"
 import { MatchCelebrationScreen } from "@/client/components/app/match-celebration-screen"
-import { EmptyState } from "@/client/components/ui/empty-state"
 import { isFirstMatchPending } from "@/client/lib/product-experience"
 import { trackEvent } from "@/client/lib/analytics-client"
 import { trackFunnelOnce } from "@/client/lib/analytics-funnel"
-import { Sparkles } from "lucide-react"
 import Link from "next/link"
-import { Button } from "@/client/components/ui/button"
 import { useTopCardSwipe } from "@/client/hooks/use-top-card-swipe"
 import { ADS_ENABLED, SwipeAdBanner } from "@/client/components/ads/swipe-ad-banner"
 import { cn } from "@/client/lib/utils"
@@ -96,6 +95,8 @@ type SwipeDeckProps = {
     update: SwipeProfile[] | ((prev: SwipeProfile[]) => SwipeProfile[])
   ) => void
   onResetFilters?: () => void
+  /** Opens the search filters (the empty feed offers it). */
+  onOpenFilters?: () => void
   /** Place card in center grid column with balanced side gutters. */
   centered?: boolean
   /** Welcome-style layout: card only inline; actions rendered via children slot. */
@@ -109,6 +110,7 @@ export function SwipeDeck({
   emptyReason = null,
   onProfilesChange,
   onResetFilters,
+  onOpenFilters,
   centered,
   cardOnly = false,
   children,
@@ -319,44 +321,38 @@ export function SwipeDeck({
 
   if (profiles.length === 0) {
     const filtersEmpty = emptyReason === "filters"
+    // A finished state of the feed, not an error: the mark, one line, the way forward.
     const emptyState = (
-      <div className="flex flex-1 items-center justify-center px-4 py-8 w-full min-h-[min(420px,50dvh)]">
-        <EmptyState
-          icon={Sparkles}
-          title={filtersEmpty ? t("discoverEmptyFiltersTitle") : t("discoverEmptyAllSwipedTitle")}
-          description={
-            filtersEmpty ? t("discoverEmptyFiltersBody") : t("discoverEmptyAllSwipedBody")
-          }
-          className="max-w-sm w-full"
-          action={
-            filtersEmpty ? (
-              <Button
-                type="button"
-                variant="default"
-                className="rounded-full px-6 min-h-[44px]"
-                onClick={onResetFilters}
-              >
-                {t("discoverEmptyFiltersReset")}
-              </Button>
-            ) : (
-              <div className="flex flex-col items-center gap-2 w-full">
-                {onResetFilters && (
-                  <Button
-                    type="button"
-                    variant="default"
-                    className="rounded-full px-6 min-h-[44px] w-full max-w-[240px]"
-                    onClick={onResetFilters}
-                  >
-                    {t("discoverEmptyExpandSearch")}
-                  </Button>
-                )}
-                <Button asChild variant="outline" className="rounded-full px-6 min-h-[44px] w-full max-w-[240px]">
-                  <Link href="/profile" prefetch={false}>{t("discoverEmptyCreateProfile")}</Link>
-                </Button>
-              </div>
-            )
-          }
-        />
+      <div className="ql-empty" role="status">
+        <span className="ql-empty__mark" aria-hidden>
+          <KairoMark size={40} />
+        </span>
+        <p className="ql-empty__title">
+          {filtersEmpty ? t("discoverEmptyFiltersTitle") : t("discoverEmptyAllSwipedTitle")}
+        </p>
+        <p className="ql-empty__body">
+          {filtersEmpty ? t("discoverEmptyFiltersBody") : t("discoverEmptyAllSwipedBody")}
+        </p>
+        <div className="ql-empty__actions">
+          {(onOpenFilters || onResetFilters) && (
+            <button
+              type="button"
+              className="ql-btn ql-btn--primary"
+              onClick={() => (onOpenFilters ? onOpenFilters() : onResetFilters?.())}
+            >
+              {t("discoverEmptyChangeSearch")}
+            </button>
+          )}
+          {filtersEmpty && onResetFilters ? (
+            <button type="button" className="ql-btn ql-btn--ghost" onClick={onResetFilters}>
+              {t("discoverEmptyFiltersReset")}
+            </button>
+          ) : (
+            <Link href="/profile" prefetch={false} className="ql-btn ql-btn--ghost">
+              {t("discoverEmptyCreateProfile")}
+            </Link>
+          )}
+        </div>
       </div>
     )
     if (useWelcomeSlots && children) {

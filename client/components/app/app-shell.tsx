@@ -1,7 +1,6 @@
 "use client"
 
 import { Suspense, useEffect, useMemo, useState } from "react"
-import Image from "@/client/components/ui/smart-image"
 import Link from "next/link"
 import dynamic from "next/dynamic"
 import { useRouter, useSearchParams } from "next/navigation"
@@ -41,6 +40,7 @@ import { useLuviaUi } from "@/client/hooks/use-ttm-app"
 import { Heart } from "lucide-react"
 import { SensitiveConsentGate } from "@/client/components/app/sensitive-consent-gate"
 import { SkyGreeting } from "@/client/components/app/sky-greeting"
+import { KairoMark } from "@/client/components/brand/kairo-mark"
 import { fetchSubscriptionSummary } from "@/client/lib/monetization/api"
 import { NotifyBadge } from "@/client/components/ui/notify-badge"
 
@@ -274,12 +274,15 @@ export function AppShell() {
                   pageMax
                 )}
               >
-                {inApp && immersiveTab ? (
-                  <SkyGreeting />
-                ) : inApp ? (
-                  <Link href="/app" className="ttm-app-topbar-logo ttm-tactile" aria-label="Kairo">
-                    <Image src="/kairo/kairo-logo.webp" alt="Kairo" width={660} height={268} priority sizes="112px" />
-                  </Link>
+                {inApp ? (
+                  /* One top bar for every tab: the flat Kairo mark on the left (the feed adds the
+                     line «Успей влюбиться»), the actions on the right. */
+                  <div className="ql-topbar__brand">
+                    <Link href="/app" className="ql-topbar__mark" aria-label="Kairo">
+                      <KairoMark size={24} />
+                    </Link>
+                    {immersiveTab && <SkyGreeting />}
+                  </div>
                 ) : (
                   <Link href="/" className="flex items-center gap-2 group min-w-0 ttm-tactile" aria-label="Kairo">
                     <Logo variant="full" size="sm" className="hidden sm:inline-flex" />

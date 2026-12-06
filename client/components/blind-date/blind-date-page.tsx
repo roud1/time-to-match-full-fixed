@@ -330,7 +330,7 @@ function BlindIntro(props: {
         <p className="bd-kicker">{t("bdTagline")}</p>
         <h1 className="bd-title bd-title--hero kr-sky-display">{t("bdTitle")}</h1>
         <p className="bd-sub">{withMinutes(t("bdIntro"))}</p>
-        <p className="kr-bd-clock kr-sky-display" aria-hidden>
+        <p className="kr-bd-clock" aria-hidden>
           {String(DATE_MINUTES).padStart(2, "0")}:00
           <small>{t("krBdClockLabel")}</small>
         </p>

@@ -25,7 +25,7 @@ test.describe("Feed: Сутки design @db", () => {
     test.skip(ready.mode !== "production" || ready.database !== "ok", "Requires Postgres")
   })
 
-  test("sky by theme and time of day, Cormorant Garamond name and button, readable hint", async ({ browser }) => {
+  test("calm background by theme, UI font for name and button, serif only for the tagline, five-tab bar", async ({ browser }) => {
     test.setTimeout(120_000)
     const ctx = () => playwrightRequest.newContext({ baseURL, extraHTTPHeaders: { origin: baseURL } })
     const a = await ctx()
@@ -74,30 +74,26 @@ test.describe("Feed: Сутки design @db", () => {
         const phase = await page.evaluate(() => document.documentElement.getAttribute("data-kr-sky"))
         expect(["dawn", "day", "dusk"]).toContain(phase)
 
-        // Sky behind the feed: night in the dark theme, by time of day in the light theme.
+        // Calm background: deep violet in the dark theme, one ivory in the light theme at any hour.
         const sky = () =>
           page.locator(".ttm-native-app--discover").evaluate((el) => getComputedStyle(el).backgroundImage)
         if (theme === "dark") {
-          expect(await sky()).toContain("rgb(20, 18, 56)")
+          expect(await sky()).toContain("rgb(21, 19, 43)")
         } else {
-          for (const [ph, top] of [
-            ["dawn", "rgb(255, 231, 207)"],
-            ["day", "rgb(255, 244, 228)"],
-            ["dusk", "rgb(255, 210, 180)"],
-          ] as const) {
+          for (const ph of ["dawn", "day", "dusk"] as const) {
             await page.evaluate((v) => document.documentElement.setAttribute("data-kr-sky", v), ph)
-            expect(await sky(), ph).toContain(top)
+            expect(await sky(), ph).toContain("rgb(247, 243, 238)")
           }
         }
 
-        // Cormorant Garamond for the name (on its inner span too) and the like button.
+        // The UI font (Manrope) for the name (on its inner span too) and the like button.
         const nameFont = await name.locator("span").first().evaluate((el) => getComputedStyle(el).fontFamily)
-        expect(nameFont).toContain("Cormorant Garamond")
+        expect(nameFont).toContain("Manrope")
         const like = page.locator(".ttm-app-feed-actions__btn--like").first()
-        expect(await like.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Cormorant Garamond")
-        // Warm-light pill on the night sky, night-ink pill on the bright sky.
+        expect(await like.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Manrope")
+        // Cream on violet in the dark theme, deep violet on ivory in the light one.
         expect(await like.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
-          theme === "dark" ? "rgb(255, 242, 214)" : "rgb(42, 22, 51)"
+          theme === "dark" ? "rgb(245, 235, 221)" : "rgb(42, 35, 70)"
         )
 
         // The hourglass hint has no background square.
@@ -107,7 +103,7 @@ test.describe("Feed: Сутки design @db", () => {
           .evaluate((el) => getComputedStyle(el).backgroundColor)
         expect(hintBg).toBe("rgba(0, 0, 0, 0)")
 
-        // Greeting for the time of day instead of the logo bar.
+        // The tagline beside the mark: the one emotional line, so it keeps the serif.
         await expect(page.locator(".kr-sky-greeting")).toHaveText("Успей влюбиться")
         expect(await page.locator(".kr-sky-greeting").evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Cormorant Garamond")
 
@@ -125,15 +121,17 @@ test.describe("Feed: Сутки design @db", () => {
         const likeTop = await like.evaluate((el) => el.getBoundingClientRect().top)
         expect(likeTop).toBeGreaterThanOrEqual(cardBottom)
 
-        // Dock: a floating pill; the active tab is a filled pill with its name, the others icons only.
-        const pill = await page
+        // Tab bar: five equal tabs, every label shown, the active one marked by a thin line.
+        const tabs = page.locator(".ttm-app-dock__tab")
+        await expect(tabs).toHaveCount(5)
+        const widths = await tabs.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)))
+        expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1)
+        await expect(page.locator(".ttm-app-dock__tab:not(.is-active) .ttm-app-dock__label").first()).toBeVisible()
+        const marker = await page
           .locator(".ttm-app-dock__tab.is-active")
           .first()
-          .evaluate((el) => getComputedStyle(el).backgroundColor)
-        expect(pill).not.toBe("rgba(0, 0, 0, 0)")
-        await expect(page.locator(".ttm-app-dock__tab.is-active .ttm-app-dock__label")).toBeVisible()
-        await expect(page.locator(".ttm-app-dock__tab:not(.is-active) .ttm-app-dock__label").first()).toBeHidden()
-        expect(await page.locator(".ttm-app-dock").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)")
+          .evaluate((el) => getComputedStyle(el, "::before").height)
+        expect(marker).toBe("2px")
         await browserCtx.close()
       }
     } finally {

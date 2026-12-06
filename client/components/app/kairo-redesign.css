@@ -7,10 +7,10 @@
    Selectors repeat .ttm-native-app three times to win over the older layers (luvia / kairo-app). */
 
 html[data-lv] {
-  --kr-sand: #2fd3b4;
+  --kr-sand: var(--ql-ok);
   --kr-sand-deep: #1aa98f;
-  --kr-sand-soft: rgba(47, 211, 180, 0.16);
-  --kr-late: #ffb38a;
+  --kr-sand-soft: rgba(131,181,160, 0.16);
+  --kr-late: var(--ql-lilac);
 }
 
 /* ── Feed (B) ─────────────────────────────────────────────────────────────────── */
@@ -34,8 +34,8 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed__deck 
 
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__scrim {
   background:
-    linear-gradient(to top, rgba(14, 11, 20, 0.97) 0%, rgba(14, 11, 20, 0.86) 30%, rgba(14, 11, 20, 0.2) 56%, rgba(14, 11, 20, 0) 66%),
-    linear-gradient(to bottom, rgba(14, 11, 20, 0.45) 0%, rgba(14, 11, 20, 0) 14%);
+    linear-gradient(to top, rgba(21,19,43, 0.97) 0%, rgba(21,19,43, 0.86) 30%, rgba(21,19,43, 0.2) 56%, rgba(21,19,43, 0) 66%),
+    linear-gradient(to bottom, rgba(21,19,43, 0.45) 0%, rgba(21,19,43, 0) 14%);
 }
 
 /* Filter button and safety shield sit on the photo, top corners. */
@@ -55,7 +55,7 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__name
   font-weight: 300;
   letter-spacing: -0.035em;
   line-height: 1;
-  text-shadow: 0 2px 24px rgba(14, 11, 20, 0.55);
+  text-shadow: 0 2px 24px rgba(21,19,43, 0.55);
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__place {
@@ -85,7 +85,7 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__comm
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__common b {
-  color: var(--lv-pink, #c9b8ff);
+  color: var(--lv-pink, var(--ql-lilac));
   font-weight: 600;
 }
 
@@ -130,10 +130,10 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-action
   width: 3.5rem;
   height: 3.5rem;
   border: 1px solid rgba(245, 243, 250, 0.32);
-  background: rgba(14, 11, 20, 0.35);
+  background: rgba(21,19,43, 0.35);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  color: #f5f3fa;
+  color: #f5ebdd;
   box-shadow: none;
 }
 
@@ -155,7 +155,7 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-action
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--super {
-  color: var(--lv-pink, #c9b8ff);
+  color: var(--lv-pink, var(--ql-lilac));
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--like {
@@ -164,10 +164,10 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-action
   height: 3.5rem;
   gap: 0.5rem;
   border: 0;
-  background: var(--lv-pink, #c9b8ff);
+  background: var(--lv-pink, var(--ql-lilac));
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  color: var(--lv-on-accent, #1b1430);
+  color: var(--lv-on-accent, #15132b);
   font-size: 1rem;
   font-weight: 600;
 }
@@ -197,7 +197,7 @@ html[data-lv] .ttm-native-app--discover.ttm-native-app--discover .ttm-native-app
 
 /* ── Time ring (A): remaining time as sand around an avatar ──────────────────── */
 .kr-time-ring {
-  --kr-ring-col: var(--kr-sand, #2fd3b4);
+  --kr-ring-col: var(--kr-sand, var(--ql-ok));
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
@@ -205,15 +205,15 @@ html[data-lv] .ttm-native-app--discover.ttm-native-app--discover .ttm-native-app
   justify-content: center;
   padding: 3px;
   border-radius: 999px;
-  background: conic-gradient(var(--kr-ring-col) var(--kr-ring-p, 0%), rgba(201, 184, 255, 0.14) 0);
+  background: conic-gradient(var(--kr-ring-col) var(--kr-ring-p, 0%), rgba(185,167,224, 0.14) 0);
 }
 
 .kr-time-ring.is-low {
-  --kr-ring-col: var(--kr-late, #ffb38a);
+  --kr-ring-col: var(--kr-late, var(--ql-lilac));
 }
 
 .kr-time-ring.is-frozen {
-  background: rgba(201, 184, 255, 0.45);
+  background: rgba(185,167,224, 0.45);
 }
 
 .kr-time-ring.is-none {
@@ -226,7 +226,7 @@ html[data-lv] .ttm-native-app--discover.ttm-native-app--discover .ttm-native-app
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border: 3px solid var(--lv-bg, #0e0b14);
+  border: 3px solid var(--lv-bg, #15132b);
   border-radius: 999px;
 }
 
@@ -243,17 +243,17 @@ html[data-lv] .kr-time-ring .ttm-app-chats__online {
 .kr-time-left {
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--kr-sand, #2fd3b4);
+  color: var(--kr-sand, var(--ql-ok));
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .kr-time-left.is-low {
-  color: var(--kr-late, #ffb38a);
+  color: var(--kr-late, var(--ql-lilac));
 }
 
 .kr-time-left.is-frozen {
-  color: var(--lv-pink, #c9b8ff);
+  color: var(--lv-pink, var(--ql-lilac));
   font-weight: 600;
 }
 
@@ -283,9 +283,9 @@ html[data-ttm-app] .ttm-chat-room-header__bond {
   width: 100%;
   min-width: 0;
   padding: 0.7rem 0.85rem 0.65rem;
-  border: 1px solid rgba(47, 211, 180, 0.18);
+  border: 1px solid rgba(131,181,160, 0.18);
   border-radius: 18px;
-  background: var(--lv-surface, #161120);
+  background: var(--lv-surface, #1b1834);
 }
 
 .kr-sand.is-low {
@@ -293,7 +293,7 @@ html[data-ttm-app] .ttm-chat-room-header__bond {
 }
 
 .kr-sand.is-frozen {
-  border-color: rgba(201, 184, 255, 0.3);
+  border-color: rgba(185,167,224, 0.3);
 }
 
 .kr-sand__line {
@@ -308,19 +308,19 @@ html[data-ttm-app] .ttm-chat-room-header__bond {
   align-items: center;
   gap: 0.4rem;
   font-size: 0.82rem;
-  color: var(--lv-text, #f5f3fa);
+  color: var(--lv-text, #f5ebdd);
 }
 
 .kr-sand__label svg {
   width: 0.95rem;
   height: 0.95rem;
-  color: var(--kr-sand, #2fd3b4);
+  color: var(--kr-sand, var(--ql-ok));
 }
 
 .kr-sand__clock {
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--kr-sand, #2fd3b4);
+  color: var(--kr-sand, var(--ql-ok));
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
 }
@@ -330,14 +330,14 @@ html[data-ttm-app] .ttm-chat-room-header__bond {
   margin-top: 0.55rem;
   overflow: hidden;
   border-radius: 3px;
-  background: var(--kr-sand-soft, rgba(47, 211, 180, 0.16));
+  background: var(--kr-sand-soft, rgba(131,181,160, 0.16));
 }
 
 .kr-sand__track i {
   display: block;
   height: 100%;
   border-radius: 3px;
-  background: linear-gradient(90deg, var(--kr-sand-deep, #1aa98f), var(--kr-sand, #2fd3b4));
+  background: linear-gradient(90deg, var(--kr-sand-deep, #1aa98f), var(--kr-sand, var(--ql-ok)));
   transition: width 0.6s ease;
 }
 
@@ -345,12 +345,12 @@ html[data-ttm-app] .ttm-chat-room-header__bond {
   margin: 0.45rem 0 0;
   font-size: 0.76rem;
   line-height: 1.35;
-  color: var(--lv-text-3, #8f88a0);
+  color: var(--lv-text-3, #a39db3);
 }
 
 .kr-sand.is-low .kr-sand__clock,
 .kr-sand.is-low .kr-sand__label svg {
-  color: var(--kr-late, #ffb38a);
+  color: var(--kr-late, var(--ql-lilac));
 }
 
 .kr-sand.is-low .kr-sand__track {
@@ -358,20 +358,20 @@ html[data-ttm-app] .ttm-chat-room-header__bond {
 }
 
 .kr-sand.is-low .kr-sand__track i {
-  background: var(--kr-late, #ffb38a);
+  background: var(--kr-late, var(--ql-lilac));
 }
 
 .kr-sand.is-frozen .kr-sand__clock,
 .kr-sand.is-frozen .kr-sand__label svg {
-  color: var(--lv-pink, #c9b8ff);
+  color: var(--lv-pink, var(--ql-lilac));
 }
 
 .kr-sand.is-frozen .kr-sand__track i {
-  background: var(--lv-pink, #c9b8ff);
+  background: var(--lv-pink, var(--ql-lilac));
 }
 
 .kr-sand.is-prolonged .kr-sand__hint {
-  color: var(--kr-sand, #2fd3b4);
+  color: var(--kr-sand, var(--ql-ok));
   font-weight: 600;
 }
 
@@ -379,31 +379,31 @@ html[data-ttm-app] .ttm-chat-room-header__bond {
    Light theme: a dawn sky. Dark theme: the night sky with the dawn glowing at the horizon.
    Ink and buttons as on the start page and the feed. */
 html[data-lv] .lv-match.kr-sutki-match[role="dialog"] {
-  --kr-m-ink: #fff2d6;
-  --kr-m-ink-soft: rgba(255, 242, 214, 0.78);
+  --kr-m-ink: #f5ebdd;
+  --kr-m-ink-soft: rgba(245,235,221, 0.78);
   --kr-m-ring: #2c2259;
-  --kr-m-cta: #fff2d6;
-  --kr-m-cta-ink: #1b1644;
-  --kr-m-chip: rgba(255, 242, 214, 0.07);
-  --kr-m-chip-line: rgba(255, 242, 214, 0.2);
+  --kr-m-cta: #f5ebdd;
+  --kr-m-cta-ink: #15132b;
+  --kr-m-chip: rgba(245,235,221, 0.07);
+  --kr-m-chip-line: rgba(245,235,221, 0.2);
   padding: max(0.75rem, env(safe-area-inset-top, 0px)) 1.4rem max(1.1rem, env(safe-area-inset-bottom, 0px));
   color: var(--kr-m-ink) !important;
   background:
-    radial-gradient(120% 46% at 50% 108%, rgba(255, 159, 122, 0.62) 0%, rgba(200, 96, 126, 0.32) 42%, rgba(91, 63, 140, 0) 74%),
-    linear-gradient(180deg, #141238 0%, #1d1748 44%, #2e2260 72%, #3b2a6b 100%) !important;
+    radial-gradient(120% 46% at 50% 108%, rgba(185,167,224, 0.62) 0%, rgba(200, 96, 126, 0.32) 42%, rgba(91, 63, 140, 0) 74%),
+    linear-gradient(180deg, #15132b 0%, #211c38 44%, #2e2260 72%, #302746 100%) !important;
 }
 
 html[data-lv][data-lv-theme="light"] .lv-match.kr-sutki-match[role="dialog"] {
-  --kr-m-ink: #2a1633;
-  --kr-m-ink-soft: rgba(42, 22, 51, 0.78);
-  --kr-m-ring: #ffd7bb;
-  --kr-m-cta: #2a1633;
-  --kr-m-cta-ink: #ffe7cf;
-  --kr-m-chip: rgba(255, 246, 232, 0.5);
-  --kr-m-chip-line: rgba(42, 22, 51, 0.16);
+  --kr-m-ink: #211c38;
+  --kr-m-ink-soft: rgba(33,28,56, 0.78);
+  --kr-m-ring: #d9cfea;
+  --kr-m-cta: #211c38;
+  --kr-m-cta-ink: #f5ebdd;
+  --kr-m-chip: rgba(245,235,221, 0.5);
+  --kr-m-chip-line: rgba(33,28,56, 0.16);
   background:
-    radial-gradient(70% 34% at 50% 82%, #fff6e8 0%, rgba(255, 246, 232, 0.55) 24%, rgba(255, 246, 232, 0) 62%),
-    linear-gradient(180deg, #ffe7cf 0%, #ffc2a0 55%, #ff9f7a 100%) !important;
+    radial-gradient(70% 34% at 50% 82%, #f5ebdd 0%, rgba(245,235,221, 0.55) 24%, rgba(245,235,221, 0) 62%),
+    linear-gradient(180deg, #f7f3ee 0%, #efe9f3 60%, #e2d9f0 100%) !important;
 }
 
 html[data-lv] .kr-sutki-match .lv-match__close {
@@ -464,7 +464,7 @@ html[data-lv] .kr-sutki-match .kr-sutki-match__title {
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(255, 159, 122, 0.35);
+  background: rgba(185,167,224, 0.35);
   box-shadow: 0 0 0 5px var(--kr-m-ring), 0 24px 40px -24px rgba(20, 12, 28, 0.6);
 }
 
@@ -536,33 +536,33 @@ html[data-lv]:has(.ttm-profile-page) body {
 html[data-lv] body .ttm-profile-page.ttm-profile-page:not(:has(.kr-me)) {
   /* The fixed Save bar fades into the bottom of the sky. */
   --lv-bg: var(--kr-sky-end);
-  --lv-text: #fff2d6;
-  --lv-text-2: rgba(255, 242, 214, 0.72);
-  --lv-text-3: rgba(255, 242, 214, 0.55);
-  --lv-surface: rgba(255, 242, 214, 0.07);
-  --lv-surface-raised: rgba(255, 242, 214, 0.12);
-  --lv-border: rgba(255, 242, 214, 0.14);
-  --lv-border-strong: rgba(255, 242, 214, 0.26);
-  --lv-pink: #ffd9b0;
-  --lv-purple: #ffd9b0;
-  --lv-gradient: #fff2d6;
-  --lv-on-accent: #1b1644;
+  --lv-text: #f5ebdd;
+  --lv-text-2: rgba(245,235,221, 0.72);
+  --lv-text-3: rgba(245,235,221, 0.55);
+  --lv-surface: rgba(245,235,221, 0.07);
+  --lv-surface-raised: rgba(245,235,221, 0.12);
+  --lv-border: rgba(245,235,221, 0.14);
+  --lv-border-strong: rgba(245,235,221, 0.26);
+  --lv-pink: var(--ql-lilac);
+  --lv-purple: var(--ql-lilac);
+  --lv-gradient: #f5ebdd;
+  --lv-on-accent: #15132b;
   --lv-shadow-cta: none;
   color: var(--lv-text);
 }
 
 html[data-lv][data-lv-theme="light"] body .ttm-profile-page.ttm-profile-page:not(:has(.kr-me)) {
-  --lv-text: #2a1633;
-  --lv-text-2: rgba(42, 22, 51, 0.72);
-  --lv-text-3: rgba(42, 22, 51, 0.55);
-  --lv-surface: rgba(255, 249, 242, 0.62);
-  --lv-surface-raised: rgba(255, 249, 242, 0.8);
-  --lv-border: rgba(42, 22, 51, 0.12);
-  --lv-border-strong: rgba(42, 22, 51, 0.22);
-  --lv-pink: #b0476a;
-  --lv-purple: #b0476a;
-  --lv-gradient: #2a1633;
-  --lv-on-accent: #fff2d6;
+  --lv-text: #211c38;
+  --lv-text-2: rgba(33,28,56, 0.72);
+  --lv-text-3: rgba(33,28,56, 0.55);
+  --lv-surface: rgba(255,255,255, 0.62);
+  --lv-surface-raised: rgba(255,255,255, 0.8);
+  --lv-border: rgba(33,28,56, 0.12);
+  --lv-border-strong: rgba(33,28,56, 0.22);
+  --lv-pink: var(--ql-lilac);
+  --lv-purple: var(--ql-lilac);
+  --lv-gradient: #211c38;
+  --lv-on-accent: #f5ebdd;
 }
 
 html[data-lv] .ttm-profile-page:not(:has(.kr-me)) > .ttm-floating-header {
@@ -579,23 +579,23 @@ html[data-lv] .ttm-profile-page:has(.kr-me) .ttm-profile-page__content {
 }
 
 html[data-lv] .ttm-app-me.kr-me {
-  --kr-p-ink: #fff2d6;
-  --kr-p-soft: rgba(255, 242, 214, 0.72);
-  --kr-p-faint: rgba(255, 242, 214, 0.5);
-  --kr-p-panel: rgba(255, 242, 214, 0.07);
-  --kr-p-line: rgba(255, 242, 214, 0.14);
-  --kr-p-accent: #ffb48e;
+  --kr-p-ink: #f5ebdd;
+  --kr-p-soft: rgba(245,235,221, 0.72);
+  --kr-p-faint: rgba(245,235,221, 0.5);
+  --kr-p-panel: rgba(245,235,221, 0.07);
+  --kr-p-line: rgba(245,235,221, 0.14);
+  --kr-p-accent: var(--ql-lilac);
   gap: 0.9rem;
   color: var(--kr-p-ink);
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-app-me.kr-me {
-  --kr-p-ink: #2a1633;
-  --kr-p-soft: rgba(42, 22, 51, 0.72);
-  --kr-p-faint: rgba(42, 22, 51, 0.5);
-  --kr-p-panel: rgba(255, 249, 242, 0.62);
-  --kr-p-line: rgba(42, 22, 51, 0.12);
-  --kr-p-accent: #d9607f;
+  --kr-p-ink: #211c38;
+  --kr-p-soft: rgba(33,28,56, 0.72);
+  --kr-p-faint: rgba(33,28,56, 0.5);
+  --kr-p-panel: rgba(255,255,255, 0.62);
+  --kr-p-line: rgba(33,28,56, 0.12);
+  --kr-p-accent: var(--ql-lilac);
 }
 
 .kr-me__hero {
@@ -604,8 +604,8 @@ html[data-lv][data-lv-theme="light"] .ttm-app-me.kr-me {
   margin: 0 calc(-1 * var(--ttm-page-gutter, 1rem));
   overflow: hidden;
   border-radius: 0 0 2rem 2rem;
-  background: rgba(42, 22, 51, 0.18);
-  box-shadow: 0 24px 40px -28px rgba(42, 22, 51, 0.55);
+  background: rgba(33,28,56, 0.18);
+  box-shadow: 0 24px 40px -28px rgba(33,28,56, 0.55);
 }
 
 .kr-me__track {
@@ -667,7 +667,7 @@ html[data-lv][data-lv-theme="light"] .ttm-app-me.kr-me {
   top: 50%;
   height: 0.22rem;
   border-radius: 999px;
-  background: rgba(255, 246, 234, 0.45);
+  background: rgba(245,235,221, 0.45);
   transform: translateY(-50%);
   transition: background 0.2s;
 }
@@ -677,7 +677,7 @@ html[data-lv][data-lv-theme="light"] .ttm-app-me.kr-me {
 }
 
 .kr-me .kr-me__dots .kr-me__dot.is-on::before {
-  background: #fff6ea;
+  background: #f5ebdd;
 }
 
 .kr-me__nophoto {
@@ -685,7 +685,7 @@ html[data-lv][data-lv-theme="light"] .ttm-app-me.kr-me {
   inset: 0;
   display: grid;
   place-items: center;
-  color: rgba(255, 242, 214, 0.6);
+  color: rgba(245,235,221, 0.6);
 }
 
 .kr-me__nophoto svg {
@@ -697,7 +697,7 @@ html[data-lv][data-lv-theme="light"] .ttm-app-me.kr-me {
 .kr-me__veil {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(42, 22, 51, 0.55) 0%, rgba(42, 22, 51, 0) 32%);
+  background: linear-gradient(to bottom, rgba(33,28,56, 0.55) 0%, rgba(33,28,56, 0) 32%);
   pointer-events: none;
 }
 
@@ -710,7 +710,7 @@ html[data-lv] .kr-me .kr-me__screen {
   font-size: 1.65rem;
   font-weight: 500;
   letter-spacing: -0.02em;
-  color: #fff6ea;
+  color: #f5ebdd;
 }
 
 .kr-me__settings {
@@ -723,10 +723,10 @@ html[data-lv] .kr-me .kr-me__screen {
   width: 2.9rem;
   height: 2.9rem;
   border-radius: 999px;
-  background: rgba(42, 22, 51, 0.32);
+  background: rgba(33,28,56, 0.32);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  color: #fff6ea;
+  color: #f5ebdd;
 }
 
 .kr-me__settings svg {
@@ -899,7 +899,7 @@ html[data-lv] .kr-me .ttm-app-me__premium {
 }
 
 html[data-lv] .kr-me .ttm-app-me__crown {
-  background: rgba(255, 180, 142, 0.22);
+  background: rgba(185,167,224, 0.22);
   color: var(--kr-p-accent);
 }
 
@@ -961,7 +961,7 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map__person
 .kr-map-person__veil {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(14, 11, 20, 0.95) 0%, rgba(14, 11, 20, 0.35) 45%, rgba(14, 11, 20, 0) 70%);
+  background: linear-gradient(to top, rgba(21,19,43, 0.95) 0%, rgba(21,19,43, 0.35) 45%, rgba(21,19,43, 0) 70%);
 }
 
 .kr-map-person__km {
@@ -970,9 +970,9 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map__person
   left: 0.85rem;
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
-  background: rgba(14, 11, 20, 0.55);
+  background: rgba(21,19,43, 0.55);
   font-size: 0.82rem;
-  color: #f5f3fa;
+  color: #f5ebdd;
 }
 
 .kr-map-person__row {
@@ -1005,8 +1005,8 @@ html[data-lv] .kr-map-person .ttm-app-map__open {
   height: 2.9rem;
   padding: 0 1.2rem;
   border-radius: 999px;
-  background: var(--lv-pink, #c9b8ff);
-  color: var(--lv-on-accent, #1b1430);
+  background: var(--lv-pink, var(--ql-lilac));
+  color: var(--lv-on-accent, #15132b);
   font-weight: 600;
 }
 
@@ -1041,16 +1041,16 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map__person
    rounded bottom corners). Four repeated classes win over the older feed layers. */
 
 html[data-lv] {
-  --kr-sky: linear-gradient(180deg, #141238 0%, #221a4e 55%, #3b2a6b 100%);
-  --kr-sky-end: #3b2a6b;
-  --kr-warm: #fff2d6;
-  --kr-warm-ink: #1b1644;
-  --kr-sun: #ffd9b0;
+  --kr-sky: linear-gradient(180deg, #15132b 0%, #211c38 55%, #302746 100%);
+  --kr-sky-end: #302746;
+  --kr-warm: #f5ebdd;
+  --kr-warm-ink: #15132b;
+  --kr-sun: var(--ql-lilac);
 }
 
 html[data-lv][data-lv-theme="light"][data-kr-sky="dawn"] {
-  --kr-sky: linear-gradient(180deg, #ffe7cf 0%, #ffc4a2 60%, #ff9f7a 100%);
-  --kr-sky-end: #ff9f7a;
+  --kr-sky: linear-gradient(180deg, #f5ebdd 0%, #ffc4a2 60%, var(--ql-lilac) 100%);
+  --kr-sky-end: var(--ql-lilac);
 }
 
 html[data-lv][data-lv-theme="light"][data-kr-sky="day"] {
@@ -1080,7 +1080,6 @@ html[data-lv][data-lv-theme] .ttm-native-app--discover.ttm-native-app--discover 
 }
 
 html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__name {
-  font-family: var(--kr-font-sky) !important;
   font-size: clamp(2.2rem, 10.5vw, 2.75rem) !important;
   font-weight: 300 !important;
   letter-spacing: 0.005em !important;
@@ -1097,7 +1096,6 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-
 html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--like {
   background: var(--kr-warm);
   color: var(--kr-warm-ink);
-  font-family: var(--kr-font-sky) !important;
   font-size: 1.1rem !important;
   font-weight: 500 !important;
   letter-spacing: 0.005em !important;
@@ -1125,14 +1123,14 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed__chip--icon {
   border-color: transparent;
-  background: rgba(14, 11, 20, 0.38);
+  background: rgba(21,19,43, 0.38);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  color: #f5f3fa;
+  color: #f5ebdd;
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed__chip--icon svg {
-  color: #f5f3fa;
+  color: #f5ebdd;
 }
 
 /* ── "Сутки" feed, layout as in the mockup ──────────────────────────────────────
@@ -1163,9 +1161,9 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-n
 /* Light theme: the buttons now stand on a bright sky — dark ink, warm glass; the main button is
    the night-ink pill of the mockup. */
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn {
-  border-color: rgba(42, 22, 51, 0.22);
+  border-color: rgba(33,28,56, 0.22);
   background: rgba(255, 250, 244, 0.55);
-  color: #2a1633;
+  color: #211c38;
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn--super {
@@ -1174,9 +1172,9 @@ html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-a
 
 html[data-lv][data-lv-theme="light"] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn--like {
   border: 0;
-  background: #2a1633;
-  color: #ffe7cf;
-  box-shadow: 0 12px 30px -14px rgba(42, 22, 51, 0.6);
+  background: #211c38;
+  color: #f5ebdd;
+  box-shadow: 0 12px 30px -14px rgba(33,28,56, 0.6);
 }
 
 /* The top bar over the photo: no frosted band, only the photo's own top shade. */
@@ -1191,8 +1189,8 @@ html[data-lv][data-lv-theme] .ttm-native-app--discover.ttm-native-app--discover.
 
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-swipe__scrim {
   background:
-    linear-gradient(to top, rgba(14, 11, 20, 0.97) 0%, rgba(14, 11, 20, 0.86) 30%, rgba(14, 11, 20, 0.2) 56%, rgba(14, 11, 20, 0) 66%),
-    linear-gradient(to bottom, rgba(14, 11, 20, 0.55) 0%, rgba(14, 11, 20, 0) 18%);
+    linear-gradient(to top, rgba(21,19,43, 0.97) 0%, rgba(21,19,43, 0.86) 30%, rgba(21,19,43, 0.2) 56%, rgba(21,19,43, 0) 66%),
+    linear-gradient(to bottom, rgba(21,19,43, 0.55) 0%, rgba(21,19,43, 0) 18%);
 }
 
 /* A short line about the shared day (instead of the logo bar on the feed), over the photo. */
@@ -1202,7 +1200,7 @@ html[data-lv] body .kr-sky-greeting.kr-sky-greeting {
   gap: 0.85rem;
   margin: 0;
   padding-left: 0.35rem;
-  color: #fff2d6;
+  color: #f5ebdd;
   min-width: 0;
   font-size: clamp(1.35rem, 6.4vw, 1.75rem) !important;
   font-weight: 300 !important;
@@ -1212,7 +1210,7 @@ html[data-lv] body .kr-sky-greeting.kr-sky-greeting {
 }
 
 html[data-lv][data-lv-theme="light"] body .kr-sky-greeting.kr-sky-greeting {
-  color: #2a1633;
+  color: #211c38;
 }
 
 /* The moon at night (dark theme), the sun by day (light theme). */
@@ -1222,14 +1220,14 @@ html[data-lv][data-lv-theme="light"] body .kr-sky-greeting.kr-sky-greeting {
   width: 1.6rem;
   height: 1.6rem;
   border-radius: 50%;
-  box-shadow: inset -0.45rem 0.2rem 0 0 #fff2d6;
+  box-shadow: inset -0.45rem 0.2rem 0 0 #f5ebdd;
   transform: rotate(-20deg);
 }
 
 html[data-lv][data-lv-theme="light"] .kr-sky-greeting::after {
   width: 2rem;
   height: 2rem;
-  background: #fff6e8;
+  background: #f5ebdd;
   box-shadow: 0 0 0 0.45rem rgba(255, 255, 255, 0.35), 0 0 2.2rem 0.8rem rgba(255, 255, 255, 0.45);
   transform: none;
 }
@@ -1293,17 +1291,17 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-n
 
 /* Pass: a thin ring, transparent on the sky. */
 html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn--nope {
-  border: 1.5px solid #fff2d6;
+  border: 1.5px solid #f5ebdd;
   background: transparent;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  color: #fff2d6;
+  color: #f5ebdd;
 }
 
 html[data-lv][data-lv-theme="light"] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn--nope {
-  border-color: #2a1633;
+  border-color: #211c38;
   background: transparent;
-  color: #2a1633;
+  color: #211c38;
 }
 
 /* ── "Сутки" design: chats ─────────────────────────────────────────────────────
@@ -1327,25 +1325,24 @@ html[data-lv][data-lv-theme] .ttm-native-app--chat.ttm-native-app--chat:has(.ttm
 }
 
 html[data-lv] .ttm-native-app .ttm-app-chats.ttm-app-chats {
-  --kr-c-ink: #fff2d6;
-  --kr-c-soft: rgba(255, 242, 214, 0.68);
-  --kr-c-panel: rgba(255, 242, 214, 0.07);
-  --kr-c-line: rgba(255, 242, 214, 0.1);
-  --kr-c-ring: rgba(255, 242, 214, 0.24);
+  --kr-c-ink: #f5ebdd;
+  --kr-c-soft: rgba(245,235,221, 0.68);
+  --kr-c-panel: rgba(245,235,221, 0.07);
+  --kr-c-line: rgba(245,235,221, 0.1);
+  --kr-c-ring: rgba(245,235,221, 0.24);
   gap: 0.7rem;
   color: var(--kr-c-ink);
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app .ttm-app-chats.ttm-app-chats {
-  --kr-c-ink: #2a1633;
-  --kr-c-soft: rgba(42, 22, 51, 0.68);
-  --kr-c-panel: rgba(255, 249, 242, 0.62);
-  --kr-c-line: rgba(42, 22, 51, 0.08);
+  --kr-c-ink: #211c38;
+  --kr-c-soft: rgba(33,28,56, 0.68);
+  --kr-c-panel: rgba(255,255,255, 0.62);
+  --kr-c-line: rgba(33,28,56, 0.08);
   --kr-c-ring: rgba(255, 255, 255, 0.7);
 }
 
 html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__title {
-  font-family: var(--kr-font-sky) !important;
   font-size: clamp(2rem, 9.5vw, 2.4rem) !important;
   font-weight: 500 !important;
   letter-spacing: 0.005em !important;
@@ -1462,23 +1459,23 @@ html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__count {
 }
 
 .kr-sky-disc--day {
-  background: linear-gradient(180deg, #ffe7cf 0%, #ffb48e 100%);
-  color: #2a1633;
+  background: linear-gradient(180deg, #f5ebdd 0%, var(--ql-lilac) 100%);
+  color: #211c38;
 }
 
 .kr-sky-disc--dusk {
-  background: linear-gradient(180deg, #b77a95 0%, #d9607f 100%);
+  background: linear-gradient(180deg, #b77a95 0%, var(--ql-lilac) 100%);
   color: #fff6ee;
 }
 
 .kr-sky-disc--night {
-  background: linear-gradient(180deg, #141238 0%, #3b2a6b 100%);
-  color: #fff2d6;
+  background: linear-gradient(180deg, #15132b 0%, #302746 100%);
+  color: #f5ebdd;
 }
 
 .kr-sky-disc.is-frozen {
   background: linear-gradient(180deg, #e8f0ff 0%, #b9c9f0 100%);
-  color: #1b1644;
+  color: #15132b;
 }
 
 .kr-sky-disc svg {
@@ -1494,7 +1491,7 @@ html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__premium {
 }
 
 html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__crown {
-  background: rgba(255, 217, 176, 0.25);
+  background: rgba(185,167,224, 0.25);
   color: #f3a55f;
 }
 
@@ -1522,22 +1519,22 @@ html[data-lv][data-lv-theme] .ttm-native-app--likes.ttm-native-app--likes .ttm-f
 }
 
 html[data-lv] .ttm-native-app .ttm-app-likes.ttm-app-likes {
-  --kr-l-ink: #fff2d6;
-  --kr-l-soft: rgba(255, 242, 214, 0.72);
-  --kr-l-panel: rgba(255, 242, 214, 0.07);
-  --kr-l-line: rgba(255, 242, 214, 0.12);
-  --kr-l-cta: #fff2d6;
-  --kr-l-cta-ink: #1b1644;
+  --kr-l-ink: #f5ebdd;
+  --kr-l-soft: rgba(245,235,221, 0.72);
+  --kr-l-panel: rgba(245,235,221, 0.07);
+  --kr-l-line: rgba(245,235,221, 0.12);
+  --kr-l-cta: #f5ebdd;
+  --kr-l-cta-ink: #15132b;
   color: var(--kr-l-ink);
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app .ttm-app-likes.ttm-app-likes {
-  --kr-l-ink: #2a1633;
-  --kr-l-soft: rgba(42, 22, 51, 0.7);
-  --kr-l-panel: rgba(255, 249, 242, 0.62);
-  --kr-l-line: rgba(42, 22, 51, 0.1);
-  --kr-l-cta: #2a1633;
-  --kr-l-cta-ink: #ffe7cf;
+  --kr-l-ink: #211c38;
+  --kr-l-soft: rgba(33,28,56, 0.7);
+  --kr-l-panel: rgba(255,255,255, 0.62);
+  --kr-l-line: rgba(33,28,56, 0.1);
+  --kr-l-cta: #211c38;
+  --kr-l-cta-ink: #f5ebdd;
 }
 
 html[data-lv] body .ttm-native-app .ttm-app-likes .ttm-app-likes__title {
@@ -1583,7 +1580,7 @@ html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__hero-title {
   aspect-ratio: 0.78;
   overflow: hidden;
   border-radius: 1.75rem;
-  background: rgba(255, 159, 122, 0.3);
+  background: rgba(185,167,224, 0.3);
   box-shadow: 0 18px 36px -24px rgba(20, 12, 28, 0.55);
 }
 
@@ -1592,7 +1589,7 @@ html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__hero-title {
   content: "";
   position: absolute;
   inset: 45% 0 0;
-  background: linear-gradient(to top, rgba(30, 16, 40, 0.82), rgba(30, 16, 40, 0));
+  background: linear-gradient(to top, rgba(21,19,43, 0.82), rgba(21,19,43, 0));
   pointer-events: none;
 }
 
@@ -1623,8 +1620,8 @@ html[data-lv] .kr-likes__like-back,
   height: 2.6rem;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ffe7cf 0%, #ffb48e 100%);
-  box-shadow: 0 0 0 3px rgba(255, 242, 214, 0.35);
+  background: linear-gradient(180deg, #f5ebdd 0%, var(--ql-lilac) 100%);
+  box-shadow: 0 0 0 3px rgba(245,235,221, 0.35);
   color: #c2405f;
 }
 
@@ -1650,7 +1647,6 @@ html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__btn--primary {
   background: var(--kr-l-cta) !important;
   box-shadow: none !important;
   color: var(--kr-l-cta-ink) !important;
-  font-family: var(--kr-font-sky) !important;
   font-weight: 500 !important;
 }
 
@@ -1676,7 +1672,7 @@ html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__chevron {
 }
 
 html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__crown {
-  background: rgba(255, 217, 176, 0.25) !important;
+  background: rgba(185,167,224, 0.25) !important;
   color: #f3a55f !important;
 }
 
@@ -1700,19 +1696,19 @@ html[data-lv][data-lv-theme] .ttm-native-app--map.ttm-native-app--map .ttm-float
 }
 
 html[data-lv] .ttm-native-app .ttm-app-map.ttm-app-map {
-  --kr-mp-ink: #fff2d6;
-  --kr-mp-soft: rgba(255, 242, 214, 0.72);
-  --kr-mp-panel: rgba(255, 242, 214, 0.08);
-  --kr-mp-line: rgba(255, 242, 214, 0.16);
-  --kr-mp-sun: #ffd9b0;
+  --kr-mp-ink: #f5ebdd;
+  --kr-mp-soft: rgba(245,235,221, 0.72);
+  --kr-mp-panel: rgba(245,235,221, 0.08);
+  --kr-mp-line: rgba(245,235,221, 0.16);
+  --kr-mp-sun: var(--ql-lilac);
   color: var(--kr-mp-ink);
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app .ttm-app-map.ttm-app-map {
-  --kr-mp-ink: #2a1633;
-  --kr-mp-soft: rgba(42, 22, 51, 0.7);
-  --kr-mp-panel: rgba(255, 249, 242, 0.62);
-  --kr-mp-line: rgba(42, 22, 51, 0.14);
+  --kr-mp-ink: #211c38;
+  --kr-mp-soft: rgba(33,28,56, 0.7);
+  --kr-mp-panel: rgba(255,255,255, 0.62);
+  --kr-mp-line: rgba(33,28,56, 0.14);
   --kr-mp-sun: #ff8a65;
 }
 
@@ -1768,8 +1764,8 @@ html[data-lv][data-lv-theme] .ttm-native-app .ttm-app-map .ttm-app-map__me::afte
 }
 
 html[data-lv] .ttm-native-app .ttm-app-map .ttm-app-map__pin {
-  border-color: rgba(255, 246, 234, 0.85) !important;
-  box-shadow: 0 8px 18px -10px rgba(42, 22, 51, 0.6);
+  border-color: rgba(245,235,221, 0.85) !important;
+  box-shadow: 0 8px 18px -10px rgba(33,28,56, 0.6);
 }
 
 html[data-lv] .ttm-native-app .ttm-app-map .ttm-app-map__pin.is-selected {
@@ -1792,9 +1788,9 @@ html[data-lv] .ttm-native-app .ttm-app-map .ttm-app-map__empty-body {
 /* On the photo's dark veil the button is warm-light in both themes. */
 html[data-lv] .ttm-native-app .ttm-app-map .kr-map-person .ttm-app-map__open {
   border: 0 !important;
-  background: #fff2d6 !important;
+  background: #f5ebdd !important;
   box-shadow: none !important;
-  color: #1b1644 !important;
+  color: #15132b !important;
 }
 
 /* ── "Сутки" design: conversation ──────────────────────────────────────────────
@@ -1811,23 +1807,23 @@ html[data-lv]:has(.ttm-chat-room) body {
 }
 
 html[data-lv] .ttm-native-app .ttm-chat-immersive:has(.ttm-chat-room) {
-  --kr-t-ink: #fff2d6;
-  --kr-t-soft: rgba(255, 242, 214, 0.66);
-  --kr-t-panel: rgba(255, 242, 214, 0.09);
-  --kr-t-line: rgba(255, 242, 214, 0.14);
-  --kr-t-mine: #fff2d6;
-  --kr-t-mine-ink: #1b1644;
-  --kr-t-sun: #ffb48e;
+  --kr-t-ink: #f5ebdd;
+  --kr-t-soft: rgba(245,235,221, 0.66);
+  --kr-t-panel: rgba(245,235,221, 0.09);
+  --kr-t-line: rgba(245,235,221, 0.14);
+  --kr-t-mine: #f5ebdd;
+  --kr-t-mine-ink: #15132b;
+  --kr-t-sun: var(--ql-lilac);
   color: var(--kr-t-ink);
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app .ttm-chat-immersive:has(.ttm-chat-room) {
-  --kr-t-ink: #2a1633;
-  --kr-t-soft: rgba(42, 22, 51, 0.66);
-  --kr-t-panel: rgba(255, 249, 242, 0.7);
-  --kr-t-line: rgba(42, 22, 51, 0.12);
-  --kr-t-mine: #2a1633;
-  --kr-t-mine-ink: #fff2d6;
+  --kr-t-ink: #211c38;
+  --kr-t-soft: rgba(33,28,56, 0.66);
+  --kr-t-panel: rgba(255,255,255, 0.7);
+  --kr-t-line: rgba(33,28,56, 0.12);
+  --kr-t-mine: #211c38;
+  --kr-t-mine-ink: #f5ebdd;
   --kr-t-sun: #e0607e;
 }
 
@@ -1900,7 +1896,7 @@ html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-sand__track {
 }
 
 html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-sand__track i {
-  background: linear-gradient(90deg, #ffd9b0, var(--kr-t-sun)) !important;
+  background: linear-gradient(90deg, var(--ql-lilac), var(--kr-t-sun)) !important;
 }
 
 html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-sand.is-low .kr-sand__clock {
@@ -1971,4 +1967,901 @@ html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-chat-games__btn {
 html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-chat-games__icon {
   background: transparent !important;
   color: var(--kr-t-ink) !important;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════════
+   Kairo — "Quiet Luxury × Romantic Tech" layer.
+   Colours, type and geometry come from kairo-ql-tokens.css (--ql-*). Each screen's own token
+   family is mapped onto them here, then the shared pieces (top bar, titles, buttons) are set
+   once for every tab. The serif is kept only for the brand line and emotional headlines.
+   ════════════════════════════════════════════════════════════════════════════════ */
+
+/* Screen token families → one palette. */
+html[data-lv][data-lv] .ttm-app-me.kr-me,
+html[data-lv][data-lv][data-lv-theme="light"] .ttm-app-me.kr-me {
+  --kr-p-ink: var(--ql-text);
+  --kr-p-soft: var(--ql-text-2);
+  --kr-p-faint: var(--ql-text-3);
+  --kr-p-panel: var(--ql-surface);
+  --kr-p-line: var(--ql-line);
+  --kr-p-accent: var(--ql-lilac);
+}
+
+html[data-lv][data-lv] .ttm-native-app .ttm-app-chats.ttm-app-chats,
+html[data-lv][data-lv][data-lv-theme="light"] .ttm-native-app .ttm-app-chats.ttm-app-chats {
+  --kr-c-ink: var(--ql-text);
+  --kr-c-soft: var(--ql-text-2);
+  --kr-c-panel: var(--ql-surface);
+  --kr-c-line: var(--ql-line);
+  --kr-c-ring: var(--ql-lilac);
+}
+
+html[data-lv][data-lv] .ttm-native-app .ttm-app-likes.ttm-app-likes,
+html[data-lv][data-lv][data-lv-theme="light"] .ttm-native-app .ttm-app-likes.ttm-app-likes {
+  --kr-l-ink: var(--ql-text);
+  --kr-l-soft: var(--ql-text-2);
+  --kr-l-panel: var(--ql-surface);
+  --kr-l-line: var(--ql-line);
+  --kr-l-cta: var(--ql-accent);
+  --kr-l-cta-ink: var(--ql-accent-ink);
+}
+
+html[data-lv][data-lv] .ttm-native-app .ttm-app-map.ttm-app-map,
+html[data-lv][data-lv][data-lv-theme="light"] .ttm-native-app .ttm-app-map.ttm-app-map {
+  --kr-mp-ink: var(--ql-text);
+  --kr-mp-soft: var(--ql-text-2);
+  --kr-mp-panel: var(--ql-surface);
+  --kr-mp-line: var(--ql-line);
+  --kr-mp-sun: var(--ql-lilac);
+}
+
+html[data-lv][data-lv] .ttm-native-app .ttm-chat-immersive:has(.ttm-chat-room),
+html[data-lv][data-lv][data-lv-theme="light"] .ttm-native-app .ttm-chat-immersive:has(.ttm-chat-room) {
+  --kr-t-ink: var(--ql-text);
+  --kr-t-soft: var(--ql-text-2);
+  --kr-t-panel: var(--ql-surface);
+  --kr-t-line: var(--ql-line);
+  --kr-t-mine: var(--ql-accent);
+  --kr-t-mine-ink: var(--ql-accent-ink);
+  --kr-t-sun: var(--ql-lilac);
+}
+
+html[data-lv][data-lv] .lv-match.kr-sutki-match[role="dialog"],
+html[data-lv][data-lv][data-lv-theme="light"] .lv-match.kr-sutki-match[role="dialog"] {
+  --kr-m-ink: var(--ql-text);
+  --kr-m-ink-soft: var(--ql-text-2);
+  --kr-m-cta: var(--ql-accent);
+  --kr-m-cta-ink: var(--ql-accent-ink);
+  --kr-m-chip: var(--ql-surface);
+  --kr-m-chip-line: var(--ql-line);
+  --kr-m-ring: var(--ql-lilac);
+}
+
+html[data-lv][data-lv] body .ttm-profile-page.ttm-profile-page:not(:has(.kr-me)),
+html[data-lv][data-lv][data-lv-theme="light"] body .ttm-profile-page.ttm-profile-page:not(:has(.kr-me)) {
+  --lv-bg: var(--ql-bg);
+  --lv-surface: var(--ql-surface);
+  --lv-surface-raised: var(--ql-surface-2);
+  --lv-text: var(--ql-text);
+  --lv-text-2: var(--ql-text-2);
+  --lv-text-3: var(--ql-text-3);
+  --lv-border: var(--ql-line);
+  --lv-pink: var(--ql-lilac);
+  --lv-purple: var(--ql-lilac);
+  --lv-gradient: linear-gradient(var(--ql-accent), var(--ql-accent));
+  --lv-on-accent: var(--ql-accent-ink);
+}
+
+.kr-time-ring,
+.kr-time-ring.is-low {
+  --kr-ring-col: var(--ql-lilac);
+}
+
+/* ── Top bar (every tab) ─────────────────────────────────────────────────────── */
+html[data-lv] body .ttm-native-app .ttm-floating-header.ttm-floating-header {
+  min-height: 56px;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 6px) !important;
+  padding-bottom: 6px !important;
+  border-bottom: 0 !important;
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+html[data-lv] body .ttm-native-app .ttm-floating-header > div {
+  padding-inline: var(--ql-gutter) !important;
+}
+
+.ql-topbar__brand {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ql-topbar__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -8px;
+  border-radius: 12px;
+  color: var(--ql-text);
+}
+
+/* Header buttons: one size and shape for likes, notifications, filters, search, settings. */
+html[data-lv] body .ttm-native-app .ttm-floating-header :is(.ttm-app-likes-link, .ttm-header-icon-btn),
+html[data-lv] body :is(.ql-icon-btn) {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border: 1px solid var(--ql-line) !important;
+  border-radius: 14px !important;
+  background: color-mix(in srgb, var(--ql-surface) 82%, transparent) !important;
+  color: var(--ql-text) !important;
+  box-shadow: none !important;
+}
+
+html[data-lv] body .ttm-native-app .ttm-floating-header :is(.ttm-app-likes-link, .ttm-header-icon-btn) svg {
+  width: 21px !important;
+  height: 21px !important;
+  color: var(--ql-text) !important;
+  stroke-width: 1.6;
+}
+
+html[data-lv] body .ttm-native-app .ttm-floating-header .ttm-notify-badge,
+html[data-lv] body .ttm-native-app .ttm-floating-header .ttm-notify-badge--header {
+  top: -5px !important;
+  right: -5px !important;
+  min-width: 18px;
+  height: 18px;
+  border: 2px solid var(--ql-bg) !important;
+  background: var(--ql-lilac) !important;
+  color: var(--ql-accent-ink) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+}
+
+html[data-lv][data-lv-theme="light"] body .ttm-native-app .ttm-floating-header .ttm-notify-badge {
+  color: #ffffff !important;
+}
+
+/* The brand line on the feed: smaller, no moon or sun. */
+html[data-lv] body .kr-sky-greeting.kr-sky-greeting {
+  gap: 0;
+  padding-left: 0;
+  color: var(--ql-text);
+  font-size: clamp(17px, 5vw, 22px) !important;
+  white-space: nowrap;
+  min-width: 0;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[data-lv] body .kr-sky-greeting.kr-sky-greeting::after,
+html[data-lv][data-lv-theme="light"] body .kr-sky-greeting.kr-sky-greeting::after {
+  content: none;
+  display: none;
+}
+
+/* ── Screen titles: one size, weight and gutter on every tab ────────────────────── */
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app :is(.ttm-app-likes__title, .ttm-app-chats__title, .ttm-app-map__title) {
+  margin: 0 !important;
+  color: var(--ql-text) !important;
+  font-family: var(--ql-font) !important;
+  font-size: var(--ql-fs-screen) !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.015em !important;
+}
+
+/* ── Feed card ─────────────────────────────────────────────────────────────────── */
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__name,
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__name * {
+  font-family: var(--ql-font) !important;
+  font-size: 28px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.1 !important;
+  background: none;
+  box-shadow: none;
+  color: var(--ql-on-photo);
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--like {
+  height: var(--ql-btn-h);
+  border-radius: var(--ql-r-btn) !important;
+  background: var(--ql-accent) !important;
+  color: var(--ql-accent-ink) !important;
+  font-family: var(--ql-font) !important;
+  font-size: var(--ql-fs-btn) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Primary buttons everywhere: one height, radius and weight. */
+html[data-lv] body :is(.lv-match__primary, .ttm-app-likes__btn--primary, .bd-btn--primary, .lv-edit__save, .ttm-app-map__open) {
+  font-family: var(--ql-font) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-lv] body :is(button, a)[class*="btn"]:active {
+    transform: scale(0.98);
+    transition: transform 0.12s var(--ql-ease);
+  }
+}
+
+/* ── Chats list: compact rows on the page, no cards ───────────────────────────── */
+html[data-lv] body .ttm-native-app .ttm-app-chats.ttm-app-chats {
+  padding-inline: var(--ql-gutter);
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  margin: 4px 0 8px;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__icon-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ql-line);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ql-text);
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__groups {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__group-title {
+  margin: 0 0 4px;
+  color: var(--ql-text-2) !important;
+  font-size: var(--ql-fs-meta) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__list {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__list > li + li {
+  border-top: 1px solid var(--ql-line-soft);
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__row,
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__row.is-unread {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 72px;
+  padding: 10px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__avatar {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  overflow: visible;
+  box-shadow: none;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__avatar img {
+  border-radius: 50%;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__online {
+  right: 1px;
+  bottom: 1px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--ql-bg);
+  background: var(--ql-ok);
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ql-text);
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.3;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__preview {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--ql-text-2);
+  font-size: 14px !important;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__row.is-unread .ttm-app-chats__preview {
+  color: var(--ql-text);
+  font-weight: 500 !important;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--ql-lilac);
+  color: var(--ql-accent-ink);
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+html[data-lv][data-lv-theme="light"] body .ttm-native-app .ttm-app-chats .ttm-app-chats__count {
+  color: #ffffff;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__time {
+  color: var(--ql-text-3);
+  font-size: 12px !important;
+}
+
+/* Time left of the match: a short figure, never a big disc. */
+.ql-left {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid rgba(var(--ql-lilac-rgb), 0.35);
+  border-radius: 13px;
+  color: var(--ql-lilac);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ql-left.is-low {
+  border-color: color-mix(in srgb, var(--ql-err) 45%, transparent);
+  color: var(--ql-err);
+}
+
+.ql-left.is-unlimited {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.ql-left svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Kairo AI: its own group, a quiet monochrome mark instead of a bright gradient. */
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__avatar--ai {
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(var(--ql-lilac-rgb), 0.4);
+  background: rgba(var(--ql-lilac-rgb), 0.1);
+  color: var(--ql-lilac);
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__avatar--ai svg {
+  width: 22px;
+  height: 22px;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__ai-chip {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(var(--ql-lilac-rgb), 0.14);
+  color: var(--ql-lilac);
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+}
+
+/* Premium: an offer line under the list, not a conversation row. */
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__premium {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 24px;
+  padding: 0 16px;
+  border: 1px solid rgba(var(--ql-lilac-rgb), 0.3);
+  border-radius: var(--ql-r-btn);
+  background: none;
+  box-shadow: none;
+  color: var(--ql-text);
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__crown {
+  display: inline-flex;
+  width: auto;
+  height: auto;
+  border: 0;
+  background: none;
+  color: var(--ql-lilac);
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__crown svg {
+  width: 20px;
+  height: 20px;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__premium-text {
+  flex: 1;
+  text-align: left;
+}
+
+/* ── Profile ───────────────────────────────────────────────────────────────────── */
+html[data-lv] body .ttm-app-me.kr-me {
+  padding-bottom: calc(var(--ttm-dock-height) + 24px);
+}
+
+html[data-lv] body .kr-me .kr-me__hero {
+  height: min(58vh, 30rem);
+  border-radius: 0 0 var(--ql-r-card) var(--ql-r-card);
+  box-shadow: none;
+}
+
+html[data-lv] body .kr-me .kr-me__veil {
+  background: linear-gradient(to bottom, rgba(21, 19, 43, 0.45) 0%, rgba(21, 19, 43, 0) 22%);
+}
+
+/* Settings: a compact round button that reads on any photo. */
+html[data-lv] body .kr-me .kr-me__settings {
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: var(--ql-gutter);
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(245, 235, 221, 0.18);
+  border-radius: 14px;
+  background: rgba(21, 19, 43, 0.5);
+  color: #f5ebdd;
+}
+
+html[data-lv] body .kr-me .kr-me__settings svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* Photo position: thin segments along the bottom of the photo. */
+html[data-lv] body .kr-me .kr-me__dots {
+  left: var(--ql-gutter);
+  right: var(--ql-gutter);
+  bottom: 10px;
+  gap: 4px;
+  transform: none;
+}
+
+html[data-lv] body .kr-me .kr-me__dots .kr-me__dot,
+html[data-lv] body .kr-me .kr-me__dots .kr-me__dot.is-on {
+  flex: 1;
+  width: auto;
+  height: 20px;
+}
+
+html[data-lv] body .kr-me .kr-me__dots .kr-me__dot::before {
+  height: 2px;
+  background: rgba(245, 235, 221, 0.4);
+}
+
+html[data-lv] body .kr-me .kr-me__dots .kr-me__dot.is-on::before {
+  background: #f5ebdd;
+}
+
+html[data-lv] body .kr-me .kr-me__who {
+  display: block;
+  padding: 20px var(--ql-gutter) 0;
+  text-align: left;
+}
+
+.kr-me__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kr-me__id {
+  min-width: 0;
+}
+
+html[data-lv] body .kr-me .kr-me__name {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  color: var(--ql-text) !important;
+  font-family: var(--ql-font) !important;
+  font-size: var(--ql-fs-name) !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.015em !important;
+}
+
+html[data-lv] body .kr-me .kr-me__age {
+  color: var(--ql-text-2);
+  font-weight: 400;
+}
+
+html[data-lv] body .kr-me .kr-me__name svg {
+  align-self: center;
+}
+
+.kr-me__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 6px 0 0;
+}
+
+html[data-lv] body .kr-me .kr-me__sub {
+  margin: 0;
+  color: var(--ql-text-2);
+  font-size: 15px;
+}
+
+html[data-lv] body .kr-me .kr-me__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ql-ok);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+html[data-lv] body .kr-me .kr-me__status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+html[data-lv] body .kr-me .kr-me__status.is-hidden {
+  color: var(--ql-text-3);
+}
+
+html[data-lv] body .kr-me .kr-me__edit {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  height: 40px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--ql-line);
+  border-radius: 12px;
+  background: var(--ql-surface);
+  color: var(--ql-text);
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+html[data-lv] body .kr-me .kr-me__edit svg {
+  width: 16px;
+  height: 16px;
+}
+
+.kr-me__section {
+  margin-top: 24px;
+}
+
+html[data-lv] body .kr-me .kr-me__label {
+  margin: 0 0 8px;
+  color: var(--ql-text-2) !important;
+  font-size: var(--ql-fs-meta) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+}
+
+html[data-lv] body .kr-me .kr-me__bio {
+  margin: 0;
+  max-width: 36em;
+  color: var(--ql-text);
+  font-size: var(--ql-fs-body);
+  line-height: 1.55;
+  text-align: left;
+}
+
+html[data-lv] body .kr-me .kr-me__tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+html[data-lv] body .kr-me .kr-me__tag {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ql-surface);
+  color: var(--ql-text);
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+/* Completeness: a title, a thin bar and one concrete next step. */
+html[data-lv] body .kr-me .kr-me__strength {
+  display: grid;
+  gap: 8px;
+  width: auto;
+  margin: 28px var(--ql-gutter) 0;
+  padding: 16px;
+  border: 1px solid var(--ql-line);
+  border-radius: var(--ql-r-card);
+  background: none;
+  text-align: left;
+}
+
+.kr-me__strength-title {
+  color: var(--ql-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+html[data-lv] body .kr-me .kr-me__strength-text {
+  color: var(--ql-text-2);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+html[data-lv] body .kr-me .kr-me__bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ql-line);
+}
+
+html[data-lv] body .kr-me .kr-me__bar i {
+  border-radius: 2px;
+  background: var(--ql-lilac);
+}
+
+/* Live matches, Premium and the rows: one card style, gutter-aligned. */
+html[data-lv] body .kr-me :is(.kr-me__live, .ttm-app-me__premium) {
+  margin: 12px var(--ql-gutter) 0;
+  border: 1px solid var(--ql-line);
+  border-radius: var(--ql-r-card);
+  background: none;
+  box-shadow: none;
+}
+
+html[data-lv] body .kr-me .ttm-app-me__crown {
+  border: 0;
+  background: none;
+  color: var(--ql-lilac);
+}
+
+html[data-lv] body .kr-me .ttm-app-me__list {
+  margin: 24px var(--ql-gutter) 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+html[data-lv] body .kr-me .ttm-app-me__list > li + li {
+  border-top: 1px solid var(--ql-line-soft);
+}
+
+html[data-lv] body .kr-me .ttm-app-me__row {
+  min-height: 52px;
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  color: var(--ql-text);
+  font-size: 15px;
+}
+
+html[data-lv] body .kr-me .ttm-app-me__row-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--ql-text-2);
+}
+
+html[data-lv] body .kr-me .ttm-app-me__row--logout,
+html[data-lv] body .kr-me .ttm-app-me__row--logout .ttm-app-me__row-icon,
+html[data-lv] body .kr-me .ttm-app-me__row--logout .ttm-app-me__row-label {
+  color: var(--ql-err) !important;
+}
+
+/* ── Shared buttons ──────────────────────────────────────────────────────────────── */
+.ql-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--ql-btn-h);
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--ql-r-btn);
+  font-family: var(--ql-font);
+  font-size: var(--ql-fs-btn) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s var(--ql-ease), background-color 0.2s var(--ql-ease);
+}
+
+.ql-btn--primary {
+  background: var(--ql-accent);
+  color: var(--ql-accent-ink);
+}
+
+.ql-btn--ghost {
+  border-color: var(--ql-line);
+  background: transparent;
+  color: var(--ql-text);
+}
+
+.ql-btn:active {
+  transform: scale(0.98);
+}
+
+/* ── Empty feed: a finished state, no big dark card ─────────────────────────────── */
+.ql-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 22rem;
+  min-height: min(440px, 58dvh);
+  margin: 0 auto;
+  padding: 24px var(--ql-gutter);
+  text-align: center;
+}
+
+.ql-empty__mark {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 24px;
+  border: 1px solid var(--ql-line);
+  border-radius: 50%;
+  color: var(--ql-lilac);
+  box-shadow: inset 0 0 0 10px color-mix(in srgb, var(--ql-surface) 55%, transparent);
+}
+
+html[data-lv] body .ql-empty__title {
+  margin: 0;
+  color: var(--ql-text);
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  line-height: 1.3;
+  letter-spacing: -0.01em !important;
+}
+
+.ql-empty__body {
+  margin: 8px 0 0;
+  max-width: 19rem;
+  color: var(--ql-text-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ql-empty__actions {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin-top: 28px;
+}
+
+/* The feed's card slot carries no dark panel when it holds the empty state. */
+html[data-lv] body .ttm-native-app :is(.ttm-app-feed__card, .ttm-app-swipe):has(> .ql-empty),
+html[data-lv] body .ttm-native-app :has(> .ql-empty) {
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* ── Map: a quiet radar ──────────────────────────────────────────────────────────
+   Hairline rings, smaller pins with a thin ring, a compact card for the chosen person.
+   Positions stay approximate (the server already rounds them); nothing here shows a place. */
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map .ttm-app-map__ring {
+  border-width: 1px !important;
+  border-color: var(--ql-line) !important;
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map .ttm-app-map__grid {
+  opacity: 0.4;
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map .ttm-app-map__pin {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-width: 1.5px !important;
+  border-color: var(--ql-bg) !important;
+  box-shadow: 0 0 0 1px var(--ql-line);
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map .ttm-app-map__pin.is-selected {
+  border-color: var(--ql-bg) !important;
+  box-shadow: 0 0 0 2px var(--ql-lilac);
+  z-index: 3;
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map .ttm-app-map__scale {
+  background: var(--ql-surface) !important;
+  color: var(--ql-text-2) !important;
+  font-family: var(--ql-font);
+  font-size: 12px;
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map__person.kr-map-person {
+  height: 9.5rem;
+  border-radius: var(--ql-r-card);
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .kr-map-person .ttm-app-map__person-name {
+  font-family: var(--ql-font) !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .kr-map-person .ttm-app-map__open {
+  height: 2.5rem;
+  border-radius: 12px;
+  font-family: var(--ql-font);
+  font-weight: 600;
+}
+
+/* Likes: the Premium crown follows the secondary accent, not gold. */
+html[data-lv] body .ttm-native-app .ttm-app-likes :is([class*="premium"], [class*="crown"]) svg {
+  color: var(--ql-lilac);
 }

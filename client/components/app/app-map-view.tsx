@@ -111,7 +111,7 @@ export function AppMapView() {
   return (
     <div className="ttm-app-map">
       <div className="ttm-app-map__top">
-        <h1 className="ttm-app-map__title kr-sky-display">{t("tabMap")}</h1>
+        <h1 className="ttm-app-map__title">{t("tabMap")}</h1>
         <button
           type="button"
           className="ttm-app-map__icon-btn"

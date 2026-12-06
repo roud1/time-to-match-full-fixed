@@ -6,7 +6,7 @@
   max-width: 34rem;
   margin: 0 auto;
   padding: 0.25rem 0 1rem;
-  color: var(--lv-text, #faf7ff);
+  color: var(--lv-text, #f5ebdd);
 }
 
 .lv-edit__title {
@@ -34,14 +34,14 @@ html[data-lv] .lv-edit .lv-edit__form {
 .lv-edit .lv-edit__form > div > div > span {
   font-size: 0.95rem !important;
   font-weight: 600 !important;
-  color: var(--lv-text, #faf7ff) !important;
+  color: var(--lv-text, #f5ebdd) !important;
 }
 
 /* Grouped blocks (matching parameters, "about you" pickers) as Luvia surfaces */
 html[data-lv] .lv-edit .lv-edit__form .rounded-2xl.border {
   border-color: var(--lv-border, rgba(255, 255, 255, 0.1)) !important;
   border-radius: var(--lv-radius-card, 24px) !important;
-  background: var(--lv-surface, #171222) !important;
+  background: var(--lv-surface, #1b1834) !important;
 }
 
 /* Inputs */
@@ -54,8 +54,8 @@ html[data-lv] .lv-edit input:not([type]) {
   padding: 0.75rem 1rem;
   border: 1px solid var(--lv-border-strong, rgba(255, 255, 255, 0.18)) !important;
   border-radius: var(--lv-radius-control, 16px) !important;
-  background: var(--lv-bg, #0d0a17) !important;
-  color: var(--lv-text, #faf7ff) !important;
+  background: var(--lv-bg, #15132b) !important;
+  color: var(--lv-text, #f5ebdd) !important;
   font-size: 16px !important;
   font-weight: 400 !important;
 }
@@ -64,24 +64,24 @@ html[data-lv] .lv-edit textarea:focus,
 html[data-lv] .lv-edit select:focus,
 html[data-lv] .lv-edit input:focus {
   outline: none;
-  border-color: var(--lv-pink, #f35ca8) !important;
+  border-color: var(--lv-pink, var(--ql-lilac)) !important;
 }
 
 .lv-edit input[type="range"] {
-  accent-color: var(--lv-pink, #f35ca8);
+  accent-color: var(--lv-pink, var(--ql-lilac));
 }
 
 /* Muted helper texts */
 .lv-edit .text-white\/50,
 .lv-edit .text-muted-foreground {
-  color: var(--lv-text-2, #b9afc5) !important;
+  color: var(--lv-text-2, #a39db3) !important;
 }
 
 .lv-edit__need {
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.4;
-  color: var(--lv-pink, #f35ca8);
+  color: var(--lv-pink, var(--ql-lilac));
 }
 
 /* Cancel / Save (and what is missing) stay reachable above the tab bar while scrolling the long form.
@@ -100,7 +100,7 @@ html[data-lv] .lv-edit input:focus {
   gap: 0.5rem;
   width: min(100%, 34rem);
   padding: 1rem 1rem 0.75rem;
-  background: linear-gradient(to top, var(--lv-bg, #0d0a17) 80%, rgba(13, 10, 23, 0));
+  background: linear-gradient(to top, var(--lv-bg, #15132b) 80%, rgba(21,19,43, 0));
   transform: translateX(-50%);
 }
 
@@ -117,13 +117,13 @@ html[data-lv] .lv-edit input:focus {
 
 .lv-edit .lv-edit__actions button:first-child {
   border: 1px solid var(--lv-border, rgba(255, 255, 255, 0.1)) !important;
-  background: var(--lv-surface, #171222) !important;
-  color: var(--lv-text, #faf7ff) !important;
+  background: var(--lv-surface, #1b1834) !important;
+  color: var(--lv-text, #f5ebdd) !important;
 }
 
 .lv-edit .lv-edit__actions button:last-child {
   border: 0 !important;
-  background: var(--lv-gradient, linear-gradient(105deg, #f35ca8, #9b4dff)) !important;
+  background: var(--lv-gradient, linear-gradient(105deg, var(--ql-lilac), var(--ql-lilac))) !important;
   box-shadow: var(--lv-shadow-cta, none);
   color: var(--lv-on-accent, #fff) !important;
 }

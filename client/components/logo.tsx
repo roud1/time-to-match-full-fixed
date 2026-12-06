@@ -1,5 +1,7 @@
 "use client"
 
+import { KairoMark } from "@/client/components/brand/kairo-mark"
+
 import { useId } from "react"
 import { cn } from "@/client/lib/utils"
 
@@ -129,14 +131,13 @@ export function Logo({
   className,
 }: LogoProps) {
   const h = LUVIA_H[size]
-  const symbolW = Math.round((h * 214) / 238)
   const wordH = Math.round(h * 0.9)
   const wordW = Math.round((wordH * 445) / 204)
 
   /* eslint-disable @next/next/no-img-element -- small static brand images, no optimisation needed */
-  const symbol = (
-    <img src="/kairo/kairo-mark.webp" alt="" width={symbolW} height={h} style={{ height: h, width: "auto" }} />
-  )
+  // Inside the interface the mark is the flat monochrome one; the metallic artwork stays for
+  // the start screen and store icons.
+  const symbol = <KairoMark size={h} />
   const word = (
     <img src="/kairo/kairo-wordmark.webp" alt="" width={wordW} height={wordH} style={{ height: wordH, width: "auto" }} />
   )
