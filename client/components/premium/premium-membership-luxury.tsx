@@ -103,7 +103,7 @@ export function PremiumMembershipLuxury({
         <span className="lv-prem__crown" aria-hidden>
           <Crown strokeWidth={1.8} />
         </span>
-        <h2 className="lv-prem__title">{t("premiumLuxTitle")}</h2>
+        <h2 className="lv-prem__title kr-sky-display">{t("premiumLuxTitle")}</h2>
         <p className="lv-prem__subtitle">{t("lvPremSubtitle")}</p>
 
         {active ? <p className="lv-prem__status">{activeUntilLabel}</p> : null}

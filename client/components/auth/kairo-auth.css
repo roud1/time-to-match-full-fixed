@@ -237,3 +237,72 @@ html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-lang-switcher [role="opti
 html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-lang-switcher [role="option"][aria-selected="true"] {
   color: #c9b8ff !important;
 }
+
+/* ── "Сутки" design: sign-in, sign-up, password recovery ────────────────────────
+   The night sky of the start page in both themes, the start page's warm ink, the title in
+   Unbounded and its warm-light pill button with dark text. Form and logic unchanged. */
+html[data-lv] body .ttm-auth-shell.ttm-auth-shell:has(.ttm-app-login) {
+  --lv-text: #fff2d6;
+  --lv-text-2: rgba(255, 242, 214, 0.72);
+  --lv-text-3: rgba(255, 242, 214, 0.55);
+  --lv-surface: rgba(255, 242, 214, 0.07);
+  --lv-surface-raised: rgba(255, 242, 214, 0.12);
+  --lv-pink: #ffd9b0;
+  --lv-purple: #ffd9b0;
+  --lv-border: rgba(255, 242, 214, 0.16);
+  --lv-border-strong: rgba(255, 242, 214, 0.28);
+  --lv-gradient: linear-gradient(#fff2d6, #fff2d6);
+  --lv-on-accent: #1b1644;
+  --lv-focus: 0 0 0 3px rgba(255, 217, 176, 0.35);
+  --al-field-bg: rgba(255, 242, 214, 0.05);
+  --al-field-border: rgba(255, 242, 214, 0.18);
+  --al-text: #fff2d6;
+  color: #fff2d6;
+  background-color: #141238 !important;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 242, 214, 0.55), transparent 60%),
+    radial-gradient(1px 1px at 78% 9%, rgba(255, 242, 214, 0.45), transparent 60%),
+    radial-gradient(1.2px 1.2px at 64% 36%, rgba(255, 242, 214, 0.4), transparent 60%),
+    radial-gradient(1px 1px at 28% 62%, rgba(255, 242, 214, 0.3), transparent 60%),
+    linear-gradient(180deg, #141238 0%, #221a4e 55%, #3b2a6b 100%) !important;
+  background-size: 260px 260px, 260px 260px, 260px 260px, 260px 260px, 100% 100% !important;
+  background-attachment: fixed !important;
+}
+
+html[data-lv] body:has(.ttm-app-login),
+html[data-lv]:has(.ttm-app-login) {
+  background-color: #3b2a6b !important;
+}
+
+html[data-lv] body .ttm-app-login.ttm-app-login .ttm-app-login__title {
+  font-size: clamp(1.9rem, 8.5vw, 2.3rem) !important;
+  font-weight: 500 !important;
+  color: #fff2d6 !important;
+}
+
+html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__subtitle {
+  color: rgba(255, 242, 214, 0.72) !important;
+}
+
+html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__submit,
+html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-actions > button:last-child {
+  border: 0 !important;
+  background: #fff2d6 !important;
+  box-shadow: none !important;
+  color: #1b1644 !important;
+}
+
+html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__signup a,
+html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__forgot,
+html[data-lv] .ttm-app-reg.ttm-app-reg .lv-legal-link {
+  color: #ffd9b0 !important;
+}
+
+html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-progress__segment--active {
+  background: #ffd9b0 !important;
+}
+
+/* The sticky step buttons fade into the bottom of the night sky, not into black. */
+html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-actions {
+  background: linear-gradient(rgba(59, 42, 107, 0), rgb(59, 42, 107) 40%) !important;
+}

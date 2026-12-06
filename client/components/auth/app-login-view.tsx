@@ -52,7 +52,7 @@ export function AppLoginView({
         />
       </div>
 
-      <h1 className="ttm-app-login__title">{t("loginPageTitle")}</h1>
+      <h1 className="ttm-app-login__title kr-sky-display">{t("loginPageTitle")}</h1>
       <p className="ttm-app-login__subtitle">{t("appLoginSubtitle")}</p>
 
       <form onSubmit={onSubmit} noValidate className="ttm-app-login__form">

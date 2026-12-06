@@ -786,7 +786,7 @@ export function ProfileScreen() {
   if (inApp && section === "profile" && editing) {
     return (
       <div className="lv-edit">
-        <h1 className="lv-edit__title">{t("appMeEdit")}</h1>
+        <h1 className="lv-edit__title kr-sky-display">{t("appMeEdit")}</h1>
         {profileDetailsCard}
         <PhotoVerificationBlock />
       </div>

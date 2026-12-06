@@ -571,13 +571,54 @@ html[data-lv] .kr-sutki-match .lv-match__secondary {
    The sky behind the page, as on the other tabs. Your photo across the top with the screen
    title over it, then your name and age in Unbounded, the city, your story and interests
    centred under it, and an outline button to edit. Settings, Premium and the rest follow. */
-html[data-lv] .ttm-profile-page.ttm-profile-page:has(.kr-me) {
+html[data-lv] .ttm-profile-page.ttm-profile-page {
   background: var(--kr-sky) !important;
 }
 
-html[data-lv]:has(.kr-me),
-html[data-lv]:has(.kr-me) body {
+html[data-lv]:has(.ttm-profile-page),
+html[data-lv]:has(.ttm-profile-page) body {
   background-color: var(--kr-sky-end) !important;
+}
+
+/* Edit and Premium (same page): the theme's ink, soft panels on the sky, the solid pill. */
+html[data-lv] body .ttm-profile-page.ttm-profile-page:not(:has(.kr-me)) {
+  /* The fixed Save bar fades into the bottom of the sky. */
+  --lv-bg: var(--kr-sky-end);
+  --lv-text: #fff2d6;
+  --lv-text-2: rgba(255, 242, 214, 0.72);
+  --lv-text-3: rgba(255, 242, 214, 0.55);
+  --lv-surface: rgba(255, 242, 214, 0.07);
+  --lv-surface-raised: rgba(255, 242, 214, 0.12);
+  --lv-border: rgba(255, 242, 214, 0.14);
+  --lv-border-strong: rgba(255, 242, 214, 0.26);
+  --lv-pink: #ffd9b0;
+  --lv-purple: #ffd9b0;
+  --lv-gradient: #fff2d6;
+  --lv-on-accent: #1b1644;
+  --lv-shadow-cta: none;
+  color: var(--lv-text);
+}
+
+html[data-lv][data-lv-theme="light"] body .ttm-profile-page.ttm-profile-page:not(:has(.kr-me)) {
+  --lv-text: #2a1633;
+  --lv-text-2: rgba(42, 22, 51, 0.72);
+  --lv-text-3: rgba(42, 22, 51, 0.55);
+  --lv-surface: rgba(255, 249, 242, 0.62);
+  --lv-surface-raised: rgba(255, 249, 242, 0.8);
+  --lv-border: rgba(42, 22, 51, 0.12);
+  --lv-border-strong: rgba(42, 22, 51, 0.22);
+  --lv-pink: #b0476a;
+  --lv-purple: #b0476a;
+  --lv-gradient: #2a1633;
+  --lv-on-accent: #fff2d6;
+}
+
+html[data-lv] .ttm-profile-page:not(:has(.kr-me)) > .ttm-floating-header {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 html[data-lv] .ttm-profile-page:has(.kr-me) .ttm-profile-page__main,
