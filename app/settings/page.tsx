@@ -121,7 +121,7 @@ export default function SettingsPage() {
     <main className="lv-set-page">
       <Navbar />
       <div className="lv-set">
-        <h1 className="lv-set__title">{t("settingsTitle")}</h1>
+        <h1 className="lv-set__title kr-sky-display">{t("settingsTitle")}</h1>
 
         <nav className="lv-set__tabs" aria-label={t("settingsTitle")}>
           {nav.map((item) => (

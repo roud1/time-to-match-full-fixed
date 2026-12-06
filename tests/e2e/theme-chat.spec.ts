@@ -2,7 +2,7 @@ import { test, expect, devices, request as playwrightRequest, type Page } from "
 import { createTestUser, markEmailVerified, registerUserViaApi } from "./helpers/test-user"
 
 /**
- * Light theme inside the app: the open chat (room background, timer, the other person's
+ * Light theme inside the app: the open chat (the sky behind the room, timer, the other person's
  * messages, the message field), the feed dock and the map follow the chosen theme. The Kairo
  * shell used to pin its dark palette whatever the setting, so the chat stayed dark with a light
  * header. The dark theme must stay as it was.
@@ -102,31 +102,26 @@ test.describe("Light theme in the app @db", () => {
         await expect(page.getByText("Привет из светлой темы")).toBeVisible()
         await expect(page.locator("html")).toHaveAttribute("data-lv-theme", theme)
 
-        for (const sel of [
-          ".ttm-chat-area__body",
-          ".ttm-chat-area__footer",
-          ".kr-sand",
-          ".ttm-chat-bubble--them",
-          ".ttm-chat-composer__input",
-        ]) {
-          const lum = await bgLuminance(page, sel)
-          if (theme === "light") expect(lum, `${sel} should be light`).toBeGreaterThan(0.6)
-          else expect(lum, `${sel} should stay dark`).toBeLessThan(0.1)
+        // "Сутки": the room lets the sky through — dawn/day/evening in the light theme, the
+        // night sky in the dark one; messages, timer and field are soft panels in the theme's ink.
+        const sky = async () => page.locator(".ttm-native-app").first().evaluate((el) => getComputedStyle(el).backgroundImage)
+        if (theme === "light") expect(await sky()).not.toContain("rgb(20, 18, 56)")
+        else expect(await sky()).toContain("rgb(20, 18, 56)")
+        expect(await sky()).toContain("linear-gradient")
+        for (const sel of [".ttm-chat-bubble--them", ".ttm-chat-composer__input", ".kr-sand__clock"]) {
+          const ink = await page.locator(sel).first().evaluate((el) => getComputedStyle(el).color)
+          expect(ink, `${sel} ink`).toBe(theme === "light" ? "rgb(42, 22, 51)" : "rgb(255, 242, 214)")
         }
-
-        // Text stays readable on the light ground: the message text is dark ink.
-        if (theme === "light") {
-          const ink = await page
-            .locator(".ttm-chat-bubble--them")
-            .first()
-            .evaluate((el) => getComputedStyle(el).color)
-          expect(ink).toBe("rgb(29, 21, 40)")
-        }
+        // My messages: the solid pill of the feed's main button.
+        const mine = await page.locator(".ttm-chat-send").evaluate((el) => getComputedStyle(el).backgroundColor)
+        expect(mine).toBe(theme === "light" ? "rgb(42, 22, 51)" : "rgb(255, 242, 214)")
 
         await page.goto("/app?tab=map")
         await expect(page.locator(".ttm-app-map__stage")).toBeVisible({ timeout: 20_000 })
-        // The dock is a floating pill: its colour is on the inner row.
-        for (const sel of [".ttm-app-map__stage", ".ttm-app-dock__inner"]) {
+        // The map sits on the sky too; the dock is a floating pill: its colour is on the inner row.
+        if (theme === "light") expect(await sky()).not.toContain("rgb(20, 18, 56)")
+        else expect(await sky()).toContain("rgb(20, 18, 56)")
+        for (const sel of [".ttm-app-dock__inner"]) {
           const lum = await bgLuminance(page, sel)
           if (theme === "light") expect(lum, `${sel} should be light`).toBeGreaterThan(0.6)
           else expect(lum, `${sel} should stay dark`).toBeLessThan(0.1)
