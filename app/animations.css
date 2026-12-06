@@ -99,8 +99,8 @@
    ───────────────────────────────────────────── */
 
 @keyframes ring-critical-flash {
-  0%, 100% { filter: drop-shadow(0 0 6px rgba(247, 37, 133, 0.4)); }
-  50%       { filter: drop-shadow(0 0 18px rgba(247, 37, 133, 0.8)); }
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(185, 167, 224, 0.4)); }
+  50%       { filter: drop-shadow(0 0 18px rgba(185, 167, 224, 0.8)); }
 }
 
 /* ─────────────────────────────────────────────

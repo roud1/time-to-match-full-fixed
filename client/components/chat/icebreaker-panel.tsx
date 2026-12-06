@@ -42,7 +42,7 @@ export function IcebreakerPanel({
 
   // Shared interest pill — shown when there are common interests
   const SharedHint = sharedInterestHint.length > 0 ? (
-    <p className="text-xs text-[var(--lv-pink,#f72585)] font-normal mb-2 leading-relaxed">
+    <p className="text-xs text-[var(--ql-lilac)] font-normal mb-2 leading-relaxed">
       {t("icebreakerSharedHint")} {sharedInterestHint.join(", ")}
     </p>
   ) : null

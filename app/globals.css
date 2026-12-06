@@ -373,7 +373,7 @@ html {
   overflow: hidden;
   border-radius: 50%;
   border: 2px solid #ec4899;
-  background: linear-gradient(135deg, #f72585, #7209b7);
+  background: linear-gradient(135deg, var(--ql-lilac, #b9a7e0), var(--kr-sand-deep, #8f7cc4));
   box-shadow: 0 4px 14px rgba(236, 72, 153, 0.45);
 }
 

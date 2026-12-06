@@ -1466,7 +1466,7 @@
   "adminVerifyReject": "Відхилити",
   "lvHomeHeadline": "Кожна зустріч має",
   "lvHomeHeadlineAccent": "свій час.",
-  "lvHomeSubtitle": "Знайомся. Спілкуйся. Встигни за 24 години.",
+  "lvHomeSubtitle": "Знайомтеся. Спілкуйтеся. Встигніть за 24 години.",
   "lvHomeTimerLabel": "Час, щоб почати спілкування",
   "lvHomeFeatFast": "Швидкий старт",
   "lvHomeFeatMatch": "Розумний підбір",
@@ -1595,5 +1595,11 @@
   "chatsAssistant": "Асистент",
   "appMeEditShort": "Змінити",
   "krMeLiveUnlimited": "Знайомство без обмеження часу",
-  "discoverEmptyChangeSearch": "Змінити параметри пошуку"
+  "discoverEmptyChangeSearch": "Змінити параметри пошуку",
+  "notFoundTitle": "Сторінку не знайдено",
+  "notFoundBody": "Можливо, посилання застаріло або в адресі помилка.",
+  "statusGoHome": "На головну",
+  "errorPageTitle": "Щось пішло не так",
+  "errorPageBody": "Спробуйте ще раз. Якщо помилка повториться, напишіть у підтримку.",
+  "errorPageRetry": "Спробувати ще раз"
 }

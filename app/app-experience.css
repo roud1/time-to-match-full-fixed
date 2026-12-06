@@ -251,14 +251,14 @@ html[data-theme="light"] .ttm-profile-page {
 /* critical (<1h): red pulse — almost gone */
 .ttm-native-app .ttm-countdown-timer--critical,
 .ttm-native-app .ttm-countdown-timer[data-urgency="critical"] {
-  color: #f72585;
-  text-shadow: 0 0 20px rgba(247, 37, 133, 0.55);
+  color: var(--ql-lilac, #b9a7e0);
+  text-shadow: 0 0 20px rgba(185, 167, 224, 0.55);
   animation: expiry-critical-pulse 1.4s ease-in-out infinite;
 }
 
 .ttm-native-app .ttm-match-expiry-bar:has(.ttm-countdown-timer[data-urgency="critical"]) {
-  border-color: rgba(247, 37, 133, 0.5);
-  background: color-mix(in srgb, rgba(247,37,133,0.1) 100%, transparent);
+  border-color: rgba(185, 167, 224, 0.5);
+  background: color-mix(in srgb, rgba(185, 167, 224,0.1) 100%, transparent);
   animation: expiry-bar-pulse 1.4s ease-in-out infinite;
 }
 
@@ -269,7 +269,7 @@ html[data-theme="light"] .ttm-profile-page {
 
 @keyframes expiry-bar-pulse {
   0%, 100% { box-shadow: none; }
-  50%       { box-shadow: 0 0 16px -4px rgba(247, 37, 133, 0.45); }
+  50%       { box-shadow: 0 0 16px -4px rgba(185, 167, 224, 0.45); }
 }
 
 .ttm-native-app .ttm-countdown-timer__digits {

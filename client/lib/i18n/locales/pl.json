@@ -1595,5 +1595,11 @@
   "chatsAssistant": "Asystent",
   "appMeEditShort": "Edytuj",
   "krMeLiveUnlimited": "Znajomość bez limitu czasu",
-  "discoverEmptyChangeSearch": "Zmień parametry wyszukiwania"
+  "discoverEmptyChangeSearch": "Zmień parametry wyszukiwania",
+  "notFoundTitle": "Nie znaleziono strony",
+  "notFoundBody": "Link mógł wygasnąć albo w adresie jest błąd.",
+  "statusGoHome": "Na stronę główną",
+  "errorPageTitle": "Coś poszło nie tak",
+  "errorPageBody": "Spróbuj ponownie. Jeśli błąd się powtórzy, napisz do pomocy.",
+  "errorPageRetry": "Spróbuj ponownie"
 }

@@ -1595,5 +1595,11 @@
   "chatsAssistant": "Asistente",
   "appMeEditShort": "Editar",
   "krMeLiveUnlimited": "Conexión sin límite de tiempo",
-  "discoverEmptyChangeSearch": "Cambiar la búsqueda"
+  "discoverEmptyChangeSearch": "Cambiar la búsqueda",
+  "notFoundTitle": "Página no encontrada",
+  "notFoundBody": "Puede que el enlace esté caducado o que la dirección tenga un error.",
+  "statusGoHome": "Ir al inicio",
+  "errorPageTitle": "Algo salió mal",
+  "errorPageBody": "Inténtalo de nuevo. Si vuelve a pasar, escribe a soporte.",
+  "errorPageRetry": "Reintentar"
 }

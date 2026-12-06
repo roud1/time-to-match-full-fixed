@@ -1595,5 +1595,11 @@
   "chatsAssistant": "Asistan",
   "appMeEditShort": "Düzenle",
   "krMeLiveUnlimited": "Süre sınırı olmayan eşleşme",
-  "discoverEmptyChangeSearch": "Arama ayarlarını değiştir"
+  "discoverEmptyChangeSearch": "Arama ayarlarını değiştir",
+  "notFoundTitle": "Sayfa bulunamadı",
+  "notFoundBody": "Bağlantının süresi dolmuş ya da adreste bir hata olabilir.",
+  "statusGoHome": "Ana sayfaya dön",
+  "errorPageTitle": "Bir şeyler ters gitti",
+  "errorPageBody": "Lütfen tekrar deneyin. Sorun devam ederse destek ekibine yazın.",
+  "errorPageRetry": "Tekrar dene"
 }

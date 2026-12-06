@@ -1595,5 +1595,11 @@
   "chatsAssistant": "Assistant",
   "appMeEditShort": "Modifier",
   "krMeLiveUnlimited": "Rencontre sans limite de temps",
-  "discoverEmptyChangeSearch": "Modifier la recherche"
+  "discoverEmptyChangeSearch": "Modifier la recherche",
+  "notFoundTitle": "Page introuvable",
+  "notFoundBody": "Le lien est peut-être obsolète ou l’adresse contient une erreur.",
+  "statusGoHome": "Retour à l’accueil",
+  "errorPageTitle": "Un problème est survenu",
+  "errorPageBody": "Réessayez. Si le problème persiste, contactez l’assistance.",
+  "errorPageRetry": "Réessayer"
 }

@@ -306,3 +306,102 @@ html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-progress__segment--active {
 html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-actions {
   background: linear-gradient(rgba(59, 42, 107, 0), rgb(59, 42, 107) 40%) !important;
 }
+
+/* ── Quiet Luxury: sign-in, sign-up, password recovery ─────────────────────────
+   Dark: the calm night of the app (no bright violet at the bottom). Light: the page follows the
+   light theme (pale blue, ink text, deep-violet button). Form and logic unchanged. */
+html[data-lv] body .ttm-auth-shell.ttm-auth-shell:has(.ttm-app-login) {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(245,235,221, 0.45), transparent 60%),
+    radial-gradient(1px 1px at 78% 9%, rgba(245,235,221, 0.35), transparent 60%),
+    radial-gradient(1.2px 1.2px at 64% 36%, rgba(245,235,221, 0.3), transparent 60%),
+    radial-gradient(1px 1px at 28% 62%, rgba(245,235,221, 0.25), transparent 60%),
+    linear-gradient(180deg, #15132b 0%, #1b1834 60%, #211c38 100%) !important;
+}
+
+html[data-lv] body:has(.ttm-app-login),
+html[data-lv]:has(.ttm-app-login) {
+  background-color: #211c38 !important;
+}
+
+html[data-lv] body .ttm-app-login.ttm-app-login .ttm-app-login__submit,
+html[data-lv] body .ttm-app-reg.ttm-app-reg .ttm-reg-actions > button:last-child {
+  border-radius: var(--ql-r-btn, 15px) !important;
+  font-weight: 600 !important;
+}
+
+html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-actions {
+  background: linear-gradient(rgba(33, 28, 56, 0), #211c38 40%) !important;
+}
+
+/* Light theme. */
+html[data-lv][data-lv-theme="light"] body .ttm-auth-shell.ttm-auth-shell:has(.ttm-app-login) {
+  --lv-text: var(--ql-text);
+  --lv-text-2: var(--ql-text-2);
+  --lv-text-3: var(--ql-text-3);
+  --lv-surface: var(--ql-surface);
+  --lv-surface-raised: var(--ql-surface);
+  --lv-border: var(--ql-line);
+  --lv-border-strong: var(--ql-line);
+  --lv-gradient: linear-gradient(var(--ql-accent), var(--ql-accent));
+  --lv-on-accent: var(--ql-accent-ink);
+  --lv-focus: 0 0 0 3px rgba(107, 88, 168, 0.3);
+  --al-field-bg: var(--ql-surface);
+  --al-field-border: var(--ql-line);
+  --al-text: var(--ql-text);
+  color: var(--ql-text);
+  background-color: var(--ql-bg) !important;
+  background-image: linear-gradient(180deg, var(--ql-bg) 0%, var(--kr-sky-end, var(--ql-bg)) 100%) !important;
+  background-size: 100% 100% !important;
+}
+
+html[data-lv][data-lv-theme="light"] body:has(.ttm-app-login),
+html[data-lv][data-lv-theme="light"]:has(.ttm-app-login) {
+  background-color: var(--kr-sky-end, var(--ql-bg)) !important;
+}
+
+html[data-lv][data-lv-theme="light"] body .ttm-app-login.ttm-app-login .ttm-app-login__title {
+  color: var(--ql-text) !important;
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-app-login.ttm-app-login .ttm-app-login__subtitle {
+  color: var(--ql-text-2) !important;
+}
+
+html[data-lv][data-lv-theme="light"] body .ttm-app-login.ttm-app-login .ttm-app-login__submit,
+html[data-lv][data-lv-theme="light"] body .ttm-app-reg.ttm-app-reg .ttm-reg-actions > button:last-child {
+  background: var(--ql-accent) !important;
+  color: var(--ql-accent-ink) !important;
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-app-reg.ttm-app-reg .ttm-reg-actions {
+  background: linear-gradient(color-mix(in srgb, var(--kr-sky-end, var(--ql-bg)) 0%, transparent), var(--kr-sky-end, var(--ql-bg)) 40%) !important;
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-auth-shell:has(.ttm-app-login) :is(.ttm-auth-shell__back, .ttm-icon-btn, header a, header button) {
+  color: var(--ql-text) !important;
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-auth-shell:has(.ttm-app-login) .ttm-lang-switcher > div > button {
+  border-color: var(--ql-line) !important;
+  background: var(--ql-surface) !important;
+  color: var(--ql-text) !important;
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-auth-shell:has(.ttm-app-login) .ttm-lang-switcher [role="listbox"] {
+  background: var(--ql-surface) !important;
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-auth-shell:has(.ttm-app-login) .ttm-lang-switcher [role="option"],
+html[data-lv][data-lv-theme="light"] .ttm-auth-shell:has(.ttm-app-login) .ttm-lang-switcher [role="option"] span {
+  color: var(--ql-text) !important;
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-auth-shell:has(.ttm-app-login) .ttm-app-back.ttm-app-back,
+html[data-lv][data-lv-theme="light"] .ttm-auth-shell:has(.ttm-app-login) .ttm-auth-nav__brand {
+  color: var(--ql-text);
+}
+html[data-lv][data-lv-theme="light"] .ttm-auth-shell:has(.ttm-app-login) .ttm-app-back.ttm-app-back {
+  border-color: var(--ql-line);
+  background: var(--ql-surface);
+}

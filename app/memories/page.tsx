@@ -30,17 +30,17 @@ export default function MemoriesPage() {
       <div className="max-w-lg mx-auto px-6 pt-28 pb-24">
 
         {/* ── Epigraph ── */}
-        <div className="mb-8 pl-3 border-l border-[rgba(247,37,133,0.25)]">
-          <p className="text-xs italic text-white/30 leading-relaxed">
+        <div className="mb-8 pl-3 border-l" style={{ borderColor: "var(--ql-line)" }}>
+          <p className="text-xs leading-relaxed" style={{ color: "var(--ql-text-2)" }}>
             {t("memoryArchiveEpigraph")}
           </p>
         </div>
 
         {/* ── Page title ── */}
-        <h1 className="ttm-brand-gradient-text text-3xl font-semibold tracking-tight mb-2">
+        <h1 className="text-3xl tracking-tight mb-2" style={{ color: "var(--ql-text)", fontFamily: "var(--ql-serif)", fontWeight: 500 }}>
           {t("memoryArchivePageTitle")}
         </h1>
-        <p className="text-sm text-white/40 font-light mb-8 leading-relaxed">
+        <p className="text-sm mb-8 leading-relaxed" style={{ color: "var(--ql-text-2)" }}>
           {t("memoryArchivePageSub")}
         </p>
 
