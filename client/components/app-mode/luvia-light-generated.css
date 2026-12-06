@@ -54,7 +54,7 @@ html[data-lv][data-lv-theme="light"] body::before {
 
 /* ── client/components/app/app-dock.css ── */
 html[data-lv][data-lv-theme="light"] .ttm-app-dock {
-  background: rgba(247, 244, 251, 0.96);
+  background: color-mix(in srgb, var(--ql-bg) 96%, transparent);
 }
 
 /* ── client/components/app/app-feed.css ── */
@@ -364,7 +364,7 @@ html[data-lv][data-lv-theme="light"] .lv-consent input[role="switch"] {
 
 html[data-lv][data-lv-theme="light"] .lv-consent-gate,
 html[data-lv][data-lv-theme="light"] .lv-consent-gate[role="dialog"] {
-  background: rgba(247, 244, 251, 0.94) !important;
+  background: color-mix(in srgb, var(--ql-bg) 94%, transparent) !important;
 }
 
 html[data-lv][data-lv-theme="light"] .lv-consent-gate__box {

@@ -95,7 +95,7 @@ function mapBackground(value) {
   if (/transparent/i.test(value) && /gradient/i.test(value)) return value // photo scrims stay
   let v = value
   for (const [dark, light] of Object.entries(DARK_SURFACES)) v = v.replace(new RegExp(dark, "gi"), light)
-  v = v.replace(/rgba\(\s*13\s*,\s*10\s*,\s*23\s*,\s*([0-9.]+)\s*\)/gi, (_, a) => `rgba(247, 244, 251, ${a})`)
+  v = v.replace(/rgba\(\s*13\s*,\s*10\s*,\s*23\s*,\s*([0-9.]+)\s*\)/gi, (_, a) => `color-mix(in srgb, var(--ql-bg) ${Math.round(Number(a) * 100)}%, transparent)`)
   v = v.replace(/rgba\(\s*(?:6\s*,\s*5\s*,\s*9|12\s*,\s*10\s*,\s*18|11\s*,\s*15\s*,\s*20|13\s*,\s*17\s*,\s*23|0\s*,\s*0\s*,\s*0)\s*,\s*([0-9.]+)\s*\)/gi, (_, a) =>
     Number(a) > 0.35 ? `rgba(255, 255, 255, ${Math.max(Number(a), 0.9)})` : `rgba(${INK}, ${a})`
   )

@@ -44,7 +44,7 @@ html[data-lv][data-lv-theme="light"] {
   --glass: rgba(255, 255, 255, 0.9);
   --glass-border: rgba(33,28,56, 0.09);
   --input: rgba(33,28,56, 0.04);
-  --bg-header: rgba(247, 244, 251, 0.94);
+  --bg-header: color-mix(in srgb, var(--ql-bg) 94%, transparent);
   --glass-strong: rgba(255, 255, 255, 0.96);
   --saas-bg-deep: #efe9f6;
   --ttm-brand-deep: #efe9f6;
@@ -83,7 +83,7 @@ html[data-lv][data-lv-theme="light"] body::before {
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-floating-header {
-  background: rgba(247, 244, 251, 0.94) !important;
+  background: color-mix(in srgb, var(--ql-bg) 94%, transparent) !important;
 }
 
 /* Text on brand gradients / photos stays white. */
@@ -162,7 +162,7 @@ html[data-lv][data-lv-theme="light"] :is([role="dialog"], [data-radix-dialog-con
 html[data-lv][data-lv-theme="light"] .ttm-app-profile__photo-fade {
   background:
     linear-gradient(to bottom, rgba(8, 4, 15, 0.45) 0%, rgba(8, 4, 15, 0) 22%),
-    linear-gradient(to top, var(--lv-bg) 0%, rgba(247, 244, 251, 0.6) 18%, rgba(247, 244, 251, 0) 42%);
+    linear-gradient(to top, var(--lv-bg) 0%, color-mix(in srgb, var(--ql-bg) 60%, transparent) 18%, color-mix(in srgb, var(--ql-bg) 0%, transparent) 42%);
 }
 
 /* Legacy global field style (white 3.5 % fill, white hairline, !important): light version.
