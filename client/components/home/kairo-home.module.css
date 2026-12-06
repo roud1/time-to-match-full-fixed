@@ -1,4 +1,6 @@
-/* Kairo start page — palette: bg #0E0B14, accent #C9B8FF (pale violet), text #F5F3FA, secondary #ABA5BA.
+/* Kairo start page, "Сутки" design: the night sky just before dawn — deep indigo at the top, a warm
+   glow rising at the horizon behind the buttons. Palette: night #141238 → #3b2a6b, dawn glow #ff9f7a,
+   warm light #fff2d6 (text, particles), soft peach #ffd9b0. Headline, timer and button use Unbounded.
    Typeface and weights come from the global Kairo typography (app/typography.css).
 
    Proportional layout: every size is written in "design pixels" of the 390 × 844 reference
@@ -8,10 +10,11 @@
    below a readable minimum. */
 
 .page {
-  --lvh-bg: #0e0b14;
-  --lvh-accent: #c9b8ff;
-  --lvh-text: #f5f3fa;
-  --lvh-muted: #aba5ba;
+  --lvh-bg: #141238;
+  --lvh-accent: #ffd9b0;
+  --lvh-text: #fff2d6;
+  --lvh-muted: rgba(255, 242, 214, 0.72);
+  --lvh-ink: #1b1644;
   --u: clamp(0.5px, min(calc(100vw / 390), calc(100vh / 844)), 1.1px);
   --u: clamp(0.5px, min(calc(100vw / 390), calc(100dvh / 844)), 1.1px);
   /* Pinned to the screen edges rather than sized with 100vh/100dvh: in an iPhone home-screen
@@ -36,7 +39,19 @@
   padding: max(calc(20 * var(--u)), env(safe-area-inset-top)) max(calc(20 * var(--u)), env(safe-area-inset-right))
     max(calc(22 * var(--u)), calc(env(safe-area-inset-bottom) - 8px - var(--kr-ios-gap, 0px))) max(calc(20 * var(--u)), env(safe-area-inset-left));
   overflow-x: clip;
-  background: var(--lvh-bg);
+  background:
+    /* stars */
+    radial-gradient(1.6px 1.6px at 9% 14%, rgba(255, 242, 214, 0.85), transparent 100%),
+    radial-gradient(1.2px 1.2px at 24% 7%, rgba(255, 242, 214, 0.6), transparent 100%),
+    radial-gradient(1.4px 1.4px at 37% 24%, rgba(255, 242, 214, 0.55), transparent 100%),
+    radial-gradient(1.2px 1.2px at 63% 5%, rgba(255, 242, 214, 0.6), transparent 100%),
+    radial-gradient(1.8px 1.8px at 84% 19%, rgba(255, 242, 214, 0.8), transparent 100%),
+    radial-gradient(1.2px 1.2px at 93% 33%, rgba(255, 242, 214, 0.5), transparent 100%),
+    radial-gradient(1.4px 1.4px at 5% 40%, rgba(255, 242, 214, 0.45), transparent 100%),
+    radial-gradient(1.2px 1.2px at 72% 44%, rgba(255, 242, 214, 0.4), transparent 100%),
+    /* dawn rising behind the horizon */
+    radial-gradient(130% 42% at 50% 112%, rgba(255, 159, 122, 0.72) 0%, rgba(200, 96, 126, 0.4) 38%, rgba(91, 63, 140, 0) 72%),
+    linear-gradient(180deg, #141238 0%, #1d1748 46%, #2e2260 74%, #3b2a6b 100%);
   color: var(--lvh-text);
   font-family: var(--kr-font);
   font-weight: 300;
@@ -47,10 +62,16 @@
 /* The same colour around the page on wide screens; no page scroll and no iOS bounce here. */
 :global(html):has(.page),
 :global(html):has(.page) body {
-  background: #0e0b14 !important;
+  background: #141238 !important;
   height: 100%;
   overflow: hidden;
   overscroll-behavior: none;
+}
+
+/* The light theme paints html/body with its own colour (higher specificity): keep the night sky. */
+:global(html[data-lv][data-lv-theme]):has(.page),
+:global(html[data-lv][data-lv-theme]):has(.page) body {
+  background: #141238 !important;
 }
 
 /* Leaving for the feed (signed-in user): a soft fade and a slight lift. */
@@ -75,18 +96,18 @@
 
 /* The shared switcher takes its colours from the light/dark theme; this screen is always dark. */
 .lang :global(.ttm-lang-switcher) > div > button {
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-  color: #f5f3fa !important;
+  border: 1px solid rgba(255, 242, 214, 0.2) !important;
+  background: rgba(20, 18, 56, 0.55) !important;
+  color: #fff2d6 !important;
   box-shadow: none !important;
 }
 .lang [role="listbox"] {
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  background: #17121f !important;
+  border: 1px solid rgba(255, 242, 214, 0.14) !important;
+  background: #1d1748 !important;
 }
 .lang [role="option"],
 .lang [role="option"] span {
-  color: #f5f3fa !important;
+  color: #fff2d6 !important;
 }
 .lang [role="option"][aria-selected="true"] {
   color: var(--lvh-accent) !important;
@@ -112,20 +133,20 @@
 :global(html[data-lv]) body .intro h1 {
   margin: 0 auto;
   max-width: 13em;
-  font-size: max(21px, calc(27 * var(--u))) !important;
-  font-weight: 300 !important;
+  max-width: 12em;
+  font-size: max(21px, calc(26 * var(--u))) !important;
+  font-weight: 500 !important;
   /* Always light ink: this screen stays dark in the light theme, where the global heading colour
      is dark ink (the headline was almost invisible). */
   color: var(--lvh-text) !important;
-  line-height: 1.18;
-  letter-spacing: -0.02em !important;
+  line-height: 1.14;
+  letter-spacing: -0.035em !important;
   text-wrap: balance;
 }
 
 .intro em {
   font-style: normal;
-  font-weight: 400;
-  color: var(--lvh-accent);
+  color: inherit;
 }
 
 .intro p {
@@ -180,9 +201,9 @@
   gap: calc(3 * var(--u));
   width: min(100% - 32px, max(248px, calc(286 * var(--u))));
   padding: calc(11 * var(--u)) calc(16 * var(--u)) calc(10 * var(--u));
-  border: 1px solid rgba(201, 184, 255, 0.3);
-  border-radius: calc(16 * var(--u));
-  background: rgba(22, 17, 32, 0.82);
+  border: 1px solid rgba(255, 242, 214, 0.18);
+  border-radius: calc(22 * var(--u));
+  background: rgba(20, 18, 56, 0.62);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
@@ -192,10 +213,10 @@
   align-items: center;
   justify-content: center;
   gap: calc(10 * var(--u));
-  color: var(--lvh-accent);
-  font-size: max(24px, calc(33 * var(--u))) !important;
-  font-weight: 200 !important;
-  letter-spacing: 0.02em !important;
+  color: var(--lvh-text);
+  font-size: max(24px, calc(32 * var(--u))) !important;
+  font-weight: 300 !important;
+  letter-spacing: -0.02em !important;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
@@ -209,7 +230,7 @@
   white-space: nowrap;
   font-size: max(11.5px, calc(12.5 * var(--u)));
   font-weight: 300;
-  color: #cec8da;
+  color: var(--lvh-muted);
 }
 
 .features {
@@ -235,7 +256,7 @@
 }
 
 .features li + li {
-  border-left: 1px solid #2a2338;
+  border-left: 1px solid rgba(255, 242, 214, 0.14);
 }
 
 .features svg {
@@ -255,12 +276,14 @@
   align-items: center;
   justify-content: center;
   gap: calc(12 * var(--u));
-  min-height: max(44px, calc(52 * var(--u)));
+  min-height: max(48px, calc(58 * var(--u)));
   padding: 0 calc(22 * var(--u));
   border-radius: 999px;
-  background: var(--lvh-accent);
-  color: #1b1430;
-  font-size: max(14px, calc(15 * var(--u))) !important;
+  background: var(--lvh-text);
+  color: var(--lvh-ink);
+  font-size: max(14px, calc(15.5 * var(--u))) !important;
+  font-weight: 500 !important;
+  box-shadow: 0 12px 40px -12px rgba(255, 159, 122, 0.55);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.15s ease, filter 0.15s ease;
@@ -289,9 +312,10 @@
 
 .actions p a {
   margin-left: 4px;
-  color: var(--lvh-accent);
+  color: var(--lvh-text);
   font-weight: 500;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .page a:focus-visible {

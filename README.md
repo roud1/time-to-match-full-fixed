@@ -374,6 +374,14 @@ Run `npm run build && npm run start`, then audit with Chrome DevTools → Lighth
 
 GitHub Actions (`.github/workflows/ci.yml`) runs on push/PR to `main`: install → lint → typecheck → build → Playwright smoke tests.
 
+## "Сутки" design (in progress)
+
+New visual direction: the 24 hours of a match shown as the sky, from dawn to night. Screens move to it one by one.
+
+- **Start page (`/`)** — the night sky just before dawn in both themes: deep indigo with stars, a warm glow rising behind the buttons. The particle animation (faces → kiss → Kairo mark) is kept and now glows warm, like sunlight. The approved Kairo logo is unchanged.
+- **Type** — Unbounded (SIL OFL, self-hosted in `public/fonts/unbounded`, Latin + Cyrillic) for headlines, big numbers and main buttons via the `kr-sky-display` class; Manrope stays for body text.
+- **Test** — `tests/e2e/home-sutki.spec.ts`: night sky behind the page in both themes, Unbounded actually loaded for the Russian headline, button colours.
+
 ## Post-P1 roadmap
 
 - **S3/R2 photo uploads** — implemented via `POST /api/user/photos/upload-url` when `S3_*` env is set; base64 fallback in demo mode
