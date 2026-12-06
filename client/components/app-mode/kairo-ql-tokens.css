@@ -88,11 +88,11 @@ html[data-lv][data-lv][data-lv] {
 }
 
 html[data-lv][data-lv][data-lv][data-lv-theme="light"] {
-  --ql-bg: #eef3f9;
-  --ql-bg-2: #e7edf6;
-  --ql-surface: #f8fafd;
-  --ql-surface-2: #e3eaf4;
-  --ql-line: #d6dfeb;
+  --ql-bg: #e4ecf7;
+  --ql-bg-2: #dce6f3;
+  --ql-surface: #f2f6fc;
+  --ql-surface-2: #d8e2f0;
+  --ql-line: #c9d5e6;
   --ql-line-soft: rgba(33, 28, 56, 0.07);
   --ql-text: #211c38;
   --ql-text-2: #645d78;
@@ -103,12 +103,12 @@ html[data-lv][data-lv][data-lv][data-lv-theme="light"] {
   --ql-lilac-rgb: 107, 88, 168;
   --ql-ok: #4f8a72;
   --ql-err: #b85c63;
-  --ql-scrim: rgba(238, 243, 249, 0.8);
+  --ql-scrim: rgba(228, 236, 247, 0.8);
 
   --lv-border-strong: rgba(33, 28, 56, 0.18);
   --lv-focus: 0 0 0 3px rgba(107, 88, 168, 0.35);
-  --kr-sky: linear-gradient(180deg, #eef3f9 0%, #e6edf7 100%);
-  --kr-sky-end: #e6edf7;
+  --kr-sky: linear-gradient(180deg, #e4ecf7 0%, #dae4f3 100%);
+  --kr-sky-end: #dae4f3;
   --kr-sand-soft: rgba(107, 88, 168, 0.18);
   --kr-sand-deep: #54448a;
 
@@ -117,8 +117,8 @@ html[data-lv][data-lv][data-lv][data-lv-theme="light"] {
 
 /* The light sky no longer changes colour with the time of day: one calm pale blue. */
 html[data-lv][data-lv][data-lv][data-lv-theme="light"][data-kr-sky] {
-  --kr-sky: linear-gradient(180deg, #eef3f9 0%, #e6edf7 100%);
-  --kr-sky-end: #e6edf7;
+  --kr-sky: linear-gradient(180deg, #e4ecf7 0%, #dae4f3 100%);
+  --kr-sky-end: #dae4f3;
 }
 
 html[data-lv][data-lv] body {
