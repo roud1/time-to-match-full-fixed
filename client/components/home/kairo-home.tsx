@@ -115,7 +115,7 @@ export function KairoHome() {
       </header>
 
       <section className={styles.intro}>
-        <h1 id="lv-home-title" className="kr-display">
+        <h1 id="lv-home-title" className="kr-display kr-sky-display">
           {t("lvHomeHeadline")} <em>{t("lvHomeHeadlineAccent")}</em>
         </h1>
         <p>{t("lvHomeSubtitle")}</p>
@@ -124,7 +124,7 @@ export function KairoHome() {
       <div className={styles.hero}>
         <div className={styles.stage} ref={heroRef} />
         <div className={styles.timer} role="img" aria-label={`24:00:00 — ${t("lvHomeTimerLabel")}`}>
-          <strong className="kr-timer">
+          <strong className="kr-timer kr-sky-display">
             <Timer aria-hidden strokeWidth={1.5} />
             {clock}
           </strong>
@@ -144,7 +144,7 @@ export function KairoHome() {
       <footer className={styles.actions}>
         {loggedIn ? (
           <Link
-            className={styles.cta}
+            className={`${styles.cta} kr-sky-display`}
             href="/app"
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
@@ -156,7 +156,7 @@ export function KairoHome() {
           </Link>
         ) : (
           <>
-            <Link className={styles.cta} href="/register">
+            <Link className={`${styles.cta} kr-sky-display`} href="/register">
               {t("lvHomeCta")} <ArrowRight aria-hidden strokeWidth={1.8} />
             </Link>
             <p>
