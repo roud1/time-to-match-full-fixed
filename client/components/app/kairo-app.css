@@ -29,7 +29,7 @@ html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app {
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-floating-header {
-  background: rgba(247, 244, 251, 0.94) !important;
+  background: color-mix(in srgb, var(--ql-bg) 94%, transparent) !important;
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-floating-header a[href*="tab=premium"] {
