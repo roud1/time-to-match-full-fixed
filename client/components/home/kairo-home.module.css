@@ -416,3 +416,75 @@
 :global(html):has(.page) :global(.ttm-floating-chrome) {
   display: none !important;
 }
+
+/* ── Quiet Luxury ───────────────────────────────────────────────────────────────
+   Dark: the night stays, but calm — no pink dawn, only a faint lilac light at the horizon.
+   Light: the page follows the light theme (pale blue), with ink text and a deep-violet button;
+   the particle scene switches to violet ink by itself (particle-scene.tsx). */
+.page {
+  background:
+    radial-gradient(1.6px 1.6px at 9% 14%, rgba(245,235,221, 0.7), transparent 100%),
+    radial-gradient(1.2px 1.2px at 24% 7%, rgba(245,235,221, 0.5), transparent 100%),
+    radial-gradient(1.4px 1.4px at 37% 24%, rgba(245,235,221, 0.45), transparent 100%),
+    radial-gradient(1.2px 1.2px at 63% 5%, rgba(245,235,221, 0.5), transparent 100%),
+    radial-gradient(1.8px 1.8px at 84% 19%, rgba(245,235,221, 0.65), transparent 100%),
+    radial-gradient(1.2px 1.2px at 93% 33%, rgba(245,235,221, 0.4), transparent 100%),
+    radial-gradient(120% 36% at 50% 110%, rgba(185,167,224, 0.28) 0%, rgba(185,167,224, 0) 70%),
+    linear-gradient(180deg, #15132b 0%, #1b1834 60%, #211c38 100%);
+}
+
+:global(html[data-ios-pwa]):has(.page),
+:global(html[data-ios-pwa][data-lv][data-lv-theme]):has(.page) {
+  background: #241e3d !important;
+}
+
+:global(html[data-lv][data-lv-theme="light"]) .page {
+  --lvh-bg: var(--ql-bg);
+  --lvh-text: var(--ql-text);
+  --lvh-muted: var(--ql-text-2);
+  --lvh-ink: var(--ql-accent-ink);
+  background:
+    radial-gradient(120% 36% at 50% 110%, rgba(107,88,168, 0.16) 0%, rgba(107,88,168, 0) 70%),
+    linear-gradient(180deg, var(--ql-bg) 0%, var(--kr-sky-end, var(--ql-bg)) 100%);
+}
+
+:global(html[data-lv][data-lv-theme="light"]):has(.page),
+:global(html[data-lv][data-lv-theme="light"]):has(.page) body,
+:global(html[data-ios-pwa][data-lv][data-lv-theme="light"]):has(.page) {
+  background: var(--kr-sky-end, var(--ql-bg)) !important;
+}
+
+:global(html[data-lv][data-lv-theme="light"]) body .cta {
+  background: var(--ql-accent) !important;
+  color: var(--ql-accent-ink) !important;
+  box-shadow: none !important;
+}
+
+:global(html[data-lv][data-lv-theme="light"]) .timer {
+  border-color: var(--ql-line) !important;
+  background: color-mix(in srgb, var(--ql-surface) 70%, transparent) !important;
+}
+
+:global(html[data-lv][data-lv-theme="light"]) .features li + li {
+  border-left-color: var(--ql-line) !important;
+}
+
+:global(html[data-lv][data-lv-theme="light"]) .lang :global(.ttm-lang-switcher) > div > button {
+  border-color: var(--ql-line) !important;
+  background: var(--ql-surface) !important;
+  color: var(--ql-text) !important;
+}
+:global(html[data-lv][data-lv-theme="light"]) .lang [role="listbox"] {
+  border-color: var(--ql-line) !important;
+  background: var(--ql-surface) !important;
+}
+:global(html[data-lv][data-lv-theme="light"]) .lang [role="option"],
+:global(html[data-lv][data-lv-theme="light"]) .lang [role="option"] span {
+  color: var(--ql-text) !important;
+}
+
+:global(html[data-lv]) body .page .cta {
+  border-radius: var(--ql-r-btn, 15px);
+  font-weight: 600 !important;
+  box-shadow: none;
+}

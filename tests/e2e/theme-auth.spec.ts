@@ -1,10 +1,9 @@
 import { test, expect, devices, type Locator } from "@playwright/test"
 
 /**
- * The start page and the sign-in / sign-up / password screens stay dark in the light theme too.
- * Their top bar and the start-page headline must therefore keep light ink on the dark background:
- * before, the headline and the back arrow turned dark ink (almost invisible) and the language
- * switcher a white pill.
+ * The start page and the sign-in / sign-up / password screens follow the light theme: pale blue
+ * background, dark ink. The top bar (back arrow, language switcher) and the start-page headline must
+ * be dark ink on a light surface — never light-on-light.
  */
 const phone = devices["iPhone 13"]
 const { defaultBrowserType: _b, ...phoneOpts } = phone
@@ -22,29 +21,31 @@ async function luminance(loc: Locator, prop: "color" | "backgroundColor"): Promi
   }, prop)
 }
 
-test.describe("Dark auth screens in the light theme", () => {
+test.describe("Auth screens in the light theme", () => {
   test.beforeEach(async ({ context }) => {
     await context.addInitScript(() => localStorage.setItem("lv-theme", "light"))
   })
 
   for (const path of ["/login", "/register", "/forgot-password"]) {
-    test(`${path}: back arrow and language switcher readable on the dark background`, async ({ page }) => {
+    test(`${path}: back arrow and language switcher readable on the light background`, async ({ page }) => {
       await page.goto(path)
       await expect(page.locator("html")).toHaveAttribute("data-lv-theme", "light")
       const back = page.locator(".ttm-app-back")
       const lang = page.locator(".ttm-lang-switcher button").first()
       await expect(back).toBeVisible({ timeout: 20_000 })
       await expect(lang).toBeVisible()
-      expect(await luminance(back, "color"), "back arrow in light ink").toBeGreaterThan(0.6)
-      expect(await luminance(lang, "color"), "language label in light ink").toBeGreaterThan(0.6)
-      expect(await luminance(lang, "backgroundColor"), "no white pill").toBeLessThan(0.1)
+      expect(await luminance(back, "color"), "back arrow in dark ink").toBeLessThan(0.1)
+      expect(await luminance(lang, "color"), "language label in dark ink").toBeLessThan(0.1)
+      expect(await luminance(lang, "backgroundColor"), "light pill").toBeGreaterThan(0.6)
+      const pageBg = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)
+      expect(pageBg, "pale blue page").toBe("rgb(203, 218, 240)")
     })
   }
 
-  test("start page headline in light ink", async ({ page }) => {
+  test("start page headline in dark ink", async ({ page }) => {
     await page.goto("/")
     const h1 = page.locator("main h1, h1").first()
     await expect(h1).toBeVisible({ timeout: 20_000 })
-    expect(await luminance(h1, "color")).toBeGreaterThan(0.6)
+    expect(await luminance(h1, "color")).toBeLessThan(0.1)
   })
 })

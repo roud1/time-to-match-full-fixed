@@ -1595,5 +1595,11 @@
   "chatsAssistant": "Assistant",
   "appMeEditShort": "Edit",
   "krMeLiveUnlimited": "No time limit on this match",
-  "discoverEmptyChangeSearch": "Change search settings"
+  "discoverEmptyChangeSearch": "Change search settings",
+  "notFoundTitle": "Page not found",
+  "notFoundBody": "The link may be out of date, or the address has a typo.",
+  "statusGoHome": "Go to the start page",
+  "errorPageTitle": "Something went wrong",
+  "errorPageBody": "Please try again. If it keeps happening, contact support.",
+  "errorPageRetry": "Try again"
 }

@@ -1595,5 +1595,11 @@
   "chatsAssistant": "Assistente",
   "appMeEditShort": "Modifica",
   "krMeLiveUnlimited": "Conoscenza senza limite di tempo",
-  "discoverEmptyChangeSearch": "Modifica la ricerca"
+  "discoverEmptyChangeSearch": "Modifica la ricerca",
+  "notFoundTitle": "Pagina non trovata",
+  "notFoundBody": "Il link potrebbe essere scaduto o l’indirizzo contiene un errore.",
+  "statusGoHome": "Vai alla home",
+  "errorPageTitle": "Qualcosa è andato storto",
+  "errorPageBody": "Riprova. Se l’errore si ripete, scrivi al supporto.",
+  "errorPageRetry": "Riprova"
 }

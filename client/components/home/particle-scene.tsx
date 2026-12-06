@@ -114,15 +114,36 @@ export function ParticleScene({
     const py = new Float32Array(n)
     const pb = new Float32Array(n)
 
-    const sprite = document.createElement("canvas")
-    sprite.width = sprite.height = 32
-    const sctx = sprite.getContext("2d")!
-    const grad = sctx.createRadialGradient(16, 16, 0, 16, 16, 16)
-    grad.addColorStop(0, "rgba(255,246,232,1)")
-    grad.addColorStop(0.25, "rgba(255,210,170,0.55)")
-    grad.addColorStop(1, "rgba(255,210,170,0)")
-    sctx.fillStyle = grad
-    sctx.fillRect(0, 0, 32, 32)
+    // Two palettes: warm light that adds up on the dark background, and deep violet ink drawn
+    // normally on the light (pale blue) background, where light particles would not show.
+    const makeSprite = (core: string, mid: string, edge: string) => {
+      const c = document.createElement("canvas")
+      c.width = c.height = 32
+      const g2 = c.getContext("2d")!
+      const grad = g2.createRadialGradient(16, 16, 0, 16, 16, 16)
+      grad.addColorStop(0, core)
+      grad.addColorStop(0.25, mid)
+      grad.addColorStop(1, edge)
+      g2.fillStyle = grad
+      g2.fillRect(0, 0, 32, 32)
+      return c
+    }
+    const PALETTE = {
+      dark: {
+        sprite: makeSprite("rgba(255,246,232,1)", "rgba(255,210,170,0.55)", "rgba(255,210,170,0)"),
+        dot: ["#ffd2ad", "#ffd2ad", "#fff2d6"],
+        glow: ["255,240,222", "255,196,160"],
+        mode: "lighter" as GlobalCompositeOperation,
+      },
+      light: {
+        sprite: makeSprite("rgba(107,88,168,0.9)", "rgba(107,88,168,0.4)", "rgba(107,88,168,0)"),
+        dot: ["#8a7cb8", "#54448a", "#2a2346"],
+        glow: ["185,167,224", "107,88,168"],
+        mode: "source-over" as GlobalCompositeOperation,
+      },
+    }
+    const palette = () =>
+      document.documentElement.getAttribute("data-lv-theme") === "light" ? PALETTE.light : PALETTE.dark
 
     let w = 0
     let h = 0
@@ -238,10 +259,11 @@ export function ParticleScene({
         pb[i] = b
       }
 
-      ctx.globalCompositeOperation = "lighter"
+      const pal = palette()
+      ctx.globalCompositeOperation = pal.mode
       const unit = sideLen / 380
       for (let band = 0; band < 3; band++) {
-        ctx.fillStyle = band === 2 ? "#fff2d6" : "#ffd2ad"
+        ctx.fillStyle = pal.dot[band]
         ctx.globalAlpha = band === 0 ? 0.42 : band === 1 ? 0.78 : 0.9
         for (let i = 0; i < n; i += stride) {
           const bb = pb[i] < 0.33 ? 0 : pb[i] < 0.72 ? 1 : 2
@@ -254,7 +276,7 @@ export function ParticleScene({
       for (let i = 0; i < n; i += 9) {
         if (pb[i] < 0.8) continue
         const d = size[i] * unit * 7
-        ctx.drawImage(sprite, px[i] - d / 2, py[i] - d / 2, d, d)
+        ctx.drawImage(pal.sprite, px[i] - d / 2, py[i] - d / 2, d, d)
       }
       ctx.globalAlpha = 1
 
@@ -262,9 +284,9 @@ export function ParticleScene({
       const glow = (x: number, y: number, r: number, alpha: number) => {
         if (alpha <= 0.001) return
         const gr = ctx.createRadialGradient(x, y, 0, x, y, r)
-        gr.addColorStop(0, `rgba(255,240,222,${0.85 * alpha})`)
-        gr.addColorStop(0.3, `rgba(255,196,160,${0.42 * alpha})`)
-        gr.addColorStop(1, "rgba(255,196,160,0)")
+        gr.addColorStop(0, `rgba(${pal.glow[0]},${0.85 * alpha})`)
+        gr.addColorStop(0.3, `rgba(${pal.glow[1]},${0.42 * alpha})`)
+        gr.addColorStop(1, `rgba(${pal.glow[1]},0)`)
         ctx.fillStyle = gr
         ctx.fillRect(x - r, y - r, r * 2, r * 2)
       }

@@ -1595,5 +1595,11 @@
   "chatsAssistant": "Assistent",
   "appMeEditShort": "Bearbeiten",
   "krMeLiveUnlimited": "Match ohne Zeitlimit",
-  "discoverEmptyChangeSearch": "Suche anpassen"
+  "discoverEmptyChangeSearch": "Suche anpassen",
+  "notFoundTitle": "Seite nicht gefunden",
+  "notFoundBody": "Der Link ist vielleicht veraltet oder die Adresse enthält einen Tippfehler.",
+  "statusGoHome": "Zur Startseite",
+  "errorPageTitle": "Etwas ist schiefgelaufen",
+  "errorPageBody": "Bitte versuchen Sie es erneut. Wenn der Fehler bleibt, schreiben Sie dem Support.",
+  "errorPageRetry": "Erneut versuchen"
 }

@@ -131,3 +131,15 @@ html[data-lv] :is([class*="timer"], [class*="clock"], [class*="countdown"], [cla
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
 }
+
+/* Small labels above headings: plain sentence case in the secondary text colour. */
+html[data-lv][data-lv] body .ttm-overline {
+  color: var(--ql-text-2) !important;
+  font-size: 13.5px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html[data-lv][data-lv] body .ttm-body {
+  color: var(--ql-text-2) !important;
+}

@@ -1466,7 +1466,7 @@
   "adminVerifyReject": "Отклонить",
   "lvHomeHeadline": "У каждой встречи есть",
   "lvHomeHeadlineAccent": "своё время.",
-  "lvHomeSubtitle": "Знакомься. Общайся. Успей за 24 часа.",
+  "lvHomeSubtitle": "Знакомьтесь. Общайтесь. Успейте за 24 часа.",
   "lvHomeTimerLabel": "Время, чтобы начать общение",
   "lvHomeFeatFast": "Быстрый старт",
   "lvHomeFeatMatch": "Умный подбор",
@@ -1595,5 +1595,11 @@
   "chatsAssistant": "Ассистент",
   "appMeEditShort": "Изменить",
   "krMeLiveUnlimited": "Знакомство без ограничения времени",
-  "discoverEmptyChangeSearch": "Изменить параметры поиска"
+  "discoverEmptyChangeSearch": "Изменить параметры поиска",
+  "notFoundTitle": "Страница не найдена",
+  "notFoundBody": "Возможно, ссылка устарела или в адресе ошибка.",
+  "statusGoHome": "На главную",
+  "errorPageTitle": "Что-то пошло не так",
+  "errorPageBody": "Попробуйте ещё раз. Если ошибка повторится, напишите в поддержку.",
+  "errorPageRetry": "Попробовать снова"
 }

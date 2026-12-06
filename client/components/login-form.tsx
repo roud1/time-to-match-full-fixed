@@ -253,8 +253,8 @@ export function LoginForm() {
                   }, 1000)
                 }
               }}
-              className="min-h-[48px] px-8 rounded-full font-semibold text-sm text-white disabled:opacity-50"
-              style={{ background: "linear-gradient(135deg,#f72585,#b5179e,#7209b7)" }}
+              className="min-h-[48px] px-8 font-semibold text-sm disabled:opacity-50"
+              style={{ background: "var(--ql-accent)", color: "var(--ql-accent-ink)", borderRadius: "var(--ql-r-btn)" }}
             >
               {resendState === "sending"
                 ? "…"
