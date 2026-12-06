@@ -2140,5 +2140,9 @@
   "adminResetCopy": "Скопіювати",
   "adminResetCopied": "Скопійовано",
   "adminResetNotFound": "Акаунт із таким email не знайдено.",
-  "adminResetFailed": "Не вдалося створити посилання. Спробуйте ще раз."
+  "adminResetFailed": "Не вдалося створити посилання. Спробуйте ще раз.",
+  "skyGreetMorning": "Доброго ранку",
+  "skyGreetDay": "Доброго дня",
+  "skyGreetEvening": "Добрий вечір",
+  "skyGreetNight": "Доброї ночі"
 }

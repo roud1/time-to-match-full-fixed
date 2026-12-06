@@ -125,7 +125,8 @@ test.describe("Light theme in the app @db", () => {
 
         await page.goto("/app?tab=map")
         await expect(page.locator(".ttm-app-map__stage")).toBeVisible({ timeout: 20_000 })
-        for (const sel of [".ttm-app-map__stage", ".ttm-app-dock"]) {
+        // The dock is a floating pill: its colour is on the inner row.
+        for (const sel of [".ttm-app-map__stage", ".ttm-app-dock__inner"]) {
           const lum = await bgLuminance(page, sel)
           if (theme === "light") expect(lum, `${sel} should be light`).toBeGreaterThan(0.6)
           else expect(lum, `${sel} should stay dark`).toBeLessThan(0.1)

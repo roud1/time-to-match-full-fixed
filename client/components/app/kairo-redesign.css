@@ -946,3 +946,106 @@ html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-a
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed__chip--icon svg {
   color: #f5f3fa;
 }
+
+/* ── "Сутки" feed, layout as in the mockup ──────────────────────────────────────
+   The photo runs up under the (transparent) top bar; the action buttons stand below the card on
+   the sky; the 24-hour hint stays on the photo, just above its rounded bottom edge. */
+html[data-lv] .ttm-native-app--discover.ttm-native-app--discover.ttm-native-app--discover .ttm-floating-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+html[data-lv] .ttm-native-app--discover.ttm-native-app--discover.ttm-native-app--discover .ttm-native-app__main {
+  padding-top: 0 !important;
+}
+
+html[data-lv] .ttm-native-app--discover.ttm-native-app--discover .ttm-app-feed__deck {
+  margin-bottom: 4.75rem;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions {
+  left: 1.1rem;
+  right: 1.1rem;
+  bottom: 0.15rem;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-hint {
+  bottom: calc(4.75rem + 1.1rem);
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-swipe__info {
+  padding-bottom: 3.1rem;
+}
+
+/* Light theme: the buttons now stand on a bright sky — dark ink, warm glass; the main button is
+   the night-ink pill of the mockup. */
+html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn {
+  border-color: rgba(42, 22, 51, 0.22);
+  background: rgba(255, 250, 244, 0.55);
+  color: #2a1633;
+}
+
+html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn--super {
+  color: #c2552f;
+}
+
+html[data-lv][data-lv-theme="light"] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn--like {
+  border: 0;
+  background: #2a1633;
+  color: #ffe7cf;
+  box-shadow: 0 12px 30px -14px rgba(42, 22, 51, 0.6);
+}
+
+/* The top bar over the photo: no frosted band, only the photo's own top shade. */
+html[data-lv][data-lv-theme] .ttm-native-app--discover.ttm-native-app--discover.ttm-native-app--discover .ttm-floating-header,
+html[data-lv][data-lv-theme] .ttm-native-app--discover.ttm-native-app--discover.ttm-native-app--discover .ttm-floating-header--scrolled {
+  border: 0 !important;
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-swipe__scrim {
+  background:
+    linear-gradient(to top, rgba(14, 11, 20, 0.97) 0%, rgba(14, 11, 20, 0.86) 30%, rgba(14, 11, 20, 0.2) 56%, rgba(14, 11, 20, 0) 66%),
+    linear-gradient(to bottom, rgba(14, 11, 20, 0.55) 0%, rgba(14, 11, 20, 0) 18%);
+}
+
+/* Greeting for the time of day (instead of the logo bar on the feed), over the photo. */
+html[data-lv] body .kr-sky-greeting.kr-sky-greeting {
+  margin: 0;
+  padding-left: 0.35rem;
+  color: #fff7ee;
+  font-size: 1.35rem !important;
+  font-weight: 500 !important;
+  line-height: 1.2;
+  letter-spacing: -0.03em !important;
+  text-shadow: 0 1px 14px rgba(14, 11, 20, 0.45);
+  white-space: nowrap;
+}
+
+/* Pass and like as in the mockup: a 4rem ring and a 4rem pill. */
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn:not(.ttm-app-feed-actions__btn--rewind) {
+  width: 3.75rem;
+  height: 3.75rem;
+  border-width: 1.5px;
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn--like {
+  width: auto;
+  height: 3.75rem;
+  border-width: 0;
+}
+
+/* Safety shield and filter button: below the greeting row, not under it. */
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed__chips {
+  top: calc(env(safe-area-inset-top, 0px) + 4.1rem);
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-swipe__safety {
+  top: calc(env(safe-area-inset-top, 0px) + 4.1rem);
+  left: 1.1rem;
+}

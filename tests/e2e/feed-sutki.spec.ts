@@ -4,8 +4,8 @@ import { createTestUser, markEmailVerified, registerUserViaApi } from "./helpers
 /**
  * Feed in the "Сутки" design: the sky behind the card follows the theme (night) or, in the light
  * theme, the time of day (dawn / day / evening); the name and the like button use Unbounded; the
- * hourglass hint is no longer painted as a white square in the light theme; the active dock tab
- * sits in a pill.
+ * hourglass hint is no longer painted as a white square in the light theme; greeting instead of
+ * the logo bar; buttons below the card; floating dock with the active tab as a named pill.
  */
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3000"
 
@@ -95,7 +95,10 @@ test.describe("Feed: Сутки design @db", () => {
         expect(nameFont).toContain("Unbounded")
         const like = page.locator(".ttm-app-feed-actions__btn--like").first()
         expect(await like.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Unbounded")
-        expect(await like.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(255, 242, 214)")
+        // Warm-light pill on the night sky, night-ink pill on the bright sky.
+        expect(await like.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
+          theme === "dark" ? "rgb(255, 242, 214)" : "rgb(42, 22, 51)"
+        )
 
         // The hourglass hint has no background square.
         const hintBg = await page
@@ -104,12 +107,24 @@ test.describe("Feed: Сутки design @db", () => {
           .evaluate((el) => getComputedStyle(el).backgroundColor)
         expect(hintBg).toBe("rgba(0, 0, 0, 0)")
 
-        // Active dock tab sits in a pill.
+        // Greeting for the time of day instead of the logo bar.
+        await expect(page.locator(".kr-sky-greeting")).toHaveText(/\S/)
+        expect(await page.locator(".kr-sky-greeting").evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Unbounded")
+
+        // Action buttons stand below the photo card, on the sky.
+        const cardBottom = await page.locator(".ttm-app-feed__deck").evaluate((el) => el.getBoundingClientRect().bottom)
+        const likeTop = await like.evaluate((el) => el.getBoundingClientRect().top)
+        expect(likeTop).toBeGreaterThanOrEqual(cardBottom)
+
+        // Dock: a floating pill; the active tab is a filled pill with its name, the others icons only.
         const pill = await page
-          .locator(".ttm-app-dock__tab.is-active .ttm-app-dock__icon")
+          .locator(".ttm-app-dock__tab.is-active")
           .first()
           .evaluate((el) => getComputedStyle(el).backgroundColor)
         expect(pill).not.toBe("rgba(0, 0, 0, 0)")
+        await expect(page.locator(".ttm-app-dock__tab.is-active .ttm-app-dock__label")).toBeVisible()
+        await expect(page.locator(".ttm-app-dock__tab:not(.is-active) .ttm-app-dock__label").first()).toBeHidden()
+        expect(await page.locator(".ttm-app-dock").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)")
         await browserCtx.close()
       }
     } finally {
