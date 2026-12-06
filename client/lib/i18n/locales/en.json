@@ -2140,5 +2140,9 @@
   "adminResetCopy": "Copy",
   "adminResetCopied": "Copied",
   "adminResetNotFound": "No account with this email.",
-  "adminResetFailed": "Could not create the link. Try again."
+  "adminResetFailed": "Could not create the link. Try again.",
+  "skyGreetMorning": "Good morning",
+  "skyGreetDay": "Good afternoon",
+  "skyGreetEvening": "Good evening",
+  "skyGreetNight": "Good night"
 }

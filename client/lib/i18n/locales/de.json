@@ -2140,5 +2140,9 @@
   "adminResetCopy": "Kopieren",
   "adminResetCopied": "Kopiert",
   "adminResetNotFound": "Kein Konto mit dieser E-Mail.",
-  "adminResetFailed": "Link konnte nicht erstellt werden. Versuch es noch einmal."
+  "adminResetFailed": "Link konnte nicht erstellt werden. Versuch es noch einmal.",
+  "skyGreetMorning": "Guten Morgen",
+  "skyGreetDay": "Guten Tag",
+  "skyGreetEvening": "Guten Abend",
+  "skyGreetNight": "Gute Nacht"
 }

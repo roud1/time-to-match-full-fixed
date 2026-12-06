@@ -40,6 +40,7 @@ import { isEmotionalOsEnabled } from "@/client/lib/feature-flags"
 import { useLuviaUi } from "@/client/hooks/use-ttm-app"
 import { Heart } from "lucide-react"
 import { SensitiveConsentGate } from "@/client/components/app/sensitive-consent-gate"
+import { SkyGreeting } from "@/client/components/app/sky-greeting"
 import { fetchSubscriptionSummary } from "@/client/lib/monetization/api"
 import { NotifyBadge } from "@/client/components/ui/notify-badge"
 
@@ -273,7 +274,9 @@ export function AppShell() {
                   pageMax
                 )}
               >
-                {inApp ? (
+                {inApp && immersiveTab ? (
+                  <SkyGreeting />
+                ) : inApp ? (
                   <Link href="/app" className="ttm-app-topbar-logo ttm-tactile" aria-label="Kairo">
                     <Image src="/kairo/kairo-logo.webp" alt="Kairo" width={660} height={268} priority sizes="112px" />
                   </Link>
