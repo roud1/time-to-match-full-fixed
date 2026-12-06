@@ -1590,9 +1590,5 @@
   "adminResetCopy": "Скопировать",
   "adminResetCopied": "Скопировано",
   "adminResetNotFound": "Аккаунт с таким email не найден.",
-  "adminResetFailed": "Не удалось создать ссылку. Попробуйте ещё раз.",
-  "skyGreetMorning": "Доброе утро",
-  "skyGreetDay": "Добрый день",
-  "skyGreetEvening": "Добрый вечер",
-  "skyGreetNight": "Доброй ночи"
+  "adminResetFailed": "Не удалось создать ссылку. Попробуйте ещё раз."
 }

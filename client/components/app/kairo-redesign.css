@@ -477,7 +477,7 @@ html[data-lv] .kr-sutki-match .kr-sutki-match__clock {
   font-size: clamp(2.8rem, 13.5vw, 3.5rem);
   font-weight: 300;
   line-height: 1;
-  letter-spacing: -0.05em !important;
+  letter-spacing: 0.005em !important;
   color: var(--kr-m-ink) !important;
   font-variant-numeric: tabular-nums;
 }
@@ -521,7 +521,7 @@ html[data-lv] .kr-sutki-match .lv-match__secondary {
 
 /* ── "Сутки" design: profile ───────────────────────────────────────────────────
    The sky behind the page, as on the other tabs. Your photo across the top with the screen
-   title over it, then your name and age in Unbounded, the city, your story and interests
+   title over it, then your name and age in Cormorant Garamond, the city, your story and interests
    centred under it, and an outline button to edit. Settings, Premium and the rest follow. */
 html[data-lv] .ttm-profile-page.ttm-profile-page {
   background: var(--kr-sky) !important;
@@ -748,7 +748,7 @@ html[data-lv] .kr-me .kr-me__name {
   justify-content: center;
   gap: 0.5rem;
   margin: 0;
-  font-size: clamp(1.9rem, 9vw, 2.35rem);
+  font-size: clamp(1.9rem, 9vw, 2.35rem) !important;
   font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1.1;
@@ -1037,7 +1037,7 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map__person
 /* ── "Сутки" design: feed ──────────────────────────────────────────────────────
    The page behind the card is the sky. Dark theme: the night sky. Light theme: the sky for the
    time of day by the phone's clock (html[data-kr-sky], set in lv-theme.ts): dawn, day, evening.
-   Name in Unbounded, warm-light like button; the photo card keeps its shape (full width,
+   Name in Cormorant Garamond, warm-light like button; the photo card keeps its shape (full width,
    rounded bottom corners). Four repeated classes win over the older feed layers. */
 
 html[data-lv] {
@@ -1083,7 +1083,7 @@ html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app 
   font-family: var(--kr-font-sky) !important;
   font-size: clamp(2.2rem, 10.5vw, 2.75rem) !important;
   font-weight: 300 !important;
-  letter-spacing: -0.04em !important;
+  letter-spacing: 0.005em !important;
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-hint svg {
@@ -1098,9 +1098,9 @@ html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app 
   background: var(--kr-warm);
   color: var(--kr-warm-ink);
   font-family: var(--kr-font-sky) !important;
-  font-size: 0.95rem !important;
+  font-size: 1.1rem !important;
   font-weight: 500 !important;
-  letter-spacing: -0.02em !important;
+  letter-spacing: 0.005em !important;
   box-shadow: 0 10px 30px -12px rgba(255, 180, 140, 0.55);
 }
 
@@ -1195,7 +1195,7 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--disc
     linear-gradient(to bottom, rgba(14, 11, 20, 0.55) 0%, rgba(14, 11, 20, 0) 18%);
 }
 
-/* Greeting for the time of day (instead of the logo bar on the feed), over the photo. */
+/* The app's name (instead of the logo bar on the feed), over the photo. */
 html[data-lv] body .kr-sky-greeting.kr-sky-greeting {
   display: inline-flex;
   align-items: center;
@@ -1203,10 +1203,10 @@ html[data-lv] body .kr-sky-greeting.kr-sky-greeting {
   margin: 0;
   padding-left: 0.35rem;
   color: #fff2d6;
-  font-size: 1.35rem !important;
-  font-weight: 500 !important;
-  line-height: 1.2;
-  letter-spacing: -0.03em !important;
+  font-size: 2rem !important;
+  font-weight: 300 !important;
+  line-height: 1.1;
+  letter-spacing: 0.04em !important;
   white-space: nowrap;
 }
 
@@ -1340,7 +1340,7 @@ html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__title {
   font-family: var(--kr-font-sky) !important;
   font-size: clamp(2rem, 9.5vw, 2.4rem) !important;
   font-weight: 500 !important;
-  letter-spacing: -0.035em !important;
+  letter-spacing: 0.005em !important;
   color: var(--kr-c-ink) !important;
 }
 
@@ -1536,7 +1536,7 @@ html[data-lv] body .ttm-native-app .ttm-app-likes .ttm-app-likes__title {
   font-size: clamp(2rem, 9.5vw, 2.4rem) !important;
   font-weight: 500 !important;
   line-height: 1.05;
-  letter-spacing: -0.035em !important;
+  letter-spacing: 0.005em !important;
   color: var(--kr-l-ink) !important;
 }
 
@@ -1673,7 +1673,7 @@ html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__crown {
 }
 
 /* ── "Сутки" design: map ───────────────────────────────────────────────────────
-   The sky behind the screen, as on the other tabs; title in Unbounded. The radar sits on the
+   The sky behind the screen, as on the other tabs; title in Cormorant Garamond. The radar sits on the
    sky itself: thin warm rings, you as a warm dot, people as photos with a light rim. The
    chosen person stays a photo card; «Открыть» is the solid pill of the feed. */
 html[data-lv] .ttm-native-app--map.ttm-native-app--map.ttm-native-app--map.ttm-native-app {
@@ -1711,7 +1711,7 @@ html[data-lv][data-lv-theme="light"] .ttm-native-app .ttm-app-map.ttm-app-map {
 html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map .ttm-app-map__title {
   font-size: clamp(1.9rem, 9vw, 2.3rem) !important;
   font-weight: 500 !important;
-  letter-spacing: -0.035em !important;
+  letter-spacing: 0.005em !important;
   color: var(--kr-mp-ink) !important;
 }
 
@@ -1791,7 +1791,7 @@ html[data-lv] .ttm-native-app .ttm-app-map .kr-map-person .ttm-app-map__open {
 
 /* ── "Сутки" design: conversation ──────────────────────────────────────────────
    The open conversation on the same sky as the list. The time you have left reads as the sky
-   too: the clock in Unbounded and a thin warm line that shortens towards sunset. Your messages
+   too: the clock in Cormorant Garamond and a thin warm line that shortens towards sunset. Your messages
    are the solid pill colour of the feed's main button; theirs are soft panels on the sky. */
 html[data-lv] .ttm-native-app--chat.ttm-native-app--chat.ttm-native-app--chat.ttm-native-app:has(.ttm-chat-room) {
   background: var(--kr-sky) !important;
@@ -1865,7 +1865,7 @@ html[data-lv] .ttm-native-app .ttm-chat-immersive .ttm-chat-room-header__burger 
   color: var(--kr-t-ink) !important;
 }
 
-/* Time left: the clock in Unbounded, a thin warm line. */
+/* Time left: the clock in Cormorant Garamond, a thin warm line. */
 html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-sand {
   border: 0 !important;
   border-radius: 1.2rem;

@@ -1590,9 +1590,5 @@
   "adminResetCopy": "Kopyala",
   "adminResetCopied": "Kopyalandı",
   "adminResetNotFound": "Bu e-postayla hesap yok.",
-  "adminResetFailed": "Bağlantı oluşturulamadı. Tekrar dene.",
-  "skyGreetMorning": "Günaydın",
-  "skyGreetDay": "İyi günler",
-  "skyGreetEvening": "İyi akşamlar",
-  "skyGreetNight": "İyi geceler"
+  "adminResetFailed": "Bağlantı oluşturulamadı. Tekrar dene."
 }

@@ -1590,9 +1590,5 @@
   "adminResetCopy": "Copia",
   "adminResetCopied": "Copiato",
   "adminResetNotFound": "Nessun account con questa email.",
-  "adminResetFailed": "Impossibile creare il link. Riprova.",
-  "skyGreetMorning": "Buongiorno",
-  "skyGreetDay": "Buon pomeriggio",
-  "skyGreetEvening": "Buonasera",
-  "skyGreetNight": "Buonanotte"
+  "adminResetFailed": "Impossibile creare il link. Riprova."
 }

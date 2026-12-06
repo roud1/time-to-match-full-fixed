@@ -713,7 +713,7 @@ html[data-lv][data-lv-theme="light"] .lv-set-page .lv-set__group {
 }
 
 /* ── "Сутки" design: settings, notifications and the other plain app pages ──────
-   The same sky as the app tabs, title in Unbounded, the theme's ink for text, soft panels on
+   The same sky as the app tabs, title in Cormorant Garamond, the theme's ink for text, soft panels on
    the sky; the chosen tab and option take the solid pill colour of the feed's main button. */
 html[data-lv] body .lv-set-page.lv-set-page {
   --lv-text: #fff2d6;

@@ -3,7 +3,7 @@ import { createTestUser, markEmailVerified, registerUserViaApi } from "./helpers
 
 /**
  * Profile in the "Сутки" design: the photo across the top with «Профиль» over it and a link to
- * settings, then name and age in Unbounded, the city, the story and the interests (saved on the
+ * settings, then name and age in Cormorant Garamond, the city, the story and the interests (saved on the
  * server, as for anyone who signed in on a new phone), and «Редактировать профиль».
  */
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3000"
@@ -65,7 +65,7 @@ test.describe("Profile: Сутки design @db", () => {
         await expect(me.locator(".kr-me__screen")).toHaveText("Профиль", { timeout: 25_000 })
         const name = me.locator(".kr-me__name")
         await expect(name).toContainText("Саша, 29")
-        expect(await name.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Unbounded")
+        expect(await name.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Cormorant Garamond")
         await expect(me.locator(".kr-me__bio")).toHaveText(bio)
         // Interests saved only on the server are shown by name.
         await expect(me.locator(".kr-me__tag")).toHaveText(["Кино", "Музыка", "Путешествия"], { timeout: 15_000 })

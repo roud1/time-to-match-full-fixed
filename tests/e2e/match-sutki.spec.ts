@@ -100,10 +100,10 @@ test.describe("Match screen: Сутки design @db", () => {
         }
         await expect(dialog).toBeVisible()
 
-        // Headline in Unbounded, both photos, the clock in hours and minutes.
+        // Headline in Cormorant Garamond, both photos, the clock in hours and minutes.
         const title = dialog.locator("#match-celebration-title")
         await expect(title).toHaveText("Над вами взошло солнце")
-        expect(await title.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Unbounded")
+        expect(await title.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Cormorant Garamond")
         await expect(dialog.locator(".kr-sutki-match__photo")).toHaveCount(2)
         await expect(dialog.locator(".kr-sutki-match__clock")).toHaveText(/^(24:00|23:5\d)$/)
         // Headline on two lines, and both buttons fit on the phone screen without scrolling.

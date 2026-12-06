@@ -1564,7 +1564,7 @@ html[data-lv][data-lv-theme="light"] .bd-kicker {
 
 /* ── "Сутки" design: blind date ─────────────────────────────────────────────────
    The sky of the app (night in the dark theme, the time-of-day sky in the light one), the
-   theme's ink, title and the minutes in Unbounded, the solid pill of the feed's main button.
+   theme's ink, title and the minutes in Cormorant Garamond, the solid pill of the feed's main button.
    Only colours change: every phase of the date (intro, search, room, decision) follows. */
 html[data-lv] body .bd.bd {
   --lv-text: #fff2d6;
