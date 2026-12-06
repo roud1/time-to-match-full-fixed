@@ -111,6 +111,15 @@ test.describe("Feed: Сутки design @db", () => {
         await expect(page.locator(".kr-sky-greeting")).toHaveText(/\S/)
         expect(await page.locator(".kr-sky-greeting").evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Unbounded")
 
+        // Only pass and like below the card (as in the mockup).
+        await expect(page.locator(".ttm-app-feed-actions__btn--rewind")).toBeHidden()
+        await expect(page.locator(".ttm-app-feed-actions__btn--super")).toBeHidden()
+        await expect(page.locator(".ttm-app-feed-actions__btn--nope")).toBeVisible()
+
+        // The card sits inside the sky: side margin and rounded top corners.
+        const deck = page.locator(".ttm-app-feed__deck")
+        expect(await deck.evaluate((el) => el.getBoundingClientRect().left)).toBeGreaterThan(10)
+
         // Action buttons stand below the photo card, on the sky.
         const cardBottom = await page.locator(".ttm-app-feed__deck").evaluate((el) => el.getBoundingClientRect().bottom)
         const likeTop = await like.evaluate((el) => el.getBoundingClientRect().top)

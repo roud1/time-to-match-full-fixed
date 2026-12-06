@@ -948,17 +948,10 @@ html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-a
 }
 
 /* ── "Сутки" feed, layout as in the mockup ──────────────────────────────────────
-   The photo runs up under the (transparent) top bar; the action buttons stand below the card on
-   the sky; the 24-hour hint stays on the photo, just above its rounded bottom edge. */
-html[data-lv] .ttm-native-app--discover.ttm-native-app--discover.ttm-native-app--discover .ttm-floating-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-}
-
+   Greeting and sun on the sky above the card; the card sits inside the sky with side margins
+   and fully rounded corners; pass and like stand below it; the 24-hour hint stays on the photo. */
 html[data-lv] .ttm-native-app--discover.ttm-native-app--discover.ttm-native-app--discover .ttm-native-app__main {
-  padding-top: 0 !important;
+  padding-top: 0.35rem !important;
 }
 
 html[data-lv] .ttm-native-app--discover.ttm-native-app--discover .ttm-app-feed__deck {
@@ -1016,15 +1009,40 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--disc
 
 /* Greeting for the time of day (instead of the logo bar on the feed), over the photo. */
 html[data-lv] body .kr-sky-greeting.kr-sky-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
   margin: 0;
   padding-left: 0.35rem;
-  color: #fff7ee;
+  color: #fff2d6;
   font-size: 1.35rem !important;
   font-weight: 500 !important;
   line-height: 1.2;
   letter-spacing: -0.03em !important;
-  text-shadow: 0 1px 14px rgba(14, 11, 20, 0.45);
   white-space: nowrap;
+}
+
+html[data-lv][data-lv-theme="light"] body .kr-sky-greeting.kr-sky-greeting {
+  color: #2a1633;
+}
+
+/* The moon at night (dark theme), the sun by day (light theme). */
+.kr-sky-greeting::after {
+  content: "";
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  box-shadow: inset -0.45rem 0.2rem 0 0 #fff2d6;
+  transform: rotate(-20deg);
+}
+
+html[data-lv][data-lv-theme="light"] .kr-sky-greeting::after {
+  width: 2rem;
+  height: 2rem;
+  background: #fff6e8;
+  box-shadow: 0 0 0 0.45rem rgba(255, 255, 255, 0.35), 0 0 2.2rem 0.8rem rgba(255, 255, 255, 0.45);
+  transform: none;
 }
 
 /* Pass and like as in the mockup: a 4rem ring and a 4rem pill. */
@@ -1040,12 +1058,54 @@ html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.
   border-width: 0;
 }
 
-/* Safety shield and filter button: below the greeting row, not under it. */
+/* The card inside the sky: side margins, every corner rounded, a soft shadow. */
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed__deck {
+  margin-inline: 1.1rem;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-swipe,
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed__deck .ttm-swipe-deck-stack {
+  border-radius: 2.25rem;
+}
+
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed__deck .ttm-swipe-deck-stack {
+  box-shadow: 0 30px 60px -30px rgba(20, 12, 40, 0.6);
+}
+
+/* Shield and filter back at the top corners of the card. */
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed__chips {
-  top: calc(env(safe-area-inset-top, 0px) + 4.1rem);
+  top: 0.9rem;
+  right: 2.1rem;
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-swipe__safety {
-  top: calc(env(safe-area-inset-top, 0px) + 4.1rem);
-  left: 1.1rem;
+  top: 0.9rem;
+  left: 0.9rem;
+}
+
+/* Hint and text inside the card's side margins. */
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-hint {
+  left: 2.4rem;
+  right: 2.4rem;
+}
+
+/* Below the card only pass and like, as in the mockup. */
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn--rewind,
+html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn--super {
+  display: none;
+}
+
+/* Pass: a thin ring, transparent on the sky. */
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn--nope {
+  border: 1.5px solid #fff2d6;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: #fff2d6;
+}
+
+html[data-lv][data-lv-theme="light"] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn--nope {
+  border-color: #2a1633;
+  background: transparent;
+  color: #2a1633;
 }
