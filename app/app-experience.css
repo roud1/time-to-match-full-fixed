@@ -39,8 +39,6 @@ html[data-theme="light"] .ttm-profile-page {
   --app-glass-strong: rgba(255, 248, 246, 0.96);
 }
 
-/* Panel titles — bold display headlines */
-
 /* Floating header — dark glass */
 .ttm-native-app .ttm-floating-header {
   background: var(--app-glass);

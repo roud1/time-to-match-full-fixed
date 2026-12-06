@@ -39,8 +39,6 @@
   color: #f4f4f5;
 }
 
-/* Glass utility */
-
 /* ─── 1. Swipe screen ─── */
 @media (max-width: 1023px) {
   .ttm-dating-ui.ttm-native-app--discover .ttm-swipe-deck--mobile-stack {
@@ -176,8 +174,6 @@
   }
 }
 
-/* ─── 2. Match screen ─── */
-
 /* ─── 3. Chat screen ─── */
 .ttm-dating-ui .ttm-chat-room,
 .ttm-dating-ui .ttm-chat-immersive {
@@ -215,8 +211,6 @@
   background: rgba(11, 15, 20, 0.88);
   backdrop-filter: blur(20px);
 }
-
-/* ─── 4. Paywall ─── */
 
 /* ─── 5. Likes you ─── */
 .ttm-dating-ui .ttm-likes-page__title {

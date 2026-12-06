@@ -341,18 +341,6 @@ textarea {
   color: var(--warning);
 }
 
-@keyframes ttm-freeze-flash {
-  0% {
-    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.45);
-  }
-  50% {
-    box-shadow: 0 0 24px 4px rgba(20, 184, 166, 0.35);
-  }
-  100% {
-    box-shadow: var(--shadow-sm);
-  }
-}
-
 /* —— Chat —— */
 .ttm-chat-room {
   background: var(--bg-primary);
@@ -522,10 +510,6 @@ html:not([data-theme="dark"]) .ttm-swipe-action-btn--like {
 .leaflet-container {
   background: var(--bg-primary);
 }
-
-/* ========== Landing (главная /) — светлая тема ========== */
-
-/* Стекло на лендинге — не тёмная «капсула» из cinematic.css */
 
 /* Оверлай-бейджи (hero, CTA): бирюзовая плитка + контрастный текст */
 

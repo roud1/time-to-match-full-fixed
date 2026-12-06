@@ -153,7 +153,7 @@ The dark theme of every app screen (feed, likes, map, chats, profile, sign-in/up
 
 ## Admin test profile
 
-To check the feed on the live site, an admin opens `/admin` (in the app: Profile → *Admin panel*, a row shown to admins only) → **Test profile** → *Create test profile*. One profile per admin is created near the admin (opposite gender, AI-generated portrait from `public/demo/people`), flagged as a test profile (badge on the card) and **visible to admins only** — Discover hides `profile.adminOnly` profiles from everyone else (`server/repositories/admin-test-profile.ts`, `POST`/`DELETE /api/admin/test-profile`). *Delete* removes it. It cannot sign in.
+To check the feed on the live site, an admin opens `/admin` (in the app: Settings → *Admin panel*, a row shown to admins only) → **Test profile** → *Create test profile*. One profile per admin is created near the admin (opposite gender, AI-generated portrait from `public/demo/people`), flagged as a test profile (badge on the card) and **visible to admins only** — Discover hides `profile.adminOnly` profiles from everyone else (`server/repositories/admin-test-profile.ts`, `POST`/`DELETE /api/admin/test-profile`). *Delete* removes it. It cannot sign in.
 
 ## Brand name
 
@@ -223,6 +223,7 @@ Public pages Google Play asks dating apps for: [`/delete-account`](http://localh
 - **Demo profiles** (`profile.demo = true`, created by `scripts/db-seed-demo.mjs`) are shown to admins only — discover, map, incoming likes and the chat list hide them from regular users.
 - **Admin accounts** — signed-in users with `users.role = 'admin'`, or with a **verified** email listed in `ADMIN_EMAILS` (comma separated; the role is then saved), open `/admin` and the admin API without a key. Settings shows an "Admin panel" row to them.
 - **Admin UI** — open [`/admin`](http://localhost:3000/admin), enter your `ADMIN_API_KEY` (stored in `sessionStorage` for the tab only; never bundled in client code)
+- **Admin look** — `/admin` uses the app's Quiet Luxury tokens (`app/admin/admin.css`, both themes): a back arrow to Settings, plain section cards, reports as rows separated by hairlines with *Resolved* as the one full-width primary action, status as a quiet outlined label. A few properties are `!important` only to beat the legacy global glass/input rules in `redesign-dark.css`.
 - **Photo verification** — selfies are resized and stored in `verification_requests.selfie_url` (never under `public/`, which is world-readable and wiped on every Render deploy). Admins review them in `/admin` → "Photo verification" (`GET /api/admin/verification`, image via `GET /api/admin/verification/:id/selfie`, admin-only, `no-store`).
 
 ## Privacy of photos, location and conversations
@@ -330,7 +331,7 @@ Webhook events handled: `checkout.session.completed`, `customer.subscription.upd
 
 ## Housekeeping
 
-Code from earlier designs is removed rather than kept around: files that no screen imports, CSS rules for classes no longer in the markup, translation keys no code reads (in all 9 languages), unused npm packages and outdated phase notes in `docs/`. To repeat the check, build the import graph from the route files (`app/**/page|layout|route…`, `middleware.ts`, `scripts/`, `tests/`) and look for files outside it.
+Code from earlier designs is removed rather than kept around (last pass: dead CSS rules, ~85 unused `@keyframes`, six comment-only stylesheets, 15 unused translation keys, three one-off migration scripts and the unused `@eslint/eslintrc` package): files that no screen imports, CSS rules for classes no longer in the markup, translation keys no code reads (in all 9 languages), unused npm packages and outdated phase notes in `docs/`. To repeat the check, build the import graph from the route files (`app/**/page|layout|route…`, `middleware.ts`, `scripts/`, `tests/`) and look for files outside it.
 
 ## Performance
 

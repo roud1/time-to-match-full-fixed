@@ -1,19 +1,6 @@
 /* Swipe feed ("Знакомства") inside the native app / installed PWA. Rendered only when
    html[data-lv] is set; every rule is scoped so the website is never affected. */
 
-/* Header: Luvia logo instead of the Time to Match mark (all app tabs). */
-html[data-lv] .ttm-app-topbar-logo {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-html[data-lv] .ttm-app-topbar-logo img {
-  width: 112px;
-  height: auto;
-  filter: drop-shadow(0 0 12px rgba(182, 108, 255, 0.35));
-}
-
 /* ── Layout: chips / card (fills the space) / actions, above the dock ─────────── */
 
 html[data-lv] .ttm-app-feed {

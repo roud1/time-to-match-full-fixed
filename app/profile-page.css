@@ -70,20 +70,6 @@
   padding-top: 0.5rem;
 }
 
-/* Top band: pitch, live status, stats, completion hints */
-
-@keyframes ttm-profile-live-pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.55;
-    transform: scale(0.92);
-  }
-}
-
 /* Dating-style hero on profile */
 
 .ttm-profile-section-card {

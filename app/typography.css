@@ -273,8 +273,6 @@ html[data-lv] body :is(h1.kr-display, .bd-title--hero, .xp-mobile-home__title) {
   line-height: 1.15;
 }
 
-/* People's names (profile header, chat header, cards, celebration). */
-
 /* Body text sizes inside the app. */
 html[data-lv] body :is(p, li, dd, label, td) {
   line-height: var(--kr-lh-body);
@@ -288,8 +286,6 @@ html[data-lv] body .bd-msg {
   font-weight: var(--kr-w-light) !important;
   line-height: var(--kr-lh-body) !important;
 }
-
-/* Timers: extra light, tabular digits. */
 
 /* Buttons: Regular. Primary actions 16 px. */
 html[data-lv] body :is(button, [role="button"], input[type="submit"], input[type="button"]),

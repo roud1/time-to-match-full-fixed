@@ -113,15 +113,6 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/** «Вход» — плотный тёмный градиент (читается на glass-шапке) */
-
-/** «Регистрация» — более насыщенный градиент + свечение */
-
-/**
- * Главная (/) — пара «Вход + Регистрация» над ярким hero:
- * общий «док» + усиленное свечение у кнопок
- */
-
 /* —— Connection system —— */
 .ttm-connection-aura-1 {
   box-shadow: inset 0 0 24px -12px rgba(236, 72, 153, 0.15);
@@ -153,11 +144,6 @@
 @keyframes ttm-connection-timer-pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.65; }
-}
-
-@keyframes ttm-streak-shimmer {
-  0%, 100% { filter: brightness(1); }
-  50% { filter: brightness(1.15); }
 }
 
 /* —— Profile life presence —— */

@@ -276,7 +276,6 @@
 
 /* Layout shell: .ttm-chat-area*, .ttm-chat-composer → chat-layout.css */
 .ttm-chat-composer-wrap {
-  /* alias for legacy markup */
 }
 
 .sync-ring--surge .sync-ring__halo {
@@ -325,20 +324,6 @@
   .sync-status-bar--surge .sync-status-bar__sync-value,
   .ttm-chat-bubble--surge {
     animation: none !important;
-  }
-}
-
-/* Phase 11 — Real Relationship Ecosystem (in chat-experience: Tailwind dev-safe) */
-
-@keyframes eco-wave-drift {
-  0%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.5;
-  }
-  50% {
-    transform: translateY(-6px);
-    opacity: 0.85;
   }
 }
 

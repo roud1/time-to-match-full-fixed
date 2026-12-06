@@ -121,8 +121,6 @@
   }
 }
 
-/* Space evolution (chat) */
-
 /* Memory echoes */
 .ec-memory-echo-layer {
   pointer-events: none;
@@ -145,8 +143,6 @@
 .ec-memory-echo-layer--archive {
   opacity: calc(var(--ec-echo-trace, 0.2) * 0.5);
 }
-
-/* Reflections v2 */
 
 /* Unified platform insight (shell) — one line max */
 .p22-platform-insight {

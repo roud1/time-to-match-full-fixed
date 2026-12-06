@@ -52,10 +52,6 @@ html[data-lv] .ttm-floating-header {
     transition-duration: 0.01ms !important;
   }
 }
-
-/* Typography: system / native font everywhere (the legacy theme used Georgia for headings and a
-   monospace face for timers). Timers keep fixed-width digits.
-   [data-theme] raises specificity above the theme's html[data-theme="dark"] token block. */
 /* Explicit native sans-serif per platform: SF on Apple, Segoe on Windows, Roboto on every Android.
    Naming Roboto keeps the Android app sans-serif even when the phone's system font (Samsung /
    Xiaomi "font style") is set to a serif face, which "system-ui" / "sans-serif" would follow.

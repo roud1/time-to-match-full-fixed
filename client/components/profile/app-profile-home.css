@@ -115,19 +115,6 @@ html[data-lv] .ttm-app-me__row-chevron {
   color: var(--lv-text-2);
 }
 
-html[data-lv] .ttm-app-me__row--lang {
-  cursor: default;
-}
-
-html[data-lv] .ttm-app-me__row--lang .ttm-lang-switcher button {
-  min-height: 2.4rem;
-}
-
-html[data-lv] .ttm-app-me__row--logout .ttm-app-me__row-icon,
-html[data-lv] .ttm-app-me__row--logout .ttm-app-me__row-label {
-  color: #fca5a5;
-}
-
 /* Text on the purple Premium card: light in both themes (dark grey on purple was unreadable). */
 html[data-lv] .ttm-app-me__premium-body {
   color: rgba(255, 255, 255, 0.86);
