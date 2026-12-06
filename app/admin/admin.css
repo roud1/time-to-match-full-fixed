@@ -1,330 +1,403 @@
-/* Admin moderation — dark SaaS glass */
+/* Admin panel (/admin) — the app's Quiet Luxury palette and geometry (tokens: kairo-ql-tokens.css).
+   Sections are plain cards on the page background; reports are rows inside their card, separated by
+   hairlines (no nested cards); one primary action per block. Works in both themes. */
 
 .ttm-admin {
+  --adm-bg: var(--ql-bg, #15132b);
+  --adm-surface: var(--ql-surface, #211c38);
+  --adm-surface-2: var(--ql-surface-2, #302746);
+  --adm-line: var(--ql-line, #383149);
+  --adm-text: var(--ql-text, #f5ebdd);
+  --adm-text-2: var(--ql-text-2, #a39db3);
+  --adm-accent: var(--ql-accent, #f5ebdd);
+  --adm-accent-ink: var(--ql-accent-ink, #15132b);
+  --adm-lilac: var(--ql-lilac, #b9a7e0);
+  --adm-ok: var(--ql-ok, #83b5a0);
+  --adm-err: var(--ql-err, #d88c91);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   min-height: 100dvh;
-  padding: clamp(1.25rem, 4vw, 2.5rem);
-  background: var(--saas-bg, #0b0f14);
-  color: var(--saas-text, #fff);
-  font-family: var(--saas-font-body);
-}
-
-.ttm-admin-card {
-  max-width: 72rem;
+  max-width: 40rem;
   margin: 0 auto;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  border-radius: var(--saas-radius-lg, 22px);
-  border: 1px solid var(--saas-border-strong, rgba(240, 169, 136, 0.28));
-  background: var(--saas-glass-bg, color-mix(in srgb, #121217 82%, transparent));
-  backdrop-filter: var(--saas-glass-blur, blur(18px) saturate(1.15));
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
-    0 20px 56px rgba(0, 0, 0, 0.52),
-    0 0 48px -16px var(--saas-glow-copper, rgba(240, 169, 136, 0.35));
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) var(--ql-gutter, 20px) calc(env(safe-area-inset-bottom, 0px) + 32px);
+  background: var(--adm-bg);
+  color: var(--adm-text);
+  font-family: var(--ql-font, system-ui, sans-serif);
 }
 
-.ttm-admin-login {
-  max-width: 28rem;
-  margin-top: clamp(2rem, 12vh, 6rem);
+html:has(.ttm-admin),
+html:has(.ttm-admin) body {
+  background: var(--ql-bg, #15132b) !important;
 }
 
-.ttm-admin-eyebrow {
-  margin: 0 0 0.5rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent-copper, #f0a988);
-}
-
-.ttm-admin-title {
-  margin: 0;
-  font-family: var(--saas-font-display);
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
-  font-weight: 600;
-  line-height: 1.15;
-}
-
-.ttm-admin-subtitle {
-  margin: 0.65rem 0 0;
-  color: var(--saas-muted, #a1a1aa);
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-.ttm-admin-login__form {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.ttm-admin-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.ttm-admin-field__label {
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--saas-muted, #a1a1aa);
-}
-
-.ttm-admin-field__input {
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.65rem 0.9rem;
-  border-radius: var(--saas-radius, 14px);
-  border: 1px solid var(--saas-border, rgba(255, 255, 255, 0.06));
-  background: rgba(0, 0, 0, 0.28);
-  color: var(--saas-text, #fff);
-  font: inherit;
-}
-
-.ttm-admin-field__input:focus {
-  outline: none;
-  border-color: var(--saas-border-strong);
-  box-shadow: 0 0 0 3px rgba(240, 169, 136, 0.15);
-}
-
-.ttm-admin-error {
-  margin: 0;
-  font-size: 0.88rem;
-  color: #fca5a5;
-}
-
-.ttm-admin-error--banner {
-  max-width: 72rem;
-  margin: 0 auto 1rem;
-  padding: 0.75rem 1rem;
-  border-radius: var(--saas-radius, 14px);
-  border: 1px solid rgba(248, 113, 113, 0.35);
-  background: rgba(127, 29, 29, 0.25);
-}
-
+/* ── Header ── */
 .ttm-admin-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  max-width: 72rem;
-  margin: 0 auto 1.25rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  row-gap: 12px;
+  align-items: start;
+}
+
+.ttm-admin-back {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--adm-line);
+  border-radius: 14px;
+  background: var(--adm-surface);
+  color: var(--adm-text);
+}
+
+.ttm-admin-back svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.6;
 }
 
 .ttm-admin-header__actions {
   display: flex;
+  grid-column: 1 / -1;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 8px;
 }
 
-.ttm-admin-empty {
+.ttm-admin-eyebrow {
+  margin: 0 0 4px;
+  /* !important: a legacy [class*="eyebrow"] rule sets uppercase, tracking and colour. */
+  color: var(--adm-text-2) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.ttm-admin-title {
   margin: 0;
-  padding: 2.5rem 1rem;
-  text-align: center;
-  color: var(--saas-muted, #a1a1aa);
-}
-
-.ttm-admin-status {
-  display: inline-flex;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 26px;
   font-weight: 600;
-  color: #fcd34d;
-  background: rgba(251, 191, 36, 0.12);
-  border: 1px solid rgba(251, 191, 36, 0.28);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
 }
 
+.ttm-admin-subtitle {
+  margin: 6px 0 0;
+  color: var(--adm-text-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ── Cards (one per section) ── */
+.ttm-admin-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  /* !important: the legacy glass rule ([class*="card"] in redesign-dark.css) is !important too. */
+  border: 1px solid var(--adm-line) !important;
+  border-radius: var(--ql-r-card, 18px);
+  background: var(--adm-surface) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition: opacity 0.2s ease;
+}
+
+.ttm-admin-card--loading {
+  opacity: 0.6;
+}
+
+.ttm-admin-card > .ttm-admin-title {
+  font-size: 19px;
+}
+
+.ttm-admin-login {
+  margin-top: 12vh;
+}
+
+.ttm-admin-login__form,
+.ttm-admin-reset__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Fields ── */
+.ttm-admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ttm-admin-field__label {
+  color: var(--adm-text-2);
+  font-size: 13.5px;
+}
+
+.ttm-admin-field__input,
+.ttm-admin-rep__note input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  /* !important: the global input rule in redesign-dark.css is !important. */
+  border: 1px solid var(--adm-line) !important;
+  border-radius: 14px !important;
+  background: var(--adm-bg) !important;
+  color: var(--adm-text) !important;
+  font: 400 15.5px var(--ql-font, system-ui, sans-serif);
+  outline: none;
+}
+
+.ttm-admin-field__input::placeholder,
+.ttm-admin-rep__note input::placeholder {
+  color: var(--ql-text-3, #8a839c);
+}
+
+.ttm-admin-field__input:focus,
+.ttm-admin-rep__note input:focus {
+  border-color: var(--adm-lilac) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--adm-lilac) 25%, transparent) !important;
+}
+
+.ttm-admin-reset__link {
+  width: 100%;
+  font-size: 13.5px;
+}
+
+.ttm-admin-reset__result {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── Buttons ── */
+.ttm-admin-action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid var(--adm-line);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--adm-text);
+  font: 600 14.5px var(--ql-font, system-ui, sans-serif);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.ttm-admin-action:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.ttm-admin-action--primary {
+  border-color: transparent;
+  background: var(--adm-accent);
+  color: var(--adm-accent-ink);
+}
+
+.ttm-admin-action--danger {
+  border-color: color-mix(in srgb, var(--adm-err) 55%, transparent);
+  color: var(--adm-err);
+}
+
+.ttm-admin-login__form .ttm-admin-action,
+.ttm-admin-reset__form .ttm-admin-action {
+  min-height: var(--ql-btn-h, 50px);
+}
+
+/* ── Messages ── */
+.ttm-admin-error {
+  margin: 0;
+  color: var(--adm-err);
+  font-size: 14px;
+}
+
+.ttm-admin-error--banner {
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, var(--adm-err) 40%, transparent);
+  border-radius: 14px;
+}
+
+.ttm-admin-empty,
+.ttm-admin-verify__none {
+  margin: 0;
+  padding: 16px 0;
+  color: var(--adm-text-2);
+  font-size: 15px;
+  text-align: center;
+}
+
+/* ── Tabs ── */
+.ttm-admin-tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--adm-line);
+}
+
+.ttm-admin-tab {
+  position: relative;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--adm-text-2);
+  font: 500 15px var(--ql-font, system-ui, sans-serif);
+  cursor: pointer;
+}
+
+.ttm-admin-tab--on {
+  color: var(--adm-text);
+}
+
+.ttm-admin-tab--on::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--adm-lilac);
+  content: "";
+}
+
+/* ── Reports: rows inside the card, separated by hairlines ── */
 .ttm-admin-replist {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
 }
 
 .ttm-admin-rep {
-  padding: 1rem;
-  border-radius: var(--saas-radius, 14px);
-  border: 1px solid var(--saas-border, rgba(255, 255, 255, 0.06));
-  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 0;
+}
+
+.ttm-admin-rep + .ttm-admin-rep {
+  border-top: 1px solid var(--adm-line);
 }
 
 .ttm-admin-rep__row {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.45rem;
-  font-size: 0.9rem;
+  gap: 12px;
+  font-size: 15px;
 }
 
 .ttm-admin-rep__label {
-  flex-shrink: 0;
-  color: var(--saas-muted-dim, #6b6b76);
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: var(--adm-text-2);
+  font-size: 13.5px;
+}
+
+.ttm-admin-rep__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ttm-admin-rep__text p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ttm-admin-rep__count {
+  color: var(--adm-text-2);
+  font-size: 13.5px;
+}
+
+.ttm-admin-rep__note {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* The main decision ("Resolved") takes the full first row; the rest share the row below. */
+.ttm-admin-rep__actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.ttm-admin-rep__actions .ttm-admin-action--primary {
+  grid-column: 1 / -1;
 }
 
 .ttm-admin-rep__footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 0.65rem;
-  padding-top: 0.65rem;
-  border-top: 1px solid var(--saas-border, rgba(255, 255, 255, 0.06));
-  font-size: 0.82rem;
-  color: var(--saas-muted, #a1a1aa);
+  gap: 12px;
+  color: var(--adm-text-2);
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
 }
 
-.ttm-admin-tabs {
-  display: flex;
-  gap: 1.25rem;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid var(--saas-border, rgba(255, 255, 255, 0.08));
-}
-.ttm-admin-tab {
-  padding: 0.5rem 0 0.6rem;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  color: var(--saas-muted, #a1a1aa);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-.ttm-admin-tab--on {
-  color: var(--saas-text, #fff);
-  border-bottom-color: #5eead4;
-}
-.ttm-admin-rep__text {
-  margin: 0.3rem 0 0.55rem;
-}
-.ttm-admin-rep__text p {
-  margin: 0.25rem 0 0;
-  white-space: pre-wrap;
-  word-break: break-word;
-  color: var(--saas-text, #fff);
-  font-size: 0.92rem;
-}
-.ttm-admin-rep__count {
-  color: var(--saas-muted, #a1a1aa);
-  font-size: 0.82rem;
-}
-.ttm-admin-rep__note {
-  display: grid;
-  gap: 0.3rem;
-  margin-top: 0.4rem;
-}
-.ttm-admin-rep__note input {
-  width: 100%;
-  padding: 0.55rem 0.7rem;
+/* Status: a small outlined label, colour by state. */
+.ttm-admin-status {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid var(--adm-line);
   border-radius: 10px;
-  border: 1px solid var(--saas-border, rgba(255, 255, 255, 0.12));
-  background: rgba(0, 0, 0, 0.25);
-  color: inherit;
-  font: inherit;
-  font-size: 0.9rem;
-}
-.ttm-admin-rep__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-}
-.ttm-admin-action {
-  min-height: 2.5rem;
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.ttm-admin-action:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-.ttm-admin-action--primary {
-  border-color: transparent;
-  background: #5eead4;
-  color: #062a26;
-}
-.ttm-admin-action--danger {
-  border-color: rgba(248, 113, 113, 0.5);
-  color: #fca5a5;
-}
-.ttm-admin-status--closed {
-  color: #a7f3d0;
-  background: rgba(52, 211, 153, 0.1);
-  border-color: rgba(52, 211, 153, 0.25);
-}
-.ttm-admin-status--banned {
-  margin-left: 0.4rem;
-  color: #fca5a5;
-  background: rgba(248, 113, 113, 0.12);
-  border-color: rgba(248, 113, 113, 0.3);
+  color: var(--adm-lilac);
+  font-size: 12.5px;
+  font-weight: 500;
 }
 
-/* Photo verification queue */
+.ttm-admin-status--closed {
+  color: var(--adm-ok);
+}
+
+.ttm-admin-status--banned {
+  color: var(--adm-err);
+}
+
+/* ── Photo verification ── */
 .ttm-admin-verify {
-  display: grid;
-  gap: 1rem;
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
+  display: flex;
+  flex-direction: column;
 }
+
 .ttm-admin-verify__item {
-  display: grid;
-  gap: 0.6rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 0;
 }
+
+.ttm-admin-verify__item + .ttm-admin-verify__item {
+  border-top: 1px solid var(--adm-line);
+}
+
 .ttm-admin-verify__photos {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.6rem;
+  gap: 8px;
 }
+
 .ttm-admin-verify__photos figure {
   margin: 0;
 }
-.ttm-admin-verify__photos img,
-.ttm-admin-verify__none {
-  display: grid;
-  place-items: center;
+
+.ttm-admin-verify__photos img {
   width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: 0.75rem;
-  background: rgba(255, 255, 255, 0.05);
-}
-.ttm-admin-verify__photos figcaption,
-.ttm-admin-verify__meta {
-  margin-top: 0.3rem;
-  font-size: 0.8rem;
-  opacity: 0.85;
-}
-.ttm-admin-verify__actions {
-  display: flex;
-  gap: 0.6rem;
+  border-radius: 12px;
 }
 
-/* Password reset link for a user */
-.ttm-admin-reset__form,
-.ttm-admin-reset__result {
+.ttm-admin-verify__meta {
+  color: var(--adm-text-2);
+  font-size: 13.5px;
+}
+
+.ttm-admin-verify__actions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.6rem;
-  margin-top: 0.75rem;
-}
-.ttm-admin-reset__form .ttm-admin-field,
-.ttm-admin-reset__link {
-  width: 100%;
-}
-.ttm-admin-reset__link {
-  font-size: 0.85rem;
+  flex-wrap: wrap;
+  gap: 8px;
 }

@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import { useI18n } from "@/client/lib/i18n"
-import { CinematicButton } from "@/client/components/ui/cinematic-button"
 
 type Result = { url: string; name: string; email: string }
 
@@ -82,9 +81,9 @@ export function AdminPasswordReset() {
             }}
           />
         </label>
-        <CinematicButton type="submit" variant="primary" size="compact" disabled={busy || !email.trim()}>
+        <button className="ttm-admin-action ttm-admin-action--primary" type="submit" disabled={busy || !email.trim()}>
           {t("adminResetCreate")}
-        </CinematicButton>
+        </button>
       </form>
       {error ? (
         <p className="ttm-admin-error" role="alert">
@@ -103,9 +102,9 @@ export function AdminPasswordReset() {
             data-testid="admin-reset-link"
             onFocus={(e) => e.currentTarget.select()}
           />
-          <CinematicButton variant="ghost" size="compact" onClick={() => void copy()}>
+          <button className="ttm-admin-action" type="button" onClick={() => void copy()}>
             {copied ? t("adminResetCopied") : t("adminResetCopy")}
-          </CinematicButton>
+          </button>
         </div>
       ) : null}
     </section>

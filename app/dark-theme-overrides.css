@@ -17,8 +17,6 @@ html[data-theme="dark"] .landing-nav {
   color: var(--text-primary);
 }
 
-/* Site ambient — see site-ambient.css */
-
 /* Chat bubbles */
 html[data-theme="dark"] .ttm-chat-bubble--them {
   background: var(--bg-secondary);
@@ -64,8 +62,6 @@ html[data-theme="dark"] .ttm-floating-header {
   background: var(--bg-header);
   border-bottom-color: var(--border);
 }
-
-/* Live connection demo — dark */
 
 /* Glass empty states — dark SaaS */
 html[data-theme="dark"] .ttm-empty-state,

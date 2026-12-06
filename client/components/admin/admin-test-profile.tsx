@@ -3,7 +3,6 @@
 import { useState } from "react"
 import Link from "next/link"
 import { useI18n } from "@/client/lib/i18n"
-import { CinematicButton } from "@/client/components/ui/cinematic-button"
 
 type Status = { kind: "created"; name: string } | { kind: "deleted" } | { kind: "error"; signIn: boolean } | null
 
@@ -41,12 +40,12 @@ export function AdminTestProfile() {
       </h2>
       <p className="ttm-admin-subtitle">{t("adminTestProfileText")}</p>
       <div className="ttm-admin-header__actions" style={{ marginTop: "0.75rem" }}>
-        <CinematicButton variant="primary" size="compact" disabled={busy} onClick={() => void call("POST")}>
+        <button className="ttm-admin-action ttm-admin-action--primary" type="button" disabled={busy} onClick={() => void call("POST")}>
           {t("adminTestProfileCreate")}
-        </CinematicButton>
-        <CinematicButton variant="ghost" size="compact" disabled={busy} onClick={() => void call("DELETE")}>
+        </button>
+        <button className="ttm-admin-action" type="button" disabled={busy} onClick={() => void call("DELETE")}>
           {t("adminTestProfileDelete")}
-        </CinematicButton>
+        </button>
       </div>
       {status?.kind === "created" ? (
         <p className="ttm-admin-subtitle" role="status" style={{ marginTop: "0.75rem" }}>

@@ -169,8 +169,6 @@ html[data-lv][data-lv-theme="light"] .ttm-app-ai__text h3 {
   color: var(--lv-text);
 }
 
-/* ── client/components/profile/app-profile-home.css ── */
-
 /* ── client/components/profile/profile-edit-luvia.css ── */
 html[data-lv][data-lv-theme="light"] .lv-edit .lv-edit__form .rounded-2xl.border {
   border-color: var(--lv-border, rgba(33,28,56, 0.1)) !important;
@@ -241,8 +239,6 @@ html[data-lv][data-lv-theme="light"] .lv-paywall > button.absolute,
 html[data-lv][data-lv-theme="light"] .lv-freeze > button.absolute {
   background: var(--lv-surface-raised, var(--lv-surface-raised)) !important;
 }
-
-/* ── client/components/experience/mobile-app-home.css ── */
 
 /* ── client/components/onboarding-luvia.css ── */
 html[data-lv][data-lv-theme="light"] .lv-onboard__bars > span,

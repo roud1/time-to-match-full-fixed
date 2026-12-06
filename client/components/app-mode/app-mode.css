@@ -147,8 +147,6 @@ html[data-lv] .ttm-location-banner__close {
   color: rgba(255, 255, 255, 0.6);
 }
 
-/* Settings tabs: one scrollable row, no overlapping labels. */
-
 /* Profile header: avatar and name side by side, edit button on the right. */
 html[data-lv] .profile-presence__identity:not(.profile-presence__identity--cover) {
   gap: 0.75rem;
@@ -348,8 +346,6 @@ html[data-lv] .ttm-chat-composer__row > button:not(.ttm-brand-cta) {
   height: 2.5rem;
 }
 
-/* Notifications: brand colours (not indigo) and rounded glass cards. */
-
 /* Birth date: input and calendar button are the same comfortable size (44px); 16px text avoids iOS zoom. */
 html[data-lv] .ttm-birthdate-picker__row {
   align-items: center;
@@ -460,12 +456,6 @@ html[data-lv] .ttm-native-app--discover .ttm-welcome-page__actions-bar-tools {
 html[data-lv] .ttm-native-app--discover .ttm-welcome-page__actions-bar-tools .ttm-discover-toolbar__row {
   justify-content: center;
 }
-
-/* First-match screen: breathing room between the avatars and the "spark" label. */
-
-/* ── Chat room: the conversation gets the space ─────────────────────────────── */
-
-/* Full screen: the app root reserves 64px for the bottom dock, but the chat room has no dock. */
 /* The chat room handles the home-indicator inset itself (.ttm-chat-immersive), so the root adds none. */
 html[data-lv]:has(.ttm-chat-immersive) .ttm-native-app {
   padding-bottom: 0 !important;

@@ -5,70 +5,6 @@
  */
 
 /* ─────────────────────────────────────────────
-   SCROLL REVEAL — элементы появляются при скролле
-   Используй класс .ttm-reveal на любом элементе
-   ───────────────────────────────────────────── */
-
-/* ─────────────────────────────────────────────
-   SIGNATURE 24 — появляется вместе с hero
-   ───────────────────────────────────────────── */
-
-@keyframes signature-float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  33%       { transform: translateY(-8px) rotate(0.3deg); }
-  66%       { transform: translateY(5px) rotate(-0.2deg); }
-}
-
-/* ─────────────────────────────────────────────
-   HERO HEADLINE — строки влетают снизу
-   ───────────────────────────────────────────── */
-
-@keyframes line-rise {
-  from { opacity: 0; transform: translateY(32px) skewY(1deg); }
-  to   { opacity: 1; transform: none; }
-}
-
-/* ─────────────────────────────────────────────
-   HERO SUBTITLE + STATS — fade in после headline
-   ───────────────────────────────────────────── */
-
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: none; }
-}
-
-/* ─────────────────────────────────────────────
-   GLOW BUTTON — pulsing glow на hover
-   ───────────────────────────────────────────── */
-
-@keyframes btn-glow-pulse {
-  0%, 100% { transform: scale(1); opacity: 0.6; }
-  50%       { transform: scale(1.12); opacity: 1; }
-}
-
-/* ─────────────────────────────────────────────
-   STAT DOTS — пульс по очереди
-   ───────────────────────────────────────────── */
-
-@keyframes dot-pulse {
-  0%, 100% { opacity: 0.55; transform: scale(1); }
-  50%       { opacity: 1;    transform: scale(1.4); }
-}
-
-/* ─────────────────────────────────────────────
-   GLASS CARDS — float on hover
-   ───────────────────────────────────────────── */
-
-/* ─────────────────────────────────────────────
-   MATCH CELEBRATION — spark particles entrance
-   (already in match-celebration.css — here for reference)
-   ───────────────────────────────────────────── */
-
-/* ─────────────────────────────────────────────
-   AMBIENT GRID — тонкая сетка на фоне (опционально)
-   ───────────────────────────────────────────── */
-
-/* ─────────────────────────────────────────────
    PROFILE CARD ENTRANCE (app discover screen)
    ───────────────────────────────────────────── */
 
@@ -95,24 +31,6 @@
 }
 
 /* ─────────────────────────────────────────────
-   URGENCY RING — critical flash
-   ───────────────────────────────────────────── */
-
-@keyframes ring-critical-flash {
-  0%, 100% { filter: drop-shadow(0 0 6px rgba(185, 167, 224, 0.4)); }
-  50%       { filter: drop-shadow(0 0 18px rgba(185, 167, 224, 0.8)); }
-}
-
-/* ─────────────────────────────────────────────
-   LIVE COUNTER — slide update
-   ───────────────────────────────────────────── */
-
-@keyframes number-update {
-  from { transform: translateY(-8px); opacity: 0; }
-  to   { transform: none; opacity: 1; }
-}
-
-/* ─────────────────────────────────────────────
    BOTTOM NAV — active indicator slide
    ───────────────────────────────────────────── */
 
@@ -123,15 +41,6 @@
 @keyframes tab-activate {
   from { transform: scale(0.92); }
   to   { transform: none; }
-}
-
-/* ─────────────────────────────────────────────
-   PAGE TRANSITION — вся страница появляется
-   ───────────────────────────────────────────── */
-
-@keyframes page-enter {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: none; }
 }
 
 /* ─────────────────────────────────────────────

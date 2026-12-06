@@ -16,8 +16,6 @@
   --cin-duration-slow: 1.1s;
 }
 
-/* —— Typography —— */
-
 /* —— Surfaces —— */
 .cin-glass {
   background: rgba(12, 12, 14, 0.55);
@@ -75,43 +73,6 @@
 }
 
 /* —— Hero atmosphere —— */
-
-@keyframes cin-glow-breathe {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.85;
-    transform: scale(1.04);
-  }
-}
-
-@keyframes cin-gradient-drift {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes cin-vanish-sweep {
-  0% {
-    transform: translateX(-130%) skewX(-6deg);
-    opacity: 0;
-  }
-  12%,
-  88% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(130%) skewX(-6deg);
-    opacity: 0;
-  }
-}
 
 .cin-nav-minimal {
   background: rgba(6, 6, 8, 0.52);

@@ -162,8 +162,6 @@ html[data-lv] .ttm-app-likes__btn--ghost {
   color: var(--lv-text);
 }
 
-/* Premium: list of people who liked you */
-
 /* Premium teaser */
 html[data-lv] .ttm-app-likes__premium {
   display: flex;

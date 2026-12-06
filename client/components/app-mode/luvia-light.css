@@ -143,9 +143,6 @@ html[data-lv][data-lv-theme="light"] .ttm-app-chats__ai-chip {
   color: var(--lv-purple);
   background: rgba(138, 63, 240, 0.12);
 }
-html[data-lv][data-lv-theme="light"] .ttm-app-me__row--logout .ttm-app-me__row-label {
-  color: #d0306f;
-}
 
 /* The "cooling connection" filter dims the chat; on the light theme it turns everything grey. */
 html[data-lv][data-lv-theme="light"] .ttm-chat-room {

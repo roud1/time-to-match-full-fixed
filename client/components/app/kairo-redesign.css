@@ -13,8 +13,6 @@ html[data-lv] {
   --kr-late: var(--ql-lilac);
 }
 
-/* ── Feed (B) ─────────────────────────────────────────────────────────────────── */
-
 /* The card spans the full width: no side gutter on the feed. */
 html[data-lv] .ttm-native-app--discover.ttm-native-app--discover .ttm-native-app__main {
   padding-inline: 0 !important;
@@ -268,8 +266,6 @@ html[data-lv] .kr-time-ring .ttm-app-chats__online {
 @keyframes kr-sand-breathe {
   50% { filter: brightness(1.25); }
 }
-
-/* ── Chat header (A): the match's sand timer ─────────────────────────────────── */
 /* Web keeps the old bond meter; the app shows the sand timer instead. */
 html:not([data-ttm-app]) .kr-sand {
   display: none;
@@ -701,18 +697,6 @@ html[data-lv][data-lv-theme="light"] .ttm-app-me.kr-me {
   pointer-events: none;
 }
 
-html[data-lv] .kr-me .kr-me__screen {
-  position: absolute;
-  top: calc(env(safe-area-inset-top, 0px) + 1.4rem);
-  left: 1.5rem;
-  z-index: 2;
-  margin: 0;
-  font-size: 1.65rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: #f5ebdd;
-}
-
 .kr-me__settings {
   position: absolute;
   top: calc(env(safe-area-inset-top, 0px) + 1.1rem);
@@ -927,12 +911,6 @@ html[data-lv] .kr-me .ttm-app-me__row {
 
 html[data-lv] .kr-me .ttm-app-me__premium-title {
   color: var(--kr-p-ink) !important;
-}
-
-html[data-lv] .kr-me .ttm-app-me__row--logout,
-html[data-lv] .kr-me .ttm-app-me__row--logout .ttm-app-me__row-icon,
-html[data-lv] .kr-me .ttm-app-me__row--logout .ttm-app-me__row-label {
-  color: var(--kr-p-accent) !important;
 }
 
 /* ── Map (B): the map across the width, the chosen person as a photo card ─────── */
@@ -1355,14 +1333,6 @@ html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__icon-btn {
   color: var(--kr-c-ink) !important;
 }
 
-html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__intro {
-  max-width: 24rem;
-  margin: -0.35rem 0 0.35rem;
-  font-size: 0.95rem;
-  line-height: 1.45;
-  color: var(--kr-c-soft);
-}
-
 html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__groups {
   display: flex;
   flex-direction: column;
@@ -1441,46 +1411,6 @@ html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__count {
   color: #fff;
   font-size: 0.68rem;
   font-weight: 700;
-}
-
-/* The small sky with the hours left. */
-.kr-sky-disc {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.9rem;
-  height: 2.9rem;
-  border-radius: 999px;
-  box-shadow: 0 0 0 3px var(--kr-c-ring, rgba(255, 255, 255, 0.5));
-  font-size: 0.8rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.kr-sky-disc--day {
-  background: linear-gradient(180deg, #f5ebdd 0%, var(--ql-lilac) 100%);
-  color: #211c38;
-}
-
-.kr-sky-disc--dusk {
-  background: linear-gradient(180deg, #b77a95 0%, var(--ql-lilac) 100%);
-  color: #fff6ee;
-}
-
-.kr-sky-disc--night {
-  background: linear-gradient(180deg, #15132b 0%, #302746 100%);
-  color: #f5ebdd;
-}
-
-.kr-sky-disc.is-frozen {
-  background: linear-gradient(180deg, #e8f0ff 0%, #b9c9f0 100%);
-  color: #15132b;
-}
-
-.kr-sky-disc svg {
-  width: 1.2rem;
-  height: 1.2rem;
 }
 
 /* Premium line: a quiet row on the sky. */
@@ -1968,13 +1898,6 @@ html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-chat-games__icon {
   background: transparent !important;
   color: var(--kr-t-ink) !important;
 }
-
-/* ════════════════════════════════════════════════════════════════════════════════
-   Kairo — "Quiet Luxury × Romantic Tech" layer.
-   Colours, type and geometry come from kairo-ql-tokens.css (--ql-*). Each screen's own token
-   family is mapped onto them here, then the shared pieces (top bar, titles, buttons) are set
-   once for every tab. The serif is kept only for the brand line and emotional headlines.
-   ════════════════════════════════════════════════════════════════════════════════ */
 
 /* Screen token families → one palette. */
 html[data-lv][data-lv] .ttm-app-me.kr-me,
@@ -2707,12 +2630,6 @@ html[data-lv] body .kr-me .ttm-app-me__row-icon {
   width: 22px;
   height: 22px;
   color: var(--ql-text-2);
-}
-
-html[data-lv] body .kr-me .ttm-app-me__row--logout,
-html[data-lv] body .kr-me .ttm-app-me__row--logout .ttm-app-me__row-icon,
-html[data-lv] body .kr-me .ttm-app-me__row--logout .ttm-app-me__row-label {
-  color: var(--ql-err) !important;
 }
 
 /* ── Shared buttons ──────────────────────────────────────────────────────────────── */

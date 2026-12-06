@@ -218,12 +218,6 @@ body::before {
   background: var(--saas-ambient-mesh);
 }
 
-/* Prevent horizontal overflow from ambient orbs */
-
-/* ─────────────────────────────────────────────
-   TYPOGRAPHY
-   ───────────────────────────────────────────── */
-
 /* Display serif — for big headlines only */
 [class*="hero__headline"],
 [class*="heroHeadline"] {
@@ -260,15 +254,6 @@ body::before {
 *::-webkit-scrollbar { width: 3px; height: 3px; }
 *::-webkit-scrollbar-thumb { background: rgba(185, 167, 224, 0.18); border-radius: 3px; }
 *::-webkit-scrollbar-thumb:hover { background: rgba(185, 167, 224, 0.35); }
-
-/* ─────────────────────────────────────────────
-   SIGNATURE: OVERSIZED 24 ELEMENT
-   Used on landing as the visual anchor
-   ───────────────────────────────────────────── */
-
-/* ─────────────────────────────────────────────
-   BUTTONS
-   ───────────────────────────────────────────── */
 
 /* Primary — rose gradient, full weight */
 button[class*="bg-primary"]:not([role="checkbox"]):not([role="switch"]),
@@ -529,10 +514,6 @@ nav[class*="landing-nav"] {
   letter-spacing: 0.08em !important;
   text-shadow: 0 0 16px var(--rose-glow) !important;
 }
-
-/* ─────────────────────────────────────────────
-   SWIPE ACTION BUTTONS
-   ───────────────────────────────────────────── */
 
 /* Like — the primary action, must dominate */
 [class*="btn-like"], [class*="btnLike"] {
@@ -1023,8 +1004,6 @@ hr, [role="separator"], [class*="separator"] {
   background: linear-gradient(90deg, transparent, rgba(185, 167, 224,0.3), transparent) !important;
 }
 
-/* First match burst */
-
 /* Profile aura */
 .p9-profile-aura {
   background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(185, 167, 224, 0.24), transparent 65%) !important;
@@ -1068,10 +1047,6 @@ button, a[class], [class*="dock-tab"] {
   }
 }
 
-/* ─────────────────────────────────────────────
-   P0 LAUNCH FIXES
-   ───────────────────────────────────────────── */
-
 /* iOS input zoom prevention: font-size >= 16px on touch devices.
    Safari zooms the page when a focused input has font-size < 16px. */
 @media (max-width: 768px) {
@@ -1102,8 +1077,3 @@ button, a[class], [class*="dock-tab"] {
   /* Exception: inline text links keep natural size */
   p a, li a, span a { min-height: 0; min-width: 0; }
 }
-
-/* Signature 24: on small screens push further off-edge and dim
-   so it never fights the headline for legibility. */
-
-/* Overflow guard on landing zones */

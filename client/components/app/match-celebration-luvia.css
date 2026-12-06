@@ -134,8 +134,6 @@ html[data-lv] .lv-match[role="dialog"] {
   background: var(--lv-surface, #1b1834);
   color: var(--lv-text, #f5ebdd);
 }
-
-/* Short screens: hide the starter lines (they are also offered inside the chat). */
 /* Phones up to ~860pt tall: two starter lines; very short screens: none (they are also offered in the chat). */
 @media (max-height: 860px) {
   .lv-match__starters li:nth-child(n + 3) {

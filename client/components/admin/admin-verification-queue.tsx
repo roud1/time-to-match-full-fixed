@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from "react"
 import { useI18n } from "@/client/lib/i18n"
-import { CinematicButton } from "@/client/components/ui/cinematic-button"
 
 type PendingVerification = {
   id: string
@@ -94,17 +93,15 @@ export function AdminVerificationQueue() {
                 {new Date(v.createdAt).toLocaleString()}
               </p>
               <div className="ttm-admin-verify__actions">
-                <CinematicButton size="compact" disabled={busy === v.id} onClick={() => void review(v.id, "approved")}>
+                <button className="ttm-admin-action ttm-admin-action--primary" type="button" disabled={busy === v.id} onClick={() => void review(v.id, "approved")}>
                   {t("adminVerifyApprove")}
-                </CinematicButton>
-                <CinematicButton
-                  variant="secondary"
-                  size="compact"
+                </button>
+                <button className="ttm-admin-action" type="button"
                   disabled={busy === v.id}
                   onClick={() => void review(v.id, "rejected")}
                 >
                   {t("adminVerifyReject")}
-                </CinematicButton>
+                </button>
               </div>
             </li>
           ))}

@@ -177,22 +177,6 @@
   }
 }
 
-/* Proximity */
-
-@keyframes er-proximity-ring {
-  0%,
-  100% {
-    transform: scale(0.92);
-    opacity: 0.25;
-  }
-  50% {
-    transform: scale(1.04);
-    opacity: 0.5;
-  }
-}
-
-/* Narrative */
-
 /* Memory world */
 .er-memory-world {
   position: relative;

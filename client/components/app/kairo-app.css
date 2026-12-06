@@ -63,19 +63,12 @@ html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-empty-s
   color: #ffffff !important;
 }
 
-
-
 /* No pink / violet ambient glows behind the feed. */
 html[data-lv] .ttm-native-app.ttm-native-app .discover-ambient__blob {
   display: none;
 }
 
 /* Header: the approved Kairo logo, quiet bar. */
-html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-topbar-logo img {
-  width: 104px;
-  height: auto;
-  filter: none;
-}
 
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-floating-header {
   background: rgba(21,19,43, 0.94) !important;
@@ -135,9 +128,6 @@ html[data-lv] .ttm-native-app.ttm-native-app .ttm-empty-state button[data-slot="
   box-shadow: none !important;
   color: #15132b !important;
 }
-
-/* Bottom dock: same background as the page, pale-violet active tab. */
-
 
 /* ── Feed, minimal (as the start page) ──────────────────────────────────────────
    Header: logo + likes + notifications only (Premium stays in Profile). The filter chips
@@ -264,7 +254,6 @@ html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--rewind 
 }
 
 /* Dock: small captions under the icons (the mask and the pin are not obvious on their own). */
-
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map__stage {
   background:

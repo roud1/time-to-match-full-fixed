@@ -1,15 +1,5 @@
 /* PHASE 6 — Cinematic landing */
 
-@keyframes landing-blob-drift {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(2%, -3%) scale(1.05);
-  }
-}
-
 /* Premium floating nav */
 .landing-nav {
   background: rgba(8, 8, 10, 0.42);
@@ -62,45 +52,4 @@
 
 .landing-nav__cta:hover {
   box-shadow: 0 0 36px -6px rgba(220, 225, 255, 0.35);
-}
-
-/* Hero */
-
-@keyframes landing-hero-breathe {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  50% {
-    opacity: 0.85;
-    transform: translate(-50%, -50%) scale(1.08);
-  }
-}
-
-/* Live connection demo card */
-
-/* Fixed grid — prevents flex from squashing the sync ring into an oval */
-
-@keyframes landing-orbit-spin {
-  from {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
-/* Connection evolution */
-
-@keyframes landing-orb-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  50% {
-    transform: scale(1.25);
-    opacity: 1;
-  }
 }

@@ -1,10 +1,11 @@
 "use client"
 
+import Link from "next/link"
+import { ArrowLeft } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 import { useI18n } from "@/client/lib/i18n"
 import type { TranslationKey } from "@/client/lib/i18n"
 import { type AdminReport, type AdminReportsResponse, type ReportReason } from "@/client/lib/admin/types"
-import { CinematicButton } from "@/client/components/ui/cinematic-button"
 import { AdminPasswordReset } from "@/client/components/admin/admin-password-reset"
 import { AdminTestProfile } from "@/client/components/admin/admin-test-profile"
 import { AdminVerificationQueue } from "@/client/components/admin/admin-verification-queue"
@@ -143,9 +144,9 @@ function AdminLoginForm({
           </p>
         ) : null}
 
-        <CinematicButton type="submit" size="compact" disabled={loading || key.trim().length < 8}>
+        <button className="ttm-admin-action ttm-admin-action--primary" type="submit" disabled={loading || key.trim().length < 8}>
           {loading ? t("adminLoading") : t("adminLogin")}
-        </CinematicButton>
+        </button>
       </form>
     </section>
   )
@@ -239,6 +240,15 @@ function ReportCard({
       <div className="ttm-admin-rep__actions">
         {pending ? (
           <>
+            <button
+              type="button"
+              className="ttm-admin-action ttm-admin-action--primary"
+              disabled={busy !== null}
+              onClick={() => void run("resolve")}
+              data-testid="admin-report-resolve"
+            >
+              {t("adminActionResolve")}
+            </button>
             {report.reportedBlocked ? null : (
               <button
                 type="button"
@@ -250,15 +260,6 @@ function ReportCard({
                 {t("adminActionBan")}
               </button>
             )}
-            <button
-              type="button"
-              className="ttm-admin-action ttm-admin-action--primary"
-              disabled={busy !== null}
-              onClick={() => void run("resolve")}
-              data-testid="admin-report-resolve"
-            >
-              {t("adminActionResolve")}
-            </button>
             <button
               type="button"
               className="ttm-admin-action"
@@ -379,6 +380,9 @@ export function AdminReportsExperience() {
   return (
     <div className="ttm-admin">
       <header className="ttm-admin-header">
+        <Link href="/settings" className="ttm-admin-back" aria-label={t("bdBack")}>
+          <ArrowLeft aria-hidden />
+        </Link>
         <div>
           <p className="ttm-admin-eyebrow">{t("adminEyebrow")}</p>
           <h1 className="ttm-admin-title">{t("adminReportsTitle")}</h1>
@@ -389,17 +393,15 @@ export function AdminReportsExperience() {
           </p>
         </div>
         <div className="ttm-admin-header__actions">
-          <CinematicButton
-            variant="secondary"
-            size="compact"
+          <button className="ttm-admin-action" type="button"
             disabled={refreshing}
             onClick={() => void refresh(true)}
           >
             {refreshing ? t("adminLoading") : t("adminRefresh")}
-          </CinematicButton>
-          <CinematicButton variant="ghost" size="compact" onClick={() => void handleLogout()}>
+          </button>
+          <button className="ttm-admin-action" type="button" onClick={() => void handleLogout()}>
             {t("adminLogout")}
-          </CinematicButton>
+          </button>
         </div>
       </header>
 

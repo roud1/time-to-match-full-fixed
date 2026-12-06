@@ -16,7 +16,6 @@ import { PushPromptBanner } from "@/client/components/pwa/push-prompt-banner"
 import { trackProductEvent } from "@/client/lib/analytics-client"
 import { trackFunnelOnce } from "@/client/lib/analytics-funnel"
 import { parseTimeLeftToMs } from "@/client/lib/profile-timer-mood"
-import "@/app/match-celebration.css"
 import "./match-celebration-luvia.css"
 import { X } from "lucide-react"
 

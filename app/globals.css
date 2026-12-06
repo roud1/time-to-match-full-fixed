@@ -6,13 +6,8 @@
 @import './ttm-design.css';
 @import './welcome-page.css';
 @import './landing-experience.css';
-@import './spark-landing.css';
 @import './premium-landing.css';
-@import './spark-cinematic.css';
-@import './spark-landing-atmosphere.css';
-@import './landing-how-section.css';
 @import './saas-design-tokens.css';
-@import './dating-cards.css';
 @import './theme-tokens.css';
 @import './light-theme-overrides.css';
 @import './dark-theme-overrides.css';
@@ -163,77 +158,12 @@
   }
 }
 
-@keyframes ttm-bond-meter-flash {
-  0%,
-  100% {
-    filter: brightness(1);
-    box-shadow: none;
-  }
-  50% {
-    filter: brightness(1.35);
-    box-shadow: 0 0 12px var(--accent-soft-bg);
-  }
-}
-
-/* Custom glassmorphism utility — see light-theme-overrides.css */
-
-/* glass-card — see brand-system.css */
-
-/* premium-profile-card — see brand-system.css */
-
-@keyframes premium-shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
 }
 
 /* Site-wide ambient background */
-
-@keyframes site-orb-a {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(24px, 32px) scale(1.06);
-  }
-}
-
-@keyframes site-orb-b {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1.02);
-  }
-  50% {
-    transform: translate(-28px, -20px) scale(0.96);
-  }
-}
-
-@keyframes site-aurora-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes site-stars-twinkle {
-  from {
-    opacity: 0.45;
-  }
-  to {
-    opacity: 0.85;
-  }
-}
 
 .profile-expire-pulse {
   animation: profile-expire-pulse 2.8s ease-in-out infinite;
@@ -277,28 +207,6 @@ html {
   100% {
     transform: translateX(120%) skewX(-8deg);
     opacity: 0;
-  }
-}
-
-@keyframes live-dot-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.55;
-  }
-  50% {
-    transform: scale(1.5);
-    opacity: 0.2;
-  }
-}
-
-@keyframes cinematic-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
   }
 }
 
@@ -446,18 +354,6 @@ html {
   animation-delay: 0.9s;
 }
 
-@keyframes ttm-swipe-urgency-pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0);
-    border-color: rgba(245, 158, 11, 0.35);
-  }
-  50% {
-    box-shadow: 0 0 18px -2px rgba(251, 191, 36, 0.35);
-    border-color: rgba(251, 191, 36, 0.55);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .ttm-swipe-stack-breathe {
     animation: none;
@@ -533,20 +429,7 @@ html {
 }
 
 /* Premium membership — soft gold / cinematic glow */
-@keyframes ttm-premium-orb-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.35;
-  }
-  50% {
-    transform: scale(1.06);
-    opacity: 0.55;
-  }
-}
 
 .ttm-premium-badge-glow {
   box-shadow: 0 0 20px -8px rgba(251, 191, 36, 0.35);
 }
-
-/* —— Landing page layout —— */
