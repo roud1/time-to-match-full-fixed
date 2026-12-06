@@ -2103,6 +2103,7 @@
   "sandFrozen": "Match gelé : le temps est suspendu",
   "sandExpired": "Le temps est écoulé",
   "krMatchTitle": "C’est réciproque",
+  "krMatchSunrise": "Le soleil s’est levé sur vous deux",
   "krMatchSubtitle": "24 heures pour commencer à parler. Écrire prolonge le temps.",
   "krMatchWrite": "Écrire à {name}",
   "krMeStrength": "Profil complété à {n} %.",

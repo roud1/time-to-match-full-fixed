@@ -2103,6 +2103,7 @@
   "sandFrozen": "Eşleşme donduruldu — zaman durdu",
   "sandExpired": "Süre doldu",
   "krMatchTitle": "Karşılıklı",
+  "krMatchSunrise": "Üzerinize güneş doğdu",
   "krMatchSubtitle": "Konuşmaya başlamak için 24 saat. Mesajlaşmak süreyi uzatır.",
   "krMatchWrite": "{name} kişisine yaz",
   "krMeStrength": "Profil %{n} dolu.",
