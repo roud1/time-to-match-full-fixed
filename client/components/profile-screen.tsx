@@ -272,8 +272,10 @@ export function ProfileScreen() {
   }
 
   useEffect(() => {
-    if (editing && interestCatalog.length === 0) void fetchInterests().then(setInterestCatalog)
-  }, [editing, interestCatalog.length])
+    // The profile view shows interest names too: interests saved only on the server need the catalog.
+    const needed = editing || (meUser?.interestIds?.length ?? 0) > 0
+    if (needed && interestCatalog.length === 0) void fetchInterests().then(setInterestCatalog)
+  }, [editing, interestCatalog.length, meUser?.interestIds?.length])
 
   // Interests chosen earlier only on the server (old second list) prefill the icon picker,
   // otherwise it showed 0/8 and "Save" stayed disabled.
@@ -791,6 +793,15 @@ export function ProfileScreen() {
     )
   }
 
+  // Interests for the profile view: chosen on this device, else the ones saved on the server.
+  const local = new Set<string>(INTERESTS.map((i) => i.id))
+  const profileInterestLabels =
+    profile.interests && profile.interests.length > 0
+      ? profile.interests.map((id) => getInterestLabel(id, locale))
+      : interestCatalog
+          .filter((c) => (meUser?.interestIds ?? []).includes(c.id))
+          .map((c) => (c.slug && local.has(c.slug) ? getInterestLabel(c.slug as InterestId, locale) : c.name))
+
   if (inApp && section === "profile" && !editing) {
     return (
       <AppProfileHome
@@ -802,6 +813,8 @@ export function ProfileScreen() {
         expiresAt={meUser?.profileExpiresAt}
         city={profile.customCity?.trim() || (profile.cityId ? getCityLabel(profile.cityId, locale) : null)}
         strength={strength}
+        bio={profile.bio}
+        interests={profileInterestLabels}
         onEdit={() => setEditing(true)}
         onLogout={handleLogout}
       />

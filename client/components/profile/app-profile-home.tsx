@@ -14,7 +14,7 @@ import {
   Info,
   Lock,
   LogOut,
-  PencilLine,
+  Settings,
   ShieldCheck,
   UserRound,
 } from "lucide-react"
@@ -39,6 +39,10 @@ type AppProfileHomeProps = {
   city?: string | null
   /** Profile completeness 0–100. */
   strength?: number
+  /** "About me" text (empty when not written). */
+  bio?: string
+  /** Interest names, already translated. */
+  interests?: string[]
   onEdit: () => void
   onLogout: () => void
 }
@@ -47,7 +51,7 @@ type AppProfileHomeProps = {
  * Profile & settings ("Профиль") of the native app / installed PWA — rendered only when html[data-ttm-app] is set.
  * Every row opens an existing, working screen; nothing here is decorative.
  */
-export function AppProfileHome({ name, age, photo, verified, premium, expiresAt, city, strength, onEdit, onLogout }: AppProfileHomeProps) {
+export function AppProfileHome({ name, age, photo, verified, premium, expiresAt, city, strength, bio, interests, onEdit, onLogout }: AppProfileHomeProps) {
   const { t } = useI18n()
   const { data: matches } = useMatches()
   const now = useNow(60_000)
@@ -60,7 +64,6 @@ export function AppProfileHome({ name, age, photo, verified, premium, expiresAt,
   const hidden = Boolean(expiresAt && new Date(expiresAt).getTime() <= Date.now())
 
   const rows: Array<{ key: string; icon: typeof Bell; label: string; href?: string; onClick?: () => void; external?: boolean }> = [
-    { key: "edit", icon: PencilLine, label: t("appMeEdit"), onClick: onEdit },
     { key: "privacy", icon: Lock, label: t("appMePrivacy"), href: "/settings?section=privacy" },
     { key: "notifications", icon: Bell, label: t("settingsNotifications"), href: "/settings?section=notifications" },
   ]
@@ -118,7 +121,8 @@ export function AppProfileHome({ name, age, photo, verified, premium, expiresAt,
 
   return (
     <div className="ttm-app-me kr-me">
-      {/* Photo-first header (as the feed card): photo across the width, large light name. */}
+      {/* "Сутки": the photo across the top with the screen title over it, then the name, the
+          story and the interests centred under it, and the button to edit. */}
       <div className="kr-me__hero">
         {photo ? (
           <Image src={photo} alt="" fill sizes="100vw" className="object-cover" priority />
@@ -128,19 +132,34 @@ export function AppProfileHome({ name, age, photo, verified, premium, expiresAt,
           </span>
         )}
         <span className="kr-me__veil" aria-hidden />
-        <button type="button" className="kr-me__edit" onClick={onEdit} aria-label={t("appMeEdit")}>
-          <PencilLine aria-hidden strokeWidth={1.8} />
+        <p className="kr-me__screen kr-sky-display">{t("tabProfile")}</p>
+        <Link href="/settings" className="kr-me__settings" aria-label={t("settingsTitle")}>
+          <Settings aria-hidden strokeWidth={1.8} />
+        </Link>
+      </div>
+
+      <div className="kr-me__who">
+        <h1 className="kr-me__name kr-sky-display">
+          <span>{[name, age ? String(age) : null].filter(Boolean).join(", ")}</span>
+          {verified && <VerifiedBadge size={22} title={t("photoVerifiedLabel")} />}
+        </h1>
+        {city && <p className="kr-me__sub">{city}</p>}
+        <span className={hidden ? "kr-me__status is-hidden" : "kr-me__status"}>
+          {hidden ? t("appMeHidden") : t("appMeActive")}
+        </span>
+        {bio?.trim() && <p className="kr-me__bio">{bio.trim()}</p>}
+        {interests && interests.length > 0 && (
+          <ul className="kr-me__tags">
+            {interests.map((label) => (
+              <li key={label} className="kr-me__tag">
+                {label}
+              </li>
+            ))}
+          </ul>
+        )}
+        <button type="button" className="kr-me__edit" onClick={onEdit}>
+          {t("appMeEdit")}
         </button>
-        <div className="kr-me__who">
-          <h1 className="kr-me__name">
-            <span className="truncate">{name}</span>
-            {verified && <VerifiedBadge size={22} title={t("photoVerifiedLabel")} />}
-          </h1>
-          <p className="kr-me__sub">{[age ? String(age) : null, city || null].filter(Boolean).join(", ")}</p>
-          <span className={hidden ? "kr-me__status is-hidden" : "kr-me__status"}>
-            {hidden ? t("appMeHidden") : t("appMeActive")}
-          </span>
-        </div>
       </div>
 
       {typeof strength === "number" && strength < 100 && (
