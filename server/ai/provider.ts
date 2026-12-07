@@ -16,7 +16,19 @@ export type AiCompletionRequest = {
   user: string
   maxTokens: number
   timeoutMs: number
+  /** Earlier turns of a conversation (oldest first), sent between the system prompt and `user`. */
+  history?: { role: "user" | "assistant"; content: string }[]
+  temperature?: number
 }
+
+/** Features that call the provider; each has its own daily limits and usage rows in `ai_usage`. */
+export const AI_FEATURES = [
+  "blind_date_report",
+  "match_game_questions",
+  "connection_analysis",
+  "pulse_chat",
+  "admin_check",
+] as const
 
 export type AiCompletion = {
   text: string
@@ -31,17 +43,42 @@ export interface AiProvider {
   complete(req: AiCompletionRequest): Promise<AiCompletion>
 }
 
+/** Last provider failure in this server process (shown to admins; no prompt or reply text). */
+let lastAiError: { at: string; model: string; status: number | null; message: string } | null = null
+
+export function getLastAiError() {
+  return lastAiError
+}
+
+/** Short, text-free description of a provider error (HTTP status + the vendor's error message). */
+function describeAiError(err: unknown): { status: number | null; message: string } {
+  const status = typeof (err as { status?: unknown })?.status === "number" ? (err as { status: number }).status : null
+  const raw = err instanceof Error ? err.message : String(err)
+  return { status, message: raw.replace(/sk-[\w-]+/g, "[key]").slice(0, 200) }
+}
+
 class OpenRouterProvider implements AiProvider {
   readonly name = "openrouter"
   async complete(req: AiCompletionRequest): Promise<AiCompletion> {
     const model = getOpenRouterModel()
+    try {
+      return await this.call(req, model)
+    } catch (err) {
+      lastAiError = { at: new Date().toISOString(), model, ...describeAiError(err) }
+      log.warn("ai_provider_failed", { model, status: lastAiError.status, err: lastAiError.message })
+      throw err
+    }
+  }
+
+  private async call(req: AiCompletionRequest, model: string): Promise<AiCompletion> {
     const res = await getOpenRouterClient().chat.completions.create(
       {
         model,
         max_tokens: req.maxTokens,
-        temperature: 0.6,
+        temperature: req.temperature ?? 0.6,
         messages: [
           { role: "system", content: req.system },
+          ...(req.history ?? []),
           { role: "user", content: req.user },
         ],
       },
@@ -84,9 +121,22 @@ function testGameQuestions(req: AiCompletionRequest): string {
 class TestProvider implements AiProvider {
   readonly name = "test"
   async complete(req: AiCompletionRequest): Promise<AiCompletion> {
+    const reply = (text: string) => ({ text, provider: this.name, model: "test", inputTokens: req.user.length, outputTokens: 20 })
     if (req.system.includes("questions for a game two adults play")) {
-      return { text: testGameQuestions(req), provider: this.name, model: "test", inputTokens: req.user.length, outputTokens: 80 }
+      return { ...reply(testGameQuestions(req)), outputTokens: 80 }
     }
+    if (req.system.includes("relationship analyzer")) {
+      const lines = req.user.split("\n").filter((l) => /^(User|Match): /.test(l)).length
+      return reply(
+        JSON.stringify({
+          sync: 61, chemistry: "high", bond: "growing", energy: "growing", emotionalState: "warming",
+          connectionState: "growing_connection", personality: "slow_burn",
+          insight: `Test insight (${lines} lines).`, atmosphereLevel: 58, memories: [],
+        })
+      )
+    }
+    if (req.system.includes("Kairo AI")) return reply(`Test guide reply (${(req.history?.length ?? 0) + 1} turns).`)
+    if (req.system.includes("health check")) return reply("OK")
     const lines = req.user.split("\n").filter((l) => /^(Me|Them): /.test(l)).length
     return {
       text: JSON.stringify({
@@ -118,11 +168,20 @@ function intEnv(name: string, fallback: number): number {
   return Number.isFinite(n) && n >= 0 ? Math.floor(n) : fallback
 }
 
-/** Daily limits per feature: per user and for the whole app (cost protection). */
+/** Per-person daily defaults where 5 is too few (the guide chat is a conversation). */
+const PER_USER_DEFAULTS: Record<string, number> = { pulse_chat: 20 }
+
+/**
+ * Daily limits per feature: per user and for the whole app (cost protection).
+ * `AI_DAILY_LIMIT_PER_USER_<FEATURE>` (e.g. `AI_DAILY_LIMIT_PER_USER_PULSE_CHAT`) overrides one feature.
+ */
 export async function aiBudgetAvailable(userId: string, feature: string): Promise<boolean> {
   const sql = getDb()
   if (!sql) return false
-  const perUser = intEnv("AI_DAILY_LIMIT_PER_USER", 5)
+  const perUser = intEnv(
+    `AI_DAILY_LIMIT_PER_USER_${feature.toUpperCase()}`,
+    intEnv("AI_DAILY_LIMIT_PER_USER", PER_USER_DEFAULTS[feature] ?? 5)
+  )
   const global = intEnv("AI_DAILY_LIMIT_GLOBAL", 500)
   const [row] = await sql<{ mine: number; all: number }[]>`
     SELECT

@@ -1586,5 +1586,20 @@
   "statusGoHome": "На головну",
   "errorPageTitle": "Щось пішло не так",
   "errorPageBody": "Спробуйте ще раз. Якщо помилка повториться, напишіть у підтримку.",
-  "errorPageRetry": "Спробувати ще раз"
+  "errorPageRetry": "Спробувати ще раз",
+  "adminAiTitle": "ШІ-аналіз",
+  "adminAiOn": "Підключено. Модель: {model}",
+  "adminAiOff": "Не підключено: функції працюють на вбудованій логіці. Щоб увімкнути, додайте OPENROUTER_API_KEY у змінні середовища сервера.",
+  "adminAiUsage": "Запити за 24 години",
+  "adminAiF_blind_date_report": "Звіт після побачення наосліп",
+  "adminAiF_match_game_questions": "Питання для ігор у чаті",
+  "adminAiF_connection_analysis": "Аналіз зв’язку в чаті",
+  "adminAiF_pulse_chat": "Чат із Kairo AI",
+  "adminAiF_admin_check": "Перевірки з адмінки",
+  "adminAiConsent": "Увімкнули ШІ-підказки: {n}",
+  "adminAiLastError": "Остання помилка ({time}): {message}",
+  "adminAiCheck": "Перевірити",
+  "adminAiCheckOk": "Працює: відповідь за {sec} с",
+  "adminAiCheckFail": "Не працює: {message}",
+  "adminAiCheckEmpty": "модель повернула порожню відповідь"
 }

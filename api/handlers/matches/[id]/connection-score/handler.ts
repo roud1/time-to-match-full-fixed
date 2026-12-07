@@ -3,7 +3,7 @@ import { NextResponse } from "next/server"
 import { getServerEnv } from "@/config/env"
 import { getSessionFromRequest } from "@/server/auth/session-request"
 import { jsonError, jsonOk, withCors } from "@/server/http"
-import { isOpenRouterConfigured } from "@/server/openrouter"
+import { getAiProvider } from "@/server/ai/provider"
 import {
   getLatestConnectionScore,
   hasPendingAiAnalysisJob,
@@ -61,7 +61,7 @@ export async function GET(request: Request, context: RouteContext) {
   return withCors(
     request,
     jsonOk({
-      configured: isOpenRouterConfigured(),
+      configured: getAiProvider() !== null,
       /** Both people turned on "AI tips" (required before any analysis of the conversation). */
       consent,
       analyzing: analyzing || pending,

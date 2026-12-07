@@ -1586,5 +1586,20 @@
   "statusGoHome": "Go to the start page",
   "errorPageTitle": "Something went wrong",
   "errorPageBody": "Please try again. If it keeps happening, contact support.",
-  "errorPageRetry": "Try again"
+  "errorPageRetry": "Try again",
+  "adminAiTitle": "AI analysis",
+  "adminAiOn": "Connected. Model: {model}",
+  "adminAiOff": "Not connected: features use the built-in logic. To turn it on, add OPENROUTER_API_KEY to the server's environment variables.",
+  "adminAiUsage": "Requests in the last 24 hours",
+  "adminAiF_blind_date_report": "Blind date report",
+  "adminAiF_match_game_questions": "Chat game questions",
+  "adminAiF_connection_analysis": "Chat connection analysis",
+  "adminAiF_pulse_chat": "Kairo AI chat",
+  "adminAiF_admin_check": "Admin checks",
+  "adminAiConsent": "People with AI tips on: {n}",
+  "adminAiLastError": "Last error ({time}): {message}",
+  "adminAiCheck": "Check",
+  "adminAiCheckOk": "Working: replied in {sec} s",
+  "adminAiCheckFail": "Not working: {message}",
+  "adminAiCheckEmpty": "the model returned an empty reply"
 }

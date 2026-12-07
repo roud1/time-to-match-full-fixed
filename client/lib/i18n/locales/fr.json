@@ -1586,5 +1586,20 @@
   "statusGoHome": "Retour à l’accueil",
   "errorPageTitle": "Un problème est survenu",
   "errorPageBody": "Réessayez. Si le problème persiste, contactez l’assistance.",
-  "errorPageRetry": "Réessayer"
+  "errorPageRetry": "Réessayer",
+  "adminAiTitle": "Analyse IA",
+  "adminAiOn": "Connecté. Modèle : {model}",
+  "adminAiOff": "Non connecté : les fonctions utilisent la logique intégrée. Pour l’activer, ajoutez OPENROUTER_API_KEY aux variables d’environnement du serveur.",
+  "adminAiUsage": "Requêtes des dernières 24 heures",
+  "adminAiF_blind_date_report": "Bilan après le rendez-vous à l’aveugle",
+  "adminAiF_match_game_questions": "Questions des jeux du chat",
+  "adminAiF_connection_analysis": "Analyse de la relation dans le chat",
+  "adminAiF_pulse_chat": "Chat avec Kairo AI",
+  "adminAiF_admin_check": "Vérifications de l’admin",
+  "adminAiConsent": "Conseils IA activés : {n}",
+  "adminAiLastError": "Dernière erreur ({time}) : {message}",
+  "adminAiCheck": "Vérifier",
+  "adminAiCheckOk": "Fonctionne : réponse en {sec} s",
+  "adminAiCheckFail": "Ne fonctionne pas : {message}",
+  "adminAiCheckEmpty": "le modèle a renvoyé une réponse vide"
 }

@@ -4,7 +4,7 @@
  */
 
 import { processConnectionAnalysisJobs } from "@/server/connection-ai-processor"
-import { isOpenRouterConfigured } from "@/server/openrouter"
+import { getAiProvider } from "@/server/ai/provider"
 import { enqueueAiAnalysisJob } from "@/server/repositories/ai-analysis"
 import { getServerEnv } from "@/config/env"
 import { setConnectionAnalyzing } from "@/server/realtime/ephemeral"
@@ -18,7 +18,7 @@ export function maybeQueueConnectionAnalysis(
   messageCount: number
 ): boolean {
   if (!getServerEnv().isDatabaseConfigured) return false
-  if (!isOpenRouterConfigured()) return false
+  if (!getAiProvider()) return false
   if (messageCount < ANALYSIS_INTERVAL) return false
   if (messageCount % ANALYSIS_INTERVAL !== 0) return false
 

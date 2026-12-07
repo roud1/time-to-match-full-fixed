@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react"
 import { useI18n } from "@/client/lib/i18n"
 import type { TranslationKey } from "@/client/lib/i18n"
 import { type AdminReport, type AdminReportsResponse, type ReportReason } from "@/client/lib/admin/types"
+import { AdminAi } from "@/client/components/admin/admin-ai"
 import { AdminPasswordReset } from "@/client/components/admin/admin-password-reset"
 import { AdminTestProfile } from "@/client/components/admin/admin-test-profile"
 import { AdminVerificationQueue } from "@/client/components/admin/admin-verification-queue"
@@ -443,6 +444,8 @@ export function AdminReportsExperience() {
           </div>
         )}
       </section>
+
+      <AdminAi />
 
       <AdminPasswordReset />
 

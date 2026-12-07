@@ -401,3 +401,14 @@ html:has(.ttm-admin) body {
   flex-wrap: wrap;
   gap: 8px;
 }
+
+/* ── AI status: per-feature request counts as hairline rows ── */
+.ttm-admin-ai__usage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ttm-admin-ai__usage > .ttm-admin-rep__label {
+  margin-bottom: 2px;
+}

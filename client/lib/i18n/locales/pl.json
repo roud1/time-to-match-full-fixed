@@ -1586,5 +1586,20 @@
   "statusGoHome": "Na stronę główną",
   "errorPageTitle": "Coś poszło nie tak",
   "errorPageBody": "Spróbuj ponownie. Jeśli błąd się powtórzy, napisz do pomocy.",
-  "errorPageRetry": "Spróbuj ponownie"
+  "errorPageRetry": "Spróbuj ponownie",
+  "adminAiTitle": "Analiza AI",
+  "adminAiOn": "Połączono. Model: {model}",
+  "adminAiOff": "Nie połączono: funkcje działają na wbudowanej logice. Aby włączyć, dodaj OPENROUTER_API_KEY do zmiennych środowiskowych serwera.",
+  "adminAiUsage": "Zapytania z ostatnich 24 godzin",
+  "adminAiF_blind_date_report": "Raport po randce w ciemno",
+  "adminAiF_match_game_questions": "Pytania do gier w czacie",
+  "adminAiF_connection_analysis": "Analiza relacji w czacie",
+  "adminAiF_pulse_chat": "Czat z Kairo AI",
+  "adminAiF_admin_check": "Testy z panelu",
+  "adminAiConsent": "Włączone podpowiedzi AI: {n}",
+  "adminAiLastError": "Ostatni błąd ({time}): {message}",
+  "adminAiCheck": "Sprawdź",
+  "adminAiCheckOk": "Działa: odpowiedź w {sec} s",
+  "adminAiCheckFail": "Nie działa: {message}",
+  "adminAiCheckEmpty": "model zwrócił pustą odpowiedź"
 }
