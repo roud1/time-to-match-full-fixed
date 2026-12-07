@@ -1601,5 +1601,7 @@
   "adminAiCheck": "Проверить",
   "adminAiCheckOk": "Работает: ответ за {sec} с",
   "adminAiCheckFail": "Не работает: {message}",
-  "adminAiCheckEmpty": "модель вернула пустой ответ"
+  "adminAiCheckEmpty": "модель вернула пустой ответ",
+  "adminAiFallback": "Модель {configured} сейчас недоступна бесплатно, поэтому автоматически выбрана бесплатная {model}.",
+  "adminAiAuto": "бесплатная, подбирается автоматически"
 }

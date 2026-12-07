@@ -8,6 +8,7 @@ type AiStatus = {
   configured: boolean
   provider: string | null
   model: string | null
+  configuredModel: string | null
   usage: { feature: string; calls: number; cached: number }[]
   consentUsers: number
   lastError: { at: string; status: number | null; message: string } | null
@@ -88,7 +89,9 @@ export function AdminAi() {
       {status ? (
         <>
           <p className="ttm-admin-subtitle" data-testid="admin-ai-state">
-            {status.configured ? t("adminAiOn").replace("{model}", status.model ?? "—") : t("adminAiOff")}
+            {status.configured
+              ? t("adminAiOn").replace("{model}", status.model ?? t("adminAiAuto"))
+              : t("adminAiOff")}
           </p>
           <div className="ttm-admin-ai__usage">
             <span className="ttm-admin-rep__label">{t("adminAiUsage")}</span>
@@ -105,6 +108,11 @@ export function AdminAi() {
               {t("adminAiLastError")
                 .replace("{time}", time(status.lastError.at))
                 .replace("{message}", [status.lastError.status, status.lastError.message].filter(Boolean).join(" "))}
+            </p>
+          ) : null}
+          {status.configuredModel && status.model && status.configuredModel !== status.model ? (
+            <p className="ttm-admin-subtitle" data-testid="admin-ai-fallback">
+              {t("adminAiFallback").replace("{configured}", status.configuredModel).replace("{model}", status.model)}
             </p>
           ) : null}
           {status.configured ? (

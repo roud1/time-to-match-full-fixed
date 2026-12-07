@@ -1601,5 +1601,7 @@
   "adminAiCheck": "Prüfen",
   "adminAiCheckOk": "Funktioniert: Antwort in {sec} s",
   "adminAiCheckFail": "Funktioniert nicht: {message}",
-  "adminAiCheckEmpty": "das Modell gab eine leere Antwort zurück"
+  "adminAiCheckEmpty": "das Modell gab eine leere Antwort zurück",
+  "adminAiFallback": "{configured} ist derzeit nicht kostenlos verfügbar, daher wurde automatisch das kostenlose Modell {model} gewählt.",
+  "adminAiAuto": "kostenlos, automatisch gewählt"
 }
