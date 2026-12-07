@@ -1601,5 +1601,7 @@
   "adminAiCheck": "Verifica",
   "adminAiCheckOk": "Funziona: risposta in {sec} s",
   "adminAiCheckFail": "Non funziona: {message}",
-  "adminAiCheckEmpty": "il modello ha restituito una risposta vuota"
+  "adminAiCheckEmpty": "il modello ha restituito una risposta vuota",
+  "adminAiFallback": "{configured} non è disponibile gratis al momento, quindi è stato scelto automaticamente il modello gratuito {model}.",
+  "adminAiAuto": "gratuito, scelto automaticamente"
 }

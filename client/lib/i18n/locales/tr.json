@@ -1601,5 +1601,7 @@
   "adminAiCheck": "Kontrol et",
   "adminAiCheckOk": "Çalışıyor: {sec} sn içinde yanıt",
   "adminAiCheckFail": "Çalışmıyor: {message}",
-  "adminAiCheckEmpty": "model boş yanıt döndürdü"
+  "adminAiCheckEmpty": "model boş yanıt döndürdü",
+  "adminAiFallback": "{configured} şu anda ücretsiz değil; bu yüzden ücretsiz {model} modeli otomatik olarak seçildi.",
+  "adminAiAuto": "ücretsiz, otomatik seçilir"
 }

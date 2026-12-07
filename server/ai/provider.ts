@@ -9,7 +9,14 @@
 
 import { getDb } from "@/server/db"
 import { log } from "@/server/log"
-import { getOpenRouterClient, getOpenRouterModel, isOpenRouterConfigured } from "@/server/openrouter"
+import {
+  getActiveOpenRouterModel,
+  getOpenRouterClient,
+  getOpenRouterModel,
+  isOpenRouterConfigured,
+  listFreeOpenRouterModels,
+  setActiveOpenRouterModel,
+} from "@/server/openrouter"
 
 export type AiCompletionRequest = {
   system: string
@@ -54,20 +61,55 @@ export function getLastAiError() {
 function describeAiError(err: unknown): { status: number | null; message: string } {
   const status = typeof (err as { status?: unknown })?.status === "number" ? (err as { status: number }).status : null
   const raw = err instanceof Error ? err.message : String(err)
-  return { status, message: raw.replace(/sk-[\w-]+/g, "[key]").slice(0, 200) }
+  // The SDK message starts with the status ("404 This model…"); it is shown separately.
+  const message = raw.replace(/^\d{3}\s+/, "").replace(/sk-[\w-]+/g, "[key]").slice(0, 200)
+  return { status, message }
 }
+
+/** The model itself is unusable right now (gone, turned paid, overloaded): another one may answer. */
+function isModelUnavailable(err: unknown): boolean {
+  const status = (err as { status?: unknown })?.status
+  return status === 404 || status === 429 || status === 503
+}
+
+/** At most this many models per request, so a reply never waits on a long chain of fallbacks. */
+const MAX_MODEL_ATTEMPTS = 4
 
 class OpenRouterProvider implements AiProvider {
   readonly name = "openrouter"
   async complete(req: AiCompletionRequest): Promise<AiCompletion> {
-    const model = getOpenRouterModel()
-    try {
-      return await this.call(req, model)
-    } catch (err) {
-      lastAiError = { at: new Date().toISOString(), model, ...describeAiError(err) }
-      log.warn("ai_provider_failed", { model, status: lastAiError.status, err: lastAiError.message })
-      throw err
+    const deadline = Date.now() + req.timeoutMs
+    const tried: string[] = []
+    let candidates = [getActiveOpenRouterModel(), getOpenRouterModel()].filter((m): m is string => Boolean(m))
+    let discovered = false
+    for (;;) {
+      const model = candidates.find((m) => !tried.includes(m))
+      if (!model) {
+        if (discovered) break
+        discovered = true
+        candidates = await listFreeOpenRouterModels()
+        continue
+      }
+      tried.push(model)
+      try {
+        const completion = await this.call({ ...req, timeoutMs: Math.max(1_000, deadline - Date.now()) }, model)
+        if (model !== getActiveOpenRouterModel()) {
+          log.info("ai_model_selected", { configured: getOpenRouterModel(), model })
+        }
+        setActiveOpenRouterModel(model === getOpenRouterModel() ? null : model)
+        lastAiError = null // the shown error is a current problem, not a past one that a fallback solved
+        return completion
+      } catch (err) {
+        lastAiError = { at: new Date().toISOString(), model, ...describeAiError(err) }
+        log.warn("ai_provider_failed", { model, status: lastAiError.status, err: lastAiError.message })
+        const canRetry = isModelUnavailable(err) && tried.length < MAX_MODEL_ATTEMPTS && deadline - Date.now() > 2_000
+        if (!canRetry) throw err
+        if (model === getActiveOpenRouterModel()) setActiveOpenRouterModel(null)
+      }
     }
+    const err = new Error("No free model answered (OpenRouter lists none, or all are busy)")
+    lastAiError = { at: new Date().toISOString(), model: "—", status: null, message: err.message }
+    throw err
   }
 
   private async call(req: AiCompletionRequest, model: string): Promise<AiCompletion> {

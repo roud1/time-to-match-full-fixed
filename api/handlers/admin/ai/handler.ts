@@ -5,7 +5,7 @@ import { getSessionFromRequest } from "@/server/auth/require-auth"
 import { AI_FEATURES, getAiProvider, getLastAiError, recordAiUsage } from "@/server/ai/provider"
 import { getDb } from "@/server/db"
 import { jsonError, jsonOk, withCors } from "@/server/http"
-import { getOpenRouterModel } from "@/server/openrouter"
+import { getActiveOpenRouterModel, getOpenRouterModel } from "@/server/openrouter"
 
 export const runtime = "nodejs"
 
@@ -56,7 +56,9 @@ export async function GET(request: Request) {
     jsonOk({
       configured: provider !== null,
       provider: provider?.name ?? null,
-      model: provider?.name === "openrouter" ? getOpenRouterModel() : provider ? "test" : null,
+      model: provider?.name === "openrouter" ? getActiveOpenRouterModel() : provider ? "test" : null,
+      /** OPENROUTER_MODEL, or null (automatic free model); differs from `model` after an automatic switch. */
+      configuredModel: provider?.name === "openrouter" ? getOpenRouterModel() : null,
       limits: {
         perUser: intEnv("AI_DAILY_LIMIT_PER_USER", 5),
         globalPerFeature: intEnv("AI_DAILY_LIMIT_GLOBAL", 500),
