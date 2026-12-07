@@ -1586,5 +1586,20 @@
   "statusGoHome": "Ana sayfaya dön",
   "errorPageTitle": "Bir şeyler ters gitti",
   "errorPageBody": "Lütfen tekrar deneyin. Sorun devam ederse destek ekibine yazın.",
-  "errorPageRetry": "Tekrar dene"
+  "errorPageRetry": "Tekrar dene",
+  "adminAiTitle": "Yapay zekâ analizi",
+  "adminAiOn": "Bağlı. Model: {model}",
+  "adminAiOff": "Bağlı değil: özellikler yerleşik mantıkla çalışıyor. Açmak için sunucunun ortam değişkenlerine OPENROUTER_API_KEY ekleyin.",
+  "adminAiUsage": "Son 24 saatteki istekler",
+  "adminAiF_blind_date_report": "Kör randevu raporu",
+  "adminAiF_match_game_questions": "Sohbet oyunu soruları",
+  "adminAiF_connection_analysis": "Sohbette bağ analizi",
+  "adminAiF_pulse_chat": "Kairo AI sohbeti",
+  "adminAiF_admin_check": "Yönetici kontrolleri",
+  "adminAiConsent": "Yapay zekâ ipuçlarını açanlar: {n}",
+  "adminAiLastError": "Son hata ({time}): {message}",
+  "adminAiCheck": "Kontrol et",
+  "adminAiCheckOk": "Çalışıyor: {sec} sn içinde yanıt",
+  "adminAiCheckFail": "Çalışmıyor: {message}",
+  "adminAiCheckEmpty": "model boş yanıt döndürdü"
 }

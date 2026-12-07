@@ -1,10 +1,6 @@
 import { NextResponse } from "next/server"
 import { z } from "zod"
-import {
-  getOpenRouterClient,
-  getOpenRouterModel,
-  isOpenRouterConfigured,
-} from "@/server/openrouter"
+import { aiBudgetAvailable, getAiProvider, recordAiUsage } from "@/server/ai/provider"
 import { pickLocalPulseReply } from "@/client/lib/pulse/local-replies"
 import type { Locale } from "@/client/lib/i18n"
 import { isLocale } from "@/client/lib/i18n/config"
@@ -32,6 +28,7 @@ const bodySchema = z.object({
 })
 
 const AI_PER_HOUR = 40
+const PULSE_FEATURE = "pulse_chat"
 
 const SYSTEM = `You are Kairo AI, the warm AI guide inside the dating app "Kairo".
 You help users with: conversation openers, keeping chats respectful and alive, emotional tone, and match timing.
@@ -60,27 +57,28 @@ export async function POST(req: Request) {
 
   const local = () => NextResponse.json({ reply: pickLocalPulseReply(locale, lastUser) })
 
-  if (!isOpenRouterConfigured()) return local()
+  const provider = getAiProvider()
+  if (!provider) return local()
   const session = await getSessionFromRequest()
   if (!session || !verifyCsrfOrigin(req)) return local()
   const limit = await checkRateLimit(`pulse-ai:${session.sub}`, AI_PER_HOUR, 60 * 60_000)
   if (!limit.ok) return local()
+  // Daily cap per person and for the whole app (shared with the other AI features' accounting).
+  if (!(await aiBudgetAvailable(session.sub, PULSE_FEATURE))) return local()
 
   try {
-    const client = getOpenRouterClient()
-    const completion = await client.chat.completions.create({
-      model: getOpenRouterModel(),
+    const turns = messages.slice(-20).map((m) => ({ role: m.role, content: m.content.trim() }))
+    const last = turns.pop()
+    const completion = await provider.complete({
+      system: `${SYSTEM}\nLocale hint: ${locale}.`,
+      history: turns,
+      user: last?.content ?? lastUser,
+      maxTokens: 480,
+      timeoutMs: 25_000,
       temperature: 0.75,
-      max_tokens: 480,
-      messages: [
-        { role: "system", content: SYSTEM },
-        ...messages.slice(-20).map((m) => ({
-          role: m.role,
-          content: m.content.trim(),
-        })),
-      ],
     })
-    const reply = completion.choices[0]?.message?.content?.trim()
+    await recordAiUsage({ userId: session.sub, feature: PULSE_FEATURE, completion })
+    const reply = completion.text.trim()
     if (!reply) return local()
     return NextResponse.json({ reply })
   } catch (err) {

@@ -1586,5 +1586,20 @@
   "statusGoHome": "Zur Startseite",
   "errorPageTitle": "Etwas ist schiefgelaufen",
   "errorPageBody": "Bitte versuchen Sie es erneut. Wenn der Fehler bleibt, schreiben Sie dem Support.",
-  "errorPageRetry": "Erneut versuchen"
+  "errorPageRetry": "Erneut versuchen",
+  "adminAiTitle": "KI-Analyse",
+  "adminAiOn": "Verbunden. Modell: {model}",
+  "adminAiOff": "Nicht verbunden: Die Funktionen nutzen die eingebaute Logik. Zum Einschalten OPENROUTER_API_KEY in den Umgebungsvariablen des Servers setzen.",
+  "adminAiUsage": "Anfragen der letzten 24 Stunden",
+  "adminAiF_blind_date_report": "Bericht nach dem Blind Date",
+  "adminAiF_match_game_questions": "Fragen für Chat-Spiele",
+  "adminAiF_connection_analysis": "Verbindungsanalyse im Chat",
+  "adminAiF_pulse_chat": "Chat mit Kairo AI",
+  "adminAiF_admin_check": "Prüfungen im Adminbereich",
+  "adminAiConsent": "KI-Tipps eingeschaltet: {n}",
+  "adminAiLastError": "Letzter Fehler ({time}): {message}",
+  "adminAiCheck": "Prüfen",
+  "adminAiCheckOk": "Funktioniert: Antwort in {sec} s",
+  "adminAiCheckFail": "Funktioniert nicht: {message}",
+  "adminAiCheckEmpty": "das Modell gab eine leere Antwort zurück"
 }

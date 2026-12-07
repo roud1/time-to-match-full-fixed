@@ -1,10 +1,7 @@
 import type { AIConnectionAnalysis } from "@/client/lib/ai-connection-engine/types"
 import { aiMemoryLabel } from "@/server/ai-memory-labels"
-import {
-  getOpenRouterClient,
-  getOpenRouterModel,
-  isOpenRouterConfigured,
-} from "@/server/openrouter"
+import { aiBudgetAvailable, extractJsonObject, getAiProvider, recordAiUsage } from "@/server/ai/provider"
+import { log } from "@/server/log"
 import {
   analyzeConnectionBodySchema,
   connectionAIAnalysisSchema,
@@ -209,28 +206,32 @@ function payloadToAnalysis(
   }
 }
 
-async function analyzeWithOpenRouter(body: AnalyzeConnectionBody): Promise<AIConnectionAnalysis> {
-  const client = getOpenRouterClient()
-  const completion = await client.chat.completions.create({
-    model: getOpenRouterModel(),
+export const CONNECTION_AI_FEATURE = "connection_analysis"
+
+/**
+ * One analysis through the shared AI provider (daily limits, usage row without any text, timeout).
+ * The JSON shape is asked for in the prompt rather than via `response_format`, which several free
+ * models reject; the reply is then validated. Null → the caller uses the local analysis.
+ */
+async function analyzeWithProvider(body: AnalyzeConnectionBody, userId: string): Promise<AIConnectionAnalysis | null> {
+  const provider = getAiProvider()
+  if (!provider) return null
+  if (!(await aiBudgetAvailable(userId, CONNECTION_AI_FEATURE))) return null
+  const completion = await provider.complete({
+    system:
+      "You are an invisible relationship analyzer for a premium platform. Output one JSON object only, no prose. Never mention AI, bots, or models.",
+    user: buildPrompt(body),
+    maxTokens: 700,
+    timeoutMs: 30_000,
     temperature: 0.32,
-    max_tokens: 480,
-    response_format: { type: "json_object" },
-    messages: [
-      {
-        role: "system",
-        content:
-          "You are an invisible relationship analyzer for a premium platform. Output JSON only. Never mention AI, bots, or models.",
-      },
-      { role: "user", content: buildPrompt(body) },
-    ],
   })
-
-  const raw = completion.choices[0]?.message?.content?.trim()
-  if (!raw) throw new Error("empty_model_response")
-
-  const parsed = connectionAIAnalysisSchema.parse(JSON.parse(raw))
-  return payloadToAnalysis(parsed, "openrouter")
+  await recordAiUsage({ userId, feature: CONNECTION_AI_FEATURE, completion })
+  const parsed = connectionAIAnalysisSchema.safeParse(extractJsonObject(completion.text))
+  if (!parsed.success) {
+    log.warn("connection_ai_invalid_reply", { model: completion.model })
+    return null
+  }
+  return payloadToAnalysis(parsed.data, "openrouter")
 }
 
 /**
@@ -240,7 +241,7 @@ async function analyzeWithOpenRouter(body: AnalyzeConnectionBody): Promise<AICon
  */
 export async function analyzeConnectionOnServer(
   input: unknown,
-  opts: { externalAi?: boolean } = {}
+  opts: { externalAi?: boolean; userId?: string } = {}
 ): Promise<{ ok: true; data: AIConnectionAnalysis } | { ok: false; error: string }> {
   const parsed = analyzeConnectionBodySchema.safeParse(input)
   if (!parsed.success) {
@@ -249,18 +250,15 @@ export async function analyzeConnectionOnServer(
 
   const body = parsed.data
 
-  if (!opts.externalAi || !isOpenRouterConfigured()) {
+  if (!opts.externalAi || !opts.userId) {
     return { ok: true, data: localAnalysis(body) }
   }
 
   try {
-    const data = await analyzeWithOpenRouter(body)
-    return { ok: true, data }
+    const data = await analyzeWithProvider(body, opts.userId)
+    return { ok: true, data: data ?? localAnalysis(body) }
   } catch (err) {
-    console.error(
-      "[ttm/connection-ai] OpenRouter failed, using local fallback:",
-      err instanceof Error ? err.message : err
-    )
+    log.warn("connection_ai_failed", { err: err instanceof Error ? err.message : String(err) })
     return { ok: true, data: localAnalysis(body) }
   }
 }

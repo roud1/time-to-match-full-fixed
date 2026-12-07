@@ -1586,5 +1586,20 @@
   "statusGoHome": "Vai alla home",
   "errorPageTitle": "Qualcosa è andato storto",
   "errorPageBody": "Riprova. Se l’errore si ripete, scrivi al supporto.",
-  "errorPageRetry": "Riprova"
+  "errorPageRetry": "Riprova",
+  "adminAiTitle": "Analisi IA",
+  "adminAiOn": "Collegato. Modello: {model}",
+  "adminAiOff": "Non collegato: le funzioni usano la logica integrata. Per attivarlo, aggiungi OPENROUTER_API_KEY alle variabili d’ambiente del server.",
+  "adminAiUsage": "Richieste nelle ultime 24 ore",
+  "adminAiF_blind_date_report": "Resoconto dopo l’appuntamento al buio",
+  "adminAiF_match_game_questions": "Domande per i giochi in chat",
+  "adminAiF_connection_analysis": "Analisi della connessione in chat",
+  "adminAiF_pulse_chat": "Chat con Kairo AI",
+  "adminAiF_admin_check": "Verifiche dal pannello",
+  "adminAiConsent": "Suggerimenti IA attivi: {n}",
+  "adminAiLastError": "Ultimo errore ({time}): {message}",
+  "adminAiCheck": "Verifica",
+  "adminAiCheckOk": "Funziona: risposta in {sec} s",
+  "adminAiCheckFail": "Non funziona: {message}",
+  "adminAiCheckEmpty": "il modello ha restituito una risposta vuota"
 }

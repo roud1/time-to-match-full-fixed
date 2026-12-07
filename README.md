@@ -107,7 +107,7 @@ Run **`npm run check:env:strict`** with production env (`NODE_ENV=production` or
 | `VAPID_*` / `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Optional | Web Push keys; optional — without them the server creates and stores its own pair (`server/push/web-push.ts`). |
 | `S3_*` | Optional | Presigned photo uploads (R2/S3); base64 fallback in demo. |
 | `STRIPE_*` | Optional | Premium/VIP billing when keys are set. |
-| `OPENROUTER_API_KEY` | Optional | Server-only AI (connection analysis, Pulse chat). |
+| `OPENROUTER_API_KEY` | Optional | Turns on AI (see "AI analysis"). Without it every AI feature uses its built-in logic. |
 
 **Deploy steps:**
 
@@ -235,6 +235,24 @@ Public pages Google Play asks dating apps for: [`/delete-account`](http://localh
 - **Luvia AI**: a conversation is analysed (by any engine) only when **both** people turned on AI tips; `GET /api/matches/:id/connection-score` returns `consent` and no score otherwise; turning the setting off deletes stored analyses of the person's conversations.
 - **Unread**: `/api/matches` includes `lastMessageAt` / `lastMessageFromPeer`; the dock badge counts conversations whose newest message is from the other person and newer than the last time it was opened on this device (localStorage).
 - Tests: `photos-privacy`, `ai-consent`, `unread-badge`, `safety-flows`, `match-timer`, `back-navigation`, `subscription-consistency`, `blind-date-intro`.
+
+## AI analysis
+
+**Turning it on (free):** create a key at openrouter.ai (Keys → Create key; no card needed for `:free` models), add it on Render as `OPENROUTER_API_KEY`, redeploy. `/api/ready` then shows `"ai":"ok"` (never the key), and **/admin → AI analysis → Check** sends one tiny request and shows the reply time or the provider's error (e.g. `401` wrong key, `429` daily free quota used up, `404` model not available). Optional: `OPENROUTER_MODEL` (default `openai/gpt-oss-120b:free`) — if the free model is retired, pick another `:free` model on openrouter.ai/models and set it here.
+
+**What uses it** — all through one provider (`server/ai/provider.ts`) with per-person and app-wide daily limits, a timeout, a usage row in `ai_usage` (feature, model, token counts — never prompt or reply text) and a local fallback on any failure:
+
+| Feature (`ai_usage.feature`) | Sent to the model | Needs consent |
+| --- | --- | --- |
+| `blind_date_report` — notes in the report after a blind date | the date's messages | both people's "AI tips" |
+| `connection_analysis` — sync / chemistry / one-line insight in a match chat (every 5th message) | the last 24 messages + reply-time signals | both people's "AI tips" |
+| `match_game_questions` — fresh questions for chat games | game type, languages, earlier questions only | — |
+| `pulse_chat` — the Kairo AI guide chat | what the person writes to the guide | — (their own text) |
+| `admin_check` — the check button in /admin | a fixed "reply OK" prompt | — |
+
+**Limits:** `AI_DAILY_LIMIT_PER_USER` (default 5 per feature; the guide chat 20), `AI_DAILY_LIMIT_PER_USER_<FEATURE>` for one feature (e.g. `AI_DAILY_LIMIT_PER_USER_PULSE_CHAT`), `AI_DAILY_LIMIT_GLOBAL` (500 per feature for the whole app); admins have no per-person limit. OpenRouter's own free quota is small (about 50 requests a day without purchased credits) — over it the provider answers `429` and features quietly fall back to local logic; the last error is shown in /admin.
+
+**Admin view:** /admin → *AI analysis*: connected or not and the model, requests per feature in the last 24 h, how many people turned on AI tips, the last provider error, and *Check*. API: `GET /api/admin/ai`, `POST /api/admin/ai` (admin only). Test: `tests/e2e/ai-admin.spec.ts` (runs on the deterministic test provider, `AI_TEST_PROVIDER=1`, never on Render).
 
 ## Games for two in a match chat
 

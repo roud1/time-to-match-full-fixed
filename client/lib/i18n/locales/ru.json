@@ -1586,5 +1586,20 @@
   "statusGoHome": "На главную",
   "errorPageTitle": "Что-то пошло не так",
   "errorPageBody": "Попробуйте ещё раз. Если ошибка повторится, напишите в поддержку.",
-  "errorPageRetry": "Попробовать снова"
+  "errorPageRetry": "Попробовать снова",
+  "adminAiTitle": "ИИ-анализ",
+  "adminAiOn": "Подключён. Модель: {model}",
+  "adminAiOff": "Не подключён: функции работают на встроенной логике. Чтобы включить, добавьте OPENROUTER_API_KEY в переменные окружения сервера.",
+  "adminAiUsage": "Запросы за 24 часа",
+  "adminAiF_blind_date_report": "Отчёт после свидания вслепую",
+  "adminAiF_match_game_questions": "Вопросы для игр в чате",
+  "adminAiF_connection_analysis": "Анализ связи в чате",
+  "adminAiF_pulse_chat": "Чат с Kairo AI",
+  "adminAiF_admin_check": "Проверки из админки",
+  "adminAiConsent": "Включили ИИ-подсказки: {n}",
+  "adminAiLastError": "Последняя ошибка ({time}): {message}",
+  "adminAiCheck": "Проверить",
+  "adminAiCheckOk": "Работает: ответ за {sec} с",
+  "adminAiCheckFail": "Не работает: {message}",
+  "adminAiCheckEmpty": "модель вернула пустой ответ"
 }

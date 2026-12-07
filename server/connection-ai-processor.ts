@@ -52,7 +52,7 @@ async function processJob(job: DbAiAnalysisJobRow): Promise<void> {
     return
   }
 
-  const result = await analyzeConnectionOnServer(body, { externalAi: true })
+  const result = await analyzeConnectionOnServer(body, { externalAi: true, userId: job.triggered_by })
   if (!result.ok) {
     await failAiAnalysisJob(job.id, result.error)
     await clearConnectionAnalyzing(job.match_id)

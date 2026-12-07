@@ -86,6 +86,8 @@ export async function GET() {
       database: "ok",
       auth: "ok",
       cron: cronStatus,
+      /** Whether an AI provider key is set (never which key); features fall back to local logic without it. */
+      ai: env.isOpenRouterConfigured ? "ok" : "not_configured",
       latencyMs: db.latencyMs,
       ...(configIssues.length ? { configIssues } : {}),
     },

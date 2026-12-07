@@ -1586,5 +1586,20 @@
   "statusGoHome": "Ir al inicio",
   "errorPageTitle": "Algo salió mal",
   "errorPageBody": "Inténtalo de nuevo. Si vuelve a pasar, escribe a soporte.",
-  "errorPageRetry": "Reintentar"
+  "errorPageRetry": "Reintentar",
+  "adminAiTitle": "Análisis con IA",
+  "adminAiOn": "Conectado. Modelo: {model}",
+  "adminAiOff": "No conectado: las funciones usan la lógica integrada. Para activarlo, añade OPENROUTER_API_KEY a las variables de entorno del servidor.",
+  "adminAiUsage": "Solicitudes en las últimas 24 horas",
+  "adminAiF_blind_date_report": "Informe tras la cita a ciegas",
+  "adminAiF_match_game_questions": "Preguntas de juegos en el chat",
+  "adminAiF_connection_analysis": "Análisis de la conexión en el chat",
+  "adminAiF_pulse_chat": "Chat con Kairo AI",
+  "adminAiF_admin_check": "Comprobaciones del panel",
+  "adminAiConsent": "Con consejos de IA activados: {n}",
+  "adminAiLastError": "Último error ({time}): {message}",
+  "adminAiCheck": "Comprobar",
+  "adminAiCheckOk": "Funciona: respuesta en {sec} s",
+  "adminAiCheckFail": "No funciona: {message}",
+  "adminAiCheckEmpty": "el modelo devolvió una respuesta vacía"
 }
