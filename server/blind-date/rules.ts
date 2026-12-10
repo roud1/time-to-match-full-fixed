@@ -1,3 +1,5 @@
+import { containsContactDetails } from "@/client/lib/contact-details"
+
 /**
  * Blind Date — pure rules (no I/O). Shared by the service, the API and tests.
  */
@@ -87,11 +89,6 @@ export function outcomeFor(decisionA: Decision | null, decisionB: Decision | nul
   return "no_match"
 }
 
-const URL_RE = /\b(?:https?:\/\/|www\.)\S+|\b[a-z0-9-]+\.(?:com|net|org|io|me|ru|ua|de|app|link|ly)\b/i
-const EMAIL_RE = /[^\s@]+@[^\s@]+\.[^\s@]{2,}/
-const PHONE_RE = /(?:\+?\d[\s().-]?){8,}/
-const HANDLE_RE = /(?:^|\s)@[a-z0-9_.]{3,}|\b(?:telegram|whats\s?app|instagram|insta|snap(?:chat)?|viber|signal|tg)\b/i
-
 export type MessageCheck =
   | { ok: true; body: string }
   | { ok: false; code: "empty" | "too_long" | "contact_details" }
@@ -104,7 +101,7 @@ export function checkMessage(raw: string): MessageCheck {
   const body = raw.replace(/\s+/g, " ").trim()
   if (!body) return { ok: false, code: "empty" }
   if (body.length > MESSAGE_MAX_LENGTH) return { ok: false, code: "too_long" }
-  if (URL_RE.test(body) || EMAIL_RE.test(body) || PHONE_RE.test(body) || HANDLE_RE.test(body)) {
+  if (containsContactDetails(body)) {
     return { ok: false, code: "contact_details" }
   }
   return { ok: true, body }

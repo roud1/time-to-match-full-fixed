@@ -7,6 +7,7 @@ import { checkUserActionRate } from "@/server/rate-limit-actions"
 import { trackServerEvent } from "@/server/analytics/track"
 import { matchingService } from "@/server/matching"
 import { discoverSwipeBodySchema } from "@/server/validation/discover-swipe"
+import { sanitizeLikeReason } from "@/server/matching/like-reason"
 
 export const runtime = "nodejs"
 
@@ -65,8 +66,24 @@ export async function POST(request: Request) {
     return withCors(request, jsonFromZodError(parsed.error))
   }
 
+  const reason = await sanitizeLikeReason(parsed.data.reason, parsed.data.targetUserId)
+  if (!reason.ok) {
+    return withCors(
+      request,
+      jsonError(400, {
+        error: reason.code,
+        code: reason.code,
+        message:
+          reason.code === "note_contact"
+            ? "Links, e-mails, phone numbers and messenger handles are not allowed before a match"
+            : "Note is too long",
+      })
+    )
+  }
+
   const result = await matchingService.recordLike(session.sub, parsed.data.targetUserId, {
     superLike: parsed.data.superLike,
+    reason: reason.reason,
   })
   if (!result.ok) {
     if (result.code === "like_limit_reached") {

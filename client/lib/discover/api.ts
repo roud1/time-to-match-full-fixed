@@ -1,3 +1,4 @@
+import type { LikeReason } from "@/client/lib/likes/like-reason"
 import type { DiscoverFilters, DiscoverProfile } from "@/client/lib/discover/types"
 import type { Interest } from "@/client/lib/interests/types"
 
@@ -72,6 +73,7 @@ export type DiscoverLikeResponse =
   | { ok: true; liked: true; matched: true; matchId: string }
   | { ok: false; demoFallback: true }
   | { ok: false; likeLimitReached: true }
+  | { ok: false; noteRejected: "note_contact" | "note_too_long" }
   | { ok: false; status: number; serverError: true }
 
 export type DiscoverPassResponse =
@@ -81,13 +83,13 @@ export type DiscoverPassResponse =
 
 export async function postDiscoverLike(
   targetUserId: string,
-  options?: { superLike?: boolean }
+  options?: { superLike?: boolean; reason?: LikeReason | null }
 ): Promise<DiscoverLikeResponse> {
   const res = await fetch("/api/discover/like", {
     method: "POST",
     credentials: "include",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ targetUserId, superLike: options?.superLike }),
+    body: JSON.stringify({ targetUserId, superLike: options?.superLike, reason: options?.reason ?? undefined }),
   })
 
   if (res.status === 503) {
@@ -105,6 +107,9 @@ export async function postDiscoverLike(
   if (!res.ok) {
     if (res.status === 429 && (data.code === "LIKE_LIMIT_REACHED" || data.error === "LIKE_LIMIT_REACHED")) {
       return { ok: false, likeLimitReached: true }
+    }
+    if (res.status === 400 && (data.code === "note_contact" || data.code === "note_too_long")) {
+      return { ok: false, noteRejected: data.code }
     }
     return { ok: false, status: res.status, serverError: true }
   }

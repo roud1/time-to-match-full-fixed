@@ -95,6 +95,8 @@ test.describe("Match screen: Сутки design @db", () => {
           await expect(name).toBeVisible({ timeout: 25_000 })
           const isMark = (await name.innerText()).trim() === peerName
           await page.locator(isMark ? ".ttm-app-feed-actions__btn--like" : ".ttm-app-feed-actions__btn--nope").first().click()
+          // Like asks what caught the eye first; "just like" sends it without a reason.
+          if (isMark) await page.locator(".kr-reason__skip").click()
           if (isMark) await expect(dialog).toBeVisible({ timeout: 15_000 })
           else await page.waitForTimeout(700)
         }

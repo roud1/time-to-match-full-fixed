@@ -51,6 +51,8 @@ export type CandidateProfile = {
   photoVerified: boolean
   /** Seeded test profile (scripts/db-seed-demo.mjs), not a real person. */
   isDemo?: boolean
+  /** Answer to the "little touch" prompt (profile.promptFavorite), shown on the story card. */
+  promptFavorite?: string | null
 }
 
 export type ScoredCandidate = CandidateProfile & {

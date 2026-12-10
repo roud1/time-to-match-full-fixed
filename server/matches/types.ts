@@ -1,5 +1,6 @@
 import type { GamificationSnapshot } from "@/server/gamification/types"
 import type { MatchStatus } from "@/server/match-engine/types"
+import type { LikeReason } from "@/client/lib/likes/like-reason"
 
 export type MatchBondStats = {
   totalMessages: number
@@ -35,6 +36,8 @@ export type MatchDto = {
   lastMessageAt?: string | null
   /** The newest message was written by the other person (basis of the unread badge). */
   lastMessageFromPeer?: boolean
+  /** What caught each person's eye when they liked (null: neither gave a reason). */
+  likeReasons?: { mine: LikeReason | null; peer: LikeReason | null } | null
   /** Set when the match came from a blind date: photos stay hidden until both agree (hidden=false after). */
   blindPhotoReveal?: { hidden: boolean; mine: boolean; peer: boolean } | null
   expiresAt: string

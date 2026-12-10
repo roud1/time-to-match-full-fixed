@@ -31,6 +31,16 @@ Current files: AI-generated portraits supplied by the owner (301×250). Better: 
 | 18 | Tomasz  | male   | 31  | Wrocław |
 | 19 | Alice   | female | 28  | Prague |
 | 20 | Luca    | male   | 32  | Bologna |
+| 21 | Oksana  | female | 26  | Kyiv      |
+| 22 | Danylo  | male   | 28  | Lviv      |
+| 23 | Marta   | female | 24  | Odesa     |
+| 24 | Ostap   | male   | 31  | Kyiv      |
+| 25 | Iryna   | female | 29  | Kharkiv   |
+| 26 | Taras   | male   | 27  | Dnipro    |
+
+Profiles 21–26 are created only once their own portrait (`demo-21.jpg` …) is here; until then
+the seed skips them. Extra photos `demo-N-2.*`, `demo-N-3.*` fill the later chapters of the
+story card.
 
 Photos are applied on the next deploy (the seed runs during the Render build) or locally with
 `SEED_DEMO_PROFILES=1 node scripts/db-seed-demo.mjs`.

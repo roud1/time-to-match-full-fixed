@@ -141,6 +141,7 @@ export function LikesPanel() {
         purpose: null,
         lat: 0,
         lng: 0,
+        likeReason: p.reason ?? null,
       }))
       setLikes(mapped)
       return
@@ -163,6 +164,7 @@ export function LikesPanel() {
         purpose: null,
         lat: 0,
         lng: 0,
+        likeReason: p.reason ?? null,
       }))
       setLikes(mapped)
       return

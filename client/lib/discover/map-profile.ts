@@ -39,5 +39,7 @@ export function discoverProfileToSwipe(
     userId: card.id,
     photoVerified: card.photoVerified,
     isDemo: card.isDemo === true,
+    promptFavorite: card.promptFavorite ?? undefined,
+    purpose: card.purpose ?? null,
   }
 }

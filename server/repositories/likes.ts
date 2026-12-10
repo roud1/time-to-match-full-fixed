@@ -6,6 +6,7 @@ import { findUserById } from "@/server/repositories/users"
 import type { MatchStatus } from "@/server/match-engine/types"
 import type { MatchDto } from "@/server/matches/types"
 import { bondStatsFromRow } from "@/server/repositories/match-stats"
+import { readLikeReason, type LikeReason } from "@/client/lib/likes/like-reason"
 import { NO_PHOTO_URL, photoRefsArraySql, primaryPhotoRefSql, toPublicPhotoUrl, toPublicPhotoUrls } from "@/server/photos/public-ref"
 
 export type DbLikeRow = {
@@ -168,6 +169,8 @@ export async function listActiveMatchesForUser(userId: string): Promise<MatchDto
       blind_reveal_level: number | null
       blind_photo_reveal_a: boolean | null
       blind_photo_reveal_b: boolean | null
+      reason_mine: unknown
+      reason_peer: unknown
     })[]
   >`
     SELECT
@@ -210,7 +213,9 @@ export async function listActiveMatchesForUser(userId: string): Promise<MatchDto
       br.user_a AS blind_user_a,
       br.reveal_level AS blind_reveal_level,
       br.photo_reveal_a AS blind_photo_reveal_a,
-      br.photo_reveal_b AS blind_photo_reveal_b
+      br.photo_reveal_b AS blind_photo_reveal_b,
+      l.reason AS reason_mine,
+      (SELECT back.reason FROM likes back WHERE back.from_user = l.to_user AND back.to_user = l.from_user) AS reason_peer
     FROM likes l
     LEFT JOIN users peer ON peer.id = l.to_user
     LEFT JOIN match_stats ms ON ms.match_id = l.id
@@ -251,6 +256,11 @@ export async function listActiveMatchesForUser(userId: string): Promise<MatchDto
     lastMessageAt: r.last_message_at?.toISOString() ?? null,
     lastMessageText: r.last_message_text ?? null,
     lastMessageFromPeer: r.last_message_from_peer === true,
+    likeReasons: (() => {
+      const mine = readLikeReason(r.reason_mine)
+      const peer = readLikeReason(r.reason_peer)
+      return mine || peer ? { mine, peer } : null
+    })(),
     blindPhotoReveal:
       r.blind_reveal_level == null
         ? null
@@ -365,9 +375,10 @@ export type RecordPassResult =
 export async function recordLikeForUser(
   fromUserId: string,
   targetUserId: string,
-  options?: { isSuper?: boolean }
+  options?: { isSuper?: boolean; reason?: LikeReason | null }
 ): Promise<RecordLikeResult> {
   if (fromUserId === targetUserId) return { ok: false, code: "self" }
+  const reason = options?.reason ?? null
 
   const db = getDb()
   if (!db) return { ok: false, code: "not_found" }
@@ -410,6 +421,13 @@ export async function recordLikeForUser(
   if (isMutual) {
     const expiresAt = matchExpiresAt()
     await createMutualMatchLikes({ userA: fromUserId, userB: targetUserId, expiresAt })
+    if (reason) {
+      // The like that completed the match keeps its reason (shown at the top of the chat).
+      await db`
+        UPDATE likes SET reason = ${db.json(reason)}
+        WHERE from_user = ${fromUserId} AND to_user = ${targetUserId}
+      `
+    }
 
     const { trackServerEvent } = await import("@/server/analytics/track")
     void trackServerEvent("match", { userId: fromUserId, properties: { peerId: targetUserId } })
@@ -428,12 +446,13 @@ export async function recordLikeForUser(
   const isSuper = Boolean(options?.isSuper)
 
   await db`
-    INSERT INTO likes (from_user, to_user, is_match, is_frozen, is_expired, is_super)
-    VALUES (${fromUserId}, ${targetUserId}, false, false, false, ${isSuper})
+    INSERT INTO likes (from_user, to_user, is_match, is_frozen, is_expired, is_super, reason)
+    VALUES (${fromUserId}, ${targetUserId}, false, false, false, ${isSuper}, ${reason ? db.json(reason) : null})
     ON CONFLICT (from_user, to_user) DO UPDATE SET
       is_match = CASE WHEN likes.is_match THEN true ELSE false END,
       is_expired = false,
-      is_super = CASE WHEN ${isSuper} THEN true ELSE likes.is_super END
+      is_super = CASE WHEN ${isSuper} THEN true ELSE likes.is_super END,
+      reason = COALESCE(EXCLUDED.reason, likes.reason)
   `
 
   const { scheduleSomeoneLikedYouNotification } = await import("@/server/notifications/repository")
@@ -450,6 +469,8 @@ export type IncomingLikeProfile = {
   image: string
   location: string
   likedAt: string
+  /** What caught their eye (null: a like without a reason). */
+  reason: LikeReason | null
 }
 
 /** Users who liked the viewer but have no mutual match yet. */
@@ -463,10 +484,11 @@ export async function listIncomingLikesForUser(viewerId: string): Promise<Incomi
     profile: Record<string, unknown>
     gender: string | null
     created_at: Date
+    reason: unknown
   }
 
   const rows = await db<Row[]>`
-    SELECT u.id AS from_user, u.name, u.profile, u.gender, l.created_at
+    SELECT u.id AS from_user, u.name, u.profile, u.gender, l.created_at, l.reason
     FROM likes l
     INNER JOIN users u ON u.id = l.from_user
     WHERE l.to_user = ${viewerId}
@@ -518,6 +540,7 @@ export async function listIncomingLikesForUser(viewerId: string): Promise<Incomi
       image,
       location,
       likedAt: row.created_at.toISOString(),
+      reason: readLikeReason(row.reason),
     }
   })
 }
@@ -526,6 +549,8 @@ export type IncomingLikeTeaser = {
   userId: string
   image: string
   likedAt: string
+  /** What caught their eye, without the note (the note is shown with the person). */
+  reason: LikeReason | null
 }
 
 /** Blurred FOMO teasers for free users — image only, no PII. */
@@ -540,10 +565,11 @@ export async function listIncomingLikeTeasers(
     from_user: string
     profile: Record<string, unknown>
     created_at: Date
+    reason: unknown
   }
 
   const rows = await db<Row[]>`
-    SELECT u.id AS from_user, u.profile, l.created_at
+    SELECT u.id AS from_user, u.profile, l.created_at, l.reason
     FROM likes l
     INNER JOIN users u ON u.id = l.from_user
     WHERE l.to_user = ${viewerId}
@@ -565,10 +591,13 @@ export async function listIncomingLikeTeasers(
   return rows.map((row) => {
     const profile = row.profile ?? {}
     const image = firstPublicPhoto(row.from_user, profile)
+    const reason = readLikeReason(row.reason)
+    if (reason) delete reason.note
     return {
       userId: row.from_user,
       image,
       likedAt: row.created_at.toISOString(),
+      reason,
     }
   })
 }

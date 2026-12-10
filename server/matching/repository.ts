@@ -336,6 +336,7 @@ async function candidatesFromRows(
       commonInterests: common.slice(0, 5),
       photoVerified: row.photo_verified ?? false,
       isDemo: profile.demo === true,
+      promptFavorite: readString(profile.promptFavorite)?.slice(0, 200) ?? null,
       profileCompleteness,
       activitySignal,
       likesReceivedSignal,

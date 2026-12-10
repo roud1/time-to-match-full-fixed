@@ -34,6 +34,8 @@ export type DiscoverProfile = {
   photoVerified: boolean
   /** Seeded test profile, not a real person. */
   isDemo?: boolean
+  /** Answer to the "little touch" prompt. */
+  promptFavorite?: string | null
 }
 
 export type DiscoverFilters = {

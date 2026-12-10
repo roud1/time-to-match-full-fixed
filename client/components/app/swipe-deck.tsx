@@ -14,6 +14,9 @@ import { getUserProfile, isPremiumActive } from "@/client/lib/user-profile"
 import { usePremiumUpgrade } from "@/client/components/premium/premium-upgrade-context"
 import { CinematicParticles } from "@/client/components/ui/cinematic-particles"
 import { SwipeProfileCard, type SwipeCardLabels } from "@/client/components/app/swipe-profile-card"
+import { LikeReasonSheet } from "@/client/components/app/like-reason-sheet"
+import type { StoryPosition } from "@/client/components/app/app-feed-card"
+import type { LikeReason } from "@/client/lib/likes/like-reason"
 import { SwipeProfileDetailScreen } from "@/client/components/app/swipe-profile-detail-screen"
 import { MatchCelebrationScreen } from "@/client/components/app/match-celebration-screen"
 import { isFirstMatchPending } from "@/client/lib/product-experience"
@@ -25,7 +28,7 @@ import { ADS_ENABLED, SwipeAdBanner } from "@/client/components/ads/swipe-ad-ban
 import { cn } from "@/client/lib/utils"
 import { postDiscoverRewind } from "@/client/lib/discover/api"
 import { useLuviaUi } from "@/client/hooks/use-ttm-app"
-import { Heart, Hourglass, RotateCcw, Star, X } from "lucide-react"
+import { Hand, Heart, Hourglass, RotateCcw, Star, X } from "lucide-react"
 
 const STACK_VISIBLE = 3
 
@@ -126,6 +129,10 @@ export function SwipeDeck({
   const [superRipple, setSuperRipple] = useState(false)
   const [canRewind, setCanRewind] = useState(false)
   const [safetyOpen, setSafetyOpen] = useState(false)
+  // "What caught your eye?" before a like goes out (the profile it is for, the photo on screen).
+  const [reasonFor, setReasonFor] = useState<{ profile: SwipeProfile; photo: number } | null>(null)
+  const [reasonError, setReasonError] = useState<string | null>(null)
+  const [story, setStory] = useState<StoryPosition | null>(null)
   // Ad: show every AD_EVERY swipes for free users
   const [swipeCount, setSwipeCount] = useState(0)
   const [showAd, setShowAd] = useState(false)
@@ -144,7 +151,7 @@ export function SwipeDeck({
   }, [])
 
   const flyOff = useCallback(
-    async (direction: "left" | "right", superLike = false) => {
+    async (direction: "left" | "right", superLike = false, reason: LikeReason | null = null) => {
       const top = profiles[0]
       if (!top || exitLockRef.current) return
       exitLockRef.current = true
@@ -161,16 +168,23 @@ export function SwipeDeck({
         }
         await xAnimRef.current
 
-        const { matched, likeLimitReached } = await recordSwipe(
+        const { matched, likeLimitReached, noteRejected } = await recordSwipe(
           top,
           direction,
           locale,
           location.position,
-          superLike ? { superLike: true } : undefined
+          superLike ? { superLike: true } : reason ? { reason } : undefined
         )
         if (likeLimitReached) {
           openUpgrade("likes")
           x.set(0)
+          return
+        }
+        if (noteRejected) {
+          // The note was refused (links / contacts): the card comes back with the sheet open.
+          x.set(0)
+          setReasonError(t(noteRejected === "note_contact" ? "likeReasonNoteContact" : "likeReasonNoteTooLong"))
+          setReasonFor({ profile: top, photo: 0 })
           return
         }
         trackEvent(direction === "right" ? "swipe_like" : "swipe_pass")
@@ -194,16 +208,23 @@ export function SwipeDeck({
           })
         }
       } catch {
-        const { matched, likeLimitReached } = await recordSwipe(
+        const { matched, likeLimitReached, noteRejected } = await recordSwipe(
           top,
           direction,
           locale,
           location.position,
-          superLike ? { superLike: true } : undefined
+          superLike ? { superLike: true } : reason ? { reason } : undefined
         )
         if (likeLimitReached) {
           openUpgrade("likes")
           x.set(0)
+          return
+        }
+        if (noteRejected) {
+          // The note was refused (links / contacts): the card comes back with the sheet open.
+          x.set(0)
+          setReasonError(t(noteRejected === "note_contact" ? "likeReasonNoteContact" : "likeReasonNoteTooLong"))
+          setReasonFor({ profile: top, photo: 0 })
           return
         }
         trackEvent(direction === "right" ? "swipe_like" : "swipe_pass")
@@ -220,7 +241,18 @@ export function SwipeDeck({
         exitLockRef.current = false
       }
     },
-    [profiles, locale, location.position, onProfilesChange, reduceMotion, x, cancelXAnim, openUpgrade]
+    [profiles, locale, location.position, onProfilesChange, reduceMotion, x, cancelXAnim, openUpgrade, t]
+  )
+
+  /** Like: first ask what caught the eye (the sheet sends the like, with or without a reason). */
+  const requestLike = useCallback(
+    (photo?: number) => {
+      const top = profiles[0]
+      if (!top || exitLockRef.current) return
+      setReasonError(null)
+      setReasonFor({ profile: top, photo: photo ?? story?.photo ?? 0 })
+    },
+    [profiles, story?.photo]
   )
 
   const onDragEnd = useCallback(
@@ -231,7 +263,9 @@ export function SwipeDeck({
       const { offset, velocity } = info
       const threshold = 88
       if (offset.x > threshold || velocity.x > 380) {
-        void flyOff("right")
+        cancelXAnim()
+        xAnimRef.current = animate(x, 0, { type: "spring", stiffness: 480, damping: 32, mass: 0.85 })
+        requestLike()
       } else if (offset.x < -threshold || velocity.x < -380) {
         void flyOff("left")
       } else {
@@ -239,7 +273,7 @@ export function SwipeDeck({
         xAnimRef.current = animate(x, 0, { type: "spring", stiffness: 480, damping: 32, mass: 0.85 })
       }
     },
-    [flyOff, x, cancelXAnim]
+    [flyOff, x, cancelXAnim, requestLike]
   )
 
   const rewind = useCallback(() => {
@@ -410,10 +444,17 @@ export function SwipeDeck({
   // Luvia 2.0 (reference): rewind · pass · like (main) · super like. Rewind and super like are Premium (upgrade sheet otherwise).
   const appActionButtons = (
     <>
-    <p className="ttm-app-feed-hint">
-      <Hourglass aria-hidden strokeWidth={1.8} />
-      {t("appFeedTimeHint")}
-    </p>
+    {story && story.total > 1 && story.index < story.total - 1 ? (
+      <p className="ttm-app-feed-hint">
+        <Hand aria-hidden strokeWidth={1.8} />
+        {t("storyTapHint")}
+      </p>
+    ) : (
+      <p className="ttm-app-feed-hint">
+        <Hourglass aria-hidden strokeWidth={1.8} />
+        {t("appFeedTimeHint")}
+      </p>
+    )}
     <div className="ttm-app-feed-actions">
       <motion.button
         type="button"
@@ -441,7 +482,7 @@ export function SwipeDeck({
         whileTap={{ scale: 0.9 }}
         disabled={!current}
         onPointerDown={(e) => e.stopPropagation()}
-        onClick={() => void flyOff("right")}
+        onClick={() => requestLike()}
         aria-label={t("lvLikeAria")}
         className="ttm-app-feed-actions__btn ttm-app-feed-actions__btn--like"
       >
@@ -520,7 +561,7 @@ export function SwipeDeck({
         whileTap={{ scale: 0.9 }}
         disabled={!current}
         onPointerDown={(e) => e.stopPropagation()}
-        onClick={() => void flyOff("right")}
+        onClick={() => requestLike()}
         aria-label={t("lvLikeAria")}
         className={cn(
           "ttm-swipe-action-btn ttm-swipe-action-btn--like h-[3.5rem] w-[3.5rem] sm:h-16 sm:w-16 lg:h-[4.25rem] lg:w-[4.25rem] rounded-full flex items-center justify-center touch-manipulation",
@@ -579,6 +620,7 @@ export function SwipeDeck({
               likeOpacity={isTop ? likeOpacity : undefined}
               nopeOpacity={isTop ? nopeOpacity : undefined}
               onDragEnd={isTop ? onDragEnd : undefined}
+              onStoryChange={isTop ? setStory : undefined}
             />
           )
         })}
@@ -651,11 +693,29 @@ export function SwipeDeck({
         initialPhotoIndex={detailPhotoIndex}
         trust={detailProfile ? getPeerTrustSignals(detailProfile.id) : undefined}
         onClose={() => setDetailProfile(null)}
-        onLike={() => void flyOff("right")}
+        onLike={() => {
+          const photo = detailPhotoIndex
+          setDetailProfile(null)
+          requestLike(photo)
+        }}
         onNope={() => void flyOff("left")}
         onOpenSafety={() => {
           setDetailProfile(null)
           setSafetyOpen(true)
+        }}
+      />
+      <LikeReasonSheet
+        profile={reasonFor?.profile ?? null}
+        photoIndex={reasonFor?.photo ?? 0}
+        error={reasonError}
+        onCancel={() => {
+          setReasonFor(null)
+          setReasonError(null)
+        }}
+        onSend={(reason) => {
+          setReasonFor(null)
+          setReasonError(null)
+          void flyOff("right", false, reason)
         }}
       />
       {matchScreen}

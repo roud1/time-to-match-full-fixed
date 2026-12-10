@@ -127,8 +127,8 @@ jobs:
           AUTH_SECRET: ${{ env.CI_AUTH_SECRET }}
           CRON_SECRET: ${{ env.CI_CRON_SECRET }}
           NEXT_PUBLIC_APP_URL: ${{ env.CI_APP_URL }}
-          # The whole suite signs up ~15 users from one IP; production limits stay unchanged.
-          AUTH_RATE_LIMIT_MULTIPLIER: "20"
+          # The whole suite signs up well over 100 users from one IP; production limits stay unchanged.
+          AUTH_RATE_LIMIT_MULTIPLIER: "40"
           # Deterministic AI provider for the Connection Report tests (never used on Render).
           AI_TEST_PROVIDER: "1"
 
@@ -142,6 +142,8 @@ jobs:
         env:
           PLAYWRIGHT_SKIP_WEBSERVER: "1"
           PLAYWRIGHT_BASE_URL: ${{ env.CI_APP_URL }}
+          # Same as the server's: the brute-force test sends just over the limit.
+          AUTH_RATE_LIMIT_MULTIPLIER: "40"
           DATABASE_URL: ${{ env.CI_DATABASE_URL }}
           AUTH_SECRET: ${{ env.CI_AUTH_SECRET }}
           CRON_SECRET: ${{ env.CI_CRON_SECRET }}
