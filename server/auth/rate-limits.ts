@@ -1,6 +1,6 @@
 /**
  * Multiplies every auth rate limit. Defaults to 1 (production values below).
- * CI sets AUTH_RATE_LIMIT_MULTIPLIER so the e2e suite (one IP, ~15 sign-ups) is not throttled.
+ * CI sets AUTH_RATE_LIMIT_MULTIPLIER so the e2e suite (one IP, well over 100 sign-ups) is not throttled.
  */
 function rateLimitMultiplier(): number {
   const n = Number(process.env.AUTH_RATE_LIMIT_MULTIPLIER)
