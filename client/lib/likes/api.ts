@@ -1,5 +1,6 @@
 import { shareInflight } from "@/client/lib/inflight"
 import { discoverIdToNumeric } from "@/client/lib/discover/map-profile"
+import type { LikeReason } from "@/client/lib/likes/like-reason"
 
 export type IncomingLikeProfile = {
   userId: string
@@ -9,12 +10,14 @@ export type IncomingLikeProfile = {
   image: string
   location: string
   likedAt: string
+  reason?: LikeReason | null
 }
 
 export type IncomingLikeTeaser = {
   userId: string
   image: string
   likedAt: string
+  reason?: LikeReason | null
 }
 
 export type IncomingLikesResponse = {

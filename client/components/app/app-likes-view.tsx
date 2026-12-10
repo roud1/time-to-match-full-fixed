@@ -1,6 +1,8 @@
 "use client"
 
 import "./app-likes.css"
+import "./like-reason.css"
+import { likeReasonText } from "@/client/lib/likes/like-reason-labels"
 import { KairoMark } from "@/client/components/brand/kairo-mark"
 import Image from "@/client/components/ui/smart-image"
 import Link from "next/link"
@@ -71,8 +73,8 @@ export function AppLikesView({
   onLikeBack,
   onOpenPremium,
 }: AppLikesViewProps) {
-  const { t } = useI18n()
-  const photos = likes.map((p) => p.image).filter(Boolean)
+  const { t, locale } = useI18n()
+  const teasers = likes.filter((p) => Boolean(p.image))
   const hasLikes = count > 0 || likes.length > 0
   // "Сутки": the people who liked you as a grid of tall photo cards (blurred without Premium).
   const showGrid = !freshMatch && hasLikes
@@ -125,6 +127,12 @@ export function AppLikesView({
                   <span className="kr-likes__name">
                     {p.name}
                     {p.age ? `, ${p.age}` : ""}
+                    {p.likeReason && (
+                      <span className="kr-likes__reason">
+                        <span className="kr-reason-tag">{likeReasonText(p.likeReason, t, locale)}</span>
+                        {p.likeReason.note && <span className="kr-likes__note">«{p.likeReason.note}»</span>}
+                      </span>
+                    )}
                   </span>
                   <button
                     type="button"
@@ -137,20 +145,26 @@ export function AppLikesView({
                 </li>
               ))}
             </ul>
-          ) : photos.length > 0 ? (
-            <ul className="kr-likes__grid" aria-hidden>
-              {photos.slice(0, 4).map((src, i) => (
-                <li key={`${src}-${i}`} className="kr-likes__tile is-hidden">
+          ) : teasers.length > 0 ? (
+            <ul className="kr-likes__grid">
+              {teasers.slice(0, 4).map((p, i) => (
+                <li key={`${p.image}-${i}`} className="kr-likes__tile is-hidden">
                   <Image
-                    src={src}
+                    src={p.image}
                     alt=""
                     fill
                     sizes="50vw"
                     className="object-cover ttm-app-likes__blur"
                   />
-                  <span className="kr-likes__heart">
+                  <span className="kr-likes__heart" aria-hidden>
                     <Heart fill="currentColor" strokeWidth={0} />
                   </span>
+                  {/* Without Premium: what caught their eye, but not who it is. */}
+                  {p.likeReason && (
+                    <span className="kr-likes__name">
+                      <span className="kr-reason-tag">{likeReasonText(p.likeReason, t, locale)}</span>
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>

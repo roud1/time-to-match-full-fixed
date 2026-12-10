@@ -83,7 +83,7 @@ async function hasPriorLike(actorId: string, targetUserId: string): Promise<bool
 export async function recordLike(
   actorId: string,
   targetUserId: string,
-  options?: { superLike?: boolean }
+  options?: { superLike?: boolean; reason?: import("@/client/lib/likes/like-reason").LikeReason | null }
 ): Promise<LikeResult> {
   if (options?.superLike) {
     const superAccess = await canUserSuperLike(actorId)
@@ -110,6 +110,7 @@ export async function recordLike(
 
   const result = await recordLikeForUser(actorId, targetUserId, {
     isSuper: options?.superLike,
+    reason: options?.reason ?? null,
   })
   if (result.ok) {
     if (!hadPrior) {

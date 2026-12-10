@@ -1,5 +1,6 @@
 import type { Locale } from "@/client/lib/i18n"
 import type { CommonInterest } from "@/client/lib/interests/types"
+import type { LikeReason } from "@/client/lib/likes/like-reason"
 import { demoProfileGenderFromIndex } from "@/client/lib/swipe-gender-filter"
 import { distanceKm, formatDistance, type GeoPosition } from "@/client/lib/geo"
 import { getCityCoords, getCityLabel, type CityId } from "@/client/lib/cities"
@@ -32,6 +33,12 @@ export type SwipeProfile = {
   about?: string
   /** Seeded test profile from the server (not a real person). */
   isDemo?: boolean
+  /** Answer to the "little touch" prompt (profile.promptFavorite). */
+  promptFavorite?: string
+  /** Dating goal (server `purpose`), shown on the story card. */
+  purpose?: string | null
+  /** Likes screen: what caught this person's eye when they liked the viewer. */
+  likeReason?: LikeReason | null
 }
 
 const CITY_IDS: CityId[] = ["kyiv", "lviv", "odesa", "kharkiv", "dnipro", "lviv", "kyiv", "odesa"]

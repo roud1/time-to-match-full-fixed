@@ -1,4 +1,5 @@
 import type { Locale } from "@/client/lib/i18n"
+import type { LikeReason } from "@/client/lib/likes/like-reason"
 import { buildDemoSwipeProfiles, type SwipeProfile } from "@/client/lib/demo-profiles"
 import { filterProfilesForUser } from "@/client/lib/swipe-gender-filter"
 import type { GeoPosition } from "@/client/lib/geo"
@@ -303,17 +304,24 @@ function finalizeSwipeSideEffects(
 async function tryServerSwipe(
   profile: SwipeProfile,
   direction: "left" | "right",
-  options?: { superLike?: boolean }
-): Promise<{ matched: boolean; matchId?: string } | { serverError: true } | { likeLimitReached: true } | null> {
+  options?: { superLike?: boolean; reason?: LikeReason | null }
+): Promise<
+  | { matched: boolean; matchId?: string }
+  | { serverError: true }
+  | { likeLimitReached: true }
+  | { noteRejected: "note_contact" | "note_too_long" }
+  | null
+> {
   if (!profile.userId || typeof window === "undefined") return null
 
   const mode = await getAppMode()
   if (mode === "demo") return null
 
   if (direction === "right") {
-    const res = await postDiscoverLike(profile.userId, { superLike: options?.superLike })
+    const res = await postDiscoverLike(profile.userId, { superLike: options?.superLike, reason: options?.reason })
     if (!res.ok) {
       if ("likeLimitReached" in res && res.likeLimitReached) return { likeLimitReached: true }
+      if ("noteRejected" in res) return { noteRejected: res.noteRejected }
       if ("demoFallback" in res && res.demoFallback) return null
       return { serverError: true }
     }
@@ -384,11 +392,19 @@ export async function recordSwipe(
   direction: "left" | "right",
   locale: Locale,
   position: GeoPosition | null,
-  options?: { superLike?: boolean }
-): Promise<{ matched: boolean; serverError?: boolean; likeLimitReached?: boolean }> {
+  options?: { superLike?: boolean; reason?: LikeReason | null }
+): Promise<{
+  matched: boolean
+  serverError?: boolean
+  likeLimitReached?: boolean
+  noteRejected?: "note_contact" | "note_too_long"
+}> {
   const serverResult = await tryServerSwipe(profile, direction, options)
   if (serverResult && "likeLimitReached" in serverResult) {
     return { matched: false, likeLimitReached: true }
+  }
+  if (serverResult && "noteRejected" in serverResult) {
+    return { matched: false, noteRejected: serverResult.noteRejected }
   }
   if (serverResult && "serverError" in serverResult) {
     return { matched: false, serverError: true }

@@ -51,6 +51,7 @@ import { ChatFooter } from "@/client/components/chat/chat-footer"
 import { ChatMessagesPane } from "@/client/components/chat/chat-messages-pane"
 import { ChatRoomHeader } from "@/client/components/chat/chat-room-header"
 import { IcebreakerPanel } from "@/client/components/chat/icebreaker-panel"
+import { LikeReasonsPin } from "@/client/components/chat/like-reasons-pin"
 import { ChatGames } from "@/client/components/chat/chat-games"
 import { SyncStatsSheet } from "@/client/components/chat/sync-stats-sheet"
 import { ChatFadingBanners } from "@/client/components/chat/chat-fading-banners"
@@ -123,10 +124,11 @@ export function ChatRoomScreen({
   const reduce = useReducedMotion()
   const matchExpiry = useChatMatchExpiry(profile.id)
   const { data: serverMatches } = useMatches()
-  const peerUserId = useMemo(() => {
-    const match = serverMatches?.find((m) => discoverIdToNumeric(m.peerUserId) === profile.id)
-    return match?.peerUserId ?? null
-  }, [serverMatches, profile.id])
+  const serverMatch = useMemo(
+    () => serverMatches?.find((m) => discoverIdToNumeric(m.peerUserId) === profile.id) ?? null,
+    [serverMatches, profile.id]
+  )
+  const peerUserId = serverMatch?.peerUserId ?? null
   const internalRealtime = useChatRealtime(realtimeOverride ? null : (matchExpiry?.matchId ?? null), {
     peerUserId,
   })
@@ -347,6 +349,8 @@ export function ChatRoomScreen({
   const bond = useMatchBond(profile.id, matchExpiry?.matchId ?? null)
 
   const messageList = (
+    <>
+    <LikeReasonsPin peerName={profile.name} reasons={serverMatch?.likeReasons} />
     <ChatMessageList
       messages={thread.messages}
       locale={locale}
@@ -360,6 +364,7 @@ export function ChatRoomScreen({
         })
       }}
     />
+    </>
   )
 
   const typingBlock = showTyping ? (

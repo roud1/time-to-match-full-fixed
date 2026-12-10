@@ -12,7 +12,7 @@ import { useI18n } from "@/client/lib/i18n"
 import { cn } from "@/client/lib/utils"
 import { demoPeerPresence } from "@/client/lib/profile-life"
 import { getTimerMoodCardClass, getTimerMoodFromMs, parseTimeLeftToMs } from "@/client/lib/profile-timer-mood"
-import { AppFeedCard } from "@/client/components/app/app-feed-card"
+import { AppFeedCard, type StoryPosition } from "@/client/components/app/app-feed-card"
 import { useLuviaUi } from "@/client/hooks/use-ttm-app"
 
 export type SwipeCardLabels = {
@@ -49,6 +49,8 @@ type SwipeProfileCardProps = {
   onSwipeRight?: () => void
   /** Welcome / discover ritual: card flows in column (not absolute stack). */
   stackLayout?: "stack" | "welcome"
+  /** App story card: the chapter and the photo on screen. */
+  onStoryChange?: (position: StoryPosition) => void
 }
 
 export function SwipeProfileCard({
@@ -68,6 +70,7 @@ export function SwipeProfileCard({
   onSwipeLeft,
   onSwipeRight,
   stackLayout = "stack",
+  onStoryChange,
 }: SwipeProfileCardProps) {
   const inApp = useLuviaUi()
   const photos = getSwipeProfilePhotos(profile)
@@ -115,6 +118,7 @@ export function SwipeProfileCard({
         nopeOpacity={nopeOpacity}
         onOpenSafety={onOpenSafety}
         onOpenProfile={onOpenProfile}
+        onStoryChange={onStoryChange}
       />
     ) : (
       // Next cards in the app: photo only (no text that could show through the top card).
