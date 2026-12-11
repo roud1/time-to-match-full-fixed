@@ -80,11 +80,13 @@
 }
 
 /* Onest Variable (SIL OFL, public/fonts/onest): the interface face of the "Orbit" design.
-   Headlines may use 500–600; Manrope and Cormorant stay declared for pages that ask for them by name. */
+   Offered only as 200–400 on purpose: the type stays thin everywhere, so any heavier request
+   (a local font-weight: 600, <strong>, a button) renders at most Regular 400.
+   Manrope and Cormorant stay declared for pages that ask for them by name. */
 @font-face {
   font-family: "Onest";
   font-style: normal;
-  font-weight: 200 700;
+  font-weight: 200 400;
   font-display: swap;
   src: url("/fonts/onest/onest-latin-wght-normal.woff2") format("woff2-variations"),
     url("/fonts/onest/onest-latin-wght-normal.woff2") format("woff2");
@@ -93,7 +95,7 @@
 @font-face {
   font-family: "Onest";
   font-style: normal;
-  font-weight: 200 700;
+  font-weight: 200 400;
   font-display: swap;
   src: url("/fonts/onest/onest-latin-ext-wght-normal.woff2") format("woff2-variations"),
     url("/fonts/onest/onest-latin-ext-wght-normal.woff2") format("woff2");
@@ -102,7 +104,7 @@
 @font-face {
   font-family: "Onest";
   font-style: normal;
-  font-weight: 200 700;
+  font-weight: 200 400;
   font-display: swap;
   src: url("/fonts/onest/onest-cyrillic-wght-normal.woff2") format("woff2-variations"),
     url("/fonts/onest/onest-cyrillic-wght-normal.woff2") format("woff2");
@@ -111,7 +113,7 @@
 @font-face {
   font-family: "Onest";
   font-style: normal;
-  font-weight: 200 700;
+  font-weight: 200 400;
   font-display: swap;
   src: url("/fonts/onest/onest-cyrillic-ext-wght-normal.woff2") format("woff2-variations"),
     url("/fonts/onest/onest-cyrillic-ext-wght-normal.woff2") format("woff2");
@@ -252,6 +254,10 @@ html[data-lv] body {
   font-size: var(--kr-fs-body);
   line-height: var(--kr-lh-body);
   letter-spacing: var(--kr-tracking);
+  /* Smaller, finer letters on every screen without touching the layout: glyphs are drawn with an
+     x-height of 0.47 of the font size (Onest's own is 0.527), about 11% smaller. Inherited by all
+     text; the computed font-size stays the same, so inputs keep 16px and iOS does not zoom. */
+  font-size-adjust: 0.47;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -406,4 +412,13 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-notify-badge {
 html[data-lv]:not([data-lv-theme="light"]) {
   --kr-crown: var(--ql-lilac);
   --kr-crown-rgb: 201, 184, 255;
+}
+
+/* Thin, neat type: headlines, names and big numbers in Light 300 (the face stops at 400 anyway);
+   the bottom-bar labels are the smallest text, so they keep a larger x-height to stay legible. */
+html[data-lv][data-lv] body :is(h1, h2, h3, [class*="__title"], [class*="__name"], [class*="__clock"], [class*="__timer"]) {
+  font-weight: 300 !important;
+}
+html[data-lv][data-lv] body :is(.ttm-app-dock__label, .ttm-dock-tab__label, .ttm-app-dock a span) {
+  font-size-adjust: 0.52;
 }
