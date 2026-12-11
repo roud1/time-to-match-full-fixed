@@ -1622,5 +1622,7 @@
   "storyNext": "Siguiente",
   "storyTapHint": "Toca la tarjeta para ver más",
   "chatReasonsTitle": "Cómo empezó todo",
-  "chatReasonsYou": "Tú"
+  "chatReasonsYou": "Tú",
+  "adminTestProfileShared": "Perfiles de prueba compartidos de nuevo en tu feed: {count}.",
+  "adminTestProfileNoShared": "No hay perfiles de prueba compartidos en el servidor: se crean al desplegar si SEED_DEMO_PROFILES=1."
 }

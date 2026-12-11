@@ -1622,5 +1622,7 @@
   "storyNext": "Dalej",
   "storyTapHint": "Dotknij karty, aby zobaczyć więcej",
   "chatReasonsTitle": "Od czego się zaczęło",
-  "chatReasonsYou": "Ty"
+  "chatReasonsYou": "Ty",
+  "adminTestProfileShared": "Wspólne profile testowe znowu w twoim feedzie: {count}.",
+  "adminTestProfileNoShared": "Brak wspólnych profili testowych na serwerze: powstają przy wdrożeniu, gdy ustawiono SEED_DEMO_PROFILES=1."
 }

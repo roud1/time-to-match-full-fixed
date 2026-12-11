@@ -56,9 +56,26 @@ test.describe("Admin test profile @db", () => {
       const userFeed = (await (await userCtx.get("/api/discover")).json()) as DiscoverBody
       expect(userFeed.profiles.some((p) => p.id === profile.id), "regular user never sees it").toBeFalsy()
 
+      // A shared test profile the admin already skipped comes back when the button is pressed again.
+      const shared = await withDb((sql) => sql<{ id: string }[]>`SELECT u.id FROM users u
+        WHERE u.profile->>'demo' = 'true' AND u.email_normalized NOT LIKE 'kairo-test-%' AND u.id <> ${profile.id} LIMIT 1`)
+      if (shared[0]) {
+        await withDb((sql) => sql`INSERT INTO discover_passes (from_user, to_user) VALUES (${admin.id}, ${shared[0].id})
+          ON CONFLICT DO NOTHING`)
+      }
+
       // Creating again refreshes the same profile (one per admin).
-      const again = (await (await adminCtx.post("/api/admin/test-profile")).json()) as { profile: { id: string } }
+      const again = (await (await adminCtx.post("/api/admin/test-profile")).json()) as {
+        profile: { id: string; sharedCount: number }
+      }
       expect(again.profile.id).toBe(profile.id)
+      expect(typeof again.profile.sharedCount).toBe("number")
+      if (shared[0]) {
+        expect(again.profile.sharedCount).toBeGreaterThan(0)
+        const left = await withDb((sql) => sql`SELECT 1 FROM discover_passes
+          WHERE from_user = ${admin.id} AND to_user = ${shared[0].id}`)
+        expect(left.length, "the skipped shared profile is back in the feed").toBe(0)
+      }
 
       const deleted = await adminCtx.delete("/api/admin/test-profile")
       expect(((await deleted.json()) as { deleted: boolean }).deleted).toBe(true)

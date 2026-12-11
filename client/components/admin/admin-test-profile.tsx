@@ -4,7 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { useI18n } from "@/client/lib/i18n"
 
-type Status = { kind: "created"; name: string } | { kind: "deleted" } | { kind: "error"; signIn: boolean } | null
+type Status = { kind: "created"; name: string; shared: number } | { kind: "deleted" } | { kind: "error"; signIn: boolean } | null
 
 /**
  * One test profile for checking the feed on the live site. It appears in the feed of admins only,
@@ -24,8 +24,12 @@ export function AdminTestProfile() {
         setStatus({ kind: "error", signIn: res.status === 401 || res.status === 403 })
         return
       }
-      const data = (await res.json()) as { profile?: { name: string } }
-      setStatus(method === "POST" ? { kind: "created", name: data.profile?.name ?? "" } : { kind: "deleted" })
+      const data = (await res.json()) as { profile?: { name: string; sharedCount?: number } }
+      setStatus(
+        method === "POST"
+          ? { kind: "created", name: data.profile?.name ?? "", shared: data.profile?.sharedCount ?? 0 }
+          : { kind: "deleted" }
+      )
     } catch {
       setStatus({ kind: "error", signIn: false })
     } finally {
@@ -50,6 +54,10 @@ export function AdminTestProfile() {
       {status?.kind === "created" ? (
         <p className="ttm-admin-subtitle" role="status" style={{ marginTop: "0.75rem" }}>
           {t("adminTestProfileCreated").replace("{name}", status.name)} <Link href="/app">{t("navApp")}</Link>
+          <br />
+          {status.shared > 0
+            ? t("adminTestProfileShared").replace("{count}", String(status.shared))
+            : t("adminTestProfileNoShared")}
         </p>
       ) : null}
       {status?.kind === "deleted" ? (

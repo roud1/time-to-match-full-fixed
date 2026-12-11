@@ -167,6 +167,12 @@ The reason is stored on the like (`likes.reason` JSONB, migration `036_like_reas
 
 To check the feed on the live site, an admin opens `/admin` (in the app: Settings → *Admin panel*, a row shown to admins only) → **Test profile** → *Create test profile*. One profile per admin is created near the admin (opposite gender, AI-generated portrait from `public/demo/people`), flagged as a test profile (badge on the card) and **visible to admins only** — Discover hides `profile.adminOnly` profiles from everyone else (`server/repositories/admin-test-profile.ts`, `POST`/`DELETE /api/admin/test-profile`). *Delete* removes it. It cannot sign in.
 
+Pressing *Create test profile* again also clears the admin's own skips and pending likes on the shared test profiles, so they all come back to the admin's feed, and reports how many shared profiles the server has (none means the deploy seed did not run: set `SEED_DEMO_PROFILES=1`).
+
+## Dating goal in the feed
+
+The dating goal in a profile does not filter the feed: people with another goal or none set are shown. Only a goal chosen in the search filters (`/api/discover?purpose=…`) narrows the feed to that goal (`api/handlers/discover/handler.ts`).
+
 ## Brand name
 
 The product is called **Kairo** everywhere users see it: all 9 locales, page titles and metadata, the web-app manifest and icons (generated from the Kairo mark: `public/icons/*`, `public/icon.svg`, `public/kairo/kairo-mark.webp`, `kairo-wordmark.webp`), the `Logo` component, push and e-mail copy, the AI helper ("Kairo AI") and the Capacitor app name. Code identifiers, CSS class prefixes (`lv-`, `ttm-`) and storage keys keep their old names so saved data and sessions are unaffected.

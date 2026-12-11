@@ -1622,5 +1622,7 @@
   "storyNext": "Next",
   "storyTapHint": "Tap the card to see more",
   "chatReasonsTitle": "How it started",
-  "chatReasonsYou": "You"
+  "chatReasonsYou": "You",
+  "adminTestProfileShared": "Shared test profiles back in your feed: {count}.",
+  "adminTestProfileNoShared": "No shared test profiles on the server: they are created on deploy when SEED_DEMO_PROFILES=1 is set."
 }

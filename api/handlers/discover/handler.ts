@@ -29,6 +29,10 @@ function defaultShowGender(user: { gender: "male" | "female" | null; profile: Re
   return undefined
 }
 
+function readPurposeFilter(value: string | null): string | undefined {
+  return value && value !== "unknown" ? value : undefined
+}
+
 export async function OPTIONS(request: Request) {
   return withCors(request, new NextResponse(null, { status: 204 }))
 }
@@ -52,7 +56,9 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
   const genderParam = searchParams.get("gender")
   const filters: DiscoverFilters = {
-    purpose: searchParams.get("purpose") || user.purpose || undefined,
+    // Only a goal chosen in the search filters narrows the feed. The viewer's own goal (profile)
+    // used to apply here too and hid everyone with another goal or none set — often the whole feed.
+    purpose: readPurposeFilter(searchParams.get("purpose")),
     gender:
       genderParam === "male" || genderParam === "female"
         ? genderParam

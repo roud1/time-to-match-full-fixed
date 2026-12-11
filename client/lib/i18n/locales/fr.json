@@ -1622,5 +1622,7 @@
   "storyNext": "Suivant",
   "storyTapHint": "Touchez la carte pour voir la suite",
   "chatReasonsTitle": "Comment tout a commencé",
-  "chatReasonsYou": "Vous"
+  "chatReasonsYou": "Vous",
+  "adminTestProfileShared": "Profils de test partagés de retour dans votre fil : {count}.",
+  "adminTestProfileNoShared": "Aucun profil de test partagé sur le serveur : ils sont créés au déploiement si SEED_DEMO_PROFILES=1."
 }
