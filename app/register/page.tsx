@@ -1,9 +1,9 @@
 import { RegisterPageExperience } from "@/client/components/auth/register-page-experience"
 import { AuthShell } from "@/client/components/auth-shell"
+import { localizedPageMetadata } from "@/server/i18n/page-metadata"
 
-export const metadata = {
-  title: "Регистрация — Kairo",
-  description: "Создайте профиль и начните поиск пары с мэтчами на 24 часа",
+export function generateMetadata() {
+  return localizedPageMetadata("register")
 }
 
 export default function RegisterPage() {

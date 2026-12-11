@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "motion/react"
 import { useI18n } from "@/client/lib/i18n"
 import type { Icebreaker } from "@/client/lib/icebreakers/types"
 import { fetchRandomIcebreakers } from "@/client/lib/icebreakers/api"
+import { localizeIcebreakers } from "@/client/lib/icebreakers/translations"
 import { cn } from "@/client/lib/utils"
 
 type IcebreakerPanelProps = {
@@ -23,7 +24,7 @@ export function IcebreakerPanel({
   variant = "default",
   sharedInterestHint = [],
 }: IcebreakerPanelProps) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const [items, setItems] = useState<Icebreaker[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -38,7 +39,7 @@ export function IcebreakerPanel({
     void load()
   }, [load])
 
-  const suggestions = loading && items.length === 0 ? null : items
+  const suggestions = loading && items.length === 0 ? null : localizeIcebreakers(items, locale)
 
   // Shared interest pill — shown when there are common interests
   const SharedHint = sharedInterestHint.length > 0 ? (

@@ -695,7 +695,7 @@
   "profileCompletionTitle": "Зміцніть профіль",
   "profileConnectionsActive": "Активних зв'язків: {count}",
   "profileConnectionsCta": "Відкрити чати",
-  "profileConnectionsEmpty": "Поки немає активних матчів – свайпайте та знайдіть іскру.",
+  "profileConnectionsEmpty": "Поки немає активних метчів — свайпайте та знайдіть іскру.",
   "profileConnectionsEyebrow": "SYNC",
   "profileConnectionsNearest": "Найближчий час:",
   "profileConnectionsTitle": "Ваші зв'язки",
@@ -879,7 +879,7 @@
   "regName": "Ім'я",
   "regNamePlaceholder": "Як вас звуть?",
   "regNext": "Далі",
-  "regPageSubtitle": "Після реєстрації – свайпи та живі матчі з таймером зв'язку",
+  "regPageSubtitle": "Після реєстрації — свайпи та живі метчі з таймером зв’язку",
   "regPageTitle": "Створити профіль",
   "regPassword": "Пароль",
   "regPasswordPlaceholder": "Мінімум 8 символів",
@@ -1040,7 +1040,7 @@
   "toastBlockSuccess": "Профіль заблоковано",
   "toastNewLike": "Новий інтерес",
   "toastNewLikeBody": "Хтось відзначив вас.",
-  "toastNewMatch": "Свіжий матч",
+  "toastNewMatch": "Свіжий метч",
   "toastNewMatchBody": "Продовжіть розмову, доки іскра жива.",
   "toastNewMessage": "Нові повідомлення",
   "toastNewMessageBody": "Відкрийте чат – не залишайте на паузі.",
@@ -1662,5 +1662,10 @@
   "dailyRetry": "Спробувати ще раз",
   "dailyActionFailed": "Не вдалося надіслати. Спробуйте ще раз.",
   "adminAiF_daily_picks": "Причини в добірці дня",
-  "adminTestProfileSharedOtherGender": "Спільних тестових анкет на сервері: {count}, але жодна не тієї статі, яку ви шукаєте в профілі («Кого шукаю»)."
+  "adminTestProfileSharedOtherGender": "Спільних тестових анкет на сервері: {count}, але жодна не тієї статі, яку ви шукаєте в профілі («Кого шукаю»).",
+  "verifyGesture_peace": "Покажіть жест «peace» (V із двох пальців) біля обличчя",
+  "verifyGesture_nose_touch": "Торкніться кінчика носа вказівним пальцем",
+  "verifyGesture_ok_sign": "Покажіть жест «OK» (кільце з великого та вказівного пальців)",
+  "verifyGesture_thumbs_up": "Підніміть великий палець угору біля щоки",
+  "verifyGesture_open_palm": "Покажіть камері відкриту долоню"
 }

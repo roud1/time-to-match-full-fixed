@@ -1,10 +1,10 @@
 import { Suspense } from "react"
 import { AuthShell } from "@/client/components/auth-shell"
 import { WelcomeScreen } from "@/client/components/welcome-screen"
+import { localizedPageMetadata } from "@/server/i18n/page-metadata"
 
-export const metadata = {
-  title: "Добро пожаловать — Kairo",
-  description: "Ваш профиль готов. У каждого мэтча — 24 часа, чтобы зажечь диалог.",
+export function generateMetadata() {
+  return localizedPageMetadata("welcome")
 }
 
 export default function WelcomePage() {

@@ -658,8 +658,8 @@
   "bondNewConnection": "New connection",
   "bondMessagesUntilProlong": "Messages until extension: {count}",
   "bondProlongCelebration": "✨ Match extended for 6 hours!",
-  "bondMeterAria": "Communication progress before match extension",
-  "bondProlongToast": "Communication extended the match by {hours} hours!",
+  "bondMeterAria": "Conversation progress until the match is extended",
+  "bondProlongToast": "Your conversation extended the match by {hours} hours!",
   "bondInboxBadge": "Active dialogue (+{hours}h)",
   "matchFreezeFree": "Freeze the moment",
   "matchFreezePaid": "Give match another day (1 ⛄)",
@@ -1662,5 +1662,10 @@
   "dailyRetry": "Try again",
   "dailyActionFailed": "Couldn’t send. Try again.",
   "adminAiF_daily_picks": "Reasons in today’s picks",
-  "adminTestProfileSharedOtherGender": "There are {count} shared test profiles on the server, but none of the gender you look for in your profile (“Looking for”)."
+  "adminTestProfileSharedOtherGender": "There are {count} shared test profiles on the server, but none of the gender you look for in your profile (“Looking for”).",
+  "verifyGesture_peace": "Show the peace sign (a V with two fingers) next to your face",
+  "verifyGesture_nose_touch": "Touch the tip of your nose with your index finger",
+  "verifyGesture_ok_sign": "Make the OK sign (a ring with your thumb and index finger)",
+  "verifyGesture_thumbs_up": "Give a thumbs up next to your cheek",
+  "verifyGesture_open_palm": "Show your open palm to the camera"
 }

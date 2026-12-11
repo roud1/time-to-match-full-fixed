@@ -15,6 +15,7 @@ import "./typography.css"
 import { I18nProvider } from "@/client/lib/i18n"
 import { getLocaleScriptPath } from "@/client/lib/i18n/messages-server"
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/client/lib/i18n/config"
+import { pageMetadataFor, requestLocale } from "@/server/i18n/page-metadata"
 import { QueryProvider } from "@/client/components/providers/query-provider"
 import { SiteBackground } from "@/client/components/site-background"
 import { MobileScreenTransition } from "@/client/components/mobile/mobile-screen-transition"
@@ -31,7 +32,7 @@ import { AchievementProvider } from "@/client/components/gamification/achievemen
 
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: "Kairo",
   title: {
@@ -88,6 +89,18 @@ export const metadata: Metadata = {
     email: false,
     address: false,
   },
+}
+
+/** Same as baseMetadata, with the default title and description in the visitor's language. */
+export async function generateMetadata(): Promise<Metadata> {
+  const { title, description } = pageMetadataFor("site", await requestLocale())
+  return {
+    ...baseMetadata,
+    title: { default: title, template: "%s · Kairo" },
+    description,
+    openGraph: { ...baseMetadata.openGraph, title, description },
+    twitter: { ...baseMetadata.twitter, title, description },
+  }
 }
 
 export const viewport: Viewport = {

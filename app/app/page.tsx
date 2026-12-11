@@ -1,5 +1,6 @@
 import { Suspense } from "react"
 import dynamic from "next/dynamic"
+import { localizedPageMetadata } from "@/server/i18n/page-metadata"
 
 const AppShell = dynamic(() => import("@/client/components/app/app-shell").then((m) => m.AppShell), {
   ssr: true,
@@ -10,9 +11,8 @@ const AppShell = dynamic(() => import("@/client/components/app/app-shell").then(
   ),
 })
 
-export const metadata = {
-  title: "Лента — Kairo",
-  description: "Свайпы, лайки, чаты и карта людей рядом.",
+export function generateMetadata() {
+  return localizedPageMetadata("feed")
 }
 
 export default function AppPage() {

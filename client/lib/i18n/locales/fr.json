@@ -1662,5 +1662,10 @@
   "dailyRetry": "Réessayer",
   "dailyActionFailed": "Échec de l’envoi. Réessayez.",
   "adminAiF_daily_picks": "Raisons dans la sélection du jour",
-  "adminTestProfileSharedOtherGender": "Il y a {count} profils de test partagés sur le serveur, mais aucun du genre que vous cherchez dans votre profil (« Je cherche »)."
+  "adminTestProfileSharedOtherGender": "Il y a {count} profils de test partagés sur le serveur, mais aucun du genre que vous cherchez dans votre profil (« Je cherche »).",
+  "verifyGesture_peace": "Fais le signe de la paix (un V avec deux doigts) à côté de ton visage",
+  "verifyGesture_nose_touch": "Touche le bout de ton nez avec l’index",
+  "verifyGesture_ok_sign": "Fais le signe OK (un anneau avec le pouce et l’index)",
+  "verifyGesture_thumbs_up": "Lève le pouce à côté de ta joue",
+  "verifyGesture_open_palm": "Montre ta paume ouverte à la caméra"
 }
