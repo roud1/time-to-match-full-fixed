@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { motion, AnimatePresence } from "motion/react"
-import { useI18n } from "@/client/lib/i18n"
+import { useI18n, type TranslationKey } from "@/client/lib/i18n"
 import type { VerificationGesturePrompt } from "@/client/lib/verification/types"
 import { fetchVerificationGesture, submitVerificationSelfie } from "@/client/lib/verification/api"
 import { cn } from "@/client/lib/utils"
@@ -112,7 +112,7 @@ export function PhotoVerificationModal({ open, onClose, onSubmitted }: PhotoVeri
                     {gesture.emoji}
                   </span>
                   <p className="text-sm font-light text-[var(--text-primary)] px-4 leading-relaxed">
-                    {gesture.instruction}
+                    {t(`verifyGesture_${gesture.gesture}` as TranslationKey)}
                   </p>
                 </div>
 

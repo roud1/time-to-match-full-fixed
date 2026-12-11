@@ -215,7 +215,15 @@ Settings → Appearance: light, dark (default) or system. Stored per device (`lo
   2. **Android app (Firebase Cloud Messaging)** — requires `FIREBASE_SERVICE_ACCOUNT` on the server (service-account JSON, raw or base64) and the `GOOGLE_SERVICES_JSON` repository secret for the APK build. The app asks for permission once after sign-in; tokens are stored in `push_devices` (`POST/DELETE /api/push/device`). Without the secret the APK is built without notifications. Firebase tokens are dropped only when Firebase says the token is dead (not on payload / server errors). `GET /api/push/config` reports `nativePush: true|false`.
 - Setup steps for the owner: [`docs/NOTIFICATIONS_SETUP.md`](docs/NOTIFICATIONS_SETUP.md).
 
-**Scheduled** (`/api/v1/cron/notify`): match / profile expiry reminders by web push and email (`RESEND_API_KEY` + `RESEND_FROM_EMAIL`). Without keys the channels are skipped (logged, not fatal).
+**Scheduled** (`/api/v1/cron/notify`): match / profile expiry reminders by web push and email (`RESEND_API_KEY` + `RESEND_FROM_EMAIL`). Without keys the channels are skipped (logged, not fatal). Texts in the 9 app languages (`server/notifications/copy.ts`); the language is the one saved with the web-push subscription (`profile.pushLocale`) or the Android device, otherwise `NOTIFICATION_LOCALE` (default `ru`). Names in the email HTML are escaped.
+
+## Languages
+
+Everything a person reads follows the app language (9 languages), including:
+- browser-tab / task-switcher titles and descriptions (`server/i18n/page-metadata.ts`, from the `ttm-locale` cookie; the layout adds ` · Kairo`);
+- first-message suggestions in the chat (stored in Russian in `icebreakers`, translated by `client/lib/icebreakers/translations.ts`; a suggestion added later without a translation is shown as stored) and the starters on the match screen (`client/lib/match-conversation-starters.ts`);
+- the "conversation extended the match" note in the chat and the gesture for photo verification (`verifyGesture_*`).
+In German, Spanish, Polish, Italian and Turkish a dating match is "Match" / "match" / "eşleşme", never the sports word (Spiel, partido, mecz, partita, maç). Test: `localization`.
 
 ## Android app & Google Play
 

@@ -1,4 +1,4 @@
-import { buildNotificationContent } from "@/server/notifications/copy"
+import { buildNotificationContent, resolveNotificationLocale } from "@/server/notifications/copy"
 import { markNotificationSent } from "@/server/notifications/repository"
 import type { PendingNotificationRow } from "@/server/notifications/repository"
 import { sendEmail } from "@/server/email/send-email"
@@ -22,6 +22,7 @@ export async function deliverNotification(row: PendingNotificationRow): Promise<
     peerName: row.peer_name,
     referenceId: row.reference_id,
     appOrigin: appOrigin(),
+    locale: resolveNotificationLocale(row.locale),
   })
 
   let pushOk = false

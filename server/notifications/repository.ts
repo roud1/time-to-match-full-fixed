@@ -11,6 +11,8 @@ export type PendingNotificationRow = DbNotificationRow & {
   email: string
   email_verified: boolean
   push_subscription: PushSubscriptionJson | null
+  /** Language the person chose for notifications (web push or the Android app), if any. */
+  locale: string | null
   peer_name: string | null
 }
 
@@ -247,6 +249,7 @@ export async function fetchPendingForDelivery(limit = 200): Promise<PendingNotif
       email: string
       email_verified: boolean
       push_subscription: PushSubscriptionJson | null
+      locale: string | null
       peer_name: string | null
     })[]
   >`
@@ -264,6 +267,10 @@ export async function fetchPendingForDelivery(limit = 200): Promise<PendingNotif
       u.email,
       u.email_verified,
       u.push_subscription,
+      COALESCE(
+        u.profile->>'pushLocale',
+        (SELECT d.locale FROM push_devices d WHERE d.user_id = u.id ORDER BY d.last_seen_at DESC LIMIT 1)
+      ) AS locale,
       peer.name AS peer_name
     FROM notifications n
     INNER JOIN users u ON u.id = n.user_id

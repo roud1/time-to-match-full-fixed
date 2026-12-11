@@ -1,10 +1,10 @@
 import { Suspense } from "react"
 import { ProfilePageShell } from "@/client/components/app/profile-page-shell"
 import { ProfileScreen } from "@/client/components/profile-screen"
+import { localizedPageMetadata } from "@/server/i18n/page-metadata"
 
-export const metadata = {
-  title: "Мой профиль — Kairo",
-  description: "Управление профилем, атмосферой и живыми связями.",
+export function generateMetadata() {
+  return localizedPageMetadata("profile")
 }
 
 export default function ProfilePage() {

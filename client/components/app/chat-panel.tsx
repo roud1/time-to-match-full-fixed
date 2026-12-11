@@ -330,11 +330,10 @@ export function ChatPanel() {
         })
       }
 
-      const systemText =
-        payload.systemMessage ??
-        (payload.prolonged
-          ? t("bondProlongToast").replace("{hours}", String(payload.addedHours ?? 6))
-          : null)
+      // The extension notice is written in the reader's language; the server's text is a fallback.
+      const systemText = payload.prolonged
+        ? t("bondProlongToast").replace("{hours}", String(payload.addedHours ?? 6))
+        : (payload.systemMessage ?? null)
       if (systemText && activeId != null) {
         appendSystemMessage(activeId, systemText, locale, location.position)
         refresh()
