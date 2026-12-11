@@ -116,6 +116,7 @@ test.describe("Light theme in the app @db", () => {
         // My messages: the solid pill of the feed's main button.
         const mine = await page.locator(".ttm-chat-send").evaluate((el) => getComputedStyle(el).backgroundColor)
         expect(mine).toBe(theme === "light" ? "rgb(194, 48, 122)" : "rgb(255, 95, 162)")
+        if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/chat-room-${theme}.png` })
 
         await page.goto("/app?tab=map")
         await expect(page.locator(".ttm-app-map__stage")).toBeVisible({ timeout: 20_000 })

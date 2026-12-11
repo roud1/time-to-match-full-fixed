@@ -160,3 +160,125 @@ html[data-lv][data-lv] body .ttm-overline {
 html[data-lv][data-lv] body .ttm-body {
   color: var(--ql-text-2) !important;
 }
+
+/* ── Orbit · Nebula across the remaining screens ────────────────────────────────
+   One primary action per screen glows pink → orange (over the solid accent, so the colour
+   stays readable if gradients are off); the nebula sky shows behind pages that have no sky of
+   their own; logos and empty-state marks sit inside two thin orbits with a small star. */
+html[data-lv][data-lv] body {
+  background-image: var(--ql-nebula);
+  background-repeat: no-repeat;
+  background-size: 100% 100vh;
+}
+
+html[data-lv][data-lv] body :is(
+    .ttm-app-login__submit,
+    .ttm-brand-cta,
+    .bd-btn--primary,
+    .kr-likes__cta,
+    .ql-status__actions > a:first-child,
+    .ql-status__actions > button:first-child
+  ):not(:disabled) {
+  background: var(--ql-accent-grad) var(--ql-accent) !important;
+  color: var(--ql-accent-ink) !important;
+  border-color: transparent !important;
+  box-shadow: 0 14px 34px -18px rgba(255, 79, 160, 0.75) !important;
+}
+
+html[data-lv][data-lv] body :is(
+    .ttm-app-login__submit,
+    .ttm-brand-cta,
+    .bd-btn--primary,
+    .kr-likes__cta,
+    .ql-status__actions > a:first-child,
+    .ql-status__actions > button:first-child
+  ):not(:disabled)
+  :is(svg, span) {
+  color: inherit !important;
+}
+
+/* The orbit halo: two gradient orbits and a star behind a logo or a mark. */
+html[data-lv] :is(.ttm-app-login__brand, .ttm-app-reg__mark, .ql-status__mark, .lv-set__empty-icon, .lv-prem__crown) {
+  position: relative;
+  isolation: isolate;
+}
+
+html[data-lv] :is(.ttm-app-login__brand, .ttm-app-reg__mark, .ql-status__mark, .lv-set__empty-icon, .lv-prem__crown)::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: var(--kr-halo, 168%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ql-orbit-grad);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 61%, #000 61.6% 62.6%, transparent 63.2% 98.4%, #000 99% 100%, transparent 100%);
+  mask: radial-gradient(circle closest-side, transparent 0 61%, #000 61.6% 62.6%, transparent 63.2% 98.4%, #000 99% 100%, transparent 100%);
+  opacity: 0.55;
+  transform: translate(-50%, -50%) rotate(-18deg);
+  pointer-events: none;
+}
+
+html[data-lv] :is(.ttm-app-login__brand, .ttm-app-reg__mark, .ql-status__mark, .lv-set__empty-icon, .lv-prem__crown)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffe3f0;
+  box-shadow: 0 0 8px #ff8fc2, 0 0 16px rgba(255, 111, 177, 0.7);
+  transform: translate(-50%, -50%);
+  translate: calc(var(--kr-halo-r, 84px) * 0.77) calc(var(--kr-halo-r, 84px) * -0.64);
+  pointer-events: none;
+}
+
+html[data-lv] .ttm-app-login__brand {
+  --kr-halo: 206px;
+  --kr-halo-r: 103px;
+}
+
+html[data-lv] .ttm-app-login__brand::before {
+  width: 206px;
+}
+
+html[data-lv] :is(.ql-status__mark, .lv-set__empty-icon, .lv-prem__crown) {
+  --kr-halo: 128px;
+  --kr-halo-r: 64px;
+}
+
+html[data-lv] :is(.ql-status__mark, .lv-set__empty-icon, .lv-prem__crown)::before {
+  width: 128px;
+}
+
+/* Register: the halo sits around the logo only, so the title stays clear. */
+html[data-lv] .ttm-app-reg__mark {
+  display: block;
+  --kr-halo: 176px;
+  --kr-halo-r: 88px;
+}
+
+html[data-lv] .ttm-app-reg__mark::before {
+  width: 176px;
+}
+
+html[data-lv] .ttm-app-reg__mark .ttm-app-login__logo {
+  display: block;
+}
+
+/* Map: the radar rings become orbits. */
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map .ttm-app-map__ring {
+  border: 0 !important;
+  background: var(--ql-orbit-grad) !important;
+  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(circle closest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.5px));
+  box-shadow: none !important;
+  opacity: 0.6;
+}
+
+html[data-lv][data-lv-theme="light"] :is(.ttm-app-login__brand, .ttm-app-reg__mark, .ql-status__mark, .lv-set__empty-icon, .lv-prem__crown)::before {
+  opacity: 0.45;
+}

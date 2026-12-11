@@ -1851,6 +1851,11 @@ html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-sand__track i {
   background: linear-gradient(90deg, var(--ql-lilac), var(--kr-t-sun)) !important;
 }
 
+/* Orbit · Nebula: time left runs along the orbit gradient; the last hour turns warm. */
+html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-sand:not(.is-low):not(.is-frozen) .kr-sand__track i {
+  background: var(--ql-orbit-grad) !important;
+}
+
 html[data-lv] .ttm-native-app .ttm-chat-immersive .kr-sand.is-low .kr-sand__clock {
   color: var(--kr-t-sun) !important;
 }
