@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation"
 import { ChevronLeft, Heart, MapPin, Sparkles, Users } from "lucide-react"
 import { KairoMark } from "@/client/components/brand/kairo-mark"
 import { AppFeedCard, type StoryPosition } from "@/client/components/app/app-feed-card"
+import { DailyOrbit } from "@/client/components/app/daily-orbit"
 import { LikeReasonSheet } from "@/client/components/app/like-reason-sheet"
 import { MatchCelebrationScreen } from "@/client/components/app/match-celebration-screen"
 import { SwipeProfileDetailScreen } from "@/client/components/app/swipe-profile-detail-screen"
@@ -90,6 +91,7 @@ export function DailyPicks({ filters, onOpenFilters, onShowAll }: DailyPicksProp
   const [data, setData] = useState<DailyPicksData | null>(null)
   const [failed, setFailed] = useState(false)
   const [openId, setOpenId] = useState<string | null>(null)
+  const [selectedId, setSelectedId] = useState<string | null>(null)
   const [story, setStory] = useState<StoryPosition | null>(null)
   const [reasonFor, setReasonFor] = useState<{ profile: SwipeProfile; photo: number } | null>(null)
   const [reasonError, setReasonError] = useState<string | null>(null)
@@ -467,7 +469,13 @@ export function DailyPicks({ filters, onOpenFilters, onShowAll }: DailyPicksProp
     )
   }
 
-  // ── Today's picks ───────────────────────────────────────────────────────────────
+  // ── Today's picks: the people on orbits around you ───────────────────────────────
+  // The selected person: the last one looked at, else the first one still undecided.
+  const orbitSelected =
+    (selectedId && data.picks.some((p) => p.profile.id === selectedId) ? selectedId : null) ??
+    data.picks.find((p) => p.status === "new")?.profile.id ??
+    data.picks[0]?.profile.id ??
+    null
   return (
     <div className="kr-daily">
       {dialogs}
@@ -479,7 +487,17 @@ export function DailyPicks({ filters, onOpenFilters, onShowAll }: DailyPicksProp
             .replace("{time}", nextClock)}
         </p>
       </header>
-      {list}
+      <DailyOrbit
+        cards={cards}
+        selectedId={orbitSelected}
+        onSelect={setSelectedId}
+        onOpen={(id) => {
+          setStory(null)
+          setSelectedId(id)
+          setOpenId(id)
+        }}
+        lineFor={(pick) => pick.summary ?? pickReasonLines(pick.reasons, t, locale)[0] ?? t("dailyWhyFilters")}
+      />
       <div className="kr-daily__foot">
         <button type="button" className="kr-daily__all" onClick={onShowAll}>
           <Users aria-hidden strokeWidth={1.7} />

@@ -1667,5 +1667,13 @@
   "verifyGesture_nose_touch": "Berühre deine Nasenspitze mit dem Zeigefinger",
   "verifyGesture_ok_sign": "Zeig das OK-Zeichen (ein Ring aus Daumen und Zeigefinger)",
   "verifyGesture_thumbs_up": "Zeig neben deiner Wange einen Daumen nach oben",
-  "verifyGesture_open_palm": "Zeig der Kamera deine offene Handfläche"
+  "verifyGesture_open_palm": "Zeig der Kamera deine offene Handfläche",
+  "dailyOrbitAria": "Die Menschen des Tages um dich herum",
+  "dailyOrbitYou": "Du",
+  "dailyOrbitSelectAria": "{name} zeigen",
+  "dailyOrbitLegendNear": "näher an der Mitte – wohnt näher",
+  "dailyOrbitLegendCommon": "größer – mehr gemeinsam",
+  "chatsRingsAria": "Restzeit deiner Matches: {count}",
+  "chatsRingsCaption": "Jeder Ring ist ein Match. Er schmilzt, solange ihr schweigt.",
+  "krMatchOrbits": "Eure Umlaufbahnen haben sich gekreuzt"
 }

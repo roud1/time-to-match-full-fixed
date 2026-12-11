@@ -36,7 +36,7 @@ html[data-lv] .ttm-app-map__title svg {
   width: 1.6rem;
   height: 1.6rem;
   color: var(--lv-pink);
-  filter: drop-shadow(0 0 8px rgba(185,167,224, 0.45));
+  filter: drop-shadow(0 0 8px rgba(255,122,184, 0.45));
 }
 
 html[data-lv] .ttm-app-map__icon-btn {
@@ -65,8 +65,8 @@ html[data-lv] .ttm-app-map__stage {
   border: 1px solid var(--lv-border);
   border-radius: 1.6rem;
   background:
-    radial-gradient(60% 50% at 50% 50%, rgba(185,167,224, 0.11), transparent 70%),
-    #15132b;
+    radial-gradient(60% 50% at 50% 50%, rgba(255,122,184, 0.11), transparent 70%),
+    #0b0a16;
 }
 
 html[data-lv] .ttm-app-map__grid {
@@ -74,8 +74,8 @@ html[data-lv] .ttm-app-map__grid {
   inset: -20%;
   opacity: 0.55;
   background:
-    repeating-linear-gradient(28deg, transparent 0 46px, rgba(185,167,224, 0.08) 46px 48px),
-    repeating-linear-gradient(-62deg, transparent 0 64px, rgba(185,167,224, 0.07) 64px 66px),
+    repeating-linear-gradient(28deg, transparent 0 46px, rgba(255,122,184, 0.08) 46px 48px),
+    repeating-linear-gradient(-62deg, transparent 0 64px, rgba(255,122,184, 0.07) 64px 66px),
     repeating-linear-gradient(95deg, transparent 0 130px, var(--lv-border) 130px 133px);
   transform: rotate(-6deg);
 }
@@ -92,15 +92,15 @@ html[data-lv] .ttm-app-map__ring {
 html[data-lv] .ttm-app-map__ring--outer {
   width: min(84%, 30rem);
   aspect-ratio: 1;
-  border: 1.5px solid rgba(185,167,224, 0.36);
-  box-shadow: 0 0 30px rgba(185,167,224, 0.12), inset 0 0 30px rgba(185,167,224, 0.06);
+  border: 1.5px solid rgba(255,122,184, 0.36);
+  box-shadow: 0 0 30px rgba(255,122,184, 0.12), inset 0 0 30px rgba(255,122,184, 0.06);
 }
 
 html[data-lv] .ttm-app-map__ring--inner {
   width: min(42%, 15rem);
   aspect-ratio: 1;
-  border: 1px solid rgba(185,167,224, 0.28);
-  background: radial-gradient(circle, rgba(185,167,224, 0.09), transparent 70%);
+  border: 1px solid rgba(255,122,184, 0.28);
+  background: radial-gradient(circle, rgba(255,122,184, 0.09), transparent 70%);
 }
 
 html[data-lv] .ttm-app-map__scale {
@@ -128,7 +128,7 @@ html[data-lv] .ttm-app-map__me {
   height: 2.9rem;
   border: 2px solid rgba(233, 213, 255, 0.85);
   border-radius: 999px;
-  background: rgba(185,167,224, 0.17);
+  background: rgba(255,122,184, 0.17);
   box-shadow: var(--lv-shadow-cta);
   transform: translate(-50%, -50%);
 }
@@ -185,7 +185,7 @@ html[data-lv] .ttm-app-map__pin {
 html[data-lv] .ttm-app-map__pin.is-selected {
   z-index: 3;
   border-color: #fff;
-  box-shadow: 0 0 0 3px rgba(185,167,224, 0.6), 0 0 20px rgba(185,167,224, 0.35);
+  box-shadow: 0 0 0 3px rgba(255,122,184, 0.6), 0 0 20px rgba(255,122,184, 0.35);
   transform: translate(-50%, -50%) scale(1.15);
 }
 
@@ -295,11 +295,11 @@ html[data-lv] .ttm-app-map__open svg {
 /* Light theme: "you" marker in the Kairo violet — white on the lilac map was hard to find. */
 html[data-lv][data-lv-theme="light"] .ttm-app-map__me {
   border-color: var(--ql-lilac);
-  background: rgba(185,167,224, 0.14);
+  background: rgba(255,122,184, 0.14);
 }
 html[data-lv][data-lv-theme="light"] .ttm-app-map__me span {
   background: var(--ql-lilac);
 }
 html[data-lv][data-lv-theme="light"] .ttm-app-map__me::after {
-  border-color: rgba(185,167,224, 0.45);
+  border-color: rgba(255,122,184, 0.45);
 }

@@ -48,7 +48,7 @@ test.describe("Location reminder in Kairo colours @db", () => {
         const s = getComputedStyle(el)
         return { bg: s.backgroundColor, image: s.backgroundImage }
       })
-      expect(colours.bg).toBe("rgb(185, 167, 224)")
+      expect(colours.bg).toBe("rgb(255, 122, 184)")
       expect(colours.image).toBe("none")
       if (process.env.LOCB_SCREENSHOT) await page.screenshot({ path: process.env.LOCB_SCREENSHOT })
       await ctx.close()

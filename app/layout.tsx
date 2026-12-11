@@ -104,7 +104,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#15132b",
+  themeColor: "#0b0a16",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -127,8 +127,8 @@ export default async function RootLayout({
       <head>
         <meta name="color-scheme" content="light dark" />
         {/* Kairo typeface: the two subsets almost every screen needs (others load on demand). */}
-        <link rel="preload" href="/fonts/manrope/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/manrope/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/onest/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/onest/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script
           dangerouslySetInnerHTML={{
             __html:

@@ -219,11 +219,11 @@ html[data-lv] .ttm-dating-ui .ttm-likes-blur-overlay {
   gap: 0.3rem;
   padding: 1rem 1.1rem 1.1rem;
   border-radius: 24px;
-  border: 1px solid rgba(185, 167, 224, 0.28);
+  border: 1px solid rgba(255, 122, 184, 0.28);
   background: rgba(12, 12, 18, 0.94);
   box-shadow:
     0 -12px 48px rgba(0, 0, 0, 0.55),
-    0 0 40px rgba(185, 167, 224, 0.12);
+    0 0 40px rgba(255, 122, 184, 0.12);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
@@ -379,8 +379,8 @@ html[data-lv] .ttm-birthdate-picker__icon {
 /* Registration step 3: selected options use the brand pink (like steps 1-2), not indigo/violet. */
 html[data-lv] .ttm-choice[class*="border-indigo-400"],
 html[data-lv] .ttm-choice[class*="border-violet-400"] {
-  border-color: var(--ql-lilac, #b9a7e0);
-  background: rgba(185, 167, 224, 0.1);
+  border-color: var(--ql-lilac, #ff7ab8);
+  background: rgba(255, 122, 184, 0.1);
   color: #fff;
 }
 
@@ -599,10 +599,10 @@ html[data-lv] .profile-presence--own .profile-presence__identity-body--cover {
   margin-top: auto;
 }
 
-/* ---- App background (Luvia 2.0): solid #15132b with a faint light; no picture behind text.
+/* ---- App background (Luvia 2.0): solid #0b0a16 with a faint light; no picture behind text.
    The start screen sets its own picture (mobile-app-home.css). Website unchanged. ---- */
 html[data-lv] {
-  background-color: #15132b !important;
+  background-color: #0b0a16 !important;
   background-image: none !important;
 }
 html[data-lv] body {
@@ -614,10 +614,10 @@ html[data-lv] body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: #15132b;
+  background-color: #0b0a16;
   background-image:
-    radial-gradient(90% 45% at 50% -8%, rgba(185,167,224, 0.16), transparent 70%),
-    radial-gradient(70% 40% at 100% 105%, rgba(185,167,224, 0.08), transparent 70%);
+    radial-gradient(90% 45% at 50% -8%, rgba(255,122,184, 0.16), transparent 70%),
+    radial-gradient(70% 40% at 100% 105%, rgba(255,122,184, 0.08), transparent 70%);
   background-repeat: no-repeat;
 }
 html[data-lv] .eo-root,
@@ -749,7 +749,7 @@ html[data-lv] .ttm-nav-bar {
    instead of the grey website glass + shadow, which read as a grey gradient over the top. */
 html[data-lv] .ttm-nav-bar .cin-nav-minimal,
 html[data-lv] .ttm-nav-bar .cin-nav-minimal--scrolled {
-  background: color-mix(in srgb, var(--lv-bg, #15132b) 88%, transparent);
+  background: color-mix(in srgb, var(--lv-bg, #0b0a16) 88%, transparent);
   border: 0;
   border-bottom: 1px solid var(--lv-border, rgba(255, 255, 255, 0.1));
   border-radius: 0;

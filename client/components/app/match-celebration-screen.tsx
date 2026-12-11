@@ -108,10 +108,10 @@ export function MatchCelebrationScreen({
           </button>
 
           <div className="lv-match__body">
-            {/* "Сутки": the sun has risen over the two of you; the day ahead is the 24 hours. */}
+            {/* Orbit: your orbits crossed; the clock below is the 24 hours to start talking. */}
             <p className="kr-sutki-match__eyebrow">{t("krMatchTitle")}</p>
             <h1 id="match-celebration-title" className="kr-sutki-match__title kr-sky-display">
-              {t("krMatchSunrise")}
+              {t("krMatchOrbits")}
             </h1>
             <motion.div
               className="kr-sutki-match__pair"
@@ -120,15 +120,20 @@ export function MatchCelebrationScreen({
               transition={{ duration: 0.6, ease: "easeOut" }}
               aria-hidden
             >
-              <span className="kr-sutki-match__photo">
-                <Image src={profile.image} alt="" fill className="object-cover" sizes="170px" priority />
+              {/* Orbit: their orbit and yours cross; each photo sits in its own ring. */}
+              <span className="kr-orbit-match__orb is-them">
+                <span className="kr-sutki-match__photo">
+                  <Image src={profile.image} alt="" fill className="object-cover" sizes="170px" priority />
+                </span>
               </span>
-              <span className="kr-sutki-match__photo">
-                {myPhoto ? (
-                  <Image src={myPhoto} alt="" fill className="object-cover" sizes="170px" priority />
-                ) : (
-                  <span className="lv-match__photo-empty" />
-                )}
+              <span className="kr-orbit-match__orb is-me">
+                <span className="kr-sutki-match__photo">
+                  {myPhoto ? (
+                    <Image src={myPhoto} alt="" fill className="object-cover" sizes="170px" priority />
+                  ) : (
+                    <span className="lv-match__photo-empty" />
+                  )}
+                </span>
               </span>
             </motion.div>
             <motion.p

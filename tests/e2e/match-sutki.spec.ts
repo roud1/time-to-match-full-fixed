@@ -106,8 +106,8 @@ test.describe("Match screen: Сутки design @db", () => {
 
         // Headline in the brand serif (an emotional moment), both photos, the clock in hours and minutes.
         const title = dialog.locator("#match-celebration-title")
-        await expect(title).toHaveText("Над вами взошло солнце")
-        expect(await title.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Cormorant Garamond")
+        await expect(title).toHaveText("Ваши орбиты пересеклись")
+        expect(await title.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Onest")
         await expect(dialog.locator(".kr-sutki-match__photo")).toHaveCount(2)
         await expect(dialog.locator(".kr-sutki-match__clock")).toHaveText(/^(24:00|23:5\d)$/)
         // Headline on two lines, and both buttons fit on the phone screen without scrolling.
@@ -123,13 +123,13 @@ test.describe("Match screen: Сутки design @db", () => {
         await expect(cta).toContainText(peerName)
         const ctaBg = await cta.evaluate((el) => getComputedStyle(el).backgroundColor)
         if (theme === "light") {
-          expect(bg).toContain("rgb(214, 227, 245)")
-          expect(ink).toBe("rgb(33, 28, 56)")
-          expect(ctaBg).toBe("rgb(42, 35, 70)")
+          expect(bg).toContain("rgba(255, 111, 177")
+          expect(ink).toBe("rgb(27, 22, 48)")
+          expect(ctaBg).toBe("rgb(194, 48, 122)")
         } else {
-          expect(bg).toContain("rgb(21, 19, 43)")
-          expect(ink).toBe("rgb(245, 235, 221)")
-          expect(ctaBg).toBe("rgb(245, 235, 221)")
+          expect(bg).toContain("rgba(255, 79, 160")
+          expect(ink).toBe("rgb(246, 243, 255)")
+          expect(ctaBg).toBe("rgb(255, 95, 162)")
         }
 
         if (process.env.SHOT_DIR) {

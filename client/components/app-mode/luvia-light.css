@@ -26,11 +26,11 @@ html[data-lv][data-lv-theme="light"] {
   --kr-accent2-rgb: 106, 76, 212;
   --kr-crown: var(--ql-lilac);
   --kr-crown-rgb: 106, 76, 212;
-  --lv-border: rgba(33,28,56, 0.1);
-  --lv-border-strong: rgba(33,28,56, 0.18);
+  --lv-border: rgba(20,18,38, 0.1);
+  --lv-border-strong: rgba(20,18,38, 0.18);
   --lv-shadow-cta: none;
   --lv-shadow-raised: 0 14px 32px -20px rgba(60, 30, 90, 0.28);
-  --lv-focus: 0 0 0 3px rgba(185,167,224, 0.3);
+  --lv-focus: 0 0 0 3px rgba(255,122,184, 0.3);
 
   /* Legacy design-system base (redesign-dark.css): most older aliases are built on these. */
   --void: #f7f4fb;
@@ -38,22 +38,22 @@ html[data-lv][data-lv-theme="light"] {
   --surface-2: #f3eef8;
   --surface-3: #ebe3f3;
   --ink: #1d1528;
-  --ink-mid: rgba(33,28,56, 0.64);
-  --ink-low: rgba(33,28,56, 0.44);
-  --ink-faint: rgba(33,28,56, 0.14);
+  --ink-mid: rgba(20,18,38, 0.64);
+  --ink-low: rgba(20,18,38, 0.44);
+  --ink-faint: rgba(20,18,38, 0.14);
   --glass: rgba(255, 255, 255, 0.9);
-  --glass-border: rgba(33,28,56, 0.09);
-  --input: rgba(33,28,56, 0.04);
+  --glass-border: rgba(20,18,38, 0.09);
+  --input: rgba(20,18,38, 0.04);
   --bg-header: color-mix(in srgb, var(--ql-bg) 94%, transparent);
   --glass-strong: rgba(255, 255, 255, 0.96);
   --saas-bg-deep: #efe9f6;
   --ttm-brand-deep: #efe9f6;
-  --ttm-brand-line-strong: rgba(33,28,56, 0.14);
+  --ttm-brand-line-strong: rgba(20,18,38, 0.14);
   --ttm-glass-bg-strong: rgba(255, 255, 255, 0.96);
   --ttm-glass-highlight: rgba(255, 255, 255, 0.6);
   --app-bg-soft: #efe9f6;
-  --app-surface: rgba(33,28,56, 0.03);
-  --app-surface-strong: rgba(33,28,56, 0.06);
+  --app-surface: rgba(20,18,38, 0.03);
+  --app-surface-strong: rgba(20,18,38, 0.06);
   --app-glass: rgba(255, 255, 255, 0.9);
   --app-glass-strong: rgba(255, 255, 255, 0.97);
   --shadow-card: 0 1px 2px rgba(60, 30, 90, 0.06), 0 14px 34px -22px rgba(60, 30, 90, 0.3);
@@ -78,8 +78,8 @@ html[data-lv][data-lv-theme="light"] body {
 html[data-lv][data-lv-theme="light"] body::before {
   background-color: var(--lv-bg) !important;
   background-image:
-    radial-gradient(90% 45% at 50% -8%, rgba(185,167,224, 0.1), transparent 70%),
-    radial-gradient(70% 40% at 100% 105%, rgba(185,167,224, 0.08), transparent 70%) !important;
+    radial-gradient(90% 45% at 50% -8%, rgba(255,122,184, 0.1), transparent 70%),
+    radial-gradient(70% 40% at 100% 105%, rgba(255,122,184, 0.08), transparent 70%) !important;
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-floating-header {

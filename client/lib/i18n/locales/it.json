@@ -1667,5 +1667,13 @@
   "verifyGesture_nose_touch": "Tocca la punta del naso con l’indice",
   "verifyGesture_ok_sign": "Fai il segno OK (un cerchio con pollice e indice)",
   "verifyGesture_thumbs_up": "Alza il pollice accanto alla guancia",
-  "verifyGesture_open_palm": "Mostra il palmo aperto alla fotocamera"
+  "verifyGesture_open_palm": "Mostra il palmo aperto alla fotocamera",
+  "dailyOrbitAria": "Le persone del giorno intorno a te",
+  "dailyOrbitYou": "Tu",
+  "dailyOrbitSelectAria": "Mostra {name}",
+  "dailyOrbitLegendNear": "più vicino al centro: abita più vicino",
+  "dailyOrbitLegendCommon": "più grande: più cose in comune",
+  "chatsRingsAria": "Tempo dei tuoi match: {count}",
+  "chatsRingsCaption": "Ogni anello è un match. Si scioglie finché restate in silenzio.",
+  "krMatchOrbits": "Le vostre orbite si sono incrociate"
 }

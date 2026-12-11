@@ -8,10 +8,10 @@
   flex-direction: column;
   padding: max(0.75rem, env(safe-area-inset-top, 0px)) 1.5rem max(1rem, env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
-  color: var(--lv-text, #f5ebdd);
+  color: var(--lv-text, #f6f3ff);
   background:
     radial-gradient(70% 40% at 50% 28%, rgba(var(--kr-accent2-rgb, 155, 77, 255), 0.22), transparent 70%),
-    var(--lv-bg, #15132b);
+    var(--lv-bg, #0b0a16);
 }
 
 /* Legacy global [role="dialog"] rule (translucent, framed) must not apply to this full-screen page. */
@@ -20,7 +20,7 @@ html[data-lv] .lv-match[role="dialog"] {
   border-radius: 0 !important;
   background:
     radial-gradient(70% 40% at 50% 28%, rgba(var(--kr-accent2-rgb, 155, 77, 255), 0.22), transparent 70%),
-    var(--lv-bg, #15132b) !important;
+    var(--lv-bg, #0b0a16) !important;
 }
 
 .lv-match__close {
@@ -33,7 +33,7 @@ html[data-lv] .lv-match[role="dialog"] {
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--lv-text, #f5ebdd);
+  color: var(--lv-text, #f6f3ff);
 }
 
 .lv-match__close svg {
@@ -70,7 +70,7 @@ html[data-lv] .lv-match[role="dialog"] {
 .lv-match__starters-label {
   margin: 0 0 0.5rem;
   font-size: 0.85rem;
-  color: var(--lv-text-3, #a39db3);
+  color: var(--lv-text-3, #b2acc8);
 }
 
 .lv-match__starters ul {
@@ -88,8 +88,8 @@ html[data-lv] .lv-match[role="dialog"] {
   padding: 0.55rem 0.9rem;
   border: 1px solid var(--lv-border, rgba(255, 255, 255, 0.1));
   border-radius: var(--lv-radius-control, 16px);
-  background: var(--lv-surface, #1b1834);
-  color: var(--lv-text, #f5ebdd);
+  background: var(--lv-surface, #0f0d1d);
+  color: var(--lv-text, #f6f3ff);
   font-size: 0.92rem;
   line-height: 1.35;
   text-align: left;
@@ -131,8 +131,8 @@ html[data-lv] .lv-match[role="dialog"] {
 
 .lv-match__secondary {
   border: 1px solid var(--lv-border, rgba(255, 255, 255, 0.1));
-  background: var(--lv-surface, #1b1834);
-  color: var(--lv-text, #f5ebdd);
+  background: var(--lv-surface, #0f0d1d);
+  color: var(--lv-text, #f6f3ff);
 }
 /* Phones up to ~860pt tall: two starter lines; very short screens: none (they are also offered in the chat). */
 @media (max-height: 860px) {

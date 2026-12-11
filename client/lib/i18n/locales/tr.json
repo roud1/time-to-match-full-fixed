@@ -1667,5 +1667,13 @@
   "verifyGesture_nose_touch": "İşaret parmağınla burnunun ucuna dokun",
   "verifyGesture_ok_sign": "OK işareti yap (başparmak ve işaret parmağıyla halka)",
   "verifyGesture_thumbs_up": "Yanağının yanında başparmağını kaldır",
-  "verifyGesture_open_palm": "Açık avucunu kameraya göster"
+  "verifyGesture_open_palm": "Açık avucunu kameraya göster",
+  "dailyOrbitAria": "Etrafındaki günün kişileri",
+  "dailyOrbitYou": "Sen",
+  "dailyOrbitSelectAria": "{name} kişisini göster",
+  "dailyOrbitLegendNear": "merkeze yakın — daha yakında yaşıyor",
+  "dailyOrbitLegendCommon": "daha büyük — daha çok ortak nokta",
+  "chatsRingsAria": "Eşleşmelerinin kalan süresi: {count}",
+  "chatsRingsCaption": "Her halka bir eşleşme. Siz sustukça eriyor.",
+  "krMatchOrbits": "Yörüngeleriniz kesişti"
 }

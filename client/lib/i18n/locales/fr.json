@@ -1667,5 +1667,13 @@
   "verifyGesture_nose_touch": "Touche le bout de ton nez avec l’index",
   "verifyGesture_ok_sign": "Fais le signe OK (un anneau avec le pouce et l’index)",
   "verifyGesture_thumbs_up": "Lève le pouce à côté de ta joue",
-  "verifyGesture_open_palm": "Montre ta paume ouverte à la caméra"
+  "verifyGesture_open_palm": "Montre ta paume ouverte à la caméra",
+  "dailyOrbitAria": "Les personnes du jour autour de toi",
+  "dailyOrbitYou": "Toi",
+  "dailyOrbitSelectAria": "Voir {name}",
+  "dailyOrbitLegendNear": "plus près du centre : habite plus près",
+  "dailyOrbitLegendCommon": "plus grand : plus de points communs",
+  "chatsRingsAria": "Temps restant de tes matchs : {count}",
+  "chatsRingsCaption": "Chaque anneau est un match. Il fond tant que vous vous taisez.",
+  "krMatchOrbits": "Vos orbites se sont croisées"
 }

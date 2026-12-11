@@ -1,4 +1,6 @@
-/* Kairo design system — "Quiet Luxury × Romantic Tech".
+/* Kairo design system — "Orbit · Nebula": a dark sky lit by pink, blue and orange gas; orbits
+   shimmer from pink to blue, the one action that matters glows pink → orange.
+   (Formerly "Orbit" teal and "Quiet Luxury × Romantic Tech".)
    The single source of colour, type and geometry for the app (html[data-lv]). Older token
    families (--lv-*, --kr-*) are mapped onto these, so every screen draws from one palette.
    The repeated [data-lv] raises specificity above the older token blocks, whatever the order in
@@ -6,27 +8,35 @@
 
 html[data-lv][data-lv][data-lv] {
   /* Colour — dark (default). */
-  --ql-bg: #15132b;
-  --ql-bg-2: #1b1834;
-  --ql-surface: #211c38;
-  --ql-surface-2: #302746;
-  --ql-line: #383149;
-  --ql-line-soft: rgba(245, 235, 221, 0.08);
-  --ql-text: #f5ebdd;
-  --ql-text-2: #a39db3;
-  --ql-text-3: #8a839c;
-  --ql-accent: #f5ebdd; /* primary action: cream on night */
-  --ql-accent-ink: #15132b;
-  --ql-lilac: #b9a7e0; /* secondary accent: links, active marks, rings */
-  --ql-lilac-rgb: 185, 167, 224;
-  --ql-ok: #83b5a0;
-  --ql-err: #d88c91;
-  --ql-scrim: rgba(21, 19, 43, 0.72);
-  --ql-on-photo: #f5ebdd;
+  --ql-bg: #0b0a16;
+  --ql-bg-2: #0f0d1d;
+  --ql-surface: #16142b;
+  --ql-surface-2: #1f1c38;
+  --ql-line: #2c2848;
+  --ql-line-soft: rgba(246, 243, 255, 0.08);
+  --ql-text: #f6f3ff;
+  --ql-text-2: #b2acc8;
+  --ql-text-3: #8e88a8;
+  --ql-accent: #ff5fa2; /* primary action (solid); buttons that matter use --ql-accent-grad */
+  --ql-accent-ink: #1a0a17;
+  --ql-accent-grad: linear-gradient(135deg, #ff4fa0 0%, #ff9a3c 100%);
+  --ql-lilac: #ff7ab8; /* nebula pink: links, active marks, orbits (name kept for older CSS) */
+  --ql-lilac-rgb: 255, 122, 184;
+  --ql-ok: #6fe0a8;
+  --ql-err: #ff6b6b;
+  --ql-scrim: rgba(11, 10, 22, 0.72);
+  --ql-on-photo: #f8f6ff;
+  --ql-sand: #ffa05a; /* nebula orange: your orbit, hours running low */
+  --ql-mint: #7d95ff; /* nebula blue: time left, their orbit */
+  --ql-orbit-grad: linear-gradient(135deg, #ff6fb1 0%, #6d8bff 100%);
+  /* The sky: three clouds of gas over the dark. */
+  --ql-nebula: radial-gradient(45% 30% at 18% 18%, rgba(255, 79, 160, 0.32), transparent 70%),
+    radial-gradient(45% 35% at 90% 52%, rgba(77, 107, 255, 0.32), transparent 70%),
+    radial-gradient(60% 25% at 45% 100%, rgba(255, 154, 60, 0.22), transparent 70%), #0b0a16;
 
-  /* Type — one UI family (Manrope); the serif only for brand / emotional headlines. */
-  --ql-font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --ql-serif: "Cormorant Garamond", Georgia, serif;
+  /* Type — one family (Onest) for the interface and the headlines (Orbit design). */
+  --ql-font: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ql-serif: var(--ql-font);
   --ql-fs-screen: 28px;
   --ql-fs-name: 26px;
   --ql-fs-sub: 19px;
@@ -64,23 +74,23 @@ html[data-lv][data-lv][data-lv] {
   --lv-pink: var(--ql-lilac);
   --lv-purple: var(--ql-lilac);
   --lv-border: var(--ql-line);
-  --lv-border-strong: rgba(245, 235, 221, 0.2);
-  --lv-gradient: linear-gradient(var(--ql-accent), var(--ql-accent));
+  --lv-border-strong: rgba(246, 243, 255, 0.2);
+  --lv-gradient: var(--ql-accent-grad);
   --lv-on-accent: var(--ql-accent-ink);
   --lv-shadow-cta: none;
-  --lv-focus: 0 0 0 3px rgba(185, 167, 224, 0.45);
+  --lv-focus: 0 0 0 3px rgba(255, 122, 184, 0.5);
   --lv-radius-card: var(--ql-r-card);
   --lv-radius-control: var(--ql-r-btn);
   --kr-accent-rgb: var(--ql-lilac-rgb);
   --kr-accent2-rgb: var(--ql-lilac-rgb);
-  --kr-sky: linear-gradient(180deg, #15132b 0%, #1a1734 100%);
-  --kr-sky-end: #1a1734;
+  --kr-sky: var(--ql-nebula);
+  --kr-sky-end: #0b0a16;
   --kr-warm: var(--ql-accent);
   --kr-warm-ink: var(--ql-accent-ink);
   --kr-sun: var(--ql-lilac);
   --kr-sand: var(--ql-lilac);
-  --kr-sand-soft: rgba(185, 167, 224, 0.22);
-  --kr-sand-deep: #8f7cc4;
+  --kr-sand-soft: rgba(255, 122, 184, 0.22);
+  --kr-sand-deep: #e0559a;
   --kr-late: var(--ql-err);
   --kr-crown: var(--ql-lilac);
 
@@ -88,37 +98,44 @@ html[data-lv][data-lv][data-lv] {
 }
 
 html[data-lv][data-lv][data-lv][data-lv-theme="light"] {
-  --ql-bg: #d6e3f5;
-  --ql-bg-2: #cddcf1;
-  --ql-surface: #e9f0fa;
-  --ql-surface-2: #c9d8ee;
-  --ql-line: #b9cbe3;
-  --ql-line-soft: rgba(33, 28, 56, 0.07);
-  --ql-text: #211c38;
-  --ql-text-2: #645d78;
-  --ql-text-3: #7d7690;
-  --ql-accent: #2a2346;
-  --ql-accent-ink: #f5ebdd;
-  --ql-lilac: #6b58a8;
-  --ql-lilac-rgb: 107, 88, 168;
-  --ql-ok: #4f8a72;
-  --ql-err: #b85c63;
-  --ql-scrim: rgba(214, 227, 245, 0.8);
+  --ql-bg: #f6f3fb;
+  --ql-bg-2: #efeaf7;
+  --ql-surface: #ffffff;
+  --ql-surface-2: #e9e3f4;
+  --ql-line: #d9d1ea;
+  --ql-line-soft: rgba(27, 22, 48, 0.07);
+  --ql-text: #1b1630;
+  --ql-text-2: #5d5675;
+  --ql-text-3: #7a7393;
+  --ql-accent: #c2307a;
+  --ql-accent-ink: #ffffff;
+  --ql-accent-grad: linear-gradient(135deg, #d6307f 0%, #c2307a 45%, #8a3fd1 100%);
+  --ql-lilac: #c2307a;
+  --ql-lilac-rgb: 194, 48, 122;
+  --ql-ok: #2f8a5f;
+  --ql-err: #c4404a;
+  --ql-scrim: rgba(246, 243, 251, 0.8);
+  --ql-sand: #d9662a;
+  --ql-mint: #4b63e0;
+  --ql-orbit-grad: linear-gradient(135deg, #d6307f 0%, #4b63e0 100%);
+  --ql-nebula: radial-gradient(45% 30% at 18% 14%, rgba(255, 111, 177, 0.28), transparent 70%),
+    radial-gradient(45% 35% at 92% 55%, rgba(109, 139, 255, 0.26), transparent 70%),
+    radial-gradient(60% 25% at 45% 100%, rgba(255, 154, 60, 0.18), transparent 70%), #f6f3fb;
 
-  --lv-border-strong: rgba(33, 28, 56, 0.18);
-  --lv-focus: 0 0 0 3px rgba(107, 88, 168, 0.35);
-  --kr-sky: linear-gradient(180deg, #d6e3f5 0%, #cbdaf0 100%);
-  --kr-sky-end: #cbdaf0;
-  --kr-sand-soft: rgba(107, 88, 168, 0.18);
-  --kr-sand-deep: #54448a;
+  --lv-border-strong: rgba(27, 22, 48, 0.18);
+  --lv-focus: 0 0 0 3px rgba(194, 48, 122, 0.35);
+  --kr-sky: var(--ql-nebula);
+  --kr-sky-end: #f6f3fb;
+  --kr-sand-soft: rgba(194, 48, 122, 0.16);
+  --kr-sand-deep: #a3286a;
 
   color-scheme: light;
 }
 
-/* The light sky no longer changes colour with the time of day: one calm pale blue. */
+/* The light sky does not change colour with the time of day: one pearl nebula. */
 html[data-lv][data-lv][data-lv][data-lv-theme="light"][data-kr-sky] {
-  --kr-sky: linear-gradient(180deg, #d6e3f5 0%, #cbdaf0 100%);
-  --kr-sky-end: #cbdaf0;
+  --kr-sky: var(--ql-nebula);
+  --kr-sky-end: #f6f3fb;
 }
 
 html[data-lv][data-lv] body {
@@ -142,4 +159,102 @@ html[data-lv][data-lv] body .ttm-overline {
 
 html[data-lv][data-lv] body .ttm-body {
   color: var(--ql-text-2) !important;
+}
+
+/* ── Orbit · Nebula across the remaining screens ────────────────────────────────
+   One primary action per screen glows pink → orange (over the solid accent, so the colour
+   stays readable if gradients are off); the nebula sky shows behind pages that have no sky of
+   their own; logos and empty-state marks sit inside two thin orbits with a small star. */
+html[data-lv][data-lv] body {
+  background-image: var(--ql-nebula);
+  background-repeat: no-repeat;
+  background-size: 100% 100vh;
+}
+
+html[data-lv][data-lv] body :is(
+    .ttm-app-login__submit,
+    .ttm-brand-cta,
+    .bd-btn--primary,
+    .kr-likes__cta,
+    .ql-status__actions > a:first-child,
+    .ql-status__actions > button:first-child
+  ):not(:disabled) {
+  background: var(--ql-accent-grad) var(--ql-accent) !important;
+  color: var(--ql-accent-ink) !important;
+  border-color: transparent !important;
+  box-shadow: 0 14px 34px -18px rgba(255, 79, 160, 0.75) !important;
+}
+
+html[data-lv][data-lv] body :is(
+    .ttm-app-login__submit,
+    .ttm-brand-cta,
+    .bd-btn--primary,
+    .kr-likes__cta,
+    .ql-status__actions > a:first-child,
+    .ql-status__actions > button:first-child
+  ):not(:disabled)
+  :is(svg, span) {
+  color: inherit !important;
+}
+
+/* The orbit halo: two gradient orbits and a star behind an empty-state mark (not the Kairo logo). */
+html[data-lv] :is(.ql-status__mark, .lv-set__empty-icon, .lv-prem__crown) {
+  position: relative;
+  isolation: isolate;
+}
+
+html[data-lv] :is(.ql-status__mark, .lv-set__empty-icon, .lv-prem__crown)::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: var(--kr-halo, 168%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ql-orbit-grad);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 61%, #000 61.6% 62.6%, transparent 63.2% 98.4%, #000 99% 100%, transparent 100%);
+  mask: radial-gradient(circle closest-side, transparent 0 61%, #000 61.6% 62.6%, transparent 63.2% 98.4%, #000 99% 100%, transparent 100%);
+  opacity: 0.55;
+  transform: translate(-50%, -50%) rotate(-18deg);
+  pointer-events: none;
+}
+
+html[data-lv] :is(.ql-status__mark, .lv-set__empty-icon, .lv-prem__crown)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffe3f0;
+  box-shadow: 0 0 8px #ff8fc2, 0 0 16px rgba(255, 111, 177, 0.7);
+  transform: translate(-50%, -50%);
+  translate: calc(var(--kr-halo-r, 84px) * 0.77) calc(var(--kr-halo-r, 84px) * -0.64);
+  pointer-events: none;
+}
+
+html[data-lv] :is(.ql-status__mark, .lv-set__empty-icon, .lv-prem__crown) {
+  --kr-halo: 128px;
+  --kr-halo-r: 64px;
+}
+
+html[data-lv] :is(.ql-status__mark, .lv-set__empty-icon, .lv-prem__crown)::before {
+  width: 128px;
+}
+
+/* Map: the radar rings become orbits. */
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map .ttm-app-map__ring {
+  border: 0 !important;
+  background: var(--ql-orbit-grad) !important;
+  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(circle closest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.5px));
+  box-shadow: none !important;
+  opacity: 0.6;
+}
+
+html[data-lv][data-lv-theme="light"] :is(.ql-status__mark, .lv-set__empty-icon, .lv-prem__crown)::before {
+  opacity: 0.45;
 }

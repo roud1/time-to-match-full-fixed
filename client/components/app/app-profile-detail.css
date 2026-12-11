@@ -259,5 +259,5 @@ html[data-lv] .ttm-app-profile[role="dialog"] {
   font-size: 0.9rem;
   line-height: 1.4;
   text-align: center;
-  color: var(--lv-text-2, #a39db3);
+  color: var(--lv-text-2, #b2acc8);
 }

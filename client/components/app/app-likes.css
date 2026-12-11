@@ -49,7 +49,7 @@ html[data-lv] .ttm-app-likes__stack-photo {
   border: 2px solid rgba(216, 180, 254, 0.75);
   border-radius: 1.4rem;
   background: #1d1629;
-  box-shadow: 0 0 28px rgba(185,167,224, 0.25), 0 18px 30px -18px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 0 28px rgba(255,122,184, 0.25), 0 18px 30px -18px rgba(0, 0, 0, 0.9);
   transform: translateX(-50%);
 }
 
@@ -171,7 +171,7 @@ html[data-lv] .ttm-app-likes__premium {
   padding: 1rem;
   border: 1px solid var(--lv-border);
   border-radius: 1.3rem;
-  background: linear-gradient(135deg, rgba(185,167,224, 0.12), var(--lv-surface));
+  background: linear-gradient(135deg, rgba(255,122,184, 0.12), var(--lv-surface));
   color: var(--lv-text);
   text-align: left;
 }

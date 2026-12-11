@@ -4,8 +4,8 @@
   align-items: center;
   justify-content: center;
   padding: 32px var(--ql-gutter, 20px);
-  background: var(--ql-bg, #15132b);
-  color: var(--ql-text, #f5ebdd);
+  background: var(--ql-bg, #0b0a16);
+  color: var(--ql-text, #f6f3ff);
   font-family: var(--ql-font, system-ui, sans-serif);
   text-align: center;
 }
@@ -23,14 +23,14 @@
   height: 72px;
   margin-bottom: 20px;
   place-items: center;
-  border: 1px solid var(--ql-line, #383149);
+  border: 1px solid var(--ql-line, #2c2848);
   border-radius: 999px;
-  color: var(--ql-lilac, #b9a7e0);
+  color: var(--ql-lilac, #ff7ab8);
 }
 
 .ql-status__code {
   margin: 0 0 8px;
-  color: var(--ql-text-2, #a39db3);
+  color: var(--ql-text-2, #b2acc8);
   font-size: 13.5px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.08em;
@@ -46,7 +46,7 @@
 
 .ql-status__body {
   margin: 0 0 24px;
-  color: var(--ql-text-2, #a39db3);
+  color: var(--ql-text-2, #b2acc8);
   font-size: 15.5px;
   line-height: 1.5;
 }
@@ -63,10 +63,10 @@
   min-height: var(--ql-btn-h, 50px);
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--ql-line, #383149);
+  border: 1px solid var(--ql-line, #2c2848);
   border-radius: var(--ql-r-btn, 15px);
   background: transparent;
-  color: var(--ql-text, #f5ebdd);
+  color: var(--ql-text, #f6f3ff);
   font: 600 15.5px/1 var(--ql-font, system-ui, sans-serif);
   text-decoration: none;
   cursor: pointer;
@@ -74,6 +74,6 @@
 
 .ql-status__actions > :first-child {
   border-color: transparent;
-  background: var(--ql-accent, #f5ebdd);
-  color: var(--ql-accent-ink, #15132b);
+  background: var(--ql-accent, #f6f3ff);
+  color: var(--ql-accent-ink, #0b0a16);
 }

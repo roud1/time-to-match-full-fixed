@@ -25,9 +25,9 @@ html[data-lv] .ttm-app-me__premium {
   align-items: center;
   gap: 0.9rem;
   padding: 1rem;
-  border: 1px solid rgba(185,167,224, 0.32);
+  border: 1px solid rgba(255,122,184, 0.32);
   border-radius: 1.3rem;
-  background: linear-gradient(135deg, rgba(185,167,224, 0.14), rgba(185,167,224, 0.05));
+  background: linear-gradient(135deg, rgba(255,122,184, 0.14), rgba(255,122,184, 0.05));
   box-shadow: var(--lv-shadow-cta);
   color: #fff;
   text-decoration: none;
@@ -93,7 +93,7 @@ html[data-lv] .ttm-app-me__row {
 }
 
 html[data-lv] .ttm-app-me__row:active {
-  background: rgba(185,167,224, 0.07);
+  background: rgba(255,122,184, 0.07);
 }
 
 html[data-lv] .ttm-app-me__row-icon {
@@ -120,7 +120,7 @@ html[data-lv] .ttm-app-me__premium-body {
   color: rgba(255, 255, 255, 0.86);
 }
 html[data-lv] .ttm-app-me__premium {
-  background: linear-gradient(135deg, rgba(185,167,224, 0.14), rgba(185,167,224, 0.05));
+  background: linear-gradient(135deg, rgba(255,122,184, 0.14), rgba(255,122,184, 0.05));
 }
 html[data-lv] .ttm-app-me__premium-body {
   color: #fff;
@@ -136,5 +136,5 @@ html[data-lv][data-lv-theme="light"] .ttm-app-me__premium .ttm-app-me__premium-b
   opacity: 1;
 }
 html[data-lv][data-lv-theme="light"] .ttm-app-me__premium {
-  background: linear-gradient(135deg, rgba(185,167,224, 0.12), rgba(185,167,224, 0.04));
+  background: linear-gradient(135deg, rgba(255,122,184, 0.12), rgba(255,122,184, 0.04));
 }
