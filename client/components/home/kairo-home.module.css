@@ -491,3 +491,89 @@
   font-weight: 600 !important;
   box-shadow: none;
 }
+
+/* ── Orbit: the day as a dial ─────────────────────────────────────────────────
+   A ring of 24 hours around the particle scene; the arc pink → blue is the time left and a small
+   star runs at its end. The timer sits under the ring as plain text (no card). */
+.dial {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: min(100% - 22px, calc(100vw - 56px));
+  max-height: 320px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+
+.dialStopA {
+  stop-color: #ff6fb1;
+}
+
+.dialStopB {
+  stop-color: #6d8bff;
+}
+
+.dialTrack {
+  fill: none;
+  stroke: rgba(246, 243, 255, 0.08);
+  stroke-width: 3;
+}
+
+.dialArc {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dasharray 1s linear;
+}
+
+.dialTick,
+.dialTickMain {
+  stroke: rgba(246, 243, 255, 0.32);
+  stroke-width: 1;
+}
+
+.dialTickMain {
+  stroke: rgba(246, 243, 255, 0.7);
+  stroke-width: 1.3;
+}
+
+.dialStar {
+  fill: #ffe3f0;
+  filter: drop-shadow(0 0 6px #ff8fc2) drop-shadow(0 0 12px rgba(255, 111, 177, 0.7));
+}
+
+:global(html[data-lv]) body .page .timer,
+:global(html[data-lv][data-lv-theme="light"]) body .page .timer {
+  border: 0 !important;
+  background: none !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding-top: 0;
+}
+
+:global(html[data-lv][data-lv-theme="light"]) .dialTrack {
+  stroke: rgba(27, 22, 48, 0.1);
+}
+
+:global(html[data-lv][data-lv-theme="light"]) .dialTick {
+  stroke: rgba(27, 22, 48, 0.3);
+}
+
+:global(html[data-lv][data-lv-theme="light"]) .dialTickMain {
+  stroke: rgba(27, 22, 48, 0.6);
+}
+
+:global(html[data-lv][data-lv-theme="light"]) .dialStopA {
+  stop-color: #d6307f;
+}
+
+:global(html[data-lv][data-lv-theme="light"]) .dialStopB {
+  stop-color: #4b63e0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialArc {
+    transition: none;
+  }
+}
