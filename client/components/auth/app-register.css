@@ -4,8 +4,8 @@
 html[data-lv] .ttm-app-reg {
   /* Brand violet for every picker of the wizard (chips, choices, cards use these tokens). */
   --accent: var(--lv-purple);
-  --accent-soft-bg: rgba(182, 108, 255, 0.16);
-  --accent-soft-border: rgba(196, 161, 255, 0.45);
+  --accent-soft-bg: rgba(123, 240, 205, 0.16);
+  --accent-soft-border: rgba(170, 246, 223, 0.45);
   --border: var(--lv-border);
   --bg-secondary: var(--lv-surface);
   --text-primary: #ffffff;
@@ -105,7 +105,7 @@ html[data-lv] .ttm-app-reg .ttm-input::placeholder {
 
 html[data-lv] .ttm-app-reg .ttm-input:focus,
 html[data-lv] .ttm-app-reg .ttm-input:focus-visible {
-  border-color: rgba(192, 132, 252, 0.7) !important;
+  border-color: rgba(144, 240, 211, 0.7) !important;
   box-shadow: var(--lv-focus);
 }
 
@@ -155,7 +155,7 @@ html[data-lv] .ttm-app-reg [class*="text-red-400"] {
 /* Bottom actions: violet primary like "Войти", glass secondary "Назад". Sticky over the picture. */
 html[data-lv] .ttm-app-reg .ttm-reg-actions {
   margin-top: 1.5rem;
-  background: linear-gradient(to top, var(--lv-bg) 60%, rgba(21,19,43, 0));
+  background: linear-gradient(to top, var(--lv-bg) 60%, rgba(14,38,38, 0));
 }
 
 html[data-lv] .ttm-app-reg .ttm-reg-actions > button {
@@ -168,7 +168,7 @@ html[data-lv] .ttm-app-reg .ttm-reg-actions > button {
 html[data-lv] .ttm-app-reg .ttm-reg-actions > button:last-child {
   border: 0 !important;
   background:
-    radial-gradient(120% 140% at 50% 0%, rgba(233, 213, 255, 0.28), transparent 55%),
+    radial-gradient(120% 140% at 50% 0%, rgba(217, 251, 241, 0.28), transparent 55%),
     var(--lv-gradient) !important;
   box-shadow: var(--lv-shadow-cta) !important;
   color: var(--lv-on-accent, #fff) !important;

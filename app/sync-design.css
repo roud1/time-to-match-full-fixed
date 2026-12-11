@@ -7,8 +7,8 @@
   --sync-glow-cold: rgba(120, 140, 180, 0.35);
   --sync-glow-soft: rgba(160, 180, 220, 0.45);
   --sync-glow-active: rgba(180, 200, 255, 0.55);
-  --sync-glow-vibrant: rgba(200, 180, 255, 0.7);
-  --sync-glow-synced: rgba(220, 210, 255, 0.85);
+  --sync-glow-vibrant: rgba(188, 248, 230, 0.7);
+  --sync-glow-synced: rgba(214, 251, 240, 0.85);
 }
 
 .sync-ring {
@@ -229,7 +229,7 @@
 }
 
 .sync-timeline__tick--lit {
-  background: linear-gradient(180deg, rgba(220, 220, 255, 0.5), rgba(255, 255, 255, 0.15));
+  background: linear-gradient(180deg, rgba(224, 252, 243, 0.5), rgba(255, 255, 255, 0.15));
 }
 
 /* —— Connection header (chat) —— */
@@ -306,7 +306,7 @@
   background: linear-gradient(
     90deg,
     rgba(140, 160, 220, 0.45),
-    rgba(220, 210, 255, 0.75)
+    rgba(214, 251, 240, 0.75)
   );
   box-shadow: 0 0 12px -4px rgba(200, 210, 255, 0.5);
 }

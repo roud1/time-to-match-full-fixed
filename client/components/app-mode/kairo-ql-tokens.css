@@ -1,4 +1,5 @@
-/* Kairo design system — "Quiet Luxury × Romantic Tech".
+/* Kairo design system — "Orbit": deep teal night, mint for what is alive, warm sand for the one
+   action that matters. (Formerly "Quiet Luxury × Romantic Tech".)
    The single source of colour, type and geometry for the app (html[data-lv]). Older token
    families (--lv-*, --kr-*) are mapped onto these, so every screen draws from one palette.
    The repeated [data-lv] raises specificity above the older token blocks, whatever the order in
@@ -6,27 +7,29 @@
 
 html[data-lv][data-lv][data-lv] {
   /* Colour — dark (default). */
-  --ql-bg: #15132b;
-  --ql-bg-2: #1b1834;
-  --ql-surface: #211c38;
-  --ql-surface-2: #302746;
-  --ql-line: #383149;
-  --ql-line-soft: rgba(245, 235, 221, 0.08);
-  --ql-text: #f5ebdd;
-  --ql-text-2: #a39db3;
-  --ql-text-3: #8a839c;
-  --ql-accent: #f5ebdd; /* primary action: cream on night */
-  --ql-accent-ink: #15132b;
-  --ql-lilac: #b9a7e0; /* secondary accent: links, active marks, rings */
-  --ql-lilac-rgb: 185, 167, 224;
-  --ql-ok: #83b5a0;
-  --ql-err: #d88c91;
-  --ql-scrim: rgba(21, 19, 43, 0.72);
-  --ql-on-photo: #f5ebdd;
+  --ql-bg: #0e2626;
+  --ql-bg-2: #12302f;
+  --ql-surface: #173a38;
+  --ql-surface-2: #1e4744;
+  --ql-line: #2a514d;
+  --ql-line-soft: rgba(230, 244, 239, 0.08);
+  --ql-text: #e6f4ef;
+  --ql-text-2: #9fc2b9;
+  --ql-text-3: #7fa59b;
+  --ql-accent: #f1d9a7; /* primary action: warm sand on the teal night */
+  --ql-accent-ink: #0e2626;
+  --ql-lilac: #7fe0c4; /* mint: links, active marks, orbits and time rings (name kept for older CSS) */
+  --ql-lilac-rgb: 127, 224, 196;
+  --ql-ok: #7fe0c4;
+  --ql-err: #ff8b7b;
+  --ql-scrim: rgba(14, 38, 38, 0.72);
+  --ql-on-photo: #f3f8f6;
+  --ql-sand: #f1d9a7;
+  --ql-mint: #7fe0c4;
 
-  /* Type — one UI family (Manrope); the serif only for brand / emotional headlines. */
-  --ql-font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --ql-serif: "Cormorant Garamond", Georgia, serif;
+  /* Type — one family (Onest) for the interface and the headlines (Orbit design). */
+  --ql-font: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ql-serif: var(--ql-font);
   --ql-fs-screen: 28px;
   --ql-fs-name: 26px;
   --ql-fs-sub: 19px;
@@ -64,23 +67,23 @@ html[data-lv][data-lv][data-lv] {
   --lv-pink: var(--ql-lilac);
   --lv-purple: var(--ql-lilac);
   --lv-border: var(--ql-line);
-  --lv-border-strong: rgba(245, 235, 221, 0.2);
+  --lv-border-strong: rgba(230, 244, 239, 0.2);
   --lv-gradient: linear-gradient(var(--ql-accent), var(--ql-accent));
   --lv-on-accent: var(--ql-accent-ink);
   --lv-shadow-cta: none;
-  --lv-focus: 0 0 0 3px rgba(185, 167, 224, 0.45);
+  --lv-focus: 0 0 0 3px rgba(127, 224, 196, 0.45);
   --lv-radius-card: var(--ql-r-card);
   --lv-radius-control: var(--ql-r-btn);
   --kr-accent-rgb: var(--ql-lilac-rgb);
   --kr-accent2-rgb: var(--ql-lilac-rgb);
-  --kr-sky: linear-gradient(180deg, #15132b 0%, #1a1734 100%);
-  --kr-sky-end: #1a1734;
+  --kr-sky: linear-gradient(180deg, #0e2626 0%, #10292a 100%);
+  --kr-sky-end: #10292a;
   --kr-warm: var(--ql-accent);
   --kr-warm-ink: var(--ql-accent-ink);
   --kr-sun: var(--ql-lilac);
   --kr-sand: var(--ql-lilac);
-  --kr-sand-soft: rgba(185, 167, 224, 0.22);
-  --kr-sand-deep: #8f7cc4;
+  --kr-sand-soft: rgba(127, 224, 196, 0.22);
+  --kr-sand-deep: #4fbf9f;
   --kr-late: var(--ql-err);
   --kr-crown: var(--ql-lilac);
 
@@ -88,37 +91,39 @@ html[data-lv][data-lv][data-lv] {
 }
 
 html[data-lv][data-lv][data-lv][data-lv-theme="light"] {
-  --ql-bg: #d6e3f5;
-  --ql-bg-2: #cddcf1;
-  --ql-surface: #e9f0fa;
-  --ql-surface-2: #c9d8ee;
-  --ql-line: #b9cbe3;
-  --ql-line-soft: rgba(33, 28, 56, 0.07);
-  --ql-text: #211c38;
-  --ql-text-2: #645d78;
-  --ql-text-3: #7d7690;
-  --ql-accent: #2a2346;
-  --ql-accent-ink: #f5ebdd;
-  --ql-lilac: #6b58a8;
-  --ql-lilac-rgb: 107, 88, 168;
+  --ql-bg: #e4f1ec;
+  --ql-bg-2: #d8eae3;
+  --ql-surface: #f2f8f5;
+  --ql-surface-2: #cfe3db;
+  --ql-line: #b5d2c7;
+  --ql-line-soft: rgba(15, 43, 41, 0.07);
+  --ql-text: #133331;
+  --ql-text-2: #4f6e67;
+  --ql-text-3: #6a8880;
+  --ql-accent: #0e2626;
+  --ql-accent-ink: #f1d9a7;
+  --ql-lilac: #1f8f74;
+  --ql-lilac-rgb: 31, 143, 116;
   --ql-ok: #4f8a72;
-  --ql-err: #b85c63;
-  --ql-scrim: rgba(214, 227, 245, 0.8);
+  --ql-err: #c4554a;
+  --ql-scrim: rgba(228, 241, 236, 0.8);
+  --ql-sand: #b98a3e;
+  --ql-mint: #1f8f74;
 
-  --lv-border-strong: rgba(33, 28, 56, 0.18);
-  --lv-focus: 0 0 0 3px rgba(107, 88, 168, 0.35);
-  --kr-sky: linear-gradient(180deg, #d6e3f5 0%, #cbdaf0 100%);
-  --kr-sky-end: #cbdaf0;
-  --kr-sand-soft: rgba(107, 88, 168, 0.18);
-  --kr-sand-deep: #54448a;
+  --lv-border-strong: rgba(15, 43, 41, 0.18);
+  --lv-focus: 0 0 0 3px rgba(31, 143, 116, 0.35);
+  --kr-sky: linear-gradient(180deg, #e4f1ec 0%, #d8eae3 100%);
+  --kr-sky-end: #d8eae3;
+  --kr-sand-soft: rgba(31, 143, 116, 0.18);
+  --kr-sand-deep: #17745e;
 
   color-scheme: light;
 }
 
 /* The light sky no longer changes colour with the time of day: one calm pale blue. */
 html[data-lv][data-lv][data-lv][data-lv-theme="light"][data-kr-sky] {
-  --kr-sky: linear-gradient(180deg, #d6e3f5 0%, #cbdaf0 100%);
-  --kr-sky-end: #cbdaf0;
+  --kr-sky: linear-gradient(180deg, #e4f1ec 0%, #d8eae3 100%);
+  --kr-sky-end: #d8eae3;
 }
 
 html[data-lv][data-lv] body {

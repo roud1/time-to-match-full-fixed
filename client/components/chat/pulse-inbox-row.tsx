@@ -30,7 +30,7 @@ export function PulseInboxRow({
         onClick={onOpen}
         className={cn(
           "ttm-pulse-inbox-row w-full rounded-[1.35rem] px-3.5 py-3 flex items-center gap-3.5 text-left touch-manipulation min-h-[80px]",
-          "border border-violet-500/25 bg-gradient-to-r from-violet-950/40 via-[#0c0c14] to-orange-950/20",
+          "border border-violet-500/25 bg-gradient-to-r from-violet-950/40 via-[#0d1311] to-orange-950/20",
           "backdrop-blur-xl transition-all active:scale-[0.99]",
           isActive && "ttm-chat-inbox__row--active border-orange-400/45"
         )}

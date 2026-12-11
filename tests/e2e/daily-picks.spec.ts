@@ -218,9 +218,12 @@ test.describe("Daily picks @db", () => {
 
       await expect(page.locator(".kr-daily__title")).toHaveText("Сьогодні для вас", { timeout: 25_000 })
       await expect(page.locator(".kr-daily__sub")).toContainText("Нова добірка о 19:00")
-      const rows = page.locator(".kr-daily__pick")
-      await expect(rows).toHaveCount(3)
-      await expect(page.locator(".kr-daily__name").first()).toContainText("Богдан")
+      // Orbit: the three people around "Ви"; the first undecided one is shown in the card below.
+      await expect(page.locator(".kr-orbit__planet")).toHaveCount(3)
+      await expect(page.locator(".kr-orbit__you")).toHaveText("Ви")
+      await page.getByRole("button", { name: "Показати: Богдан" }).click()
+      await expect(page.getByRole("button", { name: "Показати: Богдан" })).toHaveAttribute("aria-pressed", "true")
+      await expect(page.locator(".kr-orbit__peek-name")).toContainText("Богдан")
       if (process.env.SHOT_DIR) await shot(page, { path: `${process.env.SHOT_DIR}/daily-list.png` })
 
       // Open Б: the story card, why Kairo picked him, "Not now" / "Meet".

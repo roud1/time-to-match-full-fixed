@@ -6,7 +6,7 @@
   max-width: 34rem;
   margin: 0 auto;
   padding: 0.25rem 0 1rem;
-  color: var(--lv-text, #f5ebdd);
+  color: var(--lv-text, #e6f4ef);
 }
 
 .lv-edit__title {
@@ -34,14 +34,14 @@ html[data-lv] .lv-edit .lv-edit__form {
 .lv-edit .lv-edit__form > div > div > span {
   font-size: 0.95rem !important;
   font-weight: 600 !important;
-  color: var(--lv-text, #f5ebdd) !important;
+  color: var(--lv-text, #e6f4ef) !important;
 }
 
 /* Grouped blocks (matching parameters, "about you" pickers) as Luvia surfaces */
 html[data-lv] .lv-edit .lv-edit__form .rounded-2xl.border {
   border-color: var(--lv-border, rgba(255, 255, 255, 0.1)) !important;
   border-radius: var(--lv-radius-card, 24px) !important;
-  background: var(--lv-surface, #1b1834) !important;
+  background: var(--lv-surface, #12302f) !important;
 }
 
 /* Inputs */
@@ -54,8 +54,8 @@ html[data-lv] .lv-edit input:not([type]) {
   padding: 0.75rem 1rem;
   border: 1px solid var(--lv-border-strong, rgba(255, 255, 255, 0.18)) !important;
   border-radius: var(--lv-radius-control, 16px) !important;
-  background: var(--lv-bg, #15132b) !important;
-  color: var(--lv-text, #f5ebdd) !important;
+  background: var(--lv-bg, #0e2626) !important;
+  color: var(--lv-text, #e6f4ef) !important;
   font-size: 16px !important;
   font-weight: 400 !important;
 }
@@ -74,7 +74,7 @@ html[data-lv] .lv-edit input:focus {
 /* Muted helper texts */
 .lv-edit .text-white\/50,
 .lv-edit .text-muted-foreground {
-  color: var(--lv-text-2, #a39db3) !important;
+  color: var(--lv-text-2, #9fc2b9) !important;
 }
 
 .lv-edit__need {
@@ -100,7 +100,7 @@ html[data-lv] .lv-edit input:focus {
   gap: 0.5rem;
   width: min(100%, 34rem);
   padding: 1rem 1rem 0.75rem;
-  background: linear-gradient(to top, var(--lv-bg, #15132b) 80%, rgba(21,19,43, 0));
+  background: linear-gradient(to top, var(--lv-bg, #0e2626) 80%, rgba(14,38,38, 0));
   transform: translateX(-50%);
 }
 
@@ -117,8 +117,8 @@ html[data-lv] .lv-edit input:focus {
 
 .lv-edit .lv-edit__actions button:first-child {
   border: 1px solid var(--lv-border, rgba(255, 255, 255, 0.1)) !important;
-  background: var(--lv-surface, #1b1834) !important;
-  color: var(--lv-text, #f5ebdd) !important;
+  background: var(--lv-surface, #12302f) !important;
+  color: var(--lv-text, #e6f4ef) !important;
 }
 
 .lv-edit .lv-edit__actions button:last-child {

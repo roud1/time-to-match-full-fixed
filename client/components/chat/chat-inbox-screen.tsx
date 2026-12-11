@@ -133,7 +133,7 @@ export function ChatInboxScreen({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.08 }}
-              className="rounded-2xl border border-white/10 bg-gradient-to-r from-white/[0.05] via-[#0a0a0f] to-violet-950/25 px-4 py-2.5 backdrop-blur-md"
+              className="rounded-2xl border border-white/10 bg-gradient-to-r from-white/[0.05] via-[#0a0f0d] to-violet-950/25 px-4 py-2.5 backdrop-blur-md"
             >
               <p className="text-[11px] sm:text-xs text-white/75 font-light leading-relaxed">{labels.urgency}</p>
             </motion.div>

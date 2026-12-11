@@ -2,12 +2,12 @@
    html[data-lv] is set on every page (app/layout.tsx): website and native app share the design. */
 
 html[data-lv] {
-  --lv-bg: #15132b;
-  --lv-surface: #1b1834;
-  --lv-surface-raised: #211c38;
-  --lv-text: #f5ebdd;
-  --lv-text-2: #a39db3;
-  --lv-text-3: #a39db3;
+  --lv-bg: #0e2626;
+  --lv-surface: #12302f;
+  --lv-surface-raised: #133331;
+  --lv-text: #e6f4ef;
+  --lv-text-2: #9fc2b9;
+  --lv-text-3: #9fc2b9;
   --lv-pink: var(--ql-lilac);
   --lv-purple: var(--ql-lilac);
   --lv-border: rgba(255, 255, 255, 0.1);
@@ -17,9 +17,9 @@ html[data-lv] {
   --lv-radius-control: 16px;
   --lv-radius-pill: 999px;
   /* Calm shadows instead of neon glows. */
-  --lv-shadow-cta: 0 10px 24px -12px rgba(185,167,224, 0.6);
+  --lv-shadow-cta: 0 10px 24px -12px rgba(127,224,196, 0.6);
   --lv-shadow-raised: 0 18px 40px -24px rgba(0, 0, 0, 0.9);
-  --lv-focus: 0 0 0 3px rgba(185,167,224, 0.45);
+  --lv-focus: 0 0 0 3px rgba(127,224,196, 0.45);
   --lv-tap: 44px;
 
   color-scheme: dark;
@@ -35,7 +35,7 @@ html[data-lv] :where(a, button, input, select, textarea, [role="button"]):focus-
 /* Header: solid dark bar, thin divider, no glass glow. */
 html[data-lv] .ttm-floating-header {
   border-bottom: 1px solid var(--lv-border) !important;
-  background: rgba(21,19,43, 0.94) !important;
+  background: rgba(14,38,38, 0.94) !important;
   -webkit-backdrop-filter: blur(14px) !important;
   backdrop-filter: blur(14px) !important;
   box-shadow: none !important;

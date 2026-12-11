@@ -121,8 +121,8 @@ html[data-lv] .ttm-app-feed__chip svg {
 }
 
 html[data-lv] .ttm-app-feed__chip.is-active {
-  border-color: rgba(192, 132, 252, 0.65);
-  background: rgba(124, 58, 237, 0.22);
+  border-color: rgba(127, 224, 196, 0.65);
+  background: rgba(76, 219, 176, 0.22);
 }
 
 html[data-lv] .ttm-app-feed__chip--icon {
@@ -168,8 +168,8 @@ html[data-lv] .ttm-app-swipe__scrim {
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(to top, rgba(8, 4, 16, 0.94) 0%, rgba(8, 4, 16, 0.62) 26%, rgba(8, 4, 16, 0) 52%),
-    linear-gradient(to bottom, rgba(8, 4, 16, 0.35) 0%, rgba(8, 4, 16, 0) 18%);
+    linear-gradient(to top, rgba(5, 15, 12, 0.94) 0%, rgba(5, 15, 12, 0.62) 26%, rgba(5, 15, 12, 0) 52%),
+    linear-gradient(to bottom, rgba(5, 15, 12, 0.35) 0%, rgba(5, 15, 12, 0) 18%);
 }
 
 html[data-lv] .ttm-app-swipe__tap {
@@ -199,7 +199,7 @@ html[data-lv] .ttm-app-swipe__counter {
   min-width: 3rem;
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
-  background: rgba(10, 6, 18, 0.55);
+  background: rgba(7, 17, 14, 0.55);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: #fff;
@@ -221,7 +221,7 @@ html[data-lv] .ttm-app-swipe__safety {
   height: 2.75rem;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
-  background: rgba(10, 6, 18, 0.45);
+  background: rgba(7, 17, 14, 0.45);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: rgba(255, 255, 255, 0.9);
@@ -321,7 +321,7 @@ html[data-lv] .ttm-app-swipe__open {
   height: 3rem;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 999px;
-  background: rgba(10, 6, 18, 0.5);
+  background: rgba(7, 17, 14, 0.5);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: #fff;
@@ -412,7 +412,7 @@ html[data-lv] .ttm-app-swipe__tags li {
   padding: 0.3rem 0.7rem;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
-  background: rgba(21,19,43, 0.55);
+  background: rgba(14,38,38, 0.55);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   font-size: 0.82rem;
@@ -461,10 +461,10 @@ html[data-lv] .ttm-app-swipe__open {
 /* ── Filter sheet in the app: violet brand palette instead of pink ─────────── */
 html[data-lv] .discover-panel-root [role="dialog"] {
   --accent: var(--lv-purple);
-  --accent-soft-bg: rgba(182, 108, 255, 0.18);
+  --accent-soft-bg: rgba(127, 224, 196, 0.18);
   --border: var(--lv-border);
   --bg-secondary: var(--lv-surface);
-  --bg-primary: #0e0818;
+  --bg-primary: #0b1f1f;
   --ttm-brand-gradient-sync: var(--lv-gradient);
   border-color: var(--lv-border);
 }
@@ -481,9 +481,9 @@ html[data-lv] .discover-panel-root [role="dialog"] input[type="range"] {
 
 /* Empty feed ("всех разобрали" / filters too narrow): violet primary action like the rest of the app. */
 html[data-lv] .ttm-native-app--discover .ttm-empty-state button[data-slot="button"] {
-  border: 1px solid rgba(233, 213, 255, 0.5) !important;
+  border: 1px solid rgba(217, 251, 241, 0.5) !important;
   background: var(--lv-gradient) !important;
-  box-shadow: 0 0 22px rgba(168, 85, 247, 0.45) !important;
+  box-shadow: 0 0 22px rgba(127, 224, 196, 0.45) !important;
   color: var(--lv-on-accent, #fff) !important;
 }
 
@@ -497,7 +497,7 @@ html[data-lv] .ttm-app-swipe__demo {
   padding: 0.3rem 0.7rem;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
-  background: rgba(10, 6, 18, 0.55);
+  background: rgba(7, 17, 14, 0.55);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: rgba(255, 255, 255, 0.85);

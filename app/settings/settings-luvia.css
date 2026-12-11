@@ -2,8 +2,8 @@
 
 .lv-set-page {
   min-height: 100dvh;
-  background: var(--lv-bg, #15132b);
-  color: var(--lv-text, #f5ebdd);
+  background: var(--lv-bg, #0e2626);
+  color: var(--lv-text, #e6f4ef);
 }
 
 .lv-set {
@@ -25,7 +25,7 @@ html[data-ttm-app] .lv-set {
   font-size: 1.75rem;
   font-weight: 700;
   line-height: 1.15;
-  color: var(--lv-text, #f5ebdd);
+  color: var(--lv-text, #e6f4ef);
 }
 
 .lv-set__tabs {
@@ -36,7 +36,7 @@ html[data-ttm-app] .lv-set {
   padding: 0.25rem;
   border: 1px solid var(--lv-border, rgba(255, 255, 255, 0.1));
   border-radius: 999px;
-  background: var(--lv-surface, #1b1834);
+  background: var(--lv-surface, #12302f);
 }
 
 .lv-set__tabs::-webkit-scrollbar {
@@ -54,7 +54,7 @@ html[data-ttm-app] .lv-set {
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--lv-text-2, #a39db3);
+  color: var(--lv-text-2, #9fc2b9);
   font-size: 0.8rem;
   font-weight: 500;
   white-space: nowrap;
@@ -84,7 +84,7 @@ html[data-ttm-app] .lv-set {
   overflow: hidden;
   border: 1px solid var(--lv-border, rgba(255, 255, 255, 0.1));
   border-radius: var(--lv-radius-card, 24px);
-  background: var(--lv-surface, #1b1834);
+  background: var(--lv-surface, #12302f);
 }
 
 .lv-set__group--pad {
@@ -98,7 +98,7 @@ html[data-ttm-app] .lv-set {
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--lv-text, #f5ebdd);
+  color: var(--lv-text, #e6f4ef);
 }
 
 .lv-set__row {
@@ -110,7 +110,7 @@ html[data-ttm-app] .lv-set {
   padding: 0.75rem 1rem;
   border: 0;
   background: transparent;
-  color: var(--lv-text, #f5ebdd);
+  color: var(--lv-text, #e6f4ef);
   text-align: left;
   text-decoration: none;
 }
@@ -127,7 +127,7 @@ html[data-ttm-app] .lv-set {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 999px;
-  background: var(--lv-surface-raised, #211c38);
+  background: var(--lv-surface-raised, #133331);
   color: var(--lv-pink, var(--ql-lilac));
 }
 
@@ -156,14 +156,14 @@ html[data-ttm-app] .lv-set {
   margin: 0;
   font-size: 0.85rem;
   line-height: 1.4;
-  color: var(--lv-text-2, #a39db3);
+  color: var(--lv-text-2, #9fc2b9);
 }
 
 .lv-set__chevron {
   flex-shrink: 0;
   width: 1.1rem;
   height: 1.1rem;
-  color: var(--lv-text-3, #a39db3);
+  color: var(--lv-text-3, #9fc2b9);
 }
 
 .lv-set__row--danger,
@@ -182,7 +182,7 @@ html[data-ttm-app] .lv-set {
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.45;
-  color: var(--lv-text-2, #a39db3);
+  color: var(--lv-text-2, #9fc2b9);
 }
 
 .lv-set__field {
@@ -190,7 +190,7 @@ html[data-ttm-app] .lv-set {
   flex-direction: column;
   gap: 0.4rem;
   font-size: 0.85rem;
-  color: var(--lv-text-2, #a39db3);
+  color: var(--lv-text-2, #9fc2b9);
 }
 
 .lv-set__field input {
@@ -198,8 +198,8 @@ html[data-ttm-app] .lv-set {
   padding: 0 1rem;
   border: 1px solid var(--lv-border-strong, rgba(255, 255, 255, 0.18));
   border-radius: var(--lv-radius-control, 16px);
-  background: var(--lv-bg, #15132b);
-  color: var(--lv-text, #f5ebdd);
+  background: var(--lv-bg, #0e2626);
+  color: var(--lv-text, #e6f4ef);
   font-size: 16px;
 }
 
@@ -225,8 +225,8 @@ html[data-ttm-app] .lv-set {
   padding: 0 0.75rem;
   border: 1px solid var(--lv-border, rgba(255, 255, 255, 0.1));
   border-radius: 999px;
-  background: var(--lv-surface-raised, #211c38);
-  color: var(--lv-text, #f5ebdd);
+  background: var(--lv-surface-raised, #133331);
+  color: var(--lv-text, #e6f4ef);
   font-size: 0.92rem;
   font-weight: 600;
 }
@@ -247,7 +247,7 @@ html[data-ttm-app] .lv-set {
   padding: 0 0.25rem;
   border: 0;
   background: transparent;
-  color: var(--lv-text-2, #a39db3);
+  color: var(--lv-text-2, #9fc2b9);
   font-size: 0.85rem;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -257,14 +257,14 @@ html[data-ttm-app] .lv-set {
 .lv-set .ttm-brand-glass {
   border: 1px solid var(--lv-border, rgba(255, 255, 255, 0.1)) !important;
   border-radius: var(--lv-radius-card, 24px) !important;
-  background: var(--lv-surface, #1b1834) !important;
+  background: var(--lv-surface, #12302f) !important;
   backdrop-filter: none !important;
   box-shadow: none !important;
 }
 
 .lv-set__group .ttm-brand-glass {
   border-radius: var(--lv-radius-control, 16px) !important;
-  background: var(--lv-surface-raised, #211c38) !important;
+  background: var(--lv-surface-raised, #133331) !important;
 }
 
 .lv-set .p9-register-step-label {
@@ -272,16 +272,16 @@ html[data-ttm-app] .lv-set {
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--lv-text, #f5ebdd);
+  color: var(--lv-text, #e6f4ef);
 }
 
 .lv-set [class*="text-white/"] {
-  color: var(--lv-text-2, #a39db3);
+  color: var(--lv-text-2, #9fc2b9);
 }
 
 .lv-set [class*="text-white/8"],
 .lv-set [class*="text-white/7"] {
-  color: var(--lv-text, #f5ebdd);
+  color: var(--lv-text, #e6f4ef);
 }
 
 .lv-set [class*="text-indigo-"] {
@@ -350,7 +350,7 @@ html[data-ttm-app] .lv-set {
   height: 4rem;
   margin-bottom: 0.5rem;
   border-radius: 999px;
-  background: var(--lv-surface-raised, #211c38);
+  background: var(--lv-surface-raised, #133331);
   color: var(--lv-pink, var(--ql-lilac));
 }
 
@@ -385,8 +385,8 @@ html[data-ttm-app] .lv-set {
 }
 
 .lv-result__icon--muted {
-  background: var(--lv-surface-raised, #211c38);
-  color: var(--lv-text-2, #a39db3);
+  background: var(--lv-surface-raised, #133331);
+  color: var(--lv-text-2, #9fc2b9);
 }
 
 .lv-result__icon svg {
@@ -454,7 +454,7 @@ html[data-ttm-app] .lv-set {
   height: 1.6rem;
   margin: 0;
   border-radius: 999px;
-  background: var(--lv-surface-raised, #211c38);
+  background: var(--lv-surface-raised, #133331);
   border: 1px solid var(--lv-border-strong, rgba(255, 255, 255, 0.18));
   appearance: none;
   -webkit-appearance: none;
@@ -500,7 +500,7 @@ html[data-lv] .lv-consent-gate[role="dialog"] {
   padding: max(1rem, env(safe-area-inset-top, 0px)) 1.25rem max(1rem, env(safe-area-inset-bottom, 0px));
   border: 0 !important;
   border-radius: 0 !important;
-  background: rgba(21,19,43, 0.94) !important;
+  background: rgba(14,38,38, 0.94) !important;
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
@@ -515,8 +515,8 @@ html[data-lv] .lv-consent-gate[role="dialog"] {
   padding: 1.75rem 1.25rem 1.25rem;
   border: 1px solid var(--lv-border, rgba(255, 255, 255, 0.1));
   border-radius: var(--lv-radius-card, 24px);
-  background: var(--lv-surface, #1b1834);
-  color: var(--lv-text, #f5ebdd);
+  background: var(--lv-surface, #12302f);
+  color: var(--lv-text, #e6f4ef);
   text-align: center;
 }
 
@@ -530,7 +530,7 @@ html[data-lv] .lv-consent-gate[role="dialog"] {
   margin: 0;
   font-size: 0.95rem;
   line-height: 1.5;
-  color: var(--lv-text-2, #a39db3);
+  color: var(--lv-text-2, #9fc2b9);
 }
 
 .lv-consent-gate__icon {
@@ -567,7 +567,7 @@ html[data-lv] .lv-consent-gate[role="dialog"] {
   display: inline-flex;
   align-items: center;
   font-size: 0.88rem;
-  color: var(--lv-text-2, #a39db3);
+  color: var(--lv-text-2, #9fc2b9);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -584,7 +584,7 @@ html[data-lv] .lv-consent-gate[role="dialog"] {
   margin-top: 10px;
   padding: 4px;
   border-radius: 999px;
-  background: var(--lv-surface-raised, #211c38);
+  background: var(--lv-surface-raised, #133331);
   border: 1px solid var(--lv-border, rgba(255, 255, 255, 0.1));
 }
 .lv-seg__opt {
@@ -597,7 +597,7 @@ html[data-lv] .lv-consent-gate[role="dialog"] {
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--lv-text-2, #a39db3);
+  color: var(--lv-text-2, #9fc2b9);
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
@@ -614,7 +614,7 @@ html[data-lv] .lv-consent-gate[role="dialog"] {
 
 /* Light theme: links in the subscription card in the readable Kairo violet. */
 html[data-lv][data-lv-theme="light"] .lv-set-page .text-indigo-200\/80 {
-  color: #5a3fc0;
+  color: #4cb394;
 }
 
 /* Phones: the four section tabs in a 2 × 2 grid — no tab cut off at the edge ("Уведом…"). */
@@ -660,7 +660,7 @@ html[data-lv][data-lv-theme="light"] .lv-set-page .lv-set__tabs {
   border-bottom: 2px solid transparent;
   border-radius: 0;
   background: none;
-  color: var(--lv-text-3, #a39db3);
+  color: var(--lv-text-3, #9fc2b9);
   font-size: 0.95rem;
 }
 
@@ -668,7 +668,7 @@ html[data-lv][data-lv-theme="light"] .lv-set-page .lv-set__tabs {
 .lv-set__tabs .lv-set__tab.is-active.is-active {
   border-bottom-color: var(--lv-pink, var(--ql-lilac));
   background: none;
-  color: var(--lv-text, #f5ebdd);
+  color: var(--lv-text, #e6f4ef);
   font-weight: 600;
 }
 
@@ -688,7 +688,7 @@ html[data-lv][data-lv-theme="light"] .lv-set-page .lv-set__group {
 }
 
 .lv-set__row + .lv-set__row {
-  border-top-color: rgba(185,167,224, 0.08);
+  border-top-color: rgba(127,224,196, 0.08);
 }
 
 .lv-set__body {
@@ -716,32 +716,32 @@ html[data-lv][data-lv-theme="light"] .lv-set-page .lv-set__group {
    The same sky as the app tabs, title in Cormorant Garamond, the theme's ink for text, soft panels on
    the sky; the chosen tab and option take the solid pill colour of the feed's main button. */
 html[data-lv] body .lv-set-page.lv-set-page {
-  --lv-text: #f5ebdd;
-  --lv-text-2: rgba(245,235,221, 0.72);
-  --lv-text-3: rgba(245,235,221, 0.55);
-  --lv-surface: rgba(245,235,221, 0.08);
-  --lv-surface-raised: rgba(245,235,221, 0.12);
-  --lv-border: rgba(245,235,221, 0.14);
-  --lv-border-strong: rgba(245,235,221, 0.24);
+  --lv-text: #e6f4ef;
+  --lv-text-2: rgba(230,244,239, 0.72);
+  --lv-text-3: rgba(230,244,239, 0.55);
+  --lv-surface: rgba(230,244,239, 0.08);
+  --lv-surface-raised: rgba(230,244,239, 0.12);
+  --lv-border: rgba(230,244,239, 0.14);
+  --lv-border-strong: rgba(230,244,239, 0.24);
   --lv-pink: var(--ql-lilac);
-  --lv-gradient: #f5ebdd;
-  --lv-on-accent: #15132b;
+  --lv-gradient: #e6f4ef;
+  --lv-on-accent: #0e2626;
   --lv-shadow-cta: none;
   background: var(--kr-sky) !important;
   color: var(--lv-text);
 }
 
 html[data-lv][data-lv-theme="light"] body .lv-set-page.lv-set-page {
-  --lv-text: #211c38;
-  --lv-text-2: rgba(33,28,56, 0.72);
-  --lv-text-3: rgba(33,28,56, 0.55);
+  --lv-text: #133331;
+  --lv-text-2: rgba(15,43,41, 0.72);
+  --lv-text-3: rgba(15,43,41, 0.55);
   --lv-surface: rgba(255,255,255, 0.62);
   --lv-surface-raised: rgba(255,255,255, 0.8);
-  --lv-border: rgba(33,28,56, 0.12);
-  --lv-border-strong: rgba(33,28,56, 0.22);
+  --lv-border: rgba(15,43,41, 0.12);
+  --lv-border-strong: rgba(15,43,41, 0.22);
   --lv-pink: var(--ql-lilac);
-  --lv-gradient: #211c38;
-  --lv-on-accent: #f5ebdd;
+  --lv-gradient: #133331;
+  --lv-on-accent: #e6f4ef;
 }
 
 html[data-lv]:has(.lv-set-page),

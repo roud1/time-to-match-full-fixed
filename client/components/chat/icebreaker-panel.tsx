@@ -76,7 +76,7 @@ export function IcebreakerPanel({
                 key={item.id}
                 type="button"
                 onClick={() => onPick(item.text)}
-                className="shrink-0 max-w-[16rem] rounded-2xl border border-[var(--border)] bg-[var(--lv-surface,#161120)] px-3.5 py-2 text-left text-[13px] font-light leading-snug text-[var(--text-primary)] whitespace-normal hover:border-[var(--accent-soft-border)] active:scale-[0.99]"
+                className="shrink-0 max-w-[16rem] rounded-2xl border border-[var(--border)] bg-[var(--lv-surface,#133331)] px-3.5 py-2 text-left text-[13px] font-light leading-snug text-[var(--text-primary)] whitespace-normal hover:border-[var(--accent-soft-border)] active:scale-[0.99]"
               >
                 {item.text}
               </button>
@@ -116,7 +116,7 @@ export function IcebreakerPanel({
                   onClick={() => onPick(item.text)}
                   className={cn(
                     "w-full text-left rounded-xl px-3.5 py-3 transition-all touch-manipulation",
-                    "bg-[var(--lv-surface,#161120)] border border-[var(--border)]",
+                    "bg-[var(--lv-surface,#133331)] border border-[var(--border)]",
                     "shadow-[0_4px_20px_-8px_rgba(0,0,0,0.2)]",
                     "hover:border-[var(--accent-soft-border)] active:scale-[0.99]"
                   )}

@@ -39,7 +39,7 @@ html[data-lv] .ttm-app-dock {
   z-index: 50;
   padding-bottom: var(--ttm-dock-pad);
   border-top: 1px solid var(--lv-border);
-  background: rgba(21,19,43, 0.96);
+  background: rgba(14,38,38, 0.96);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }

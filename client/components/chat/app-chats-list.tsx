@@ -14,6 +14,7 @@ import { isThreadUnread } from "@/client/lib/chat-thread-seen"
 import { VerifiedBadge } from "@/client/components/ui/verified-badge"
 import { usePremiumUpgrade } from "@/client/components/premium/premium-upgrade-context"
 import { ExpiredMatches } from "@/client/components/chat/expired-matches"
+import { ChatTimeRings } from "@/client/components/chat/chat-time-rings"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -270,6 +271,14 @@ export function AppChatsList({
         </div>
       ) : (
         <div className="ttm-app-chats__groups">
+          {!compact && !query && (
+            <ChatTimeRings
+              rings={grouped.flatMap((r) =>
+                r.time?.left ? [{ id: r.thread.profileId, name: r.profile.name, left: r.time.left, frozen: r.time.frozen }] : []
+              )}
+              units={units}
+            />
+          )}
           {soon.length > 0 && (
             <section className="ttm-app-chats__group" aria-labelledby="chats-soon">
               <h2 id="chats-soon" className="ttm-app-chats__group-title">

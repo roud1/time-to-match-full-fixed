@@ -67,7 +67,7 @@ test.describe("Profile: Сутки design @db", () => {
         const name = me.locator(".kr-me__name")
         await expect(name.locator(".kr-me__first")).toHaveText("Саша", { timeout: 25_000 })
         await expect(name.locator(".kr-me__age")).toHaveText("29")
-        expect(await name.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Manrope")
+        expect(await name.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Onest")
         await expect(me.locator(".kr-me__bio")).toHaveText(bio)
         // Interests saved only on the server are shown by name.
         await expect(me.locator(".kr-me__tag")).toHaveText(["Кино", "Музыка", "Путешествия"], { timeout: 15_000 })
@@ -82,10 +82,10 @@ test.describe("Profile: Сутки design @db", () => {
         const ink = await name.evaluate((el) => getComputedStyle(el).color)
         if (theme === "light") {
           expect(bg).toContain("linear-gradient")
-          expect(ink).toBe("rgb(33, 28, 56)")
+          expect(ink).toBe("rgb(19, 51, 49)")
         } else {
-          expect(bg).toContain("rgb(21, 19, 43)")
-          expect(ink).toBe("rgb(245, 235, 221)")
+          expect(bg).toContain("rgb(14, 38, 38)")
+          expect(ink).toBe("rgb(230, 244, 239)")
         }
 
         if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/profile-${theme}.png` })

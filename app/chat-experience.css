@@ -9,7 +9,7 @@
 .ttm-native-app .ttm-chat-room {
   background: radial-gradient(
     ellipse 120% 80% at 50% -10%,
-    rgba(168, 85, 247, 0.06),
+    rgba(101, 231, 192, 0.06),
     var(--saas-bg) 55%
   );
 }
@@ -26,8 +26,8 @@
 
 .ttm-chat-room[data-exp="deep_chemistry"],
 .ttm-chat-room[data-exp="aligned_intimacy"] {
-  --chat-glow: rgba(200, 180, 255, 0.18);
-  --chat-accent: rgba(235, 230, 255, 0.95);
+  --chat-glow: rgba(188, 248, 230, 0.18);
+  --chat-accent: rgba(232, 252, 246, 0.95);
 }
 
 .ttm-chat-room[data-exp="sync_intensifying"] {
@@ -285,7 +285,7 @@
 
 /* PHASE 3 — AI atmosphere variables */
 .ttm-chat-room[data-ai-enhanced="true"] {
-  --chat-glow: rgba(200, 195, 255, calc(0.08 + var(--chat-atmosphere-glow, 0.4) * 0.2));
+  --chat-glow: rgba(201, 249, 235, calc(0.08 + var(--chat-atmosphere-glow, 0.4) * 0.2));
 }
 
 .ambient-chat-bg--ai .ambient-chat-bg__veil {
@@ -355,7 +355,7 @@
   height: 40vmin;
   top: 10%;
   left: -10%;
-  background: rgba(99, 102, 241, 0.08);
+  background: rgba(113, 227, 193, 0.08);
   opacity: var(--eco-world-energy, 0.15);
 }
 
@@ -364,7 +364,7 @@
   height: 35vmin;
   bottom: 15%;
   right: -8%;
-  background: rgba(139, 92, 246, 0.06);
+  background: rgba(107, 231, 194, 0.06);
   animation-delay: -8s;
   opacity: var(--eco-world-energy-b, 0.12);
 }

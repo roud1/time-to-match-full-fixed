@@ -8,7 +8,7 @@
 
 html[data-lv] {
   --kr-sand: var(--ql-ok);
-  --kr-sand-deep: #1aa98f;
+  --kr-sand-deep: #3fb894;
   --kr-sand-soft: rgba(131,181,160, 0.16);
   --kr-late: var(--ql-lilac);
 }
@@ -32,8 +32,8 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed__deck 
 
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__scrim {
   background:
-    linear-gradient(to top, rgba(21,19,43, 0.97) 0%, rgba(21,19,43, 0.86) 30%, rgba(21,19,43, 0.2) 56%, rgba(21,19,43, 0) 66%),
-    linear-gradient(to bottom, rgba(21,19,43, 0.45) 0%, rgba(21,19,43, 0) 14%);
+    linear-gradient(to top, rgba(14,38,38, 0.97) 0%, rgba(14,38,38, 0.86) 30%, rgba(14,38,38, 0.2) 56%, rgba(14,38,38, 0) 66%),
+    linear-gradient(to bottom, rgba(14,38,38, 0.45) 0%, rgba(14,38,38, 0) 14%);
 }
 
 /* Filter button and safety shield sit on the photo, top corners. */
@@ -53,14 +53,14 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__name
   font-weight: 300;
   letter-spacing: -0.035em;
   line-height: 1;
-  text-shadow: 0 2px 24px rgba(21,19,43, 0.55);
+  text-shadow: 0 2px 24px rgba(14,38,38, 0.55);
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__place {
   margin-top: 0.45rem;
   font-size: 1.05rem;
   font-weight: 400;
-  color: #ddd7ea;
+  color: #d3e8e1;
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__bio {
@@ -71,7 +71,7 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__bio 
   font-size: 0.98rem;
   font-weight: 400;
   line-height: 1.45;
-  color: #ece7f5;
+  color: #e3f1ec;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
@@ -79,7 +79,7 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__bio 
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__common {
   margin: 0.6rem 0 0;
   font-size: 0.9rem;
-  color: #b9b2c9;
+  color: #a9c9c0;
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-swipe__common b {
@@ -103,7 +103,7 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-hint {
   gap: 0.45rem;
   margin: 0;
   font-size: 0.8rem;
-  color: #b9b2c9;
+  color: #a9c9c0;
   pointer-events: none;
 }
 
@@ -127,11 +127,11 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-action
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn {
   width: 3.5rem;
   height: 3.5rem;
-  border: 1px solid rgba(245, 243, 250, 0.32);
-  background: rgba(21,19,43, 0.35);
+  border: 1px solid rgba(244, 249, 248, 0.32);
+  background: rgba(14,38,38, 0.35);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  color: #f5ebdd;
+  color: #e6f4ef;
   box-shadow: none;
 }
 
@@ -143,8 +143,8 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-action
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--rewind {
   width: 2.75rem;
   height: 2.75rem;
-  border-color: rgba(245, 243, 250, 0.18);
-  color: #cfc9dd;
+  border-color: rgba(244, 249, 248, 0.18);
+  color: #c6ddd6;
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--rewind svg {
@@ -165,7 +165,7 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-action
   background: var(--lv-pink, var(--ql-lilac));
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  color: var(--lv-on-accent, #15132b);
+  color: var(--lv-on-accent, #0e2626);
   font-size: 1rem;
   font-weight: 600;
 }
@@ -203,7 +203,7 @@ html[data-lv] .ttm-native-app--discover.ttm-native-app--discover .ttm-native-app
   justify-content: center;
   padding: 3px;
   border-radius: 999px;
-  background: conic-gradient(var(--kr-ring-col) var(--kr-ring-p, 0%), rgba(185,167,224, 0.14) 0);
+  background: conic-gradient(var(--kr-ring-col) var(--kr-ring-p, 0%), rgba(127,224,196, 0.14) 0);
 }
 
 .kr-time-ring.is-low {
@@ -211,7 +211,7 @@ html[data-lv] .ttm-native-app--discover.ttm-native-app--discover .ttm-native-app
 }
 
 .kr-time-ring.is-frozen {
-  background: rgba(185,167,224, 0.45);
+  background: rgba(127,224,196, 0.45);
 }
 
 .kr-time-ring.is-none {
@@ -224,7 +224,7 @@ html[data-lv] .ttm-native-app--discover.ttm-native-app--discover .ttm-native-app
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border: 3px solid var(--lv-bg, #15132b);
+  border: 3px solid var(--lv-bg, #0e2626);
   border-radius: 999px;
 }
 
@@ -281,7 +281,7 @@ html[data-ttm-app] .ttm-chat-room-header__bond {
   padding: 0.7rem 0.85rem 0.65rem;
   border: 1px solid rgba(131,181,160, 0.18);
   border-radius: 18px;
-  background: var(--lv-surface, #1b1834);
+  background: var(--lv-surface, #12302f);
 }
 
 .kr-sand.is-low {
@@ -289,7 +289,7 @@ html[data-ttm-app] .ttm-chat-room-header__bond {
 }
 
 .kr-sand.is-frozen {
-  border-color: rgba(185,167,224, 0.3);
+  border-color: rgba(127,224,196, 0.3);
 }
 
 .kr-sand__line {
@@ -304,7 +304,7 @@ html[data-ttm-app] .ttm-chat-room-header__bond {
   align-items: center;
   gap: 0.4rem;
   font-size: 0.82rem;
-  color: var(--lv-text, #f5ebdd);
+  color: var(--lv-text, #e6f4ef);
 }
 
 .kr-sand__label svg {
@@ -333,7 +333,7 @@ html[data-ttm-app] .ttm-chat-room-header__bond {
   display: block;
   height: 100%;
   border-radius: 3px;
-  background: linear-gradient(90deg, var(--kr-sand-deep, #1aa98f), var(--kr-sand, var(--ql-ok)));
+  background: linear-gradient(90deg, var(--kr-sand-deep, #3fb894), var(--kr-sand, var(--ql-ok)));
   transition: width 0.6s ease;
 }
 
@@ -341,7 +341,7 @@ html[data-ttm-app] .ttm-chat-room-header__bond {
   margin: 0.45rem 0 0;
   font-size: 0.76rem;
   line-height: 1.35;
-  color: var(--lv-text-3, #a39db3);
+  color: var(--lv-text-3, #9fc2b9);
 }
 
 .kr-sand.is-low .kr-sand__clock,
@@ -371,35 +371,39 @@ html[data-ttm-app] .ttm-chat-room-header__bond {
   font-weight: 600;
 }
 
-/* ── Match screen ("Сутки"): the sun has risen over the two of you ──────────────
-   Light theme: a dawn sky. Dark theme: the night sky with the dawn glowing at the horizon.
-   Ink and buttons as on the start page and the feed. */
+/* ── Match screen (Orbit): two orbits cross ─────────────────────────────────────
+   Dark theme: the teal night with a soft mint glow where the orbits meet. Light theme: pale
+   mint paper. The one action is sand, as everywhere. */
 html[data-lv] .lv-match.kr-sutki-match[role="dialog"] {
-  --kr-m-ink: #f5ebdd;
-  --kr-m-ink-soft: rgba(245,235,221, 0.78);
-  --kr-m-ring: #2c2259;
-  --kr-m-cta: #f5ebdd;
-  --kr-m-cta-ink: #15132b;
-  --kr-m-chip: rgba(245,235,221, 0.07);
-  --kr-m-chip-line: rgba(245,235,221, 0.2);
+  --kr-m-ink: #e6f4ef;
+  --kr-m-ink-soft: rgba(230,244,239, 0.74);
+  --kr-m-ring: #0e2626;
+  --kr-m-cta: #f1d9a7;
+  --kr-m-cta-ink: #0e2626;
+  --kr-m-chip: rgba(230,244,239, 0.07);
+  --kr-m-chip-line: rgba(230,244,239, 0.2);
+  --kr-m-orbit-them: #7fe0c4;
+  --kr-m-orbit-me: #f1d9a7;
   padding: max(0.75rem, env(safe-area-inset-top, 0px)) 1.4rem max(1.1rem, env(safe-area-inset-bottom, 0px));
   color: var(--kr-m-ink) !important;
   background:
-    radial-gradient(120% 46% at 50% 108%, rgba(185,167,224, 0.62) 0%, rgba(200, 96, 126, 0.32) 42%, rgba(91, 63, 140, 0) 74%),
-    linear-gradient(180deg, #15132b 0%, #211c38 44%, #2e2260 72%, #302746 100%) !important;
+    radial-gradient(70% 40% at 50% 34%, rgba(127,224,196, 0.16) 0%, rgba(127,224,196, 0) 70%),
+    linear-gradient(180deg, #0e2626 0%, #12302f 100%) !important;
 }
 
 html[data-lv][data-lv-theme="light"] .lv-match.kr-sutki-match[role="dialog"] {
-  --kr-m-ink: #211c38;
-  --kr-m-ink-soft: rgba(33,28,56, 0.78);
-  --kr-m-ring: #d9cfea;
-  --kr-m-cta: #211c38;
-  --kr-m-cta-ink: #f5ebdd;
-  --kr-m-chip: rgba(245,235,221, 0.5);
-  --kr-m-chip-line: rgba(33,28,56, 0.16);
+  --kr-m-ink: #133331;
+  --kr-m-ink-soft: rgba(15,43,41, 0.78);
+  --kr-m-ring: #cfe6de;
+  --kr-m-cta: #0e2626;
+  --kr-m-cta-ink: #f1d9a7;
+  --kr-m-orbit-them: #1f8f74;
+  --kr-m-orbit-me: #b98a3e;
+  --kr-m-chip: rgba(230,244,239, 0.5);
+  --kr-m-chip-line: rgba(15,43,41, 0.16);
   background:
-    radial-gradient(70% 34% at 50% 82%, #f5ebdd 0%, rgba(245,235,221, 0.55) 24%, rgba(245,235,221, 0) 62%),
-    linear-gradient(180deg, #d6e3f5 0%, #c9d8ee 60%, #bccbe8 100%) !important;
+    radial-gradient(70% 34% at 50% 82%, #e6f4ef 0%, rgba(230,244,239, 0.55) 24%, rgba(230,244,239, 0) 62%),
+    linear-gradient(180deg, #e4f1ec 0%, #cfe3db 60%, #b8d4c9 100%) !important;
 }
 
 html[data-lv] .kr-sutki-match .lv-match__close {
@@ -460,12 +464,33 @@ html[data-lv] .kr-sutki-match .kr-sutki-match__title {
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(185,167,224, 0.35);
-  box-shadow: 0 0 0 5px var(--kr-m-ring), 0 24px 40px -24px rgba(20, 12, 28, 0.6);
+  background: rgba(127,224,196, 0.35);
+  box-shadow: 0 0 0 5px var(--kr-m-ring), 0 24px 40px -24px rgba(14, 26, 23, 0.6);
 }
 
-.kr-sutki-match__photo + .kr-sutki-match__photo {
-  margin-left: -2.25rem;
+/* Each photo inside its orbit; the two orbits overlap in the middle. */
+.kr-orbit-match__orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(10rem, 48vw, 12.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--kr-m-orbit-them, #7fe0c4) 55%, transparent);
+}
+
+.kr-orbit-match__orb.is-me {
+  margin-left: calc(clamp(10rem, 48vw, 12.5rem) * -0.36);
+  border-color: color-mix(in srgb, var(--kr-m-orbit-me, #f1d9a7) 60%, transparent);
+}
+
+.kr-orbit-match__orb .kr-sutki-match__photo {
+  width: 52%;
+  box-shadow: 0 0 0 3px var(--kr-m-orbit-them, #7fe0c4), 0 18px 34px -18px rgba(0, 0, 0, 0.6);
+}
+
+.kr-orbit-match__orb.is-me .kr-sutki-match__photo {
+  box-shadow: 0 0 0 3px var(--kr-m-orbit-me, #f1d9a7), 0 18px 34px -18px rgba(0, 0, 0, 0.6);
 }
 
 html[data-lv] .kr-sutki-match .kr-sutki-match__clock {
@@ -532,33 +557,33 @@ html[data-lv]:has(.ttm-profile-page) body {
 html[data-lv] body .ttm-profile-page.ttm-profile-page:not(:has(.kr-me)) {
   /* The fixed Save bar fades into the bottom of the sky. */
   --lv-bg: var(--kr-sky-end);
-  --lv-text: #f5ebdd;
-  --lv-text-2: rgba(245,235,221, 0.72);
-  --lv-text-3: rgba(245,235,221, 0.55);
-  --lv-surface: rgba(245,235,221, 0.07);
-  --lv-surface-raised: rgba(245,235,221, 0.12);
-  --lv-border: rgba(245,235,221, 0.14);
-  --lv-border-strong: rgba(245,235,221, 0.26);
+  --lv-text: #e6f4ef;
+  --lv-text-2: rgba(230,244,239, 0.72);
+  --lv-text-3: rgba(230,244,239, 0.55);
+  --lv-surface: rgba(230,244,239, 0.07);
+  --lv-surface-raised: rgba(230,244,239, 0.12);
+  --lv-border: rgba(230,244,239, 0.14);
+  --lv-border-strong: rgba(230,244,239, 0.26);
   --lv-pink: var(--ql-lilac);
   --lv-purple: var(--ql-lilac);
-  --lv-gradient: #f5ebdd;
-  --lv-on-accent: #15132b;
+  --lv-gradient: #e6f4ef;
+  --lv-on-accent: #0e2626;
   --lv-shadow-cta: none;
   color: var(--lv-text);
 }
 
 html[data-lv][data-lv-theme="light"] body .ttm-profile-page.ttm-profile-page:not(:has(.kr-me)) {
-  --lv-text: #211c38;
-  --lv-text-2: rgba(33,28,56, 0.72);
-  --lv-text-3: rgba(33,28,56, 0.55);
+  --lv-text: #133331;
+  --lv-text-2: rgba(15,43,41, 0.72);
+  --lv-text-3: rgba(15,43,41, 0.55);
   --lv-surface: rgba(255,255,255, 0.62);
   --lv-surface-raised: rgba(255,255,255, 0.8);
-  --lv-border: rgba(33,28,56, 0.12);
-  --lv-border-strong: rgba(33,28,56, 0.22);
+  --lv-border: rgba(15,43,41, 0.12);
+  --lv-border-strong: rgba(15,43,41, 0.22);
   --lv-pink: var(--ql-lilac);
   --lv-purple: var(--ql-lilac);
-  --lv-gradient: #211c38;
-  --lv-on-accent: #f5ebdd;
+  --lv-gradient: #133331;
+  --lv-on-accent: #e6f4ef;
 }
 
 html[data-lv] .ttm-profile-page:not(:has(.kr-me)) > .ttm-floating-header {
@@ -575,22 +600,22 @@ html[data-lv] .ttm-profile-page:has(.kr-me) .ttm-profile-page__content {
 }
 
 html[data-lv] .ttm-app-me.kr-me {
-  --kr-p-ink: #f5ebdd;
-  --kr-p-soft: rgba(245,235,221, 0.72);
-  --kr-p-faint: rgba(245,235,221, 0.5);
-  --kr-p-panel: rgba(245,235,221, 0.07);
-  --kr-p-line: rgba(245,235,221, 0.14);
+  --kr-p-ink: #e6f4ef;
+  --kr-p-soft: rgba(230,244,239, 0.72);
+  --kr-p-faint: rgba(230,244,239, 0.5);
+  --kr-p-panel: rgba(230,244,239, 0.07);
+  --kr-p-line: rgba(230,244,239, 0.14);
   --kr-p-accent: var(--ql-lilac);
   gap: 0.9rem;
   color: var(--kr-p-ink);
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-app-me.kr-me {
-  --kr-p-ink: #211c38;
-  --kr-p-soft: rgba(33,28,56, 0.72);
-  --kr-p-faint: rgba(33,28,56, 0.5);
+  --kr-p-ink: #133331;
+  --kr-p-soft: rgba(15,43,41, 0.72);
+  --kr-p-faint: rgba(15,43,41, 0.5);
   --kr-p-panel: rgba(255,255,255, 0.62);
-  --kr-p-line: rgba(33,28,56, 0.12);
+  --kr-p-line: rgba(15,43,41, 0.12);
   --kr-p-accent: var(--ql-lilac);
 }
 
@@ -600,8 +625,8 @@ html[data-lv][data-lv-theme="light"] .ttm-app-me.kr-me {
   margin: 0 calc(-1 * var(--ttm-page-gutter, 1rem));
   overflow: hidden;
   border-radius: 0 0 2rem 2rem;
-  background: rgba(33,28,56, 0.18);
-  box-shadow: 0 24px 40px -28px rgba(33,28,56, 0.55);
+  background: rgba(15,43,41, 0.18);
+  box-shadow: 0 24px 40px -28px rgba(15,43,41, 0.55);
 }
 
 .kr-me__track {
@@ -663,7 +688,7 @@ html[data-lv][data-lv-theme="light"] .ttm-app-me.kr-me {
   top: 50%;
   height: 0.22rem;
   border-radius: 999px;
-  background: rgba(245,235,221, 0.45);
+  background: rgba(230,244,239, 0.45);
   transform: translateY(-50%);
   transition: background 0.2s;
 }
@@ -673,7 +698,7 @@ html[data-lv][data-lv-theme="light"] .ttm-app-me.kr-me {
 }
 
 .kr-me .kr-me__dots .kr-me__dot.is-on::before {
-  background: #f5ebdd;
+  background: #e6f4ef;
 }
 
 .kr-me__nophoto {
@@ -681,7 +706,7 @@ html[data-lv][data-lv-theme="light"] .ttm-app-me.kr-me {
   inset: 0;
   display: grid;
   place-items: center;
-  color: rgba(245,235,221, 0.6);
+  color: rgba(230,244,239, 0.6);
 }
 
 .kr-me__nophoto svg {
@@ -693,7 +718,7 @@ html[data-lv][data-lv-theme="light"] .ttm-app-me.kr-me {
 .kr-me__veil {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(33,28,56, 0.55) 0%, rgba(33,28,56, 0) 32%);
+  background: linear-gradient(to bottom, rgba(15,43,41, 0.55) 0%, rgba(15,43,41, 0) 32%);
   pointer-events: none;
 }
 
@@ -707,10 +732,10 @@ html[data-lv][data-lv-theme="light"] .ttm-app-me.kr-me {
   width: 2.9rem;
   height: 2.9rem;
   border-radius: 999px;
-  background: rgba(33,28,56, 0.32);
+  background: rgba(15,43,41, 0.32);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  color: #f5ebdd;
+  color: #e6f4ef;
 }
 
 .kr-me__settings svg {
@@ -883,7 +908,7 @@ html[data-lv] .kr-me .ttm-app-me__premium {
 }
 
 html[data-lv] .kr-me .ttm-app-me__crown {
-  background: rgba(185,167,224, 0.22);
+  background: rgba(127,224,196, 0.22);
   color: var(--kr-p-accent);
 }
 
@@ -939,7 +964,7 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map__person
 .kr-map-person__veil {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(21,19,43, 0.95) 0%, rgba(21,19,43, 0.35) 45%, rgba(21,19,43, 0) 70%);
+  background: linear-gradient(to top, rgba(14,38,38, 0.95) 0%, rgba(14,38,38, 0.35) 45%, rgba(14,38,38, 0) 70%);
 }
 
 .kr-map-person__km {
@@ -948,9 +973,9 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map__person
   left: 0.85rem;
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
-  background: rgba(21,19,43, 0.55);
+  background: rgba(14,38,38, 0.55);
   font-size: 0.82rem;
-  color: #f5ebdd;
+  color: #e6f4ef;
 }
 
 .kr-map-person__row {
@@ -975,7 +1000,7 @@ html[data-lv] .kr-map-person .ttm-app-map__person-name {
 html[data-lv] .kr-map-person .ttm-app-map__person-meta {
   margin-top: 0.25rem;
   font-size: 0.95rem;
-  color: #ddd7ea;
+  color: #d3e8e1;
 }
 
 html[data-lv] .kr-map-person .ttm-app-map__open {
@@ -984,7 +1009,7 @@ html[data-lv] .kr-map-person .ttm-app-map__open {
   padding: 0 1.2rem;
   border-radius: 999px;
   background: var(--lv-pink, var(--ql-lilac));
-  color: var(--lv-on-accent, #15132b);
+  color: var(--lv-on-accent, #0e2626);
   font-weight: 600;
 }
 
@@ -1019,15 +1044,15 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map__person
    rounded bottom corners). Four repeated classes win over the older feed layers. */
 
 html[data-lv] {
-  --kr-sky: linear-gradient(180deg, #15132b 0%, #211c38 55%, #302746 100%);
-  --kr-sky-end: #302746;
-  --kr-warm: #f5ebdd;
-  --kr-warm-ink: #15132b;
+  --kr-sky: linear-gradient(180deg, #0e2626 0%, #133331 55%, #1e4744 100%);
+  --kr-sky-end: #1e4744;
+  --kr-warm: #e6f4ef;
+  --kr-warm-ink: #0e2626;
   --kr-sun: var(--ql-lilac);
 }
 
 html[data-lv][data-lv-theme="light"][data-kr-sky="dawn"] {
-  --kr-sky: linear-gradient(180deg, #f5ebdd 0%, #ffc4a2 60%, var(--ql-lilac) 100%);
+  --kr-sky: linear-gradient(180deg, #e6f4ef 0%, #ffc4a2 60%, var(--ql-lilac) 100%);
   --kr-sky-end: var(--ql-lilac);
 }
 
@@ -1101,14 +1126,14 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed__chip--icon {
   border-color: transparent;
-  background: rgba(21,19,43, 0.38);
+  background: rgba(14,38,38, 0.38);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  color: #f5ebdd;
+  color: #e6f4ef;
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed__chip--icon svg {
-  color: #f5ebdd;
+  color: #e6f4ef;
 }
 
 /* ── "Сутки" feed, layout as in the mockup ──────────────────────────────────────
@@ -1139,9 +1164,9 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-n
 /* Light theme: the buttons now stand on a bright sky — dark ink, warm glass; the main button is
    the night-ink pill of the mockup. */
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn {
-  border-color: rgba(33,28,56, 0.22);
+  border-color: rgba(15,43,41, 0.22);
   background: rgba(255, 250, 244, 0.55);
-  color: #211c38;
+  color: #133331;
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn--super {
@@ -1150,9 +1175,9 @@ html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-a
 
 html[data-lv][data-lv-theme="light"] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn--like {
   border: 0;
-  background: #211c38;
-  color: #f5ebdd;
-  box-shadow: 0 12px 30px -14px rgba(33,28,56, 0.6);
+  background: #133331;
+  color: #e6f4ef;
+  box-shadow: 0 12px 30px -14px rgba(15,43,41, 0.6);
 }
 
 /* The top bar over the photo: no frosted band, only the photo's own top shade. */
@@ -1167,8 +1192,8 @@ html[data-lv][data-lv-theme] .ttm-native-app--discover.ttm-native-app--discover.
 
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-swipe__scrim {
   background:
-    linear-gradient(to top, rgba(21,19,43, 0.97) 0%, rgba(21,19,43, 0.86) 30%, rgba(21,19,43, 0.2) 56%, rgba(21,19,43, 0) 66%),
-    linear-gradient(to bottom, rgba(21,19,43, 0.55) 0%, rgba(21,19,43, 0) 18%);
+    linear-gradient(to top, rgba(14,38,38, 0.97) 0%, rgba(14,38,38, 0.86) 30%, rgba(14,38,38, 0.2) 56%, rgba(14,38,38, 0) 66%),
+    linear-gradient(to bottom, rgba(14,38,38, 0.55) 0%, rgba(14,38,38, 0) 18%);
 }
 
 /* A short line about the shared day (instead of the logo bar on the feed), over the photo. */
@@ -1178,7 +1203,7 @@ html[data-lv] body .kr-sky-greeting.kr-sky-greeting {
   gap: 0.85rem;
   margin: 0;
   padding-left: 0.35rem;
-  color: #f5ebdd;
+  color: #e6f4ef;
   min-width: 0;
   font-size: clamp(1.35rem, 6.4vw, 1.75rem) !important;
   font-weight: 300 !important;
@@ -1188,7 +1213,7 @@ html[data-lv] body .kr-sky-greeting.kr-sky-greeting {
 }
 
 html[data-lv][data-lv-theme="light"] body .kr-sky-greeting.kr-sky-greeting {
-  color: #211c38;
+  color: #133331;
 }
 
 /* The moon at night (dark theme), the sun by day (light theme). */
@@ -1198,14 +1223,14 @@ html[data-lv][data-lv-theme="light"] body .kr-sky-greeting.kr-sky-greeting {
   width: 1.6rem;
   height: 1.6rem;
   border-radius: 50%;
-  box-shadow: inset -0.45rem 0.2rem 0 0 #f5ebdd;
+  box-shadow: inset -0.45rem 0.2rem 0 0 #e6f4ef;
   transform: rotate(-20deg);
 }
 
 html[data-lv][data-lv-theme="light"] .kr-sky-greeting::after {
   width: 2rem;
   height: 2rem;
-  background: #f5ebdd;
+  background: #e6f4ef;
   box-shadow: 0 0 0 0.45rem rgba(255, 255, 255, 0.35), 0 0 2.2rem 0.8rem rgba(255, 255, 255, 0.45);
   transform: none;
 }
@@ -1241,7 +1266,7 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-n
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed__deck .ttm-swipe-deck-stack {
-  box-shadow: 0 30px 60px -30px rgba(20, 12, 40, 0.6);
+  box-shadow: 0 30px 60px -30px rgba(15, 37, 30, 0.6);
 }
 
 /* Shield and filter back at the top corners of the card. */
@@ -1269,17 +1294,17 @@ html[data-lv] .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-n
 
 /* Pass: a thin ring, transparent on the sky. */
 html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn--nope {
-  border: 1.5px solid #f5ebdd;
+  border: 1.5px solid #e6f4ef;
   background: transparent;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  color: #f5ebdd;
+  color: #e6f4ef;
 }
 
 html[data-lv][data-lv-theme="light"] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app--discover .ttm-app-feed-actions__btn--nope {
-  border-color: #211c38;
+  border-color: #133331;
   background: transparent;
-  color: #211c38;
+  color: #133331;
 }
 
 /* ── "Сутки" design: chats ─────────────────────────────────────────────────────
@@ -1303,20 +1328,20 @@ html[data-lv][data-lv-theme] .ttm-native-app--chat.ttm-native-app--chat:has(.ttm
 }
 
 html[data-lv] .ttm-native-app .ttm-app-chats.ttm-app-chats {
-  --kr-c-ink: #f5ebdd;
-  --kr-c-soft: rgba(245,235,221, 0.68);
-  --kr-c-panel: rgba(245,235,221, 0.07);
-  --kr-c-line: rgba(245,235,221, 0.1);
-  --kr-c-ring: rgba(245,235,221, 0.24);
+  --kr-c-ink: #e6f4ef;
+  --kr-c-soft: rgba(230,244,239, 0.68);
+  --kr-c-panel: rgba(230,244,239, 0.07);
+  --kr-c-line: rgba(230,244,239, 0.1);
+  --kr-c-ring: rgba(230,244,239, 0.24);
   gap: 0.7rem;
   color: var(--kr-c-ink);
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app .ttm-app-chats.ttm-app-chats {
-  --kr-c-ink: #211c38;
-  --kr-c-soft: rgba(33,28,56, 0.68);
+  --kr-c-ink: #133331;
+  --kr-c-soft: rgba(15,43,41, 0.68);
   --kr-c-panel: rgba(255,255,255, 0.62);
-  --kr-c-line: rgba(33,28,56, 0.08);
+  --kr-c-line: rgba(15,43,41, 0.08);
   --kr-c-ring: rgba(255, 255, 255, 0.7);
 }
 
@@ -1421,7 +1446,7 @@ html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__premium {
 }
 
 html[data-lv] .ttm-native-app .ttm-app-chats .ttm-app-chats__crown {
-  background: rgba(185,167,224, 0.25);
+  background: rgba(127,224,196, 0.25);
   color: #f3a55f;
 }
 
@@ -1449,22 +1474,22 @@ html[data-lv][data-lv-theme] .ttm-native-app--likes.ttm-native-app--likes .ttm-f
 }
 
 html[data-lv] .ttm-native-app .ttm-app-likes.ttm-app-likes {
-  --kr-l-ink: #f5ebdd;
-  --kr-l-soft: rgba(245,235,221, 0.72);
-  --kr-l-panel: rgba(245,235,221, 0.07);
-  --kr-l-line: rgba(245,235,221, 0.12);
-  --kr-l-cta: #f5ebdd;
-  --kr-l-cta-ink: #15132b;
+  --kr-l-ink: #e6f4ef;
+  --kr-l-soft: rgba(230,244,239, 0.72);
+  --kr-l-panel: rgba(230,244,239, 0.07);
+  --kr-l-line: rgba(230,244,239, 0.12);
+  --kr-l-cta: #e6f4ef;
+  --kr-l-cta-ink: #0e2626;
   color: var(--kr-l-ink);
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app .ttm-app-likes.ttm-app-likes {
-  --kr-l-ink: #211c38;
-  --kr-l-soft: rgba(33,28,56, 0.7);
+  --kr-l-ink: #133331;
+  --kr-l-soft: rgba(15,43,41, 0.7);
   --kr-l-panel: rgba(255,255,255, 0.62);
-  --kr-l-line: rgba(33,28,56, 0.1);
-  --kr-l-cta: #211c38;
-  --kr-l-cta-ink: #f5ebdd;
+  --kr-l-line: rgba(15,43,41, 0.1);
+  --kr-l-cta: #133331;
+  --kr-l-cta-ink: #e6f4ef;
 }
 
 html[data-lv] body .ttm-native-app .ttm-app-likes .ttm-app-likes__title {
@@ -1510,8 +1535,8 @@ html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__hero-title {
   aspect-ratio: 0.78;
   overflow: hidden;
   border-radius: 1.75rem;
-  background: rgba(185,167,224, 0.3);
-  box-shadow: 0 18px 36px -24px rgba(20, 12, 28, 0.55);
+  background: rgba(127,224,196, 0.3);
+  box-shadow: 0 18px 36px -24px rgba(14, 26, 23, 0.55);
 }
 
 /* Name and age on a soft dusk at the bottom of the photo. */
@@ -1519,7 +1544,7 @@ html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__hero-title {
   content: "";
   position: absolute;
   inset: 45% 0 0;
-  background: linear-gradient(to top, rgba(21,19,43, 0.82), rgba(21,19,43, 0));
+  background: linear-gradient(to top, rgba(14,38,38, 0.82), rgba(14,38,38, 0));
   pointer-events: none;
 }
 
@@ -1550,9 +1575,9 @@ html[data-lv] .kr-likes__like-back,
   height: 2.6rem;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(180deg, #f5ebdd 0%, var(--ql-lilac) 100%);
-  box-shadow: 0 0 0 3px rgba(245,235,221, 0.35);
-  color: #c2405f;
+  background: linear-gradient(180deg, #e6f4ef 0%, var(--ql-lilac) 100%);
+  box-shadow: 0 0 0 3px rgba(230,244,239, 0.35);
+  color: #0e2626;
 }
 
 .kr-likes__like-back svg,
@@ -1602,7 +1627,7 @@ html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__chevron {
 }
 
 html[data-lv] .ttm-native-app .ttm-app-likes .ttm-app-likes__crown {
-  background: rgba(185,167,224, 0.25) !important;
+  background: rgba(127,224,196, 0.25) !important;
   color: #f3a55f !important;
 }
 
@@ -1626,19 +1651,19 @@ html[data-lv][data-lv-theme] .ttm-native-app--map.ttm-native-app--map .ttm-float
 }
 
 html[data-lv] .ttm-native-app .ttm-app-map.ttm-app-map {
-  --kr-mp-ink: #f5ebdd;
-  --kr-mp-soft: rgba(245,235,221, 0.72);
-  --kr-mp-panel: rgba(245,235,221, 0.08);
-  --kr-mp-line: rgba(245,235,221, 0.16);
+  --kr-mp-ink: #e6f4ef;
+  --kr-mp-soft: rgba(230,244,239, 0.72);
+  --kr-mp-panel: rgba(230,244,239, 0.08);
+  --kr-mp-line: rgba(230,244,239, 0.16);
   --kr-mp-sun: var(--ql-lilac);
   color: var(--kr-mp-ink);
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app .ttm-app-map.ttm-app-map {
-  --kr-mp-ink: #211c38;
-  --kr-mp-soft: rgba(33,28,56, 0.7);
+  --kr-mp-ink: #133331;
+  --kr-mp-soft: rgba(15,43,41, 0.7);
   --kr-mp-panel: rgba(255,255,255, 0.62);
-  --kr-mp-line: rgba(33,28,56, 0.14);
+  --kr-mp-line: rgba(15,43,41, 0.14);
   --kr-mp-sun: #ff8a65;
 }
 
@@ -1694,8 +1719,8 @@ html[data-lv][data-lv-theme] .ttm-native-app .ttm-app-map .ttm-app-map__me::afte
 }
 
 html[data-lv] .ttm-native-app .ttm-app-map .ttm-app-map__pin {
-  border-color: rgba(245,235,221, 0.85) !important;
-  box-shadow: 0 8px 18px -10px rgba(33,28,56, 0.6);
+  border-color: rgba(230,244,239, 0.85) !important;
+  box-shadow: 0 8px 18px -10px rgba(15,43,41, 0.6);
 }
 
 html[data-lv] .ttm-native-app .ttm-app-map .ttm-app-map__pin.is-selected {
@@ -1718,9 +1743,9 @@ html[data-lv] .ttm-native-app .ttm-app-map .ttm-app-map__empty-body {
 /* On the photo's dark veil the button is warm-light in both themes. */
 html[data-lv] .ttm-native-app .ttm-app-map .kr-map-person .ttm-app-map__open {
   border: 0 !important;
-  background: #f5ebdd !important;
+  background: #e6f4ef !important;
   box-shadow: none !important;
-  color: #15132b !important;
+  color: #0e2626 !important;
 }
 
 /* ── "Сутки" design: conversation ──────────────────────────────────────────────
@@ -1737,24 +1762,24 @@ html[data-lv]:has(.ttm-chat-room) body {
 }
 
 html[data-lv] .ttm-native-app .ttm-chat-immersive:has(.ttm-chat-room) {
-  --kr-t-ink: #f5ebdd;
-  --kr-t-soft: rgba(245,235,221, 0.66);
-  --kr-t-panel: rgba(245,235,221, 0.09);
-  --kr-t-line: rgba(245,235,221, 0.14);
-  --kr-t-mine: #f5ebdd;
-  --kr-t-mine-ink: #15132b;
+  --kr-t-ink: #e6f4ef;
+  --kr-t-soft: rgba(230,244,239, 0.66);
+  --kr-t-panel: rgba(230,244,239, 0.09);
+  --kr-t-line: rgba(230,244,239, 0.14);
+  --kr-t-mine: #e6f4ef;
+  --kr-t-mine-ink: #0e2626;
   --kr-t-sun: var(--ql-lilac);
   color: var(--kr-t-ink);
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app .ttm-chat-immersive:has(.ttm-chat-room) {
-  --kr-t-ink: #211c38;
-  --kr-t-soft: rgba(33,28,56, 0.66);
+  --kr-t-ink: #133331;
+  --kr-t-soft: rgba(15,43,41, 0.66);
   --kr-t-panel: rgba(255,255,255, 0.7);
-  --kr-t-line: rgba(33,28,56, 0.12);
-  --kr-t-mine: #211c38;
-  --kr-t-mine-ink: #f5ebdd;
-  --kr-t-sun: #e0607e;
+  --kr-t-line: rgba(15,43,41, 0.12);
+  --kr-t-mine: #133331;
+  --kr-t-mine-ink: #e6f4ef;
+  --kr-t-sun: #c4554a;
 }
 
 /* Every layer of the room lets the sky through. */
@@ -2368,7 +2393,7 @@ html[data-lv] body .kr-me .kr-me__hero {
 }
 
 html[data-lv] body .kr-me .kr-me__veil {
-  background: linear-gradient(to bottom, rgba(21, 19, 43, 0.45) 0%, rgba(21, 19, 43, 0) 22%);
+  background: linear-gradient(to bottom, rgba(14, 38, 38, 0.45) 0%, rgba(14, 38, 38, 0) 22%);
 }
 
 /* Settings: a compact round button that reads on any photo. */
@@ -2377,10 +2402,10 @@ html[data-lv] body .kr-me .kr-me__settings {
   right: var(--ql-gutter);
   width: 44px;
   height: 44px;
-  border: 1px solid rgba(245, 235, 221, 0.18);
+  border: 1px solid rgba(230, 244, 239, 0.18);
   border-radius: 14px;
-  background: rgba(21, 19, 43, 0.5);
-  color: #f5ebdd;
+  background: rgba(14, 38, 38, 0.5);
+  color: #e6f4ef;
 }
 
 html[data-lv] body .kr-me .kr-me__settings svg {
@@ -2406,11 +2431,11 @@ html[data-lv] body .kr-me .kr-me__dots .kr-me__dot.is-on {
 
 html[data-lv] body .kr-me .kr-me__dots .kr-me__dot::before {
   height: 2px;
-  background: rgba(245, 235, 221, 0.4);
+  background: rgba(230, 244, 239, 0.4);
 }
 
 html[data-lv] body .kr-me .kr-me__dots .kr-me__dot.is-on::before {
-  background: #f5ebdd;
+  background: #e6f4ef;
 }
 
 html[data-lv] body .kr-me .kr-me__who {

@@ -51,7 +51,7 @@ export function SyncAmbientField({
         style={{
           background:
             tier === "synced" || tier === "vibrant"
-              ? "radial-gradient(ellipse, rgba(200,190,255,0.4) 0%, transparent 70%)"
+              ? "radial-gradient(ellipse, rgba(196,248,233,0.4) 0%, transparent 70%)"
               : tier === "cold"
                 ? "radial-gradient(ellipse, rgba(100,120,160,0.28) 0%, transparent 70%)"
                 : "radial-gradient(ellipse, rgba(160,175,220,0.32) 0%, transparent 70%)",
@@ -63,7 +63,7 @@ export function SyncAmbientField({
           style={{
             background:
               tier === "synced"
-                ? "radial-gradient(ellipse, rgba(220,210,255,0.25) 0%, transparent 72%)"
+                ? "radial-gradient(ellipse, rgba(214,251,240,0.25) 0%, transparent 72%)"
                 : "radial-gradient(ellipse, rgba(140,160,220,0.2) 0%, transparent 72%)",
           }}
         />

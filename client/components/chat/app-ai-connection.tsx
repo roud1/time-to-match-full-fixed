@@ -78,9 +78,9 @@ export function AppAiConnection({ matchId, peerName, totalMessages, onClose }: A
         <svg viewBox="0 0 180 180">
           <defs>
             <linearGradient id="ttm-app-ai-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#f0abfc" />
-              <stop offset="0.5" stopColor="#d946ef" />
-              <stop offset="1" stopColor="#7c3aed" />
+              <stop offset="0" stopColor="#b3f4e0" />
+              <stop offset="0.5" stopColor="#57deb6" />
+              <stop offset="1" stopColor="#4cdbb0" />
             </linearGradient>
           </defs>
           <circle cx="90" cy="90" r={R} className="ttm-app-ai__track" />

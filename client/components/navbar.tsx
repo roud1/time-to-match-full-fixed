@@ -105,7 +105,7 @@ export function Navbar({ variant = "default" }: NavbarProps) {
         <AppBackButton />
         <Link
           href="/"
-          className="ttm-nav-brand group flex items-center gap-2 sm:gap-3 rounded-lg min-w-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[rgba(124,58,237,0.35)]"
+          className="ttm-nav-brand group flex items-center gap-2 sm:gap-3 rounded-lg min-w-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[rgba(76,219,176,0.35)]"
         >
           <span className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02] shrink-0">
             <Logo variant="full" size="sm" className="hidden sm:inline-flex" />

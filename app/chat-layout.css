@@ -218,7 +218,7 @@
   padding: 6px 8px;
   border-radius: 12px;
   border: 1px solid rgba(255, 154, 61, 0.22);
-  background: linear-gradient(165deg, rgba(255, 154, 61, 0.12), rgba(17, 17, 28, 0.85));
+  background: linear-gradient(165deg, rgba(255, 154, 61, 0.12), rgba(18, 27, 24, 0.85));
   box-shadow: 0 0 24px -12px rgba(255, 154, 61, calc(var(--sync-p, 20) * 0.004));
 }
 
@@ -306,7 +306,7 @@
 
 .ttm-chat-header-sync--clickable:hover {
   border-color: rgba(255, 154, 61, 0.42);
-  background: linear-gradient(165deg, rgba(255, 154, 61, 0.16), rgba(22, 22, 32, 0.92));
+  background: linear-gradient(165deg, rgba(255, 154, 61, 0.16), rgba(23, 31, 29, 0.92));
 }
 
 .ttm-chat-header-sync--clickable:active {

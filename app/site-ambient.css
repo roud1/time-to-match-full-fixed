@@ -51,7 +51,7 @@ html[data-theme="dark"] .site-bg-root.site-ambient::after {
   border-radius: 50%;
   filter: blur(110px);
   opacity: 0.45;
-  background: rgba(168, 85, 247, 0.07);
+  background: rgba(101, 231, 192, 0.07);
   pointer-events: none;
 }
 
@@ -64,12 +64,12 @@ html[data-theme="dark"] .site-ambient__parallax .ttm-dating-parallax__blob--blue
 }
 
 html[data-theme="dark"] .site-ambient__parallax .ttm-dating-parallax__blob--violet {
-  background: rgba(168, 85, 247, 0.14);
+  background: rgba(101, 231, 192, 0.14);
 }
 
 html[data-theme="dark"] .site-ambient__parallax .ttm-dating-parallax__mesh {
   background:
-    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(168, 85, 247, 0.04), transparent 58%),
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(101, 231, 192, 0.04), transparent 58%),
     radial-gradient(ellipse 70% 45% at 50% 45%, rgba(240, 169, 136, 0.03), transparent 65%);
 }
 

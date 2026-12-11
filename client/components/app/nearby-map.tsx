@@ -84,7 +84,7 @@ export function NearbyMap({
       zoom={12}
       scrollWheelZoom
       className="h-full w-full z-0"
-      style={{ background: "#0a0a0f" }}
+      style={{ background: "#0a0f0d" }}
     >
       <TileLayer
         attribution="&copy; OSM &copy; CARTO"
@@ -94,7 +94,7 @@ export function NearbyMap({
       <Circle
         center={center}
         radius={8000}
-        pathOptions={{ color: "#8b5cf6", fillColor: "#6366f1", fillOpacity: 0.1, weight: 1 }}
+        pathOptions={{ color: "#6be7c2", fillColor: "#71e3c1", fillOpacity: 0.1, weight: 1 }}
       />
       <Marker position={center} icon={userIcon}>
         <Popup>

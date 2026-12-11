@@ -80,22 +80,22 @@ test.describe("Feed: Сутки design @db", () => {
         const sky = () =>
           page.locator(".ttm-native-app--discover").evaluate((el) => getComputedStyle(el).backgroundImage)
         if (theme === "dark") {
-          expect(await sky()).toContain("rgb(21, 19, 43)")
+          expect(await sky()).toContain("rgb(14, 38, 38)")
         } else {
           for (const ph of ["dawn", "day", "dusk"] as const) {
             await page.evaluate((v) => document.documentElement.setAttribute("data-kr-sky", v), ph)
-            expect(await sky(), ph).toContain("rgb(214, 227, 245)")
+            expect(await sky(), ph).toContain("rgb(228, 241, 236)")
           }
         }
 
         // The UI font (Manrope) for the name (on its inner span too) and the like button.
         const nameFont = await name.locator("span").first().evaluate((el) => getComputedStyle(el).fontFamily)
-        expect(nameFont).toContain("Manrope")
+        expect(nameFont).toContain("Onest")
         const like = page.locator(".ttm-app-feed-actions__btn--like").first()
-        expect(await like.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Manrope")
-        // Cream on violet in the dark theme, deep violet on ivory in the light one.
+        expect(await like.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Onest")
+        // Sand on deep teal in the dark theme, deep teal on mint paper in the light one.
         expect(await like.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
-          theme === "dark" ? "rgb(245, 235, 221)" : "rgb(42, 35, 70)"
+          theme === "dark" ? "rgb(241, 217, 167)" : "rgb(14, 38, 38)"
         )
 
         // The hourglass hint has no background square.
@@ -107,7 +107,7 @@ test.describe("Feed: Сутки design @db", () => {
 
         // The tagline beside the mark: the one emotional line, so it keeps the serif.
         await expect(page.locator(".kr-sky-greeting")).toHaveText("Успей влюбиться")
-        expect(await page.locator(".kr-sky-greeting").evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Cormorant Garamond")
+        expect(await page.locator(".kr-sky-greeting").evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Onest")
 
         // Only pass and like below the card (as in the mockup).
         await expect(page.locator(".ttm-app-feed-actions__btn--rewind")).toBeHidden()

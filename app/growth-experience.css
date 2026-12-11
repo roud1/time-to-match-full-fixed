@@ -4,8 +4,8 @@
   margin: 0 0.75rem 0.75rem;
   padding: 1rem 1.125rem;
   border-radius: 1.25rem;
-  border: 1px solid rgba(139, 92, 246, 0.22);
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(8, 8, 14, 0.65));
+  border: 1px solid rgba(107, 231, 194, 0.22);
+  background: linear-gradient(135deg, rgba(113, 227, 193, 0.12), rgba(9, 13, 12, 0.65));
   box-shadow: 0 16px 48px -28px var(--ttm-glow-sync-soft);
 }
 
@@ -24,7 +24,7 @@
 
 .p10-rel-badge[data-state="growing"] {
   color: rgba(199, 210, 255, 0.9);
-  background: rgba(99, 102, 241, 0.15);
+  background: rgba(113, 227, 193, 0.15);
   box-shadow: 0 0 20px -8px var(--ttm-glow-sync-soft);
 }
 
@@ -40,8 +40,8 @@
 }
 
 .p10-rel-badge[data-state="intense"] {
-  color: rgba(255, 220, 255, 0.95);
-  background: rgba(168, 85, 247, 0.18);
+  color: rgba(224, 252, 243, 0.95);
+  background: rgba(101, 231, 192, 0.18);
   box-shadow: 0 0 28px -6px var(--ttm-glow-chemistry);
 }
 
@@ -51,8 +51,8 @@
 }
 
 .p10-rel-badge[data-state="deepening"] {
-  color: rgba(210, 200, 255, 0.92);
-  background: rgba(139, 92, 246, 0.14);
+  color: rgba(205, 250, 236, 0.92);
+  background: rgba(107, 231, 194, 0.14);
 }
 
 @keyframes p10-fade-pulse {
@@ -80,7 +80,7 @@
   border-radius: 1.5rem;
   padding: 1.5rem;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: linear-gradient(145deg, rgba(99, 102, 241, 0.25), rgba(15, 15, 22, 0.9));
+  background: linear-gradient(145deg, rgba(113, 227, 193, 0.25), rgba(16, 21, 20, 0.9));
   box-shadow: 0 24px 64px -32px var(--ttm-glow-chemistry);
 }
 

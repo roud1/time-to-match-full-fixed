@@ -7,34 +7,34 @@
    in app-login.css / app-register.css whatever order the stylesheets load in. */
 
 html[data-lv] .ttm-auth-shell:has(.ttm-app-login) {
-  --lv-bg: #15132b;
-  --lv-surface: #1b1834;
-  --lv-surface-raised: #1d1629;
-  --lv-text: #f5ebdd;
-  --lv-text-2: #a39db3;
-  --lv-text-3: #a39db3;
+  --lv-bg: #0e2626;
+  --lv-surface: #12302f;
+  --lv-surface-raised: #143331;
+  --lv-text: #e6f4ef;
+  --lv-text-2: #9fc2b9;
+  --lv-text-3: #9fc2b9;
   --lv-pink: var(--ql-lilac);
   --lv-purple: var(--ql-lilac);
-  --lv-border: rgba(185,167,224, 0.14);
-  --lv-border-strong: rgba(185,167,224, 0.26);
+  --lv-border: rgba(127,224,196, 0.14);
+  --lv-border-strong: rgba(127,224,196, 0.26);
   --lv-gradient: linear-gradient(var(--ql-lilac), var(--ql-lilac));
   --lv-shadow-cta: none;
-  --lv-focus: 0 0 0 3px rgba(185,167,224, 0.32);
+  --lv-focus: 0 0 0 3px rgba(127,224,196, 0.32);
   --al-field-bg: rgba(255, 255, 255, 0.035);
-  --al-field-border: rgba(185,167,224, 0.16);
-  --al-text: #f5ebdd;
-  color: #f5ebdd;
-  background-color: #15132b !important;
+  --al-field-border: rgba(127,224,196, 0.16);
+  --al-text: #e6f4ef;
+  color: #e6f4ef;
+  background-color: #0e2626 !important;
   /* Faint stars, like the scattered particles of the start page. */
   background-image:
-    radial-gradient(1px 1px at 12% 18%, rgba(185,167,224, 0.55), transparent 60%),
-    radial-gradient(1px 1px at 78% 9%, rgba(185,167,224, 0.45), transparent 60%),
-    radial-gradient(1.2px 1.2px at 64% 36%, rgba(185,167,224, 0.4), transparent 60%),
-    radial-gradient(1px 1px at 28% 62%, rgba(185,167,224, 0.35), transparent 60%),
-    radial-gradient(1px 1px at 88% 71%, rgba(185,167,224, 0.45), transparent 60%),
-    radial-gradient(1.2px 1.2px at 42% 88%, rgba(185,167,224, 0.35), transparent 60%),
-    radial-gradient(1px 1px at 6% 82%, rgba(185,167,224, 0.4), transparent 60%),
-    radial-gradient(1px 1px at 52% 6%, rgba(185,167,224, 0.3), transparent 60%) !important;
+    radial-gradient(1px 1px at 12% 18%, rgba(127,224,196, 0.55), transparent 60%),
+    radial-gradient(1px 1px at 78% 9%, rgba(127,224,196, 0.45), transparent 60%),
+    radial-gradient(1.2px 1.2px at 64% 36%, rgba(127,224,196, 0.4), transparent 60%),
+    radial-gradient(1px 1px at 28% 62%, rgba(127,224,196, 0.35), transparent 60%),
+    radial-gradient(1px 1px at 88% 71%, rgba(127,224,196, 0.45), transparent 60%),
+    radial-gradient(1.2px 1.2px at 42% 88%, rgba(127,224,196, 0.35), transparent 60%),
+    radial-gradient(1px 1px at 6% 82%, rgba(127,224,196, 0.4), transparent 60%),
+    radial-gradient(1px 1px at 52% 6%, rgba(127,224,196, 0.3), transparent 60%) !important;
   background-size: 260px 260px !important;
 }
 
@@ -47,34 +47,34 @@ html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-auth-shell__panel {
 
 html[data-lv] body:has(.ttm-app-login),
 html[data-lv]:has(.ttm-app-login) {
-  background-color: #15132b !important;
+  background-color: #0e2626 !important;
 }
 
 /* Wizard: accent for chips, choices, checkboxes and cards of every step. */
 html[data-lv] .ttm-app-reg {
   --accent: var(--ql-lilac);
-  --accent-soft-bg: rgba(185,167,224, 0.12);
-  --accent-soft-border: rgba(185,167,224, 0.45);
+  --accent-soft-bg: rgba(127,224,196, 0.12);
+  --accent-soft-border: rgba(127,224,196, 0.45);
   --primary: var(--ql-lilac);
-  --ring: rgba(185,167,224, 0.5);
+  --ring: rgba(127,224,196, 0.5);
 }
 
 html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__title {
   font-weight: 300 !important;
   letter-spacing: -0.02em;
-  color: #f5ebdd;
+  color: #e6f4ef;
 }
 
 html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__subtitle {
   font-weight: 300;
-  color: #a39db3;
+  color: #9fc2b9;
 }
 
 /* Progress: thin pale-violet segments. */
 html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-progress__segment {
   height: 3px;
   border-radius: 2px;
-  background: rgba(185,167,224, 0.14);
+  background: rgba(127,224,196, 0.14);
 }
 
 html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-progress__segment--active {
@@ -87,18 +87,18 @@ html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__field {
 }
 
 html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__field:focus-within {
-  border-color: rgba(185,167,224, 0.55) !important;
-  box-shadow: 0 0 0 3px rgba(185,167,224, 0.14) !important;
+  border-color: rgba(127,224,196, 0.55) !important;
+  box-shadow: 0 0 0 3px rgba(127,224,196, 0.14) !important;
 }
 
 html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__icon,
 html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__eye {
-  color: #a39db3;
+  color: #9fc2b9;
 }
 
 /* Main button: the start page's pale-violet pill with dark text. */
 html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-actions {
-  background: linear-gradient(to top, #15132b 60%, rgba(21,19,43, 0));
+  background: linear-gradient(to top, #0e2626 60%, rgba(14,38,38, 0));
 }
 
 html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-actions > button {
@@ -108,7 +108,7 @@ html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-actions > button {
 
 html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-actions > button:last-child {
   background: var(--ql-lilac) !important;
-  color: #15132b !important;
+  color: #0e2626 !important;
   box-shadow: none !important;
 }
 
@@ -117,14 +117,14 @@ html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-actions > button:last-child:acti
 }
 
 html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-actions > button:first-child:not(:last-child) {
-  border: 1px solid rgba(185,167,224, 0.22) !important;
+  border: 1px solid rgba(127,224,196, 0.22) !important;
   background: rgba(255, 255, 255, 0.03) !important;
-  color: #f5ebdd !important;
+  color: #e6f4ef !important;
 }
 
 /* "Already have an account? Sign in" — as on the start page. */
 html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__signup {
-  color: #a39db3;
+  color: #9fc2b9;
   font-weight: 300;
 }
 
@@ -154,7 +154,7 @@ html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__logo {
 html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__submit {
   background: var(--ql-lilac);
   box-shadow: none;
-  color: #15132b;
+  color: #0e2626;
   font-weight: 400;
 }
 
@@ -164,7 +164,7 @@ html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__forgot {
 }
 
 html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__remember {
-  color: #a39db3;
+  color: #9fc2b9;
   font-weight: 300;
 }
 
@@ -191,7 +191,7 @@ html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__field {
   min-height: 3.4rem;
   padding-left: 0.15rem;
   border-width: 0 0 1px;
-  border-color: rgba(185,167,224, 0.24);
+  border-color: rgba(127,224,196, 0.24);
   border-radius: 0;
   background: none;
   -webkit-backdrop-filter: none;
@@ -214,25 +214,25 @@ html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__field:focus-within {
    switcher a white pill. Same treatment as the start page. */
 html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-app-back.ttm-app-back,
 html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-auth-nav__brand {
-  color: #f5ebdd;
+  color: #e6f4ef;
 }
 html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-app-back.ttm-app-back {
-  border-color: rgba(185,167,224, 0.14);
+  border-color: rgba(127,224,196, 0.14);
   background: rgba(255, 255, 255, 0.04);
 }
 html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-lang-switcher > div > button {
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   background: rgba(255, 255, 255, 0.06) !important;
-  color: #f5ebdd !important;
+  color: #e6f4ef !important;
   box-shadow: none !important;
 }
 html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-lang-switcher [role="listbox"] {
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  background: #17121f !important;
+  background: #131e1b !important;
 }
 html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-lang-switcher [role="option"],
 html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-lang-switcher [role="option"] span {
-  color: #f5ebdd !important;
+  color: #e6f4ef !important;
 }
 html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-lang-switcher [role="option"][aria-selected="true"] {
   color: var(--ql-lilac) !important;
@@ -242,54 +242,54 @@ html[data-lv] .ttm-auth-shell:has(.ttm-app-login) .ttm-lang-switcher [role="opti
    The night sky of the start page in both themes, the start page's warm ink, the title in
    Cormorant Garamond and its warm-light pill button with dark text. Form and logic unchanged. */
 html[data-lv] body .ttm-auth-shell.ttm-auth-shell:has(.ttm-app-login) {
-  --lv-text: #f5ebdd;
-  --lv-text-2: rgba(245,235,221, 0.72);
-  --lv-text-3: rgba(245,235,221, 0.55);
-  --lv-surface: rgba(245,235,221, 0.07);
-  --lv-surface-raised: rgba(245,235,221, 0.12);
+  --lv-text: #e6f4ef;
+  --lv-text-2: rgba(230,244,239, 0.72);
+  --lv-text-3: rgba(230,244,239, 0.55);
+  --lv-surface: rgba(230,244,239, 0.07);
+  --lv-surface-raised: rgba(230,244,239, 0.12);
   --lv-pink: var(--ql-lilac);
   --lv-purple: var(--ql-lilac);
-  --lv-border: rgba(245,235,221, 0.16);
-  --lv-border-strong: rgba(245,235,221, 0.28);
-  --lv-gradient: linear-gradient(#f5ebdd, #f5ebdd);
-  --lv-on-accent: #15132b;
-  --lv-focus: 0 0 0 3px rgba(185,167,224, 0.35);
-  --al-field-bg: rgba(245,235,221, 0.05);
-  --al-field-border: rgba(245,235,221, 0.18);
-  --al-text: #f5ebdd;
-  color: #f5ebdd;
-  background-color: #15132b !important;
+  --lv-border: rgba(230,244,239, 0.16);
+  --lv-border-strong: rgba(230,244,239, 0.28);
+  --lv-gradient: linear-gradient(#e6f4ef, #e6f4ef);
+  --lv-on-accent: #0e2626;
+  --lv-focus: 0 0 0 3px rgba(127,224,196, 0.35);
+  --al-field-bg: rgba(230,244,239, 0.05);
+  --al-field-border: rgba(230,244,239, 0.18);
+  --al-text: #e6f4ef;
+  color: #e6f4ef;
+  background-color: #0e2626 !important;
   background-image:
-    radial-gradient(1px 1px at 12% 18%, rgba(245,235,221, 0.55), transparent 60%),
-    radial-gradient(1px 1px at 78% 9%, rgba(245,235,221, 0.45), transparent 60%),
-    radial-gradient(1.2px 1.2px at 64% 36%, rgba(245,235,221, 0.4), transparent 60%),
-    radial-gradient(1px 1px at 28% 62%, rgba(245,235,221, 0.3), transparent 60%),
-    linear-gradient(180deg, #15132b 0%, #211c38 55%, #302746 100%) !important;
+    radial-gradient(1px 1px at 12% 18%, rgba(230,244,239, 0.55), transparent 60%),
+    radial-gradient(1px 1px at 78% 9%, rgba(230,244,239, 0.45), transparent 60%),
+    radial-gradient(1.2px 1.2px at 64% 36%, rgba(230,244,239, 0.4), transparent 60%),
+    radial-gradient(1px 1px at 28% 62%, rgba(230,244,239, 0.3), transparent 60%),
+    linear-gradient(180deg, #0e2626 0%, #133331 55%, #1e4744 100%) !important;
   background-size: 260px 260px, 260px 260px, 260px 260px, 260px 260px, 100% 100% !important;
   background-attachment: fixed !important;
 }
 
 html[data-lv] body:has(.ttm-app-login),
 html[data-lv]:has(.ttm-app-login) {
-  background-color: #302746 !important;
+  background-color: #1e4744 !important;
 }
 
 html[data-lv] body .ttm-app-login.ttm-app-login .ttm-app-login__title {
   font-size: clamp(1.9rem, 8.5vw, 2.3rem) !important;
   font-weight: 500 !important;
-  color: #f5ebdd !important;
+  color: #e6f4ef !important;
 }
 
 html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__subtitle {
-  color: rgba(245,235,221, 0.72) !important;
+  color: rgba(230,244,239, 0.72) !important;
 }
 
 html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__submit,
 html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-actions > button:last-child {
   border: 0 !important;
-  background: #f5ebdd !important;
+  background: #e6f4ef !important;
   box-shadow: none !important;
-  color: #15132b !important;
+  color: #0e2626 !important;
 }
 
 html[data-lv] .ttm-app-login.ttm-app-login .ttm-app-login__signup a,
@@ -304,7 +304,7 @@ html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-progress__segment--active {
 
 /* The sticky step buttons fade into the bottom of the night sky, not into black. */
 html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-actions {
-  background: linear-gradient(rgba(59, 42, 107, 0), rgb(59, 42, 107) 40%) !important;
+  background: linear-gradient(rgba(49, 100, 85, 0), rgb(49, 100, 85) 40%) !important;
 }
 
 /* ── Quiet Luxury: sign-in, sign-up, password recovery ─────────────────────────
@@ -312,16 +312,16 @@ html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-actions {
    light theme (pale blue, ink text, deep-violet button). Form and logic unchanged. */
 html[data-lv] body .ttm-auth-shell.ttm-auth-shell:has(.ttm-app-login) {
   background-image:
-    radial-gradient(1px 1px at 12% 18%, rgba(245,235,221, 0.45), transparent 60%),
-    radial-gradient(1px 1px at 78% 9%, rgba(245,235,221, 0.35), transparent 60%),
-    radial-gradient(1.2px 1.2px at 64% 36%, rgba(245,235,221, 0.3), transparent 60%),
-    radial-gradient(1px 1px at 28% 62%, rgba(245,235,221, 0.25), transparent 60%),
-    linear-gradient(180deg, #15132b 0%, #1b1834 60%, #211c38 100%) !important;
+    radial-gradient(1px 1px at 12% 18%, rgba(230,244,239, 0.45), transparent 60%),
+    radial-gradient(1px 1px at 78% 9%, rgba(230,244,239, 0.35), transparent 60%),
+    radial-gradient(1.2px 1.2px at 64% 36%, rgba(230,244,239, 0.3), transparent 60%),
+    radial-gradient(1px 1px at 28% 62%, rgba(230,244,239, 0.25), transparent 60%),
+    linear-gradient(180deg, #0e2626 0%, #12302f 60%, #133331 100%) !important;
 }
 
 html[data-lv] body:has(.ttm-app-login),
 html[data-lv]:has(.ttm-app-login) {
-  background-color: #211c38 !important;
+  background-color: #133331 !important;
 }
 
 html[data-lv] body .ttm-app-login.ttm-app-login .ttm-app-login__submit,
@@ -331,7 +331,7 @@ html[data-lv] body .ttm-app-reg.ttm-app-reg .ttm-reg-actions > button:last-child
 }
 
 html[data-lv] .ttm-app-reg.ttm-app-reg .ttm-reg-actions {
-  background: linear-gradient(rgba(33, 28, 56, 0), #211c38 40%) !important;
+  background: linear-gradient(rgba(15, 43, 41, 0), #133331 40%) !important;
 }
 
 /* Light theme. */
@@ -345,7 +345,7 @@ html[data-lv][data-lv-theme="light"] body .ttm-auth-shell.ttm-auth-shell:has(.tt
   --lv-border-strong: var(--ql-line);
   --lv-gradient: linear-gradient(var(--ql-accent), var(--ql-accent));
   --lv-on-accent: var(--ql-accent-ink);
-  --lv-focus: 0 0 0 3px rgba(107, 88, 168, 0.3);
+  --lv-focus: 0 0 0 3px rgba(31, 143, 116, 0.3);
   --al-field-bg: var(--ql-surface);
   --al-field-border: var(--ql-line);
   --al-text: var(--ql-text);

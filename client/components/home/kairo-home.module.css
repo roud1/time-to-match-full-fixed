@@ -1,6 +1,6 @@
 /* Kairo start page, "Сутки" design: the night sky just before dawn — deep indigo at the top, a warm
-   glow rising at the horizon behind the buttons. Palette: night #15132b → #302746, dawn glow var(--ql-lilac),
-   warm light #f5ebdd (text, particles), soft peach var(--ql-lilac). Headline, timer and button use Cormorant Garamond.
+   glow rising at the horizon behind the buttons. Palette: night #0e2626 → #1e4744, dawn glow var(--ql-lilac),
+   warm light #e6f4ef (text, particles), soft peach var(--ql-lilac). Headline, timer and button use Cormorant Garamond.
    Typeface and weights come from the global Kairo typography (app/typography.css).
 
    Proportional layout: every size is written in "design pixels" of the 390 × 844 reference
@@ -10,11 +10,11 @@
    below a readable minimum. */
 
 .page {
-  --lvh-bg: #15132b;
+  --lvh-bg: #0e2626;
   --lvh-accent: var(--ql-lilac);
-  --lvh-text: #f5ebdd;
-  --lvh-muted: rgba(245,235,221, 0.72);
-  --lvh-ink: #15132b;
+  --lvh-text: #e6f4ef;
+  --lvh-muted: rgba(230,244,239, 0.72);
+  --lvh-ink: #0e2626;
   --u: clamp(0.5px, min(calc(100vw / 390), calc(100vh / 844)), 1.1px);
   --u: clamp(0.5px, min(calc(100vw / 390), calc(100dvh / 844)), 1.1px);
   /* Pinned to the screen edges rather than sized with 100vh/100dvh: in an iPhone home-screen
@@ -41,17 +41,17 @@
   overflow-x: clip;
   background:
     /* stars */
-    radial-gradient(1.6px 1.6px at 9% 14%, rgba(245,235,221, 0.85), transparent 100%),
-    radial-gradient(1.2px 1.2px at 24% 7%, rgba(245,235,221, 0.6), transparent 100%),
-    radial-gradient(1.4px 1.4px at 37% 24%, rgba(245,235,221, 0.55), transparent 100%),
-    radial-gradient(1.2px 1.2px at 63% 5%, rgba(245,235,221, 0.6), transparent 100%),
-    radial-gradient(1.8px 1.8px at 84% 19%, rgba(245,235,221, 0.8), transparent 100%),
-    radial-gradient(1.2px 1.2px at 93% 33%, rgba(245,235,221, 0.5), transparent 100%),
-    radial-gradient(1.4px 1.4px at 5% 40%, rgba(245,235,221, 0.45), transparent 100%),
-    radial-gradient(1.2px 1.2px at 72% 44%, rgba(245,235,221, 0.4), transparent 100%),
+    radial-gradient(1.6px 1.6px at 9% 14%, rgba(230,244,239, 0.85), transparent 100%),
+    radial-gradient(1.2px 1.2px at 24% 7%, rgba(230,244,239, 0.6), transparent 100%),
+    radial-gradient(1.4px 1.4px at 37% 24%, rgba(230,244,239, 0.55), transparent 100%),
+    radial-gradient(1.2px 1.2px at 63% 5%, rgba(230,244,239, 0.6), transparent 100%),
+    radial-gradient(1.8px 1.8px at 84% 19%, rgba(230,244,239, 0.8), transparent 100%),
+    radial-gradient(1.2px 1.2px at 93% 33%, rgba(230,244,239, 0.5), transparent 100%),
+    radial-gradient(1.4px 1.4px at 5% 40%, rgba(230,244,239, 0.45), transparent 100%),
+    radial-gradient(1.2px 1.2px at 72% 44%, rgba(230,244,239, 0.4), transparent 100%),
     /* dawn rising behind the horizon */
-    radial-gradient(130% 42% at 50% 112%, rgba(185,167,224, 0.72) 0%, rgba(200, 96, 126, 0.4) 38%, rgba(91, 63, 140, 0) 72%),
-    linear-gradient(180deg, #15132b 0%, #211c38 46%, #2e2260 74%, #302746 100%);
+    radial-gradient(130% 42% at 50% 112%, rgba(127,224,196, 0.72) 0%, rgba(241, 217, 167, 0.28) 38%, rgba(14, 38, 38, 0) 72%),
+    linear-gradient(180deg, #0e2626 0%, #133331 46%, #17403d 74%, #1e4744 100%);
   color: var(--lvh-text);
   font-family: var(--kr-font);
   font-weight: 300;
@@ -62,7 +62,7 @@
 /* The same colour around the page on wide screens; no page scroll and no iOS bounce here. */
 :global(html):has(.page),
 :global(html):has(.page) body {
-  background: #15132b !important;
+  background: #0e2626 !important;
   height: 100%;
   overflow: hidden;
   overscroll-behavior: none;
@@ -71,14 +71,14 @@
 /* The light theme paints html/body with its own colour (higher specificity): keep the night sky. */
 :global(html[data-lv][data-lv-theme]):has(.page),
 :global(html[data-lv][data-lv-theme]):has(.page) body {
-  background: #15132b !important;
+  background: #0e2626 !important;
 }
 
 /* iPhone home-screen app: iOS leaves the bottom strip under the page undrawn and shows the html
    colour there. Paint it with the dawn glow at the page's bottom edge so no dark band appears. */
 :global(html[data-ios-pwa]):has(.page),
 :global(html[data-ios-pwa][data-lv][data-lv-theme]):has(.page) {
-  background: #8d5274 linear-gradient(90deg, #633a70 0%, #824973 20%, #905573 40%, #925674 50%, #905573 60%, #824973 80%, #633a70 100%) !important;
+  background: #133331 !important;
 }
 
 /* Leaving for the feed (signed-in user): a soft fade and a slight lift. */
@@ -103,18 +103,18 @@
 
 /* The shared switcher takes its colours from the light/dark theme; this screen is always dark. */
 .lang :global(.ttm-lang-switcher) > div > button {
-  border: 1px solid rgba(245,235,221, 0.2) !important;
-  background: rgba(20, 18, 56, 0.55) !important;
-  color: #f5ebdd !important;
+  border: 1px solid rgba(230,244,239, 0.2) !important;
+  background: rgba(14, 38, 38, 0.55) !important;
+  color: #e6f4ef !important;
   box-shadow: none !important;
 }
 .lang [role="listbox"] {
-  border: 1px solid rgba(245,235,221, 0.14) !important;
-  background: #211c38 !important;
+  border: 1px solid rgba(230,244,239, 0.14) !important;
+  background: #133331 !important;
 }
 .lang [role="option"],
 .lang [role="option"] span {
-  color: #f5ebdd !important;
+  color: #e6f4ef !important;
 }
 .lang [role="option"][aria-selected="true"] {
   color: var(--lvh-accent) !important;
@@ -208,9 +208,9 @@
   gap: calc(3 * var(--u));
   width: min(100% - 32px, max(248px, calc(286 * var(--u))));
   padding: calc(11 * var(--u)) calc(16 * var(--u)) calc(10 * var(--u));
-  border: 1px solid rgba(245,235,221, 0.18);
+  border: 1px solid rgba(230,244,239, 0.18);
   border-radius: calc(22 * var(--u));
-  background: rgba(20, 18, 56, 0.62);
+  background: rgba(14, 38, 38, 0.62);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
@@ -263,7 +263,7 @@
 }
 
 .features li + li {
-  border-left: 1px solid rgba(245,235,221, 0.14);
+  border-left: 1px solid rgba(230,244,239, 0.14);
 }
 
 .features svg {
@@ -290,7 +290,7 @@
   color: var(--lvh-ink);
   font-size: max(14px, calc(15.5 * var(--u))) !important;
   font-weight: 500 !important;
-  box-shadow: 0 12px 40px -12px rgba(185,167,224, 0.55);
+  box-shadow: 0 12px 40px -12px rgba(127,224,196, 0.55);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.15s ease, filter 0.15s ease;
@@ -418,24 +418,24 @@
 }
 
 /* ── Quiet Luxury ───────────────────────────────────────────────────────────────
-   Dark: the night stays, but calm — no pink dawn, only a faint lilac light at the horizon.
-   Light: the page follows the light theme (pale blue), with ink text and a deep-violet button;
-   the particle scene switches to violet ink by itself (particle-scene.tsx). */
+   Dark: deep teal night, calm — only a faint mint light at the horizon (Orbit palette).
+   Light: the page follows the light theme (mint paper), with teal ink and a deep-teal button;
+   the particle scene switches to teal ink by itself (particle-scene.tsx). */
 .page {
   background:
-    radial-gradient(1.6px 1.6px at 9% 14%, rgba(245,235,221, 0.7), transparent 100%),
-    radial-gradient(1.2px 1.2px at 24% 7%, rgba(245,235,221, 0.5), transparent 100%),
-    radial-gradient(1.4px 1.4px at 37% 24%, rgba(245,235,221, 0.45), transparent 100%),
-    radial-gradient(1.2px 1.2px at 63% 5%, rgba(245,235,221, 0.5), transparent 100%),
-    radial-gradient(1.8px 1.8px at 84% 19%, rgba(245,235,221, 0.65), transparent 100%),
-    radial-gradient(1.2px 1.2px at 93% 33%, rgba(245,235,221, 0.4), transparent 100%),
-    radial-gradient(120% 36% at 50% 110%, rgba(185,167,224, 0.28) 0%, rgba(185,167,224, 0) 70%),
-    linear-gradient(180deg, #15132b 0%, #1b1834 60%, #211c38 100%);
+    radial-gradient(1.6px 1.6px at 9% 14%, rgba(230,244,239, 0.7), transparent 100%),
+    radial-gradient(1.2px 1.2px at 24% 7%, rgba(230,244,239, 0.5), transparent 100%),
+    radial-gradient(1.4px 1.4px at 37% 24%, rgba(230,244,239, 0.45), transparent 100%),
+    radial-gradient(1.2px 1.2px at 63% 5%, rgba(230,244,239, 0.5), transparent 100%),
+    radial-gradient(1.8px 1.8px at 84% 19%, rgba(230,244,239, 0.65), transparent 100%),
+    radial-gradient(1.2px 1.2px at 93% 33%, rgba(230,244,239, 0.4), transparent 100%),
+    radial-gradient(120% 36% at 50% 110%, rgba(127,224,196, 0.28) 0%, rgba(127,224,196, 0) 70%),
+    linear-gradient(180deg, #0e2626 0%, #12302f 60%, #133331 100%);
 }
 
 :global(html[data-ios-pwa]):has(.page),
 :global(html[data-ios-pwa][data-lv][data-lv-theme]):has(.page) {
-  background: #241e3d !important;
+  background: #133331 !important;
 }
 
 :global(html[data-lv][data-lv-theme="light"]) .page {
@@ -444,7 +444,7 @@
   --lvh-muted: var(--ql-text-2);
   --lvh-ink: var(--ql-accent-ink);
   background:
-    radial-gradient(120% 36% at 50% 110%, rgba(107,88,168, 0.16) 0%, rgba(107,88,168, 0) 70%),
+    radial-gradient(120% 36% at 50% 110%, rgba(31,143,116, 0.16) 0%, rgba(31,143,116, 0) 70%),
     linear-gradient(180deg, var(--ql-bg) 0%, var(--kr-sky-end, var(--ql-bg)) 100%);
 }
 
@@ -484,6 +484,8 @@
 }
 
 :global(html[data-lv]) body .page .cta {
+  background: var(--ql-accent);
+  color: var(--ql-accent-ink);
   border-radius: var(--ql-r-btn, 15px);
   font-weight: 600 !important;
   box-shadow: none;

@@ -100,12 +100,21 @@ test.describe("Chats: Сутки design @db", () => {
           else await expect(left).not.toHaveClass(/is-low/)
         }
 
+        // Orbit: one time ring per match above the list; the centre names the match that ends first.
+        const rings = page.locator(".kr-time-rings")
+        await expect(rings).toHaveAttribute("aria-label", "Время ваших мэтчей: 3")
+        await expect(rings.locator(".kr-time-rings__arc")).toHaveCount(3)
+        await expect(rings.locator(".kr-time-rings__arc.is-late")).toHaveCount(1)
+        await expect(rings.locator(".kr-time-rings__centre")).toContainText("1 ч")
+        await expect(rings.locator(".kr-time-rings__centre")).toContainText("Кирилл")
+        if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/chats-${theme}.png` })
+
         // Title in the UI font; the calm background behind the list.
         const title = page.locator(".ttm-app-chats__title")
-        expect(await title.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Manrope")
+        expect(await title.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Onest")
         const bg = await page.locator(".ttm-native-app--chat").evaluate((el) => getComputedStyle(el).backgroundImage)
         expect(bg).toContain("linear-gradient")
-        if (theme === "dark") expect(bg).toContain("rgb(21, 19, 43)")
+        if (theme === "dark") expect(bg).toContain("rgb(14, 38, 38)")
 
         // A row still opens the conversation.
         await page.locator(".ttm-app-chats__row", { hasText: "Дима" }).click()

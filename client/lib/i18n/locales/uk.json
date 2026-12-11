@@ -1667,5 +1667,13 @@
   "verifyGesture_nose_touch": "Торкніться кінчика носа вказівним пальцем",
   "verifyGesture_ok_sign": "Покажіть жест «OK» (кільце з великого та вказівного пальців)",
   "verifyGesture_thumbs_up": "Підніміть великий палець угору біля щоки",
-  "verifyGesture_open_palm": "Покажіть камері відкриту долоню"
+  "verifyGesture_open_palm": "Покажіть камері відкриту долоню",
+  "dailyOrbitAria": "Люди дня навколо вас",
+  "dailyOrbitYou": "Ви",
+  "dailyOrbitSelectAria": "Показати: {name}",
+  "dailyOrbitLegendNear": "ближче до центру — живе ближче",
+  "dailyOrbitLegendCommon": "більше — більше спільного",
+  "chatsRingsAria": "Час ваших метчів: {count}",
+  "chatsRingsCaption": "Кожне кільце — метч. Воно тане, поки ви мовчите.",
+  "krMatchOrbits": "Ваші орбіти перетнулись"
 }

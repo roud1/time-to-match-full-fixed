@@ -57,7 +57,7 @@ export default function TermsPage() {
         </Section>
 
         <Section title="9. Contact">
-          <p>For legal matters: <a href="mailto:legal@timetomatch.app" className="text-[var(--lv-pink,#c9b8ff)] underline underline-offset-2">legal@timetomatch.app</a></p>
+          <p>For legal matters: <a href="mailto:legal@timetomatch.app" className="text-[var(--lv-pink,#bff8e7)] underline underline-offset-2">legal@timetomatch.app</a></p>
         </Section>
 
         <p className="mt-10">

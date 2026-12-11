@@ -19,7 +19,7 @@
 [data-rel-personality="deep_sync"] {
   --rel-aura-glow: rgba(180, 200, 255, 0.28);
   --rel-aura-from: rgba(140, 160, 230, 0.16);
-  --rel-aura-to: rgba(50, 45, 90, 0.08);
+  --rel-aura-to: rgba(50, 86, 75, 0.08);
 }
 
 [data-rel-personality="emotional_chaos"] {
@@ -35,9 +35,9 @@
 
 [data-rel-personality="magnetic_chemistry"],
 [data-rel-personality="intense_attraction"] {
-  --rel-aura-glow: rgba(200, 170, 255, 0.34);
-  --rel-aura-from: rgba(160, 120, 255, 0.2);
-  --rel-aura-to: rgba(70, 50, 120, 0.1);
+  --rel-aura-glow: rgba(178, 246, 226, 0.34);
+  --rel-aura-from: rgba(134, 242, 209, 0.2);
+  --rel-aura-to: rgba(57, 113, 96, 0.1);
 }
 
 [data-rel-personality="night_energy"] {
