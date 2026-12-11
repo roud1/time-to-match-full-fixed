@@ -109,6 +109,8 @@ test.describe("Admin test profile @db", () => {
         baseURL,
       })
       const page = await ctx.newPage()
+      // The full feed (one card at a time); the app opens on today's picks by default.
+      await page.addInitScript(() => sessionStorage.setItem("kairo-feed-mode", "all"))
       let discoverCalls = 0
       page.on("request", (req) => {
         if (new URL(req.url()).pathname === "/api/discover") discoverCalls++

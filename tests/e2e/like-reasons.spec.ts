@@ -150,6 +150,8 @@ test.describe("Story card and like reasons @db", () => {
         localStorage.setItem("locale", "uk")
       })
       const page = await browserCtx.newPage()
+      // The full feed (one card at a time); the app opens on today's picks by default.
+      await page.addInitScript(() => sessionStorage.setItem("kairo-feed-mode", "all"))
       await page.goto("/app")
 
       const name = page.locator(".ttm-app-swipe__name").first()
@@ -248,6 +250,8 @@ test.describe("Story card and like reasons @db", () => {
       await browserCtx.addCookies([{ name: "ttm-locale", value: "uk", url: baseURL }])
       await browserCtx.addInitScript(() => localStorage.setItem("locale", "uk"))
       const page = await browserCtx.newPage()
+      // The full feed (one card at a time); the app opens on today's picks by default.
+      await page.addInitScript(() => sessionStorage.setItem("kairo-feed-mode", "all"))
       await page.goto("/app")
       const name = page.locator(".ttm-app-swipe__name").first()
       for (let i = 0; i < 25; i++) {

@@ -35,6 +35,7 @@ export const AI_FEATURES = [
   "connection_analysis",
   "pulse_chat",
   "admin_check",
+  "daily_picks",
 ] as const
 
 export type AiCompletion = {
@@ -179,6 +180,10 @@ class TestProvider implements AiProvider {
     }
     if (req.system.includes("Kairo AI")) return reply(`Test guide reply (${(req.history?.length ?? 0) + 1} turns).`)
     if (req.system.includes("health check")) return reply("OK")
+    if (req.system.includes("Kairo's matchmaker")) {
+      const numbers = [...req.user.matchAll(/^(\d+): /gm)].map((m) => m[1])
+      return reply(JSON.stringify(Object.fromEntries(numbers.map((n) => [n, `Test reason ${n}: you would get along.`]))))
+    }
     const lines = req.user.split("\n").filter((l) => /^(Me|Them): /.test(l)).length
     return {
       text: JSON.stringify({

@@ -14,6 +14,7 @@ import { discoverProfileToSwipe } from "@/client/lib/discover/map-profile"
 import type { DiscoverFilters } from "@/client/lib/discover/types"
 import { loadDiscoverFilters, saveDiscoverFilters } from "@/client/lib/discover/filters-storage"
 import { SwipeDeck } from "@/client/components/app/swipe-deck"
+import { DailyPicks } from "@/client/components/app/daily-picks"
 import { DiscoverAmbient } from "@/client/components/discover/discover-ambient"
 import { DiscoverToolbar } from "@/client/components/discover/discover-toolbar"
 import { DiscoverFiltersModal } from "@/client/components/discover/discover-filters-modal"
@@ -33,9 +34,23 @@ import { fetchSubscriptionSummary, activateProfileBoost } from "@/client/lib/mon
 import type { SubscriptionApiResponse } from "@/client/lib/monetization/types"
 import { reviveProfilePresence } from "@/client/lib/profile-life-store"
 import { useLuviaUi } from "@/client/hooks/use-ttm-app"
-import { ChevronDown, MapPin, SlidersHorizontal } from "lucide-react"
+import { ChevronDown, ChevronLeft, MapPin, SlidersHorizontal } from "lucide-react"
 import { cn } from "@/client/lib/utils"
 import "@/client/components/app/app-feed.css"
+import "@/client/components/app/daily-picks.css"
+
+/** "daily": today's picks (default); "all": every profile, one card at a time. Kept per session. */
+type FeedMode = "daily" | "all"
+const FEED_MODE_KEY = "kairo-feed-mode"
+
+function readFeedMode(): FeedMode {
+  try {
+    return sessionStorage.getItem(FEED_MODE_KEY) === "all" ? "all" : "daily"
+  } catch {
+    return "daily"
+  }
+}
+
 export function DiscoverPanel() {
   const { t, locale, location } = useI18n()
   const { openUpgrade } = usePremiumUpgrade()
@@ -50,6 +65,18 @@ export function DiscoverPanel() {
   const [deckEmptyReason, setDeckEmptyReason] = useState<"swiped" | "filters" | null>(null)
   const [deckRefreshing, setDeckRefreshing] = useState(false)
   const [subscription, setSubscription] = useState<SubscriptionApiResponse | null>(null)
+  // Unknown until the saved choice is read (no request for the wrong mode in between).
+  const [feedMode, setFeedModeState] = useState<FeedMode | null>(null)
+  const setFeedMode = useCallback((mode: FeedMode) => {
+    setFeedModeState(mode)
+    try {
+      sessionStorage.setItem(FEED_MODE_KEY, mode)
+    } catch {
+      /* private mode: the choice lasts until reload */
+    }
+  }, [])
+  const showDaily = inApp && feedMode === "daily"
+  const modeKnown = !inApp || feedMode !== null
   const justLoadedEmpty = useRef(false)
   // Profile-life updates fire on every recorded tap; they only re-check the profile gate and must
   // not reload the deck and subscription from the server each time.
@@ -143,7 +170,11 @@ export function DiscoverPanel() {
   }, [])
 
   useEffect(() => {
-    if (!hydrated) return
+    if (hydrated) setFeedModeState(readFeedMode())
+  }, [hydrated])
+
+  useEffect(() => {
+    if (!hydrated || showDaily || !modeKnown) return
     let cancelled = false
     void reloadDeck().then(() => {
       if (cancelled) return
@@ -151,7 +182,7 @@ export function DiscoverPanel() {
     return () => {
       cancelled = true
     }
-  }, [hydrated, reloadDeck])
+  }, [hydrated, reloadDeck, showDaily, modeKnown])
 
   const handleProfilesChange = useCallback(
     (update: SwipeProfile[] | ((prev: SwipeProfile[]) => SwipeProfile[])) => {
@@ -164,7 +195,7 @@ export function DiscoverPanel() {
   )
 
   useEffect(() => {
-    if (!hydrated || !deckBooted || profiles.length > 0) return
+    if (!hydrated || !deckBooted || profiles.length > 0 || showDaily) return
     if (justLoadedEmpty.current) {
       justLoadedEmpty.current = false
       return
@@ -183,7 +214,7 @@ export function DiscoverPanel() {
       )
       setProfiles(deck)
     })
-  }, [hydrated, deckBooted, profiles.length, loadDeck, locale, location.position, filters])
+  }, [hydrated, deckBooted, profiles.length, loadDeck, locale, location.position, filters, showDaily])
 
   const handleRevive = () => {
     reviveProfilePresence()
@@ -232,6 +263,10 @@ export function DiscoverPanel() {
         inApp ? (
           <div className="ttm-app-feed">
             {dialogs}
+            <button type="button" className="kr-feed-back" onClick={() => setFeedMode("daily")}>
+              <ChevronLeft aria-hidden strokeWidth={1.8} />
+              {t("dailyBackToPicks")}
+            </button>
             <AppFeedFilterChips filters={filters} onOpen={() => setFiltersOpen(true)} />
             <div className="ttm-app-feed__deck">{card}</div>
             {actions}
@@ -272,6 +307,12 @@ export function DiscoverPanel() {
     </SwipeDeck>
   )
 
+  const feed = !modeKnown ? null : showDaily ? (
+    <DailyPicks filters={filters} onOpenFilters={() => setFiltersOpen(true)} onShowAll={() => setFeedMode("all")} />
+  ) : (
+    deck
+  )
+
   return (
     <div className="discover-panel-root flex flex-col h-full min-h-0 overflow-hidden">
       <DiscoverAmbient />
@@ -283,15 +324,15 @@ export function DiscoverPanel() {
         onApply={(next) => {
           setFilters(next)
           saveDiscoverFilters(next)
-          void reloadDeck(next)
+          if (!showDaily) void reloadDeck(next)
         }}
       />
       {profileLife ? (
         <ProfileLifeDiscoverGate life={profileLife} onRevive={handleRevive}>
-          <DiscoverProfileGate status={profileGate}>{deck}</DiscoverProfileGate>
+          <DiscoverProfileGate status={profileGate}>{feed}</DiscoverProfileGate>
         </ProfileLifeDiscoverGate>
       ) : (
-        <DiscoverProfileGate status={profileGate}>{deck}</DiscoverProfileGate>
+        <DiscoverProfileGate status={profileGate}>{feed}</DiscoverProfileGate>
       )}
     </div>
   )

@@ -132,12 +132,18 @@ export async function listEligibleCandidates(input: {
   filters: DiscoverFilters
   cursor?: string | null
   limit?: number
+  /**
+   * Load exactly these people (daily picks already chosen): people the viewer liked or skipped
+   * stay in, everything else (active, photo, blocks, admin-only) still applies.
+   */
+  onlyIds?: string[]
 }): Promise<DiscoverCandidateRow[]> {
   const db = getDb()
   if (!db) return []
 
   const pageLimit = Math.min(Math.max(input.limit ?? 40, 1), 120)
   const cursor = input.cursor?.trim() || null
+  const onlyIds = input.onlyIds ?? null
 
   return db<DiscoverCandidateRow[]>`
     SELECT
@@ -174,14 +180,15 @@ export async function listEligibleCandidates(input: {
         OR EXISTS (SELECT 1 FROM users v WHERE v.id = ${input.viewerId} AND v.role = 'admin')
       )
       AND (${cursor}::uuid IS NULL OR u.id > ${cursor})
-      AND NOT EXISTS (
+      AND (${onlyIds === null} OR u.id = ANY(${onlyIds ?? []}::uuid[]))
+      AND (${onlyIds !== null} OR NOT EXISTS (
         SELECT 1 FROM likes l
         WHERE l.from_user = ${input.viewerId} AND l.to_user = u.id
-      )
-      AND NOT EXISTS (
+      ))
+      AND (${onlyIds !== null} OR NOT EXISTS (
         SELECT 1 FROM discover_passes p
         WHERE p.from_user = ${input.viewerId} AND p.to_user = u.id
-      )
+      ))
       AND NOT EXISTS (
         SELECT 1 FROM user_blocks b
         WHERE (b.blocker_id = ${input.viewerId} AND b.blocked_id = u.id)
@@ -344,6 +351,20 @@ async function candidatesFromRows(
   }
 
   return result
+}
+
+/** Cards for people already picked for the viewer (no gender / age / distance filter, no swipe exclusion). */
+export async function loadCandidatesByIds(input: {
+  viewerId: string
+  ids: string[]
+  viewerLat?: number | null
+  viewerLng?: number | null
+}): Promise<Array<CandidateProfile & ActivitySignals>> {
+  if (input.ids.length === 0) return []
+  const rows = await listEligibleCandidates({ viewerId: input.viewerId, filters: {}, onlyIds: input.ids, limit: 120 })
+  if (rows.length === 0) return []
+  const viewerInterestRows = (await getInterestsForUsers([input.viewerId])).get(input.viewerId) ?? []
+  return candidatesFromRows(rows, { filters: {}, viewerLat: input.viewerLat, viewerLng: input.viewerLng }, viewerInterestRows)
 }
 
 export async function getViewerInterestIds(viewerId: string): Promise<number[]> {

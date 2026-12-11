@@ -1,0 +1,400 @@
+/* Daily picks ("Сьогодні для вас"): the app's feed — a short list of people a day, one person
+   with the reason Kairo picked them, "Not now" / "Meet", and the countdown to the next set. */
+
+.kr-daily {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 16px 16px;
+  color: var(--ql-text, #f5ebdd);
+  font-family: var(--ql-font, inherit);
+  -webkit-overflow-scrolling: touch;
+}
+
+.kr-daily__head {
+  padding: 4px 4px 0;
+}
+
+.kr-daily__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.kr-daily__sub {
+  margin: 6px 0 0;
+  font-size: var(--ql-fs-meta, 13.5px);
+  line-height: 1.45;
+  color: var(--ql-text-2, #a39db3);
+}
+
+.kr-daily__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kr-daily__pick {
+  display: flex;
+  width: 100%;
+  min-height: 112px;
+  overflow: hidden;
+  border: 1px solid var(--ql-line, #383149);
+  border-radius: var(--ql-r-card, 18px);
+  background: var(--ql-surface, #211c38);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ql-ease, ease);
+}
+
+.kr-daily__pick:hover,
+.kr-daily__pick:focus-visible {
+  border-color: rgba(var(--ql-lilac-rgb, 185, 167, 224), 0.6);
+}
+
+.kr-daily__pick:focus-visible {
+  outline: 2px solid var(--ql-lilac, #b9a7e0);
+  outline-offset: 2px;
+}
+
+.kr-daily__pick.is-decided {
+  opacity: 0.62;
+}
+
+.kr-daily__photo {
+  position: relative;
+  flex: 0 0 88px;
+  min-height: 112px;
+  background: var(--ql-surface-2, #302746);
+}
+
+.kr-daily__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.kr-daily__pick-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 14px;
+}
+
+.kr-daily__name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.kr-daily__line {
+  display: flex;
+  gap: 7px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ql-text, #f5ebdd);
+}
+
+.kr-daily__line svg,
+.kr-daily__ai svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  color: var(--ql-lilac, #b9a7e0);
+}
+
+.kr-daily__line > span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.kr-daily__status {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 9px;
+  background: rgba(var(--ql-lilac-rgb, 185, 167, 224), 0.14);
+  color: var(--ql-lilac, #b9a7e0);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.kr-daily__status.is-matched {
+  background: var(--ql-lilac, #b9a7e0);
+  color: var(--ql-accent-ink, #15132b);
+}
+
+.kr-daily__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  padding-top: 4px;
+}
+
+.kr-daily__all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: var(--ql-tap, 48px);
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--ql-lilac, #b9a7e0);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kr-daily__all svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* One person */
+.kr-daily--one {
+  overflow: hidden;
+  gap: 10px;
+}
+
+.kr-daily__back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 2px;
+  min-height: 40px;
+  padding: 0 10px 0 2px;
+  border: 0;
+  background: none;
+  color: var(--ql-text-2, #a39db3);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.kr-daily__back svg {
+  width: 22px;
+  height: 22px;
+}
+
+.kr-daily__card {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 220px;
+}
+
+.kr-daily__card .ttm-app-swipe {
+  border-radius: 24px;
+}
+
+.kr-daily__why {
+  flex: none;
+  padding: 12px 14px;
+  border: 1px solid var(--ql-line, #383149);
+  border-radius: var(--ql-r-card, 18px);
+  background: var(--ql-surface, #211c38);
+}
+
+.kr-daily__why-title {
+  margin: 0 0 6px;
+  color: var(--ql-lilac, #b9a7e0);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.kr-daily__ai {
+  display: flex;
+  gap: 7px;
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.kr-daily__fact {
+  margin: 2px 0 0;
+  color: var(--ql-text-2, #a39db3);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.kr-daily__actions {
+  display: flex;
+  flex: none;
+  gap: 10px;
+}
+
+.kr-daily__not-now,
+.kr-daily__meet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--ql-btn-h, 50px);
+  border-radius: 25px;
+  font-size: var(--ql-fs-btn, 15.5px);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kr-daily__not-now {
+  flex: 0 0 auto;
+  padding: 0 20px;
+  border: 1px solid var(--ql-line, #383149);
+  background: transparent;
+  color: var(--ql-text-2, #a39db3);
+}
+
+.kr-daily__meet {
+  flex: 1 1 auto;
+  border: 0;
+  background: var(--ql-accent, #f5ebdd);
+  color: var(--ql-accent-ink, #15132b);
+}
+
+.kr-daily__meet svg {
+  width: 17px;
+  height: 17px;
+}
+
+.kr-daily__not-now:disabled,
+.kr-daily__meet:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.kr-daily__decided {
+  flex: none;
+  margin: 0;
+  padding: 14px 0 4px;
+  text-align: center;
+  color: var(--ql-text-2, #a39db3);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Everyone decided */
+.kr-daily--done {
+  align-items: stretch;
+  text-align: center;
+}
+
+.kr-daily__ring {
+  --p: 0;
+  display: grid;
+  place-content: center;
+  width: 150px;
+  height: 150px;
+  margin: 18px auto 6px;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--ql-bg, #15132b) calc(100% - 3px), transparent calc(100% - 2px)),
+    conic-gradient(var(--ql-lilac, #b9a7e0) calc(var(--p) * 360deg), rgba(var(--ql-lilac-rgb, 185, 167, 224), 0.16) 0);
+}
+
+.kr-daily__ring-time {
+  font-size: 32px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+
+.kr-daily__ring-label {
+  margin-top: 2px;
+  color: var(--ql-text-2, #a39db3);
+  font-size: 12px;
+}
+
+.kr-daily__done-title {
+  margin: 4px 0 0;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.kr-daily__done-body {
+  max-width: 22rem;
+  margin: 0 auto 6px;
+  color: var(--ql-text-2, #a39db3);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.kr-daily--done .kr-daily__pick {
+  min-height: 72px;
+  text-align: left;
+}
+
+.kr-daily--done .kr-daily__photo {
+  flex-basis: 64px;
+  min-height: 72px;
+}
+
+.kr-daily--done .kr-daily__line {
+  display: none;
+}
+
+/* Loading */
+.kr-daily__loading {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 54px;
+}
+
+.kr-daily__ghost {
+  height: 112px;
+  border-radius: var(--ql-r-card, 18px);
+  background: var(--ql-surface, #211c38);
+  animation: kr-daily-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes kr-daily-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kr-daily__ghost {
+    animation: none;
+  }
+}
+
+/* Full feed: the way back to today's picks (above the card). */
+html[data-lv] .kr-feed-back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 2px;
+  min-height: 36px;
+  padding: 0 10px 0 2px;
+  border: 0;
+  background: none;
+  color: var(--ql-lilac, #b9a7e0);
+  font-family: var(--ql-font, inherit);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html[data-lv] .kr-feed-back svg {
+  width: 20px;
+  height: 20px;
+}
+
+html[data-lv] .discover-panel-root > div:has(.kr-daily) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}

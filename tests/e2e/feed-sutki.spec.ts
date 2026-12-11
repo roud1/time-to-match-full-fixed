@@ -66,6 +66,8 @@ test.describe("Feed: Сутки design @db", () => {
         })
         await browserCtx.addInitScript((t) => localStorage.setItem("lv-theme", t), theme)
         const page = await browserCtx.newPage()
+        // The full feed (one card at a time); the app opens on today's picks by default.
+        await page.addInitScript(() => sessionStorage.setItem("kairo-feed-mode", "all"))
         await page.goto("/app")
         const name = page.locator(".ttm-app-swipe__name").first()
         await expect(name).toBeVisible({ timeout: 25_000 })
