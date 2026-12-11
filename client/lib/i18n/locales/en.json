@@ -1661,5 +1661,6 @@
   "dailyLoadError": "Couldn’t load today’s picks. Check your connection.",
   "dailyRetry": "Try again",
   "dailyActionFailed": "Couldn’t send. Try again.",
-  "adminAiF_daily_picks": "Reasons in today’s picks"
+  "adminAiF_daily_picks": "Reasons in today’s picks",
+  "adminTestProfileSharedOtherGender": "There are {count} shared test profiles on the server, but none of the gender you look for in your profile (“Looking for”)."
 }

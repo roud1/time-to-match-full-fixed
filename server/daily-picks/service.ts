@@ -109,14 +109,21 @@ async function topUp(input: {
     .sort((a, b) => b.score - a.score)
     .slice(0, missing)
   const start = input.existing.reduce((max, r) => Math.max(max, r.position + 1), 0)
+  let added = 0
   for (const [i, { c }] of chosen.entries()) {
-    await db`
-      INSERT INTO daily_picks (user_id, pick_day, pick_user_id, position, reasons)
-      VALUES (${input.viewerId}, ${input.day}, ${c.id}, ${start + i}, ${db.json(pickReasons(c, input.viewerPurpose))})
-      ON CONFLICT DO NOTHING
-    `
+    try {
+      await db`
+        INSERT INTO daily_picks (user_id, pick_day, pick_user_id, position, reasons)
+        VALUES (${input.viewerId}, ${input.day}, ${c.id}, ${start + i}, ${db.json(pickReasons(c, input.viewerPurpose))})
+        ON CONFLICT DO NOTHING
+      `
+      added++
+    } catch (err) {
+      // The account was deleted a moment ago (foreign key): leave that person out.
+      if ((err as { code?: string })?.code !== "23503") throw err
+    }
   }
-  return chosen.length > 0
+  return added > 0
 }
 
 async function statuses(viewerId: string, ids: string[]): Promise<{ liked: Set<string>; matched: Set<string> }> {

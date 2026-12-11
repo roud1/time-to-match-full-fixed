@@ -1661,5 +1661,6 @@
   "dailyLoadError": "No se pudo cargar la selección. Revisa tu conexión.",
   "dailyRetry": "Reintentar",
   "dailyActionFailed": "No se pudo enviar. Inténtalo de nuevo.",
-  "adminAiF_daily_picks": "Motivos en la selección del día"
+  "adminAiF_daily_picks": "Motivos en la selección del día",
+  "adminTestProfileSharedOtherGender": "Hay {count} perfiles de prueba compartidos en el servidor, pero ninguno del género que buscas en tu perfil («Busco»)."
 }

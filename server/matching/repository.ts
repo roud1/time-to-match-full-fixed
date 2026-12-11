@@ -298,17 +298,20 @@ async function candidatesFromRows(
 
     if (input.filters.gender && gender !== input.filters.gender) continue
     if (input.filters.purpose && row.purpose !== input.filters.purpose) continue
+    // Test profiles (rows that only admins receive) skip the age and distance filters: they are
+    // there to check the feed, and an admin's own age range or radius used to hide all of them.
+    const testProfile = profile.demo === true || profile.adminOnly === true
     const minAge = input.filters.ageMin ?? input.filters.minAge
     const maxAge = input.filters.ageMax ?? input.filters.maxAge
-    if (minAge != null && age < minAge) continue
-    if (maxAge != null && age > maxAge) continue
+    if (!testProfile && minAge != null && age < minAge) continue
+    if (!testProfile && maxAge != null && age > maxAge) continue
 
     // Distance filter and shown distance both use the approximate point. Filtering by the real
     // position would leak it: the viewer's position comes from the request, so moving it and the
     // radius step by step and watching who appears would narrow down where someone really is.
     const approx = approximatePosition(row.id, row.latitude, row.longitude)
     const distanceKmVal = approximateDistanceKm(viewerPos, approx)
-    if (maxDistance != null && distanceKmVal != null && distanceKmVal > maxDistance) continue
+    if (!testProfile && maxDistance != null && distanceKmVal != null && distanceKmVal > maxDistance) continue
 
     const candidateRows = interestByUser.get(row.id) ?? []
     const common = commonBetween(viewerInterestRows, candidateRows)
