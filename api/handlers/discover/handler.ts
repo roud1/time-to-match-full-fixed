@@ -4,34 +4,9 @@ import { getSessionFromRequest } from "@/server/auth/session-request"
 import { jsonError, jsonOk, withCors } from "@/server/http"
 import { findUserById } from "@/server/repositories/users"
 import { matchingService } from "@/server/matching"
-import type { DiscoverFilters } from "@/client/lib/discover/types"
+import { discoverFiltersFromQuery, parseIntParam } from "@/server/matching/discover-filters"
 
 export const runtime = "nodejs"
-
-function parseIntParam(v: string | null): number | undefined {
-  if (!v) return undefined
-  const n = Number.parseInt(v, 10)
-  return Number.isFinite(n) ? n : undefined
-}
-
-/**
- * Who the viewer wants to see when the request has no explicit gender filter:
- * profile.lookingFor ("men" / "women" / "all"), else the opposite of the viewer's gender.
- */
-function defaultShowGender(user: { gender: "male" | "female" | null; profile: Record<string, unknown> }) {
-  const lookingFor = user.profile?.lookingFor
-  if (lookingFor === "men") return "male" as const
-  if (lookingFor === "women") return "female" as const
-  if (lookingFor === "all") return undefined
-  const own = user.gender ?? (user.profile?.gender === "male" || user.profile?.gender === "female" ? user.profile.gender : null)
-  if (own === "male") return "female" as const
-  if (own === "female") return "male" as const
-  return undefined
-}
-
-function readPurposeFilter(value: string | null): string | undefined {
-  return value && value !== "unknown" ? value : undefined
-}
 
 export async function OPTIONS(request: Request) {
   return withCors(request, new NextResponse(null, { status: 204 }))
@@ -54,29 +29,7 @@ export async function GET(request: Request) {
   }
 
   const { searchParams } = new URL(request.url)
-  const genderParam = searchParams.get("gender")
-  const filters: DiscoverFilters = {
-    // Only a goal chosen in the search filters narrows the feed. The viewer's own goal (profile)
-    // used to apply here too and hid everyone with another goal or none set — often the whole feed.
-    purpose: readPurposeFilter(searchParams.get("purpose")),
-    gender:
-      genderParam === "male" || genderParam === "female"
-        ? genderParam
-        : genderParam === "all"
-          ? undefined
-          : defaultShowGender(user),
-    ageMin:
-      parseIntParam(searchParams.get("ageMin")) ??
-      parseIntParam(searchParams.get("minAge")) ??
-      user.age_min ??
-      undefined,
-    ageMax:
-      parseIntParam(searchParams.get("ageMax")) ??
-      parseIntParam(searchParams.get("maxAge")) ??
-      user.age_max ??
-      undefined,
-    maxDistance: parseIntParam(searchParams.get("maxDistance")) ?? user.max_distance,
-  }
+  const filters = discoverFiltersFromQuery(user, searchParams)
 
   const latParam = searchParams.get("lat")
   const lngParam = searchParams.get("lng")

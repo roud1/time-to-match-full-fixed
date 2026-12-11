@@ -22,7 +22,7 @@ import { getDb } from "@/server/db"
 import { recordLikeForUser, recordPassForUser } from "@/server/repositories/likes"
 import { findUserById } from "@/server/repositories/users"
 
-async function buildViewerProfile(
+export async function buildViewerProfile(
   viewerId: string,
   viewerLat?: number | null,
   viewerLng?: number | null

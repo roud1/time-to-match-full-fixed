@@ -20,6 +20,7 @@ const FEATURE_LABEL: Record<string, TranslationKey> = {
   connection_analysis: "adminAiF_connection_analysis",
   pulse_chat: "adminAiF_pulse_chat",
   admin_check: "adminAiF_admin_check",
+  daily_picks: "adminAiF_daily_picks",
 }
 
 type CheckResult =
