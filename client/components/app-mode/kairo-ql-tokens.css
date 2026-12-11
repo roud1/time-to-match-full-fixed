@@ -197,13 +197,13 @@ html[data-lv][data-lv] body :is(
   color: inherit !important;
 }
 
-/* The orbit halo: two gradient orbits and a star behind a logo or a mark. */
-html[data-lv] :is(.ttm-app-login__brand, .ttm-app-reg__mark, .ql-status__mark, .lv-set__empty-icon, .lv-prem__crown) {
+/* The orbit halo: two gradient orbits and a star behind an empty-state mark (not the Kairo logo). */
+html[data-lv] :is(.ql-status__mark, .lv-set__empty-icon, .lv-prem__crown) {
   position: relative;
   isolation: isolate;
 }
 
-html[data-lv] :is(.ttm-app-login__brand, .ttm-app-reg__mark, .ql-status__mark, .lv-set__empty-icon, .lv-prem__crown)::before {
+html[data-lv] :is(.ql-status__mark, .lv-set__empty-icon, .lv-prem__crown)::before {
   content: "";
   position: absolute;
   left: 50%;
@@ -220,7 +220,7 @@ html[data-lv] :is(.ttm-app-login__brand, .ttm-app-reg__mark, .ql-status__mark, .
   pointer-events: none;
 }
 
-html[data-lv] :is(.ttm-app-login__brand, .ttm-app-reg__mark, .ql-status__mark, .lv-set__empty-icon, .lv-prem__crown)::after {
+html[data-lv] :is(.ql-status__mark, .lv-set__empty-icon, .lv-prem__crown)::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -236,15 +236,6 @@ html[data-lv] :is(.ttm-app-login__brand, .ttm-app-reg__mark, .ql-status__mark, .
   pointer-events: none;
 }
 
-html[data-lv] .ttm-app-login__brand {
-  --kr-halo: 206px;
-  --kr-halo-r: 103px;
-}
-
-html[data-lv] .ttm-app-login__brand::before {
-  width: 206px;
-}
-
 html[data-lv] :is(.ql-status__mark, .lv-set__empty-icon, .lv-prem__crown) {
   --kr-halo: 128px;
   --kr-halo-r: 64px;
@@ -252,21 +243,6 @@ html[data-lv] :is(.ql-status__mark, .lv-set__empty-icon, .lv-prem__crown) {
 
 html[data-lv] :is(.ql-status__mark, .lv-set__empty-icon, .lv-prem__crown)::before {
   width: 128px;
-}
-
-/* Register: the halo sits around the logo only, so the title stays clear. */
-html[data-lv] .ttm-app-reg__mark {
-  display: block;
-  --kr-halo: 176px;
-  --kr-halo-r: 88px;
-}
-
-html[data-lv] .ttm-app-reg__mark::before {
-  width: 176px;
-}
-
-html[data-lv] .ttm-app-reg__mark .ttm-app-login__logo {
-  display: block;
 }
 
 /* Map: the radar rings become orbits. */
@@ -279,6 +255,6 @@ html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.
   opacity: 0.6;
 }
 
-html[data-lv][data-lv-theme="light"] :is(.ttm-app-login__brand, .ttm-app-reg__mark, .ql-status__mark, .lv-set__empty-icon, .lv-prem__crown)::before {
+html[data-lv][data-lv-theme="light"] :is(.ql-status__mark, .lv-set__empty-icon, .lv-prem__crown)::before {
   opacity: 0.45;
 }

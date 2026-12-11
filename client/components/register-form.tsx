@@ -296,17 +296,15 @@ export function RegisterForm() {
       >
         {inApp ? (
           <div className="ttm-app-reg__head">
-            <span className="ttm-app-reg__mark">
-              <Image
-                className="ttm-app-login__logo"
-                src="/kairo/kairo-logo.webp"
-                alt="Kairo"
-                width={660}
-                height={268}
-                priority
-                sizes="200px"
-              />
-            </span>
+            <Image
+              className="ttm-app-login__logo"
+              src="/kairo/kairo-logo.webp"
+              alt="Kairo"
+              width={660}
+              height={268}
+              priority
+              sizes="200px"
+            />
             <h1 className="ttm-app-login__title">{t("regPageTitle")}</h1>
             <p className="ttm-app-login__subtitle">{t("regPageSubtitle")}</p>
           </div>
