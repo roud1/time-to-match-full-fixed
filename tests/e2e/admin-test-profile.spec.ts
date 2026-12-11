@@ -87,6 +87,76 @@ test.describe("Admin test profile @db", () => {
     }
   })
 
+  test("test profiles reach an admin whatever their age range and radius; never a regular user", async () => {
+    const adminCtx = await playwrightRequest.newContext({ baseURL, extraHTTPHeaders: { origin: baseURL } })
+    const userCtx = await playwrightRequest.newContext({ baseURL, extraHTTPHeaders: { origin: baseURL } })
+    const demoCtx = await playwrightRequest.newContext({ baseURL, extraHTTPHeaders: { origin: baseURL } })
+    try {
+      const admin = await registerUserViaApi(adminCtx, createTestUser("tp-range-admin"))
+      const user = await registerUserViaApi(userCtx, createTestUser("tp-range-user"))
+      const demo = await registerUserViaApi(demoCtx, createTestUser("tp-range-demo"))
+      const year = new Date().getFullYear()
+      await withDb(async (sql) => {
+        // A shared test profile: a woman of 23, far away.
+        await sql`UPDATE users SET name = 'Тест', gender = 'female', latitude = -33.9, longitude = 18.4,
+          profile = COALESCE(profile, '{}'::jsonb) || ${sql.json({
+            demo: true,
+            gender: "female",
+            birthdate: `${year - 23}-03-01`,
+            photoUrls: ["/demo/people/demo-5.jpg"],
+          })} WHERE id = ${demo.id}`
+        // Admin and regular user: men looking for women of 40–45 within 5 km, in Berlin.
+        for (const [id, role] of [
+          [admin.id, "admin"],
+          [user.id, "user"],
+        ] as const) {
+          await sql`UPDATE users SET role = ${role}, gender = 'male', latitude = 52.52, longitude = 13.405,
+            age_min = 40, age_max = 45, max_distance = 5,
+            profile = COALESCE(profile, '{}'::jsonb) || ${sql.json({ lookingFor: "women", photoUrls: ["/demo/people/demo-2.jpg"] })}
+            WHERE id = ${id}`
+        }
+      })
+      const feedIds = async (ctx: APIRequestContext) =>
+        ((await (await ctx.get("/api/discover?limit=120")).json()) as DiscoverBody).profiles.map((p) => p.id)
+      const pickIds = async (ctx: APIRequestContext) =>
+        (
+          (await (await ctx.get("/api/discover/daily?tz=Europe/Berlin&locale=uk")).json()) as {
+            picks: { profile: { id: string } }[]
+          }
+        ).picks.map((p) => p.profile.id)
+
+      // Pressing the button reports the shared profiles of the gender the admin looks for.
+      const created = (await (await adminCtx.post("/api/admin/test-profile")).json()) as {
+        profile: { id: string; gender: string; sharedCount: number; sharedForYou: number }
+      }
+      expect(created.profile.gender).toBe("female")
+      expect(created.profile.sharedForYou).toBeGreaterThan(0)
+      expect(created.profile.sharedForYou).toBeLessThanOrEqual(created.profile.sharedCount)
+
+      expect(await feedIds(adminCtx)).toEqual(expect.arrayContaining([demo.id, created.profile.id]))
+      expect(await pickIds(adminCtx)).toEqual(expect.arrayContaining([demo.id, created.profile.id]))
+      expect(await feedIds(userCtx)).not.toContain(demo.id)
+      expect(await pickIds(userCtx)).not.toContain(demo.id)
+      expect(await feedIds(userCtx)).not.toContain(created.profile.id)
+
+      // "Not now" on a test profile is forgotten when the button is pressed again.
+      expect(
+        (await adminCtx.post("/api/discover/daily/not-now", { data: { targetUserId: demo.id, tz: "Europe/Berlin" } })).ok()
+      ).toBeTruthy()
+      await adminCtx.post("/api/admin/test-profile")
+      const again = (await (await adminCtx.get("/api/discover/daily?tz=Europe/Berlin&locale=uk")).json()) as {
+        picks: { profile: { id: string }; status: string }[]
+      }
+      expect(again.picks.find((p) => p.profile.id === demo.id)?.status).toBe("new")
+      await adminCtx.delete("/api/admin/test-profile")
+    } finally {
+      await withDb((sql) => sql`DELETE FROM users WHERE id IN (SELECT id FROM users WHERE email LIKE 'tp-range-demo-%')`)
+      await adminCtx.dispose()
+      await userCtx.dispose()
+      await demoCtx.dispose()
+    }
+  })
+
   test("an admin's feed loads once and does not keep reloading", async ({ browser }) => {
     test.setTimeout(60_000)
     const api = await playwrightRequest.newContext({ baseURL, extraHTTPHeaders: { origin: baseURL } })

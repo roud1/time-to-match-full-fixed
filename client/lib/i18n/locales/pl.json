@@ -1661,5 +1661,6 @@
   "dailyLoadError": "Nie udało się wczytać wyboru. Sprawdź połączenie.",
   "dailyRetry": "Spróbuj ponownie",
   "dailyActionFailed": "Nie udało się wysłać. Spróbuj ponownie.",
-  "adminAiF_daily_picks": "Powody w wyborze dnia"
+  "adminAiF_daily_picks": "Powody w wyborze dnia",
+  "adminTestProfileSharedOtherGender": "Na serwerze jest {count} wspólnych profili testowych, ale żaden nie jest płci, której szukasz w profilu („Kogo szukam”)."
 }

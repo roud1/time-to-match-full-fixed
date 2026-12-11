@@ -178,7 +178,7 @@ The reason is stored on the like (`likes.reason` JSONB, migration `036_like_reas
 
 To check the feed on the live site, an admin opens `/admin` (in the app: Settings → *Admin panel*, a row shown to admins only) → **Test profile** → *Create test profile*. One profile per admin is created near the admin (opposite gender, AI-generated portrait from `public/demo/people`), flagged as a test profile (badge on the card) and **visible to admins only** — Discover hides `profile.adminOnly` profiles from everyone else (`server/repositories/admin-test-profile.ts`, `POST`/`DELETE /api/admin/test-profile`). *Delete* removes it. It cannot sign in.
 
-Pressing *Create test profile* again also clears the admin's own skips and pending likes on the shared test profiles, so they all come back to the admin's feed, and reports how many shared profiles the server has (none means the deploy seed did not run: set `SEED_DEMO_PROFILES=1`).
+Test profiles (shared and the admin's own) skip the admin's age range and search radius, so they always reach the feed and today's picks (gender still applies; they never reach regular users). Pressing *Create test profile* again also rebuilds the admin's daily picks, forgets "not now" on test profiles, clears the admin's own skips and pending likes on the shared test profiles, so they all come back to the admin's feed, and reports how many shared profiles of the gender the admin looks for are on the server (none at all means the deploy seed did not run: set `SEED_DEMO_PROFILES=1`; none of that gender: check *Looking for* in the profile).
 
 ## Dating goal in the feed
 

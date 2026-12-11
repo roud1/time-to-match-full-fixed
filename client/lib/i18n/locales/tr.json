@@ -1661,5 +1661,6 @@
   "dailyLoadError": "Seçki yüklenemedi. Bağlantını kontrol et.",
   "dailyRetry": "Tekrar dene",
   "dailyActionFailed": "Gönderilemedi. Tekrar dene.",
-  "adminAiF_daily_picks": "Günün seçkisindeki nedenler"
+  "adminAiF_daily_picks": "Günün seçkisindeki nedenler",
+  "adminTestProfileSharedOtherGender": "Sunucuda {count} ortak test profili var, ama hiçbiri profilinde aradığın cinsiyette değil (“Aradığım”)."
 }

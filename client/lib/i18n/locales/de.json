@@ -1661,5 +1661,6 @@
   "dailyLoadError": "Auswahl konnte nicht geladen werden. Prüfe deine Verbindung.",
   "dailyRetry": "Erneut versuchen",
   "dailyActionFailed": "Senden fehlgeschlagen. Versuch es noch einmal.",
-  "adminAiF_daily_picks": "Gründe in der Tagesauswahl"
+  "adminAiF_daily_picks": "Gründe in der Tagesauswahl",
+  "adminTestProfileSharedOtherGender": "Auf dem Server gibt es {count} gemeinsame Testprofile, aber keines mit dem Geschlecht, das du im Profil suchst („Ich suche“)."
 }

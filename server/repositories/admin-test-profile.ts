@@ -1,3 +1,4 @@
+import { defaultShowGender } from "@/server/matching/discover-filters"
 import crypto from "node:crypto"
 import bcrypt from "bcryptjs"
 import { getDb } from "@/server/db"
@@ -21,8 +22,10 @@ export type AdminTestProfile = {
   name: string
   gender: "female" | "male"
   city: string | null
-  /** Shared test profiles (deploy seed) that are in the admin's feed again. */
+  /** Shared test profiles (deploy seed) on the server. */
   sharedCount: number
+  /** Of them, of the gender the admin looks for (the ones the feed can show). */
+  sharedForYou: number
 }
 
 export function adminTestProfileEmail(adminId: string): string {
@@ -43,12 +46,21 @@ export async function upsertAdminTestProfile(adminId: string): Promise<AdminTest
   if (!db) return null
 
   const [admin] = await db<
-    { gender: string | null; latitude: number | null; longitude: number | null; location_city: string | null; location_country: string | null }[]
-  >`SELECT gender, latitude, longitude, location_city, location_country FROM users WHERE id = ${adminId}`
+    {
+      gender: "male" | "female" | null
+      profile: Record<string, unknown>
+      latitude: number | null
+      longitude: number | null
+      location_city: string | null
+      location_country: string | null
+    }[]
+  >`SELECT gender, profile - 'photoUrls' - 'photoUrl' AS profile, latitude, longitude, location_city, location_country
+    FROM users WHERE id = ${adminId}`
   if (!admin) return null
 
-  // The opposite gender of the admin (the feed's default), women when unknown.
-  const gender: "female" | "male" = admin.gender === "female" ? "male" : "female"
+  // Whom the admin's feed shows ("looking for" in the profile, else the opposite gender).
+  const wanted = defaultShowGender({ gender: admin.gender, profile: admin.profile ?? {} })
+  const gender: "female" | "male" = wanted ?? (admin.gender === "female" ? "male" : "female")
   const name = gender === "female" ? "Ева" : "Марк"
   const photo = gender === "female" ? PHOTO_FEMALE : PHOTO_MALE
   const birthdate = birthdateForAge(26)
@@ -101,14 +113,22 @@ export async function upsertAdminTestProfile(adminId: string): Promise<AdminTest
     WHERE l.from_user = ${adminId} AND u.id = l.to_user AND l.is_match = false
       AND (u.id = ${row.id} OR COALESCE(u.profile->>'demo', 'false') = 'true')
   `
-  const [{ count }] = await db<{ count: number }[]>`
-    SELECT COUNT(*)::int AS count FROM users
+  // Today's picks are made again (with the test profiles), and earlier "not now" on them is forgotten.
+  await db`
+    DELETE FROM daily_picks p USING users u
+    WHERE p.user_id = ${adminId} AND u.id = p.pick_user_id
+      AND (p.pick_day >= current_date - 1 OR COALESCE(u.profile->>'demo', 'false') = 'true')
+  `
+  const [{ count, for_you }] = await db<{ count: number; for_you: number }[]>`
+    SELECT COUNT(*)::int AS count,
+      COUNT(*) FILTER (WHERE ${wanted ?? null}::text IS NULL OR COALESCE(gender, profile->>'gender') = ${wanted ?? null})::int AS for_you
+    FROM users
     WHERE COALESCE(profile->>'demo', 'false') = 'true' AND is_active = true
       AND email_normalized NOT LIKE 'kairo-test-%'
   `
   sharedCount = count
 
-  return { id: row.id, name, gender, city, sharedCount }
+  return { id: row.id, name, gender, city, sharedCount, sharedForYou: for_you }
 }
 
 /** Removes the admin's test profile (likes, passes and photos go with it via cascades). */
