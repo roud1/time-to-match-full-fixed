@@ -1622,5 +1622,7 @@
   "storyNext": "Avanti",
   "storyTapHint": "Tocca la scheda per vedere di più",
   "chatReasonsTitle": "Com'è iniziato",
-  "chatReasonsYou": "Tu"
+  "chatReasonsYou": "Tu",
+  "adminTestProfileShared": "Profili di prova condivisi di nuovo nel tuo feed: {count}.",
+  "adminTestProfileNoShared": "Nessun profilo di prova condiviso sul server: vengono creati al deploy se è impostato SEED_DEMO_PROFILES=1."
 }

@@ -16,7 +16,14 @@ const DOMAIN = "demo.timetomatch.local"
 const PHOTO_FEMALE = "/demo/people/demo-1.jpg"
 const PHOTO_MALE = "/demo/people/demo-2.jpg"
 
-export type AdminTestProfile = { id: string; name: string; gender: "female" | "male"; city: string | null }
+export type AdminTestProfile = {
+  id: string
+  name: string
+  gender: "female" | "male"
+  city: string | null
+  /** Shared test profiles (deploy seed) that are in the admin's feed again. */
+  sharedCount: number
+}
 
 export function adminTestProfileEmail(adminId: string): string {
   return `kairo-test-${adminId.replace(/[^a-f0-9]/gi, "").slice(0, 12).toLowerCase()}@${DOMAIN}`
@@ -80,12 +87,28 @@ export async function upsertAdminTestProfile(adminId: string): Promise<AdminTest
     RETURNING id
   `
   if (!row) return null
+  let sharedCount = 0
 
-  // Shown again even if the admin already swiped it.
-  await db`DELETE FROM discover_passes WHERE from_user = ${adminId} AND to_user = ${row.id}`
-  await db`DELETE FROM likes WHERE from_user = ${adminId} AND to_user = ${row.id} AND is_match = false`
+  // Shown again even if the admin already swiped it — and so are the shared test profiles
+  // (scripts/db-seed-demo.mjs): the admin can check the feed again from the start.
+  await db`
+    DELETE FROM discover_passes p USING users u
+    WHERE p.from_user = ${adminId} AND u.id = p.to_user
+      AND (u.id = ${row.id} OR COALESCE(u.profile->>'demo', 'false') = 'true')
+  `
+  await db`
+    DELETE FROM likes l USING users u
+    WHERE l.from_user = ${adminId} AND u.id = l.to_user AND l.is_match = false
+      AND (u.id = ${row.id} OR COALESCE(u.profile->>'demo', 'false') = 'true')
+  `
+  const [{ count }] = await db<{ count: number }[]>`
+    SELECT COUNT(*)::int AS count FROM users
+    WHERE COALESCE(profile->>'demo', 'false') = 'true' AND is_active = true
+      AND email_normalized NOT LIKE 'kairo-test-%'
+  `
+  sharedCount = count
 
-  return { id: row.id, name, gender, city }
+  return { id: row.id, name, gender, city, sharedCount }
 }
 
 /** Removes the admin's test profile (likes, passes and photos go with it via cascades). */

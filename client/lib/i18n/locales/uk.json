@@ -1622,5 +1622,7 @@
   "storyNext": "Далі",
   "storyTapHint": "Торкніться картки, щоб гортати далі",
   "chatReasonsTitle": "З чого все почалося",
-  "chatReasonsYou": "Ви"
+  "chatReasonsYou": "Ви",
+  "adminTestProfileShared": "Спільні тестові анкети знову у вашій стрічці: {count}.",
+  "adminTestProfileNoShared": "Спільних тестових анкет на сервері немає: вони створюються під час деплою, якщо задано SEED_DEMO_PROFILES=1."
 }

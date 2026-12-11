@@ -1622,5 +1622,7 @@
   "storyNext": "Дальше",
   "storyTapHint": "Коснитесь карточки, чтобы листать дальше",
   "chatReasonsTitle": "С чего всё началось",
-  "chatReasonsYou": "Вы"
+  "chatReasonsYou": "Вы",
+  "adminTestProfileShared": "Общие тестовые анкеты снова в вашей ленте: {count}.",
+  "adminTestProfileNoShared": "Общих тестовых анкет на сервере нет: они создаются при деплое, если задано SEED_DEMO_PROFILES=1."
 }

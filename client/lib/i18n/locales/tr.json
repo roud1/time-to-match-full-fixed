@@ -1622,5 +1622,7 @@
   "storyNext": "Sonraki",
   "storyTapHint": "Devamı için karta dokun",
   "chatReasonsTitle": "Her şey nasıl başladı",
-  "chatReasonsYou": "Sen"
+  "chatReasonsYou": "Sen",
+  "adminTestProfileShared": "Ortak test profilleri yeniden akışında: {count}.",
+  "adminTestProfileNoShared": "Sunucuda ortak test profili yok: SEED_DEMO_PROFILES=1 ayarlıysa dağıtımda oluşturulur."
 }

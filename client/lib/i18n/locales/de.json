@@ -1622,5 +1622,7 @@
   "storyNext": "Weiter",
   "storyTapHint": "Tippe auf die Karte, um weiterzublättern",
   "chatReasonsTitle": "Wie alles begann",
-  "chatReasonsYou": "Du"
+  "chatReasonsYou": "Du",
+  "adminTestProfileShared": "Gemeinsame Testprofile wieder in deinem Feed: {count}.",
+  "adminTestProfileNoShared": "Keine gemeinsamen Testprofile auf dem Server: Sie entstehen beim Deploy, wenn SEED_DEMO_PROFILES=1 gesetzt ist."
 }
