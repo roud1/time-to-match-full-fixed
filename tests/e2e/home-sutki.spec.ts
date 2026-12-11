@@ -22,11 +22,16 @@ test.describe("Start page: Сутки design", () => {
         .poll(() => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor))
         .toBe(dark ? "rgb(11, 10, 22)" : "rgb(246, 243, 251)")
 
-      // The headline uses Cormorant Garamond (and the font file really loaded); the button the UI font.
+      // The headline and the button use Onest (and the font file really loaded).
       expect(await h1.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Onest")
       const cta = page.locator("main a[href='/register'], main a[href='/app']").first()
       expect(await cta.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Onest")
       await page.waitForFunction(() => document.fonts.check('300 24px "Onest"', "Сутки"), null, { timeout: 10_000 })
+      // Thin, neat type: the headline is Light 300, and letters are drawn smaller than the font size
+      // (font-size-adjust 0.47 against Onest's 0.527), the same on every screen.
+      const [w, adjust] = await h1.evaluate((el) => [getComputedStyle(el).fontWeight, getComputedStyle(el).fontSizeAdjust])
+      expect(w).toBe("300")
+      expect(adjust).toContain("0.47")
 
       // Pink → orange gradient button over solid pink: dark ink (dark theme); deep pink with white ink (light theme).
       const [fg, btn] = await cta.evaluate((el) => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor])
