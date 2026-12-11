@@ -5,10 +5,10 @@
    3. Surfaces written with literal colours in CSS are overridden below, screen by screen. */
 
 html[data-lv][data-lv-theme="light"] {
-  --lv-bg: #f2f8f5;
+  --lv-bg: #f7f4fb;
   --lv-surface: #ffffff;
-  --lv-surface-raised: #ecf6f3;
-  --lv-text: #163533;
+  --lv-surface-raised: #f1ebf7;
+  --lv-text: #1d1528;
   --lv-text-2: #5d526b;
   --lv-text-3: #857a93;
   /* Kairo accent: a deeper violet than the dark theme's var(--ql-lilac), which is too faint on white. */
@@ -26,44 +26,44 @@ html[data-lv][data-lv-theme="light"] {
   --kr-accent2-rgb: 106, 76, 212;
   --kr-crown: var(--ql-lilac);
   --kr-crown-rgb: 106, 76, 212;
-  --lv-border: rgba(15,43,41, 0.1);
-  --lv-border-strong: rgba(15,43,41, 0.18);
+  --lv-border: rgba(20,18,38, 0.1);
+  --lv-border-strong: rgba(20,18,38, 0.18);
   --lv-shadow-cta: none;
-  --lv-shadow-raised: 0 14px 32px -20px rgba(36, 84, 70, 0.28);
-  --lv-focus: 0 0 0 3px rgba(127,224,196, 0.3);
+  --lv-shadow-raised: 0 14px 32px -20px rgba(60, 30, 90, 0.28);
+  --lv-focus: 0 0 0 3px rgba(255,122,184, 0.3);
 
   /* Legacy design-system base (redesign-dark.css): most older aliases are built on these. */
-  --void: #f2f8f5;
+  --void: #f7f4fb;
   --surface-1: #ffffff;
-  --surface-2: #eff7f5;
-  --surface-3: #e5f1ee;
-  --ink: #163533;
-  --ink-mid: rgba(15,43,41, 0.64);
-  --ink-low: rgba(15,43,41, 0.44);
-  --ink-faint: rgba(15,43,41, 0.14);
+  --surface-2: #f3eef8;
+  --surface-3: #ebe3f3;
+  --ink: #1d1528;
+  --ink-mid: rgba(20,18,38, 0.64);
+  --ink-low: rgba(20,18,38, 0.44);
+  --ink-faint: rgba(20,18,38, 0.14);
   --glass: rgba(255, 255, 255, 0.9);
-  --glass-border: rgba(15,43,41, 0.09);
-  --input: rgba(15,43,41, 0.04);
+  --glass-border: rgba(20,18,38, 0.09);
+  --input: rgba(20,18,38, 0.04);
   --bg-header: color-mix(in srgb, var(--ql-bg) 94%, transparent);
   --glass-strong: rgba(255, 255, 255, 0.96);
-  --saas-bg-deep: #eaf5f2;
-  --ttm-brand-deep: #eaf5f2;
-  --ttm-brand-line-strong: rgba(15,43,41, 0.14);
+  --saas-bg-deep: #efe9f6;
+  --ttm-brand-deep: #efe9f6;
+  --ttm-brand-line-strong: rgba(20,18,38, 0.14);
   --ttm-glass-bg-strong: rgba(255, 255, 255, 0.96);
   --ttm-glass-highlight: rgba(255, 255, 255, 0.6);
-  --app-bg-soft: #eaf5f2;
-  --app-surface: rgba(15,43,41, 0.03);
-  --app-surface-strong: rgba(15,43,41, 0.06);
+  --app-bg-soft: #efe9f6;
+  --app-surface: rgba(20,18,38, 0.03);
+  --app-surface-strong: rgba(20,18,38, 0.06);
   --app-glass: rgba(255, 255, 255, 0.9);
   --app-glass-strong: rgba(255, 255, 255, 0.97);
-  --shadow-card: 0 1px 2px rgba(36, 84, 70, 0.06), 0 14px 34px -22px rgba(36, 84, 70, 0.3);
-  --shadow-float: 0 1px 2px rgba(36, 84, 70, 0.06), 0 22px 48px -26px rgba(36, 84, 70, 0.35);
-  --ttm-depth-1: 0 0 0 1px var(--glass-border), 0 12px 30px -20px rgba(36, 84, 70, 0.3);
-  --ttm-depth-2: 0 0 0 1px var(--glass-border), 0 18px 40px -24px rgba(36, 84, 70, 0.32);
-  --ttm-depth-float: 0 0 0 1px var(--glass-border), 0 24px 52px -28px rgba(36, 84, 70, 0.35);
+  --shadow-card: 0 1px 2px rgba(60, 30, 90, 0.06), 0 14px 34px -22px rgba(60, 30, 90, 0.3);
+  --shadow-float: 0 1px 2px rgba(60, 30, 90, 0.06), 0 22px 48px -26px rgba(60, 30, 90, 0.35);
+  --ttm-depth-1: 0 0 0 1px var(--glass-border), 0 12px 30px -20px rgba(60, 30, 90, 0.3);
+  --ttm-depth-2: 0 0 0 1px var(--glass-border), 0 18px 40px -24px rgba(60, 30, 90, 0.32);
+  --ttm-depth-float: 0 0 0 1px var(--glass-border), 0 24px 52px -28px rgba(60, 30, 90, 0.35);
 
   /* Tailwind white / black utilities → ink / paper. */
-  --color-white: #163533;
+  --color-white: #1d1528;
   --color-black: #ffffff;
 
   color-scheme: light;
@@ -78,8 +78,8 @@ html[data-lv][data-lv-theme="light"] body {
 html[data-lv][data-lv-theme="light"] body::before {
   background-color: var(--lv-bg) !important;
   background-image:
-    radial-gradient(90% 45% at 50% -8%, rgba(127,224,196, 0.1), transparent 70%),
-    radial-gradient(70% 40% at 100% 105%, rgba(127,224,196, 0.08), transparent 70%) !important;
+    radial-gradient(90% 45% at 50% -8%, rgba(255,122,184, 0.1), transparent 70%),
+    radial-gradient(70% 40% at 100% 105%, rgba(255,122,184, 0.08), transparent 70%) !important;
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-floating-header {
@@ -141,7 +141,7 @@ html[data-lv][data-lv-theme="light"] .ttm-cooling-banner__text {
 }
 html[data-lv][data-lv-theme="light"] .ttm-app-chats__ai-chip {
   color: var(--lv-purple);
-  background: rgba(81, 222, 180, 0.12);
+  background: rgba(138, 63, 240, 0.12);
 }
 
 /* The "cooling connection" filter dims the chat; on the light theme it turns everything grey. */
@@ -158,7 +158,7 @@ html[data-lv][data-lv-theme="light"] :is([role="dialog"], [data-radix-dialog-con
 /* Full-screen profile view: page background behind the info, photo fades into it. */
 html[data-lv][data-lv-theme="light"] .ttm-app-profile__photo-fade {
   background:
-    linear-gradient(to bottom, rgba(5, 14, 11, 0.45) 0%, rgba(5, 14, 11, 0) 22%),
+    linear-gradient(to bottom, rgba(8, 4, 15, 0.45) 0%, rgba(8, 4, 15, 0) 22%),
     linear-gradient(to top, var(--lv-bg) 0%, color-mix(in srgb, var(--ql-bg) 60%, transparent) 18%, color-mix(in srgb, var(--ql-bg) 0%, transparent) 42%);
 }
 

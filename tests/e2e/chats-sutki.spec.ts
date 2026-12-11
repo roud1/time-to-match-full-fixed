@@ -113,8 +113,8 @@ test.describe("Chats: Сутки design @db", () => {
         const title = page.locator(".ttm-app-chats__title")
         expect(await title.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Onest")
         const bg = await page.locator(".ttm-native-app--chat").evaluate((el) => getComputedStyle(el).backgroundImage)
-        expect(bg).toContain("linear-gradient")
-        if (theme === "dark") expect(bg).toContain("rgb(14, 38, 38)")
+        expect(bg).toContain("radial-gradient")
+        if (theme === "dark") expect(bg).toContain("rgba(255, 79, 160")
 
         // A row still opens the conversation.
         await page.locator(".ttm-app-chats__row", { hasText: "Дима" }).click()

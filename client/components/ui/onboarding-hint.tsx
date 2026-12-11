@@ -46,7 +46,7 @@ export function OnboardingHint({ hintId, message, className }: OnboardingHintPro
       <button
         type="button"
         onClick={dismiss}
-        className="absolute right-1.5 top-1.5 flex h-8 w-8 items-center justify-center rounded-lg ttm-icon-muted hover:text-[var(--text-primary)] hover:bg-[var(--accent-soft-bg)] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(76,219,176,0.35)]"
+        className="absolute right-1.5 top-1.5 flex h-8 w-8 items-center justify-center rounded-lg ttm-icon-muted hover:text-[var(--text-primary)] hover:bg-[var(--accent-soft-bg)] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(124,58,237,0.35)]"
         aria-label="Dismiss"
       >
         <X className="h-3.5 w-3.5" aria-hidden />

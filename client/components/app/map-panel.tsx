@@ -19,7 +19,7 @@ import { AppMapView } from "@/client/components/app/app-map-view"
 const NearbyMap = dynamic(() => import("@/client/components/app/nearby-map").then((m) => m.NearbyMap), {
   ssr: false,
   loading: () => (
-    <div className="h-full min-h-[280px] flex items-center justify-center bg-[#0a0f0d]/80">
+    <div className="h-full min-h-[280px] flex items-center justify-center bg-[#0a0a0f]/80">
       <p className="text-muted-foreground font-light text-sm">…</p>
     </div>
   ),

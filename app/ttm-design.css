@@ -245,7 +245,7 @@
 
   .ttm-chat-desktop__side {
     border-left: 1px solid var(--ttm-border);
-    background: rgba(18, 27, 24, 0.5);
+    background: rgba(17, 17, 28, 0.5);
     overflow-y: auto;
     min-height: 0;
   }
@@ -269,6 +269,6 @@
 /* Legacy glass overrides */
 .glass,
 .glass-card {
-  background: rgba(18, 27, 24, 0.55);
+  background: rgba(17, 17, 28, 0.55);
   border-color: var(--ttm-border);
 }

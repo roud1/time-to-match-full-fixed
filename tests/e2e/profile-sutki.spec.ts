@@ -81,11 +81,11 @@ test.describe("Profile: Сутки design @db", () => {
         const bg = await page.locator(".ttm-profile-page").evaluate((el) => getComputedStyle(el).backgroundImage)
         const ink = await name.evaluate((el) => getComputedStyle(el).color)
         if (theme === "light") {
-          expect(bg).toContain("linear-gradient")
-          expect(ink).toBe("rgb(19, 51, 49)")
+          expect(bg).toContain("radial-gradient")
+          expect(ink).toBe("rgb(27, 22, 48)")
         } else {
-          expect(bg).toContain("rgb(14, 38, 38)")
-          expect(ink).toBe("rgb(230, 244, 239)")
+          expect(bg).toContain("rgba(255, 79, 160")
+          expect(ink).toBe("rgb(246, 243, 255)")
         }
 
         if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/profile-${theme}.png` })

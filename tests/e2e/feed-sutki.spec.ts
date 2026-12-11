@@ -80,11 +80,11 @@ test.describe("Feed: Сутки design @db", () => {
         const sky = () =>
           page.locator(".ttm-native-app--discover").evaluate((el) => getComputedStyle(el).backgroundImage)
         if (theme === "dark") {
-          expect(await sky()).toContain("rgb(14, 38, 38)")
+          expect(await sky()).toContain("rgba(255, 79, 160")
         } else {
           for (const ph of ["dawn", "day", "dusk"] as const) {
             await page.evaluate((v) => document.documentElement.setAttribute("data-kr-sky", v), ph)
-            expect(await sky(), ph).toContain("rgb(228, 241, 236)")
+            expect(await sky(), ph).toContain("rgba(255, 111, 177")
           }
         }
 
@@ -93,9 +93,9 @@ test.describe("Feed: Сутки design @db", () => {
         expect(nameFont).toContain("Onest")
         const like = page.locator(".ttm-app-feed-actions__btn--like").first()
         expect(await like.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Onest")
-        // Sand on deep teal in the dark theme, deep teal on mint paper in the light one.
+        // Nebula pink in the dark theme, deep pink in the light one (with the pink → orange gradient on top).
         expect(await like.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
-          theme === "dark" ? "rgb(241, 217, 167)" : "rgb(14, 38, 38)"
+          theme === "dark" ? "rgb(255, 95, 162)" : "rgb(194, 48, 122)"
         )
 
         // The hourglass hint has no background square.

@@ -289,7 +289,7 @@ export function ChatRoomHeader({
                 <TooltipTrigger asChild>
                   <span className="truncate cursor-default">{statusLine}</span>
                 </TooltipTrigger>
-                <TooltipContent side="bottom" className="bg-[#0b0f0e] text-white/90 border border-white/10">
+                <TooltipContent side="bottom" className="bg-[#0a0a10] text-white/90 border border-white/10">
                   {t("chatOnlineTooltip")}
                 </TooltipContent>
               </Tooltip>

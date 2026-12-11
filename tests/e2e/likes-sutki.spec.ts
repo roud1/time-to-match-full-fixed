@@ -90,7 +90,7 @@ test.describe("Likes: Сутки design @db", () => {
           "Onest",
         )
         const bg = await page.locator(".ttm-native-app--likes").evaluate((el) => getComputedStyle(el).backgroundImage)
-        expect(bg).toContain("linear-gradient")
+        expect(bg).toContain("radial-gradient")
         if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/likes-free-light.png` })
         await browserCtx.close()
       }

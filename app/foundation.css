@@ -5,12 +5,12 @@
 
 @theme {
   /* Colors */
-  --color-ttm-bg: #0c100e;
-  --color-ttm-surface: #131917;
-  --color-ttm-card: #17211e;
-  --color-ttm-stroke: #283833;
+  --color-ttm-bg: #0b0b10;
+  --color-ttm-surface: #12121a;
+  --color-ttm-card: #161622;
+  --color-ttm-stroke: #26263a;
   --color-ttm-primary: #ff3d71;
-  --color-ttm-secondary: #6cefc8;
+  --color-ttm-secondary: #7c5cff;
   --color-ttm-text: #ffffff;
   --color-ttm-muted: #a1a1b5;
 

@@ -68,7 +68,7 @@ export function ActivityHubSheet({
             animate={reduce ? { opacity: 1, x: 0 } : { x: 0 }}
             exit={reduce ? { opacity: 0 } : { x: "100%" }}
             transition={reduce ? { duration: 0.2 } : { type: "spring", stiffness: 400, damping: 36 }}
-            className="activity-hub fixed z-[111] flex flex-col bg-[#080c0b]/97 backdrop-blur-2xl"
+            className="activity-hub fixed z-[111] flex flex-col bg-[#08080c]/97 backdrop-blur-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <header className="activity-hub__head">

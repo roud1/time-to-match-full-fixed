@@ -187,7 +187,7 @@ html {
     105deg,
     transparent 0%,
     rgba(236, 72, 153, 0.12) 45%,
-    rgba(101, 231, 192, 0.08) 55%,
+    rgba(168, 85, 247, 0.08) 55%,
     transparent 100%
   );
   animation: profile-vanish-sweep 5s ease-in-out infinite;
@@ -257,7 +257,7 @@ html {
 /* Leaflet map pins */
 .leaflet-container {
   font-family: inherit;
-  background: #0a0f0d;
+  background: #0a0a0f;
 }
 
 .ttm-map-pin {
@@ -281,7 +281,7 @@ html {
   overflow: hidden;
   border-radius: 50%;
   border: 2px solid #ec4899;
-  background: linear-gradient(135deg, var(--ql-lilac, #7fe0c4), var(--kr-sand-deep, #4fbf9f));
+  background: linear-gradient(135deg, var(--ql-lilac, #ff7ab8), var(--kr-sand-deep, #e0559a));
   box-shadow: 0 4px 14px rgba(236, 72, 153, 0.45);
 }
 

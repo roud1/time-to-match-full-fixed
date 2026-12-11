@@ -46,10 +46,10 @@ html[data-lv] .ttm-app-likes__stack-photo {
   width: clamp(6.6rem, 16dvh, 8.6rem);
   height: clamp(8.4rem, 21dvh, 11rem);
   overflow: hidden;
-  border: 2px solid rgba(187, 247, 229, 0.75);
+  border: 2px solid rgba(216, 180, 254, 0.75);
   border-radius: 1.4rem;
-  background: #143331;
-  box-shadow: 0 0 28px rgba(127,224,196, 0.25), 0 18px 30px -18px rgba(0, 0, 0, 0.9);
+  background: #1d1629;
+  box-shadow: 0 0 28px rgba(255,122,184, 0.25), 0 18px 30px -18px rgba(0, 0, 0, 0.9);
   transform: translateX(-50%);
 }
 
@@ -150,7 +150,7 @@ html[data-lv] .ttm-app-likes__btn:first-of-type {
 }
 
 html[data-lv] .ttm-app-likes__btn--primary {
-  border: 1px solid rgba(217, 251, 241, 0.5);
+  border: 1px solid rgba(233, 213, 255, 0.5);
   background: var(--lv-gradient);
   box-shadow: var(--lv-shadow-cta);
   color: var(--lv-on-accent, #fff);
@@ -171,7 +171,7 @@ html[data-lv] .ttm-app-likes__premium {
   padding: 1rem;
   border: 1px solid var(--lv-border);
   border-radius: 1.3rem;
-  background: linear-gradient(135deg, rgba(127,224,196, 0.12), var(--lv-surface));
+  background: linear-gradient(135deg, rgba(255,122,184, 0.12), var(--lv-surface));
   color: var(--lv-text);
   text-align: left;
 }

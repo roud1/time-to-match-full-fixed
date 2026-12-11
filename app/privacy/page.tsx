@@ -47,7 +47,7 @@ export default function PrivacyPage() {
         </Section>
 
         <Section title="6. Contact">
-          <p>For privacy questions: <a href="mailto:privacy@timetomatch.app" className="text-[var(--lv-pink,#bff8e7)] underline underline-offset-2">privacy@timetomatch.app</a></p>
+          <p>For privacy questions: <a href="mailto:privacy@timetomatch.app" className="text-[var(--lv-pink,#c9b8ff)] underline underline-offset-2">privacy@timetomatch.app</a></p>
         </Section>
 
         <p className="mt-10">

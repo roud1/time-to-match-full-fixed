@@ -15,7 +15,7 @@
   opacity: calc(0.06 + var(--ec-silence-depth, 0.3) * 0.22);
   background: radial-gradient(
     ellipse 80% 55% at 50% 55%,
-    rgba(13, 19, 17, 0.5) 0%,
+    rgba(12, 12, 20, 0.5) 0%,
     transparent 72%
   );
 }
@@ -62,7 +62,7 @@
 [data-ec-tension="strong_attraction"] .ec-tension-veil {
   background: radial-gradient(
     ellipse 70% 50% at 50% 42%,
-    rgba(150, 239, 212, calc(0.14 * var(--ec-tension-glow, 1))) 0%,
+    rgba(167, 139, 250, calc(0.14 * var(--ec-tension-glow, 1))) 0%,
     transparent 65%
   );
 }
@@ -75,7 +75,7 @@
 [data-ec-tension="deep_orbit"] .ec-tension-veil {
   background: radial-gradient(
     ellipse 90% 60% at 50% 50%,
-    rgba(113, 227, 193, calc(0.1 * var(--ec-tension-glow, 0.9))) 0%,
+    rgba(99, 102, 241, calc(0.1 * var(--ec-tension-glow, 0.9))) 0%,
     transparent 70%
   );
 }
@@ -135,7 +135,7 @@
   ),
   radial-gradient(
     circle at 70% 75%,
-    rgba(150, 239, 212, calc(0.08 * var(--ec-echo-aura, 0.4))) 0%,
+    rgba(167, 139, 250, calc(0.08 * var(--ec-echo-aura, 0.4))) 0%,
     transparent 40%
   );
 }

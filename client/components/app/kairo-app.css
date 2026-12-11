@@ -5,21 +5,21 @@
    outrank the Luvia rules (app-feed.css, app-dock.css) whatever order stylesheets load in. */
 
 html[data-lv]:not([data-lv-theme="light"]) .ttm-native-app.ttm-native-app {
-  --lv-bg: #0e2626;
-  --lv-surface: #12302f;
-  --lv-surface-raised: #143331;
-  --lv-text: #e6f4ef;
-  --lv-text-2: #9fc2b9;
-  --lv-text-3: #9fc2b9;
+  --lv-bg: #0b0a16;
+  --lv-surface: #0f0d1d;
+  --lv-surface-raised: #1d1629;
+  --lv-text: #f6f3ff;
+  --lv-text-2: #b2acc8;
+  --lv-text-3: #b2acc8;
   --lv-pink: var(--ql-lilac);
   --lv-purple: var(--ql-lilac);
-  --lv-border: rgba(127,224,196, 0.12);
-  --lv-border-strong: rgba(127,224,196, 0.24);
+  --lv-border: rgba(255,122,184, 0.12);
+  --lv-border-strong: rgba(255,122,184, 0.24);
   --lv-gradient: linear-gradient(var(--ql-lilac), var(--ql-lilac));
   --lv-shadow-cta: none;
-  --lv-focus: 0 0 0 3px rgba(127,224,196, 0.32);
+  --lv-focus: 0 0 0 3px rgba(255,122,184, 0.32);
   --accent: var(--ql-lilac);
-  background-color: #0e2626;
+  background-color: #0b0a16;
 }
 
 /* Light theme: the Kairo tokens live on <html> (luvia-light.css), so the shell only resets the
@@ -33,9 +33,9 @@ html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-floatin
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-floating-header a[href*="tab=premium"] {
-  border-color: rgba(127,224,196, 0.35) !important;
-  background: rgba(127,224,196, 0.08) !important;
-  color: #145c4b !important;
+  border-color: rgba(255,122,184, 0.35) !important;
+  background: rgba(255,122,184, 0.08) !important;
+  color: #3c2a86 !important;
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-floating-header a[href*="tab=premium"] svg {
@@ -43,19 +43,19 @@ html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-floatin
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-notify-badge {
-  border-color: #f2f8f5;
+  border-color: #f7f4fb;
   background: var(--ql-lilac);
   color: #ffffff;
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-app-feed__chip {
-  border-color: rgba(15,43,41, 0.12);
+  border-color: rgba(20,18,38, 0.12);
   background: #ffffff;
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-app-feed__chip.is-active {
-  border-color: rgba(127,224,196, 0.55);
-  background: rgba(127,224,196, 0.1);
+  border-color: rgba(255,122,184, 0.55);
+  background: rgba(255,122,184, 0.1);
 }
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app .ttm-empty-state button[data-slot="button"] {
@@ -71,15 +71,15 @@ html[data-lv] .ttm-native-app.ttm-native-app .discover-ambient__blob {
 /* Header: the approved Kairo logo, quiet bar. */
 
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-floating-header {
-  background: rgba(14,38,38, 0.94) !important;
+  background: rgba(11,10,22, 0.94) !important;
 }
 
 /* Premium link in the header: pale-violet outline instead of the pink pill. */
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-floating-header a[href*="tab=premium"] {
-  border: 1px solid rgba(127,224,196, 0.4) !important;
-  background: rgba(127,224,196, 0.1) !important;
+  border: 1px solid rgba(255,122,184, 0.4) !important;
+  background: rgba(255,122,184, 0.1) !important;
   box-shadow: none !important;
-  color: #e1f3ec !important;
+  color: #ece6ff !important;
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-floating-header a[href*="tab=premium"] svg {
@@ -88,45 +88,45 @@ html[data-lv] .ttm-native-app.ttm-native-app .ttm-floating-header a[href*="tab=p
 
 /* Unread counters: pale violet with dark digits. */
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-notify-badge {
-  border-color: #0e2626;
+  border-color: #0b0a16;
   background: var(--ql-lilac);
   box-shadow: none;
-  color: #0e2626;
+  color: #0b0a16;
 }
 
 /* Filter chips. */
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed__chip {
-  border-color: rgba(127,224,196, 0.14);
+  border-color: rgba(255,122,184, 0.14);
   background: rgba(255, 255, 255, 0.03);
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed__chip.is-active {
-  border-color: rgba(127,224,196, 0.6);
-  background: rgba(127,224,196, 0.14);
+  border-color: rgba(255,122,184, 0.6);
+  background: rgba(255,122,184, 0.14);
 }
 
 /* Card frame. */
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-swipe {
-  border-color: rgba(127,224,196, 0.12);
+  border-color: rgba(255,122,184, 0.12);
 }
 
 /* Actions: like = the start page's pale-violet button with a dark heart; super-like = outline. */
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--like {
   background: var(--ql-lilac);
-  box-shadow: 0 10px 28px -14px rgba(127,224,196, 0.6);
-  color: #0e2626;
+  box-shadow: 0 10px 28px -14px rgba(255,122,184, 0.6);
+  color: #0b0a16;
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--super {
-  border: 1px solid rgba(127,224,196, 0.5);
-  background: rgba(127,224,196, 0.12);
+  border: 1px solid rgba(255,122,184, 0.5);
+  background: rgba(255,122,184, 0.12);
   color: var(--ql-lilac);
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-empty-state button[data-slot="button"] {
   background: var(--ql-lilac) !important;
   box-shadow: none !important;
-  color: #0e2626 !important;
+  color: #0b0a16 !important;
 }
 
 /* ── Feed, minimal (as the start page) ──────────────────────────────────────────
@@ -159,13 +159,13 @@ html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed__chip--icon {
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(14,38,38, 0.42);
+  background: rgba(11,10,22, 0.42);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed__chip--icon svg {
-  color: #e6f4ef;
+  color: #f6f3ff;
 }
 
 /* Card: full-height photo, soft corners, hairline border, no shadow glow. */
@@ -180,8 +180,8 @@ html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed__deck .ttm-swipe-deck
 
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-swipe__scrim {
   background:
-    linear-gradient(to top, rgba(14,38,38, 0.92) 0%, rgba(14,38,38, 0.5) 24%, rgba(14,38,38, 0) 48%),
-    linear-gradient(to bottom, rgba(14,38,38, 0.35) 0%, rgba(14,38,38, 0) 16%);
+    linear-gradient(to top, rgba(11,10,22, 0.92) 0%, rgba(11,10,22, 0.5) 24%, rgba(11,10,22, 0) 48%),
+    linear-gradient(to bottom, rgba(11,10,22, 0.35) 0%, rgba(11,10,22, 0) 16%);
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-swipe__info {
@@ -195,13 +195,13 @@ html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-swipe__name {
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-swipe__place {
-  color: #c6ddd6;
+  color: #cfc9dc;
   font-weight: 300;
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-swipe__open {
   border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(14,38,38, 0.35);
+  background: rgba(11,10,22, 0.35);
 }
 
 /* Actions: outline pass, pale-violet like (dark heart), outline super-like. */
@@ -213,9 +213,9 @@ html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed-actions {
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--nope {
   width: 3.75rem;
   height: 3.75rem;
-  border: 1px solid rgba(127,224,196, 0.24);
+  border: 1px solid rgba(255,122,184, 0.24);
   background: transparent;
-  color: #e6f4ef;
+  color: #f6f3ff;
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--nope svg {
@@ -245,7 +245,7 @@ html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--rewind 
   height: 2.75rem;
   border: 0;
   background: transparent;
-  color: #9fc2b9;
+  color: #b2acc8;
 }
 
 html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--rewind svg {
@@ -257,6 +257,6 @@ html[data-lv] .ttm-native-app.ttm-native-app .ttm-app-feed-actions__btn--rewind 
 
 html[data-lv][data-lv-theme="light"] .ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map__stage {
   background:
-    radial-gradient(60% 50% at 50% 50%, rgba(127,224,196, 0.1), transparent 70%),
-    #e3f1ec;
+    radial-gradient(60% 50% at 50% 50%, rgba(255,122,184, 0.1), transparent 70%),
+    #ece6f5;
 }

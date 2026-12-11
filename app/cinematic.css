@@ -10,7 +10,7 @@
   --cin-faint: rgba(255, 255, 255, 0.22);
   --cin-border: rgba(255, 255, 255, 0.08);
   --cin-glow: rgba(220, 225, 240, 0.12);
-  --cin-glow-warm: rgba(164, 196, 186, 0.08);
+  --cin-glow-warm: rgba(180, 160, 200, 0.08);
   --cin-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --cin-duration: 0.65s;
   --cin-duration-slow: 1.1s;
@@ -41,7 +41,7 @@
   opacity: 0.92;
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 0 48px -12px rgba(184, 216, 206, 0.15),
+    0 0 48px -12px rgba(200, 180, 220, 0.15),
     0 28px 64px -28px rgba(0, 0, 0, 0.9);
 }
 
@@ -108,9 +108,9 @@
 }
 
 .cin-timer-mood--fading {
-  color: rgba(216, 228, 225, 0.85);
-  border-color: rgba(197, 218, 212, 0.2);
-  box-shadow: 0 0 24px -8px rgba(197, 218, 212, 0.15);
+  color: rgba(220, 215, 230, 0.85);
+  border-color: rgba(200, 195, 220, 0.2);
+  box-shadow: 0 0 24px -8px rgba(200, 195, 220, 0.15);
 }
 
 .cin-timer-mood--urgent {

@@ -1,6 +1,7 @@
 "use client"
 
 import { shortLeft, type TimeLeft } from "@/client/lib/match-time-left"
+import { useId } from "react"
 import { useI18n } from "@/client/lib/i18n"
 import { cn } from "@/client/lib/utils"
 
@@ -18,6 +19,7 @@ type Ring = { id: number; name: string; left: TimeLeft; frozen: boolean }
  */
 export function ChatTimeRings({ rings, units }: { rings: Ring[]; units: { h: string; min: string; none?: string } }) {
   const { t } = useI18n()
+  const gradId = `kr-rings-${useId().replace(/:/g, "")}`
   const shown = rings
     .filter((r) => !r.left.unlimited && !r.left.expired)
     .sort((a, b) => b.left.ms - a.left.ms)
@@ -28,6 +30,12 @@ export function ChatTimeRings({ rings, units }: { rings: Ring[]; units: { h: str
   return (
     <figure className="kr-time-rings" aria-label={t("chatsRingsAria").replace("{count}", String(shown.length))}>
       <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="kr-time-rings__svg" aria-hidden>
+        <defs>
+          <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" className="kr-time-rings__stop-a" />
+            <stop offset="1" className="kr-time-rings__stop-b" />
+          </linearGradient>
+        </defs>
         {shown.map((ring, i) => {
           const r = SIZE / 2 - STROKE / 2 - i * (STROKE + GAP)
           const c = 2 * Math.PI * r
@@ -43,6 +51,7 @@ export function ChatTimeRings({ rings, units }: { rings: Ring[]; units: { h: str
                 r={r}
                 strokeWidth={STROKE}
                 strokeDasharray={`${Math.max(0.001, frac) * c} ${c}`}
+                stroke={tone === "fresh" ? `url(#${gradId})` : undefined}
                 transform={`rotate(-90 ${SIZE / 2} ${SIZE / 2})`}
               />
             </g>

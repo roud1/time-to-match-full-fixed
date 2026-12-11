@@ -151,7 +151,7 @@
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.55);
   --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.65);
-  --accent-soft-bg: rgba(101, 231, 192, 0.1);
+  --accent-soft-bg: rgba(168, 85, 247, 0.1);
   --accent-soft-border: rgba(240, 169, 136, 0.22);
   --lime: var(--accent-copper);
   --lime-soft: rgba(240, 169, 136, 0.1);
@@ -199,13 +199,13 @@
   --ttm-brand-accent-muted: var(--neon-purple);
 
   --ttm-glow-sync: var(--saas-glow-purple);
-  --ttm-glow-sync-soft: rgba(101, 231, 192, 0.12);
+  --ttm-glow-sync-soft: rgba(168, 85, 247, 0.12);
   --ttm-glow-chemistry: rgba(240, 169, 136, 0.14);
   --ttm-glow-chemistry-peak: rgba(236, 72, 153, 0.28);
   --ttm-glow-bond: rgba(59, 130, 246, 0.12);
-  --ttm-glow-bond-deep: rgba(101, 231, 192, 0.2);
+  --ttm-glow-bond-deep: rgba(168, 85, 247, 0.2);
   --ttm-glow-aura: rgba(236, 72, 153, 0.1);
-  --ttm-glow-cinematic: rgba(101, 231, 192, 0.08);
+  --ttm-glow-cinematic: rgba(168, 85, 247, 0.08);
 
   --ttm-glass-bg: rgba(11, 15, 20, 0.82);
   --ttm-glass-bg-strong: rgba(11, 15, 20, 0.92);
@@ -213,18 +213,18 @@
   --ttm-glass-blur-deep: 32px;
   --ttm-glass-border: var(--saas-border);
 
-  --ttm-depth-0: 0 0 0 1px rgba(235, 252, 247, 0.06);
+  --ttm-depth-0: 0 0 0 1px rgba(237, 233, 254, 0.06);
   --ttm-depth-1: var(--ttm-depth-0), 0 12px 40px -20px rgba(0, 0, 0, 0.75);
   --ttm-depth-2: var(--ttm-depth-0), 0 20px 56px -24px rgba(0, 0, 0, 0.82);
   --ttm-depth-float: var(--ttm-depth-0), 0 24px 64px -28px rgba(0, 0, 0, 0.88);
 
-  --ttm-icon-color: rgba(235, 252, 247, 0.55);
-  --ttm-icon-color-active: rgba(235, 252, 247, 0.95);
+  --ttm-icon-color: rgba(237, 233, 254, 0.55);
+  --ttm-icon-color-active: rgba(237, 233, 254, 0.95);
 
   --cin-bg: var(--bg-primary);
   --cin-bg-elevated: var(--bg-secondary);
   --cin-graphite: var(--border);
   --cin-muted: var(--text-secondary);
-  --cin-faint: rgba(150, 239, 212, 0.45);
+  --cin-faint: rgba(167, 139, 250, 0.45);
   --cin-border: var(--border);
 }

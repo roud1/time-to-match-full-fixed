@@ -3,16 +3,16 @@
    hairlines (no nested cards); one primary action per block. Works in both themes. */
 
 .ttm-admin {
-  --adm-bg: var(--ql-bg, #0e2626);
-  --adm-surface: var(--ql-surface, #133331);
-  --adm-surface-2: var(--ql-surface-2, #1e4744);
-  --adm-line: var(--ql-line, #2a514d);
-  --adm-text: var(--ql-text, #e6f4ef);
-  --adm-text-2: var(--ql-text-2, #9fc2b9);
-  --adm-accent: var(--ql-accent, #e6f4ef);
-  --adm-accent-ink: var(--ql-accent-ink, #0e2626);
-  --adm-lilac: var(--ql-lilac, #7fe0c4);
-  --adm-ok: var(--ql-ok, #7fe0c4);
+  --adm-bg: var(--ql-bg, #0b0a16);
+  --adm-surface: var(--ql-surface, #141226);
+  --adm-surface-2: var(--ql-surface-2, #1f1c38);
+  --adm-line: var(--ql-line, #2c2848);
+  --adm-text: var(--ql-text, #f6f3ff);
+  --adm-text-2: var(--ql-text-2, #b2acc8);
+  --adm-accent: var(--ql-accent, #f6f3ff);
+  --adm-accent-ink: var(--ql-accent-ink, #0b0a16);
+  --adm-lilac: var(--ql-lilac, #ff7ab8);
+  --adm-ok: var(--ql-ok, #83b5a0);
   --adm-err: var(--ql-err, #d88c91);
   display: flex;
   flex-direction: column;
@@ -28,7 +28,7 @@
 
 html:has(.ttm-admin),
 html:has(.ttm-admin) body {
-  background: var(--ql-bg, #0e2626) !important;
+  background: var(--ql-bg, #0b0a16) !important;
 }
 
 /* ── Header ── */
@@ -151,7 +151,7 @@ html:has(.ttm-admin) body {
 
 .ttm-admin-field__input::placeholder,
 .ttm-admin-rep__note input::placeholder {
-  color: var(--ql-text-3, #7fa59b);
+  color: var(--ql-text-3, #8e88a8);
 }
 
 .ttm-admin-field__input:focus,

@@ -106,22 +106,22 @@ test.describe("Light theme in the app @db", () => {
         // "Сутки": the room lets the sky through — dawn/day/evening in the light theme, the
         // night sky in the dark one; messages, timer and field are soft panels in the theme's ink.
         const sky = async () => page.locator(".ttm-native-app").first().evaluate((el) => getComputedStyle(el).backgroundImage)
-        if (theme === "light") expect(await sky()).not.toContain("rgb(14, 38, 38)")
-        else expect(await sky()).toContain("rgb(14, 38, 38)")
-        expect(await sky()).toContain("linear-gradient")
+        if (theme === "light") expect(await sky()).not.toContain("rgba(255, 79, 160")
+        else expect(await sky()).toContain("rgba(255, 79, 160")
+        expect(await sky()).toContain("radial-gradient")
         for (const sel of [".ttm-chat-bubble--them", ".ttm-chat-composer__input", ".kr-sand__clock"]) {
           const ink = await page.locator(sel).first().evaluate((el) => getComputedStyle(el).color)
-          expect(ink, `${sel} ink`).toBe(theme === "light" ? "rgb(19, 51, 49)" : "rgb(230, 244, 239)")
+          expect(ink, `${sel} ink`).toBe(theme === "light" ? "rgb(27, 22, 48)" : "rgb(246, 243, 255)")
         }
         // My messages: the solid pill of the feed's main button.
         const mine = await page.locator(".ttm-chat-send").evaluate((el) => getComputedStyle(el).backgroundColor)
-        expect(mine).toBe(theme === "light" ? "rgb(14, 38, 38)" : "rgb(241, 217, 167)")
+        expect(mine).toBe(theme === "light" ? "rgb(194, 48, 122)" : "rgb(255, 95, 162)")
 
         await page.goto("/app?tab=map")
         await expect(page.locator(".ttm-app-map__stage")).toBeVisible({ timeout: 20_000 })
         // The map sits on the same background; the tab bar spans the width and follows the theme.
-        if (theme === "light") expect(await sky()).not.toContain("rgb(14, 38, 38)")
-        else expect(await sky()).toContain("rgb(14, 38, 38)")
+        if (theme === "light") expect(await sky()).not.toContain("rgba(255, 79, 160")
+        else expect(await sky()).toContain("rgba(255, 79, 160")
         for (const sel of [".ttm-app-dock"]) {
           const lum = await bgLuminance(page, sel)
           if (theme === "light") expect(lum, `${sel} should be light`).toBeGreaterThan(0.6)

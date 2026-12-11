@@ -7,7 +7,7 @@
   --auth-nav-border: var(--saas-border);
   --auth-nav-bg: rgba(11, 15, 20, 0.94);
   --auth-nav-accent: rgba(240, 169, 136, 0.28);
-  --auth-panel-bg: linear-gradient(160deg, #121217 0%, #143030 42%, var(--saas-bg) 100%);
+  --auth-panel-bg: linear-gradient(160deg, #121217 0%, #1a1520 42%, var(--saas-bg) 100%);
   --auth-nav-ease: var(--saas-ease);
   position: relative;
   isolation: isolate;
@@ -142,7 +142,7 @@ html[data-theme="light"] .ttm-auth-shell {
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(circle at 20% 30%, rgba(101, 231, 192, 0.12), transparent 45%),
+      radial-gradient(circle at 20% 30%, rgba(168, 85, 247, 0.12), transparent 45%),
       radial-gradient(circle at 80% 70%, rgba(240, 169, 136, 0.1), transparent 50%);
     pointer-events: none;
   }
@@ -162,7 +162,7 @@ html[data-theme="light"] .ttm-auth-shell {
     height: 14rem;
     border-radius: 50%;
     filter: blur(72px);
-    background: radial-gradient(circle, rgba(101, 231, 192, 0.18), transparent 70%);
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.18), transparent 70%);
     animation: auth-panel-glow 8s ease-in-out infinite alternate;
     pointer-events: none;
   }

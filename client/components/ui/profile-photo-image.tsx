@@ -5,7 +5,7 @@ import { useState } from "react"
 import { cn } from "@/client/lib/utils"
 
 const FALLBACK_GRADIENT =
-  "linear-gradient(145deg, rgba(101, 231, 192, 0.35) 0%, rgba(236, 72, 153, 0.22) 48%, rgba(11, 15, 20, 0.92) 100%)"
+  "linear-gradient(145deg, rgba(168, 85, 247, 0.35) 0%, rgba(236, 72, 153, 0.22) 48%, rgba(11, 15, 20, 0.92) 100%)"
 
 type ProfilePhotoImageProps = {
   src: string

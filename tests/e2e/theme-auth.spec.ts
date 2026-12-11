@@ -38,7 +38,7 @@ test.describe("Auth screens in the light theme", () => {
       expect(await luminance(lang, "color"), "language label in dark ink").toBeLessThan(0.1)
       expect(await luminance(lang, "backgroundColor"), "light pill").toBeGreaterThan(0.6)
       const pageBg = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)
-      expect(pageBg, "pale blue page").toBe("rgb(216, 234, 227)")
+      expect(pageBg, "pearl page").toBe("rgb(246, 243, 251)")
     })
   }
 

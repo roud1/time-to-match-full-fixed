@@ -1,5 +1,6 @@
-/* Kairo design system — "Orbit": deep teal night, mint for what is alive, warm sand for the one
-   action that matters. (Formerly "Quiet Luxury × Romantic Tech".)
+/* Kairo design system — "Orbit · Nebula": a dark sky lit by pink, blue and orange gas; orbits
+   shimmer from pink to blue, the one action that matters glows pink → orange.
+   (Formerly "Orbit" teal and "Quiet Luxury × Romantic Tech".)
    The single source of colour, type and geometry for the app (html[data-lv]). Older token
    families (--lv-*, --kr-*) are mapped onto these, so every screen draws from one palette.
    The repeated [data-lv] raises specificity above the older token blocks, whatever the order in
@@ -7,25 +8,31 @@
 
 html[data-lv][data-lv][data-lv] {
   /* Colour — dark (default). */
-  --ql-bg: #0e2626;
-  --ql-bg-2: #12302f;
-  --ql-surface: #173a38;
-  --ql-surface-2: #1e4744;
-  --ql-line: #2a514d;
-  --ql-line-soft: rgba(230, 244, 239, 0.08);
-  --ql-text: #e6f4ef;
-  --ql-text-2: #9fc2b9;
-  --ql-text-3: #7fa59b;
-  --ql-accent: #f1d9a7; /* primary action: warm sand on the teal night */
-  --ql-accent-ink: #0e2626;
-  --ql-lilac: #7fe0c4; /* mint: links, active marks, orbits and time rings (name kept for older CSS) */
-  --ql-lilac-rgb: 127, 224, 196;
-  --ql-ok: #7fe0c4;
-  --ql-err: #ff8b7b;
-  --ql-scrim: rgba(14, 38, 38, 0.72);
-  --ql-on-photo: #f3f8f6;
-  --ql-sand: #f1d9a7;
-  --ql-mint: #7fe0c4;
+  --ql-bg: #0b0a16;
+  --ql-bg-2: #0f0d1d;
+  --ql-surface: #16142b;
+  --ql-surface-2: #1f1c38;
+  --ql-line: #2c2848;
+  --ql-line-soft: rgba(246, 243, 255, 0.08);
+  --ql-text: #f6f3ff;
+  --ql-text-2: #b2acc8;
+  --ql-text-3: #8e88a8;
+  --ql-accent: #ff5fa2; /* primary action (solid); buttons that matter use --ql-accent-grad */
+  --ql-accent-ink: #1a0a17;
+  --ql-accent-grad: linear-gradient(135deg, #ff4fa0 0%, #ff9a3c 100%);
+  --ql-lilac: #ff7ab8; /* nebula pink: links, active marks, orbits (name kept for older CSS) */
+  --ql-lilac-rgb: 255, 122, 184;
+  --ql-ok: #6fe0a8;
+  --ql-err: #ff6b6b;
+  --ql-scrim: rgba(11, 10, 22, 0.72);
+  --ql-on-photo: #f8f6ff;
+  --ql-sand: #ffa05a; /* nebula orange: your orbit, hours running low */
+  --ql-mint: #7d95ff; /* nebula blue: time left, their orbit */
+  --ql-orbit-grad: linear-gradient(135deg, #ff6fb1 0%, #6d8bff 100%);
+  /* The sky: three clouds of gas over the dark. */
+  --ql-nebula: radial-gradient(45% 30% at 18% 18%, rgba(255, 79, 160, 0.32), transparent 70%),
+    radial-gradient(45% 35% at 90% 52%, rgba(77, 107, 255, 0.32), transparent 70%),
+    radial-gradient(60% 25% at 45% 100%, rgba(255, 154, 60, 0.22), transparent 70%), #0b0a16;
 
   /* Type — one family (Onest) for the interface and the headlines (Orbit design). */
   --ql-font: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -67,23 +74,23 @@ html[data-lv][data-lv][data-lv] {
   --lv-pink: var(--ql-lilac);
   --lv-purple: var(--ql-lilac);
   --lv-border: var(--ql-line);
-  --lv-border-strong: rgba(230, 244, 239, 0.2);
-  --lv-gradient: linear-gradient(var(--ql-accent), var(--ql-accent));
+  --lv-border-strong: rgba(246, 243, 255, 0.2);
+  --lv-gradient: var(--ql-accent-grad);
   --lv-on-accent: var(--ql-accent-ink);
   --lv-shadow-cta: none;
-  --lv-focus: 0 0 0 3px rgba(127, 224, 196, 0.45);
+  --lv-focus: 0 0 0 3px rgba(255, 122, 184, 0.5);
   --lv-radius-card: var(--ql-r-card);
   --lv-radius-control: var(--ql-r-btn);
   --kr-accent-rgb: var(--ql-lilac-rgb);
   --kr-accent2-rgb: var(--ql-lilac-rgb);
-  --kr-sky: linear-gradient(180deg, #0e2626 0%, #10292a 100%);
-  --kr-sky-end: #10292a;
+  --kr-sky: var(--ql-nebula);
+  --kr-sky-end: #0b0a16;
   --kr-warm: var(--ql-accent);
   --kr-warm-ink: var(--ql-accent-ink);
   --kr-sun: var(--ql-lilac);
   --kr-sand: var(--ql-lilac);
-  --kr-sand-soft: rgba(127, 224, 196, 0.22);
-  --kr-sand-deep: #4fbf9f;
+  --kr-sand-soft: rgba(255, 122, 184, 0.22);
+  --kr-sand-deep: #e0559a;
   --kr-late: var(--ql-err);
   --kr-crown: var(--ql-lilac);
 
@@ -91,39 +98,44 @@ html[data-lv][data-lv][data-lv] {
 }
 
 html[data-lv][data-lv][data-lv][data-lv-theme="light"] {
-  --ql-bg: #e4f1ec;
-  --ql-bg-2: #d8eae3;
-  --ql-surface: #f2f8f5;
-  --ql-surface-2: #cfe3db;
-  --ql-line: #b5d2c7;
-  --ql-line-soft: rgba(15, 43, 41, 0.07);
-  --ql-text: #133331;
-  --ql-text-2: #4f6e67;
-  --ql-text-3: #6a8880;
-  --ql-accent: #0e2626;
-  --ql-accent-ink: #f1d9a7;
-  --ql-lilac: #1f8f74;
-  --ql-lilac-rgb: 31, 143, 116;
-  --ql-ok: #4f8a72;
-  --ql-err: #c4554a;
-  --ql-scrim: rgba(228, 241, 236, 0.8);
-  --ql-sand: #b98a3e;
-  --ql-mint: #1f8f74;
+  --ql-bg: #f6f3fb;
+  --ql-bg-2: #efeaf7;
+  --ql-surface: #ffffff;
+  --ql-surface-2: #e9e3f4;
+  --ql-line: #d9d1ea;
+  --ql-line-soft: rgba(27, 22, 48, 0.07);
+  --ql-text: #1b1630;
+  --ql-text-2: #5d5675;
+  --ql-text-3: #7a7393;
+  --ql-accent: #c2307a;
+  --ql-accent-ink: #ffffff;
+  --ql-accent-grad: linear-gradient(135deg, #d6307f 0%, #c2307a 45%, #8a3fd1 100%);
+  --ql-lilac: #c2307a;
+  --ql-lilac-rgb: 194, 48, 122;
+  --ql-ok: #2f8a5f;
+  --ql-err: #c4404a;
+  --ql-scrim: rgba(246, 243, 251, 0.8);
+  --ql-sand: #d9662a;
+  --ql-mint: #4b63e0;
+  --ql-orbit-grad: linear-gradient(135deg, #d6307f 0%, #4b63e0 100%);
+  --ql-nebula: radial-gradient(45% 30% at 18% 14%, rgba(255, 111, 177, 0.28), transparent 70%),
+    radial-gradient(45% 35% at 92% 55%, rgba(109, 139, 255, 0.26), transparent 70%),
+    radial-gradient(60% 25% at 45% 100%, rgba(255, 154, 60, 0.18), transparent 70%), #f6f3fb;
 
-  --lv-border-strong: rgba(15, 43, 41, 0.18);
-  --lv-focus: 0 0 0 3px rgba(31, 143, 116, 0.35);
-  --kr-sky: linear-gradient(180deg, #e4f1ec 0%, #d8eae3 100%);
-  --kr-sky-end: #d8eae3;
-  --kr-sand-soft: rgba(31, 143, 116, 0.18);
-  --kr-sand-deep: #17745e;
+  --lv-border-strong: rgba(27, 22, 48, 0.18);
+  --lv-focus: 0 0 0 3px rgba(194, 48, 122, 0.35);
+  --kr-sky: var(--ql-nebula);
+  --kr-sky-end: #f6f3fb;
+  --kr-sand-soft: rgba(194, 48, 122, 0.16);
+  --kr-sand-deep: #a3286a;
 
   color-scheme: light;
 }
 
-/* The light sky no longer changes colour with the time of day: one calm pale blue. */
+/* The light sky does not change colour with the time of day: one pearl nebula. */
 html[data-lv][data-lv][data-lv][data-lv-theme="light"][data-kr-sky] {
-  --kr-sky: linear-gradient(180deg, #e4f1ec 0%, #d8eae3 100%);
-  --kr-sky-end: #d8eae3;
+  --kr-sky: var(--ql-nebula);
+  --kr-sky-end: #f6f3fb;
 }
 
 html[data-lv][data-lv] body {

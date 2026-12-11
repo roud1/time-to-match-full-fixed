@@ -6,7 +6,7 @@ html[data-lv] .ttm-app-profile {
   inset: 0;
   display: flex;
   flex-direction: column;
-  background: #050e0b;
+  background: #08040f;
   color: var(--lv-text);
 }
 
@@ -23,7 +23,7 @@ html[data-lv] .ttm-app-profile__photo {
   position: relative;
   width: 100%;
   height: min(62dvh, 34rem);
-  background: #102a29;
+  background: #140a24;
 }
 
 html[data-lv] .ttm-app-profile__photo-fade {
@@ -32,8 +32,8 @@ html[data-lv] .ttm-app-profile__photo-fade {
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(to bottom, rgba(5, 14, 11, 0.55) 0%, rgba(5, 14, 11, 0) 22%),
-    linear-gradient(to top, #050e0b 0%, rgba(5, 14, 11, 0.6) 18%, rgba(5, 14, 11, 0) 42%);
+    linear-gradient(to bottom, rgba(8, 4, 15, 0.55) 0%, rgba(8, 4, 15, 0) 22%),
+    linear-gradient(to top, #08040f 0%, rgba(8, 4, 15, 0.6) 18%, rgba(8, 4, 15, 0) 42%);
 }
 
 html[data-lv] .ttm-app-profile__bars {
@@ -99,7 +99,7 @@ html[data-lv] .ttm-app-profile__round {
   height: 2.75rem;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
-  background: rgba(7, 17, 14, 0.55);
+  background: rgba(10, 6, 18, 0.55);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: #fff;
@@ -136,7 +136,7 @@ html[data-lv] .ttm-app-profile__demo {
   padding: 0.25rem 0.65rem;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
-  background: rgba(7, 17, 14, 0.55);
+  background: rgba(10, 6, 18, 0.55);
   font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.85);
 }
@@ -193,7 +193,7 @@ html[data-lv] .ttm-app-profile__chips li {
   padding: 0.45rem 0.9rem;
   border: 1px solid var(--lv-border-strong);
   border-radius: 999px;
-  background: rgba(41, 137, 108, 0.28);
+  background: rgba(76, 29, 149, 0.28);
   font-size: 0.92rem;
   color: var(--lv-text);
 }
@@ -216,7 +216,7 @@ html[data-lv] .ttm-app-profile__actions {
   align-items: center;
   gap: 0.75rem;
   padding: 1rem 1.25rem calc(env(safe-area-inset-bottom, 0px) + 0.9rem);
-  background: linear-gradient(to top, #050e0b 65%, rgba(5, 14, 11, 0));
+  background: linear-gradient(to top, #08040f 65%, rgba(8, 4, 15, 0));
 }
 
 html[data-lv] .ttm-app-profile__primary {
@@ -226,7 +226,7 @@ html[data-lv] .ttm-app-profile__primary {
   gap: 0.5rem;
   flex: 1;
   min-height: 3.5rem;
-  border: 1px solid rgba(217, 251, 241, 0.5);
+  border: 1px solid rgba(233, 213, 255, 0.5);
   border-radius: 999px;
   background: var(--lv-gradient);
   box-shadow: var(--lv-shadow-cta);
@@ -244,7 +244,7 @@ html[data-lv] .ttm-app-profile__primary svg {
 html[data-lv] .ttm-app-profile[role="dialog"] {
   border: 0 !important;
   border-radius: 0 !important;
-  background: #050e0b !important;
+  background: #08040f !important;
 }
 
 /* Match from a blind date: the photo stays hidden until both agree in the chat. */
@@ -259,5 +259,5 @@ html[data-lv] .ttm-app-profile[role="dialog"] {
   font-size: 0.9rem;
   line-height: 1.4;
   text-align: center;
-  color: var(--lv-text-2, #9fc2b9);
+  color: var(--lv-text-2, #b2acc8);
 }

@@ -53,7 +53,7 @@
   /* —— Emotional state colors —— */
   --ttm-state-curious: rgba(160, 180, 220, 0.35);
   --ttm-state-warm: rgba(220, 180, 140, 0.38);
-  --ttm-state-electric: rgba(178, 246, 226, 0.42);
+  --ttm-state-electric: rgba(200, 170, 255, 0.42);
   --ttm-state-aligned: rgba(180, 200, 255, 0.45);
   --ttm-state-distant: rgba(120, 130, 160, 0.28);
   --ttm-state-fading: rgba(160, 130, 100, 0.3);
@@ -63,7 +63,7 @@
   --ttm-connection-active: rgba(160, 175, 255, 0.45);
   --ttm-connection-deep: rgba(140, 160, 255, 0.55);
   --ttm-chemistry-warm: rgba(220, 190, 160, 0.4);
-  --ttm-chemistry-high: rgba(142, 242, 212, 0.48);
+  --ttm-chemistry-high: rgba(168, 130, 255, 0.48);
   --ttm-bond-forming: rgba(140, 160, 200, 0.3);
   --ttm-bond-stable: rgba(130, 190, 170, 0.38);
 
@@ -316,8 +316,8 @@
   font-weight: 300;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  border: 1px solid rgba(107, 231, 194, 0.28);
-  background: rgba(113, 227, 193, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  background: rgba(99, 102, 241, 0.12);
   color: rgba(220, 225, 255, 0.88);
   box-shadow: inset 0 0 12px -4px var(--ttm-glow-sync-soft);
 }
@@ -361,9 +361,9 @@
 /* Location reminder ("turn on geolocation") — Kairo colours: violet-black card, pale-violet
    accent button with dark text. Uses the app tokens where set (light theme follows them). */
 .ttm-location-banner__card {
-  border: 1px solid var(--lv-border-strong, rgba(191, 248, 231, 0.24));
-  background: var(--lv-surface, #133331);
-  color: var(--lv-text, #f4f9f8);
+  border: 1px solid var(--lv-border-strong, rgba(201, 184, 255, 0.24));
+  background: var(--lv-surface, #161120);
+  color: var(--lv-text, #f5f3fa);
 }
 
 .ttm-location-banner__text {
@@ -377,8 +377,8 @@
   min-height: 2.25rem;
   border: 0;
   border-radius: 9999px;
-  background: var(--lv-pink, #bff8e7);
-  color: var(--lv-on-accent, #143634);
+  background: var(--lv-pink, #c9b8ff);
+  color: var(--lv-on-accent, #1b1430);
   font-weight: 600;
   box-shadow: none;
 }
@@ -402,8 +402,8 @@
   justify-content: center;
   padding: calc(24px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-right, 0px))
     calc(32px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px));
-  background: #0b1f1f;
-  color: #f4f9f8;
+  background: #0e0b14;
+  color: #f5f3fa;
   text-align: center;
   font-family: var(--font-body, "Manrope"), system-ui, sans-serif;
   animation: kr-conn-in 0.2s ease-out;
@@ -430,10 +430,10 @@
   width: 72px;
   height: 72px;
   margin-bottom: 22px;
-  border: 1px solid rgba(191, 248, 231, 0.22);
+  border: 1px solid rgba(201, 184, 255, 0.22);
   border-radius: 999px;
-  background: rgba(191, 248, 231, 0.12);
-  color: #bff8e7;
+  background: rgba(201, 184, 255, 0.12);
+  color: #c9b8ff;
 }
 
 .kr-conn__icon svg {
@@ -450,7 +450,7 @@
   font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: #f4f9f8;
+  color: #f5f3fa;
 }
 
 .kr-conn__body {
@@ -467,8 +467,8 @@
   padding: 0 28px;
   border: 0;
   border-radius: 999px;
-  background: #bff8e7;
-  color: #143634;
+  background: #c9b8ff;
+  color: #1b1430;
   font: inherit;
   font-size: 16px;
   font-weight: 600;
@@ -484,7 +484,7 @@
 
 .kr-conn__retry:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(191, 248, 231, 0.32);
+  box-shadow: 0 0 0 3px rgba(201, 184, 255, 0.32);
 }
 
 .kr-conn__status {
@@ -513,8 +513,8 @@
 /* Public info pages: /delete-account, /child-safety (client/components/legal/kairo-legal-page.tsx). */
 .kr-legal {
   min-height: 100vh;
-  background: var(--lv-bg, #0b1f1f);
-  color: var(--lv-text, #f4f9f8);
+  background: var(--lv-bg, #0e0b14);
+  color: var(--lv-text, #f5f3fa);
 }
 
 .kr-legal__inner {
@@ -528,7 +528,7 @@
   font-size: clamp(1.6rem, 5vw, 2.1rem);
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: var(--lv-text, #f4f9f8);
+  color: var(--lv-text, #f5f3fa);
 }
 
 .kr-legal__updated {
@@ -547,16 +547,16 @@
 .kr-legal__section {
   margin-bottom: 1.75rem;
   padding: 1.1rem 1.2rem;
-  border: 1px solid var(--lv-border, rgba(191, 248, 231, 0.12));
+  border: 1px solid var(--lv-border, rgba(201, 184, 255, 0.12));
   border-radius: 18px;
-  background: var(--lv-surface, #133331);
+  background: var(--lv-surface, #161120);
 }
 
 .kr-legal__h2 {
   margin: 0 0 0.6rem;
   font-size: 1.02rem;
   font-weight: 600;
-  color: var(--lv-text, #f4f9f8);
+  color: var(--lv-text, #f5f3fa);
 }
 
 .kr-legal__body {
@@ -570,7 +570,7 @@
 }
 
 .kr-legal__body a:not(.kr-legal__cta) {
-  color: var(--lv-pink, #bff8e7);
+  color: var(--lv-pink, #c9b8ff);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -591,8 +591,8 @@
   margin-top: 1rem;
   padding: 0 1.4rem;
   border-radius: 999px;
-  background: var(--lv-pink, #bff8e7);
-  color: var(--lv-on-accent, #143634);
+  background: var(--lv-pink, #c9b8ff);
+  color: var(--lv-on-accent, #1b1430);
   font-weight: 600;
   text-decoration: none;
 }

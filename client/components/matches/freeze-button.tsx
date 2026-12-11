@@ -15,7 +15,7 @@ import { cn } from "@/client/lib/utils"
 import { applyGamificationSnapshot } from "@/client/lib/gamification/apply-snapshot"
 
 const touchBtnClass =
-  "ttm-touch-target ttm-freeze-btn inline-flex items-center justify-center gap-1 touch-manipulation transition-[background,color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(76,219,176,0.35)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)]"
+  "ttm-touch-target ttm-freeze-btn inline-flex items-center justify-center gap-1 touch-manipulation transition-[background,color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(124,58,237,0.35)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)]"
 
 export type FreezeButtonProps = {
   matchId: string

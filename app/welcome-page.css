@@ -88,7 +88,7 @@ html[data-theme="light"] .ttm-welcome-page__eyebrow {
 
 .ttm-welcome-page__title em {
   font-style: normal;
-  background: var(--ttm-brand-gradient-sync, linear-gradient(90deg, #ec4899, #96efd4));
+  background: var(--ttm-brand-gradient-sync, linear-gradient(90deg, #ec4899, #a78bfa));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -140,7 +140,7 @@ html[data-theme="light"] .ttm-welcome-page__eyebrow {
 }
 
 .ttm-welcome-page__tip-mark {
-  color: color-mix(in srgb, #96efd4 80%, transparent);
+  color: color-mix(in srgb, #a78bfa 80%, transparent);
   flex-shrink: 0;
 }
 
@@ -572,8 +572,8 @@ html[data-theme="light"] .ttm-welcome-checklist__item:hover {
 
 .ttm-welcome-progress__dot--done {
   border-color: rgba(129, 140, 248, 0.55);
-  background: rgba(113, 227, 193, 0.45);
-  box-shadow: 0 0 12px rgba(113, 227, 193, 0.35);
+  background: rgba(99, 102, 241, 0.45);
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.35);
 }
 
 .ttm-welcome-progress__dot--active {
@@ -611,7 +611,7 @@ html[data-theme="light"] .ttm-welcome-checklist__item:hover {
 }
 
 .ttm-welcome-progress__line--done {
-  background: linear-gradient(90deg, rgba(129, 140, 248, 0.45), rgba(113, 227, 193, 0.25));
+  background: linear-gradient(90deg, rgba(129, 140, 248, 0.45), rgba(99, 102, 241, 0.25));
 }
 
 .ttm-welcome-progress__item--active .ttm-welcome-progress__label {

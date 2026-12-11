@@ -34,8 +34,8 @@ const STACK_VISIBLE = 3
 
 function SwipeDeckSkeleton({ centered, cardOnly }: { centered?: boolean; cardOnly?: boolean }) {
   const card = (
-    <div className="ttm-swipe-card-shell relative w-full max-w-[min(100%,24rem)] h-full min-h-[18rem] max-h-full rounded-[20px] overflow-hidden bg-[#0f2525] border border-[rgba(191,248,231,0.12)] shadow-none">
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0b1f1f] via-transparent to-transparent opacity-90" />
+    <div className="ttm-swipe-card-shell relative w-full max-w-[min(100%,24rem)] h-full min-h-[18rem] max-h-full rounded-[20px] overflow-hidden bg-[#120e1a] border border-[rgba(201,184,255,0.12)] shadow-none">
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0e0b14] via-transparent to-transparent opacity-90" />
       <div className="absolute bottom-0 left-0 right-0 p-4 space-y-2">
         <div className="h-6 w-2/3 rounded-lg bg-[var(--border)]" />
         <div className="h-3 w-1/2 rounded bg-[var(--border)] opacity-70" />
@@ -415,7 +415,7 @@ export function SwipeDeck({
         display: "flex", flexDirection: "column",
         alignItems: "center", justifyContent: "center",
         gap: 16, padding: 20,
-        background: "var(--lv-bg, #0b1f1f)",
+        background: "var(--lv-bg, #0d0a17)",
         borderRadius: "inherit",
       }}
     >
@@ -429,7 +429,7 @@ export function SwipeDeck({
         style={{
           minWidth: 160, minHeight: 48,
           padding: "12px 32px",
-          background: "var(--lv-gradient, linear-gradient(105deg,#f35ca8,#5fedc2))",
+          background: "var(--lv-gradient, linear-gradient(105deg,#f35ca8,#9b4dff))",
           color: "#fff", fontWeight: 600, fontSize: 15,
           border: "none", borderRadius: 9999, cursor: "pointer",
           boxShadow: "var(--lv-shadow-cta, none)",

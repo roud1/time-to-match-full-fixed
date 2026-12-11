@@ -44,9 +44,9 @@ html[data-lv] .kr-story__page {
   padding: 4rem 1.4rem 4.6rem;
   overflow: hidden;
   background:
-    radial-gradient(120% 70% at 20% 0%, rgba(var(--ql-lilac-rgb, 127, 224, 196), 0.2), transparent 60%),
-    var(--ql-surface, #133331);
-  color: var(--ql-text, #eff7f5);
+    radial-gradient(120% 70% at 20% 0%, rgba(var(--ql-lilac-rgb, 185, 167, 224), 0.2), transparent 60%),
+    var(--ql-surface, #141226);
+  color: var(--ql-text, #f2eef8);
 }
 
 html[data-lv] .kr-story__mini {
@@ -72,7 +72,7 @@ html[data-lv] .kr-story__label {
   margin: 0.7rem 0 0;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--ql-lilac, #7fe0c4);
+  color: var(--ql-lilac, #ff7ab8);
 }
 
 html[data-lv] .kr-story__big {
@@ -104,15 +104,15 @@ html[data-lv] .kr-story__chips {
 
 html[data-lv] .kr-story__chips li {
   padding: 0.45rem 0.8rem;
-  border: 1px solid var(--ql-line, #2a514d);
+  border: 1px solid var(--ql-line, #2c2848);
   border-radius: 0.9rem;
-  background: rgba(var(--ql-lilac-rgb, 127, 224, 196), 0.08);
+  background: rgba(var(--ql-lilac-rgb, 185, 167, 224), 0.08);
   font-size: 0.9rem;
 }
 
 html[data-lv] .kr-story__chips li.is-common {
-  border-color: var(--ql-lilac, #7fe0c4);
-  background: rgba(var(--ql-lilac-rgb, 127, 224, 196), 0.26);
+  border-color: var(--ql-lilac, #ff7ab8);
+  background: rgba(var(--ql-lilac-rgb, 185, 167, 224), 0.26);
 }
 
 html[data-lv] .kr-story__inline-photo {

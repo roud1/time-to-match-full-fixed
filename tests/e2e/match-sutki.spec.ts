@@ -123,13 +123,13 @@ test.describe("Match screen: Сутки design @db", () => {
         await expect(cta).toContainText(peerName)
         const ctaBg = await cta.evaluate((el) => getComputedStyle(el).backgroundColor)
         if (theme === "light") {
-          expect(bg).toContain("rgb(228, 241, 236)")
-          expect(ink).toBe("rgb(19, 51, 49)")
-          expect(ctaBg).toBe("rgb(14, 38, 38)")
+          expect(bg).toContain("rgba(255, 111, 177")
+          expect(ink).toBe("rgb(27, 22, 48)")
+          expect(ctaBg).toBe("rgb(194, 48, 122)")
         } else {
-          expect(bg).toContain("rgb(14, 38, 38)")
-          expect(ink).toBe("rgb(230, 244, 239)")
-          expect(ctaBg).toBe("rgb(241, 217, 167)")
+          expect(bg).toContain("rgba(255, 79, 160")
+          expect(ink).toBe("rgb(246, 243, 255)")
+          expect(ctaBg).toBe("rgb(255, 95, 162)")
         }
 
         if (process.env.SHOT_DIR) {

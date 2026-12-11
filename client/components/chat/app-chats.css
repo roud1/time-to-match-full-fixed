@@ -116,7 +116,7 @@ html[data-lv] .ttm-app-chats__row {
 }
 
 html[data-lv] .ttm-app-chats__row:active {
-  background: rgba(127,224,196, 0.07);
+  background: rgba(255,122,184, 0.07);
 }
 
 html[data-lv] .ttm-app-chats__row.is-unread {
@@ -149,12 +149,12 @@ html[data-lv] .ttm-app-chats__avatar {
 }
 
 html[data-lv] .ttm-app-chats__avatar img {
-  border: 2px solid rgba(187, 247, 229, 0.55);
+  border: 2px solid rgba(221, 179, 254, 0.55);
   border-radius: 999px;
 }
 
 html[data-lv] .ttm-app-chats__avatar--ai {
-  background: radial-gradient(120% 120% at 50% 15%, #dffbf3 0%, #9de0cc 100%);
+  background: radial-gradient(120% 120% at 50% 15%, #efdcfe 0%, #c495e8 100%);
   box-shadow: var(--lv-shadow-cta);
   color: #fff;
 }
@@ -171,7 +171,7 @@ html[data-lv] .ttm-app-chats__online {
   z-index: 1;
   width: 0.8rem;
   height: 0.8rem;
-  border: 2px solid #0e2626;
+  border: 2px solid #0b0a16;
   border-radius: 999px;
   background: #22c55e;
 }
@@ -197,8 +197,8 @@ html[data-lv] .ttm-app-chats__name {
 html[data-lv] .ttm-app-chats__ai-chip {
   padding: 0.05rem 0.4rem;
   border-radius: 0.4rem;
-  background: rgba(127,224,196, 0.15);
-  color: #e1f3ec;
+  background: rgba(255,122,184, 0.15);
+  color: #efebfa;
   font-size: 0.68rem;
   font-weight: 600;
 }
@@ -307,7 +307,7 @@ html[data-lv] .ttm-app-chats__premium {
   padding: 0.9rem 1rem;
   border: 1px solid var(--lv-border-strong);
   border-radius: 1.3rem;
-  background: linear-gradient(135deg, rgba(127,224,196, 0.12), var(--lv-surface));
+  background: linear-gradient(135deg, rgba(255,122,184, 0.12), var(--lv-surface));
   color: var(--lv-text);
   text-align: left;
 }
@@ -347,14 +347,14 @@ html[data-lv] .ttm-app-chats__premium > svg {
 html[data-lv] .ttm-chat-room,
 html[data-lv] .ttm-chat-area {
   --rose: var(--lv-purple);
-  --rose-whisper: rgba(127,224,196, 0.06);
-  --rose-border: rgba(127,224,196, 0.22);
-  --rose-glow: rgba(127,224,196, 0.2);
+  --rose-whisper: rgba(255,122,184, 0.06);
+  --rose-border: rgba(255,122,184, 0.22);
+  --rose-glow: rgba(255,122,184, 0.2);
   --gradient: linear-gradient(var(--ql-lilac), var(--ql-lilac));
   --saas-cta-gradient: linear-gradient(var(--ql-lilac), var(--ql-lilac));
-  --shadow-rose: 0 8px 32px rgba(127,224,196, 0.15), 0 2px 8px rgba(127,224,196, 0.1);
-  --ring: rgba(127,224,196, 0.23);
-  --ttm-glow-sync-soft: rgba(127,224,196, 0.07);
+  --shadow-rose: 0 8px 32px rgba(255,122,184, 0.15), 0 2px 8px rgba(255,122,184, 0.1);
+  --ring: rgba(255,122,184, 0.23);
+  --ttm-glow-sync-soft: rgba(255,122,184, 0.07);
 }
 
 /* Full-bleed solid background (no inset dark card). */
@@ -416,7 +416,7 @@ html[data-lv] .ttm-chat-bubble--them {
 html[data-lv] .ttm-chat-bubble--me {
   border-radius: 18px 18px 6px 18px !important;
   background: var(--ql-lilac) !important;
-  color: var(--lv-on-accent, #0e2626) !important;
+  color: var(--lv-on-accent, #0b0a16) !important;
 }
 
 html[data-lv] .ttm-chat-bubble__time {
@@ -494,7 +494,7 @@ html[data-lv] .ttm-app-chats__row.is-active {
   width: 3rem;
   height: 3rem;
   border-radius: 999px;
-  background: radial-gradient(120% 120% at 50% 15%, #dffbf3 0%, #9de0cc 100%);
+  background: radial-gradient(120% 120% at 50% 15%, #efdcfe 0%, #c495e8 100%);
   color: #fff;
 }
 
@@ -507,13 +507,13 @@ html[data-lv] .ttm-app-chats__row.is-active {
   margin: 0;
   font-size: 1.05rem;
   font-weight: 600;
-  color: var(--lv-text, #e6f4ef);
+  color: var(--lv-text, #f6f3ff);
 }
 
 .ttm-luvia-ai-status {
   margin: 0;
   font-size: 0.8rem;
-  color: var(--lv-text-2, #9fc2b9);
+  color: var(--lv-text-2, #b2acc8);
 }
 
 /* Chats → expired matches with "Restore". */
@@ -521,20 +521,20 @@ html[data-lv] .ttm-app-chats__row.is-active {
   margin: 18px 0 8px;
   padding: 14px;
   border-radius: 20px;
-  background: var(--lv-surface, #12302f);
+  background: var(--lv-surface, #0f0d1d);
   border: 1px solid var(--lv-border, rgba(255, 255, 255, 0.1));
 }
 .ttm-app-expired__title {
   margin: 0;
   font-size: 15px;
   font-weight: 700;
-  color: var(--lv-text, #e6f4ef);
+  color: var(--lv-text, #f6f3ff);
 }
 .ttm-app-expired__hint {
   margin: 4px 0 10px;
   font-size: 12.5px;
   line-height: 1.4;
-  color: var(--lv-text-2, #9fc2b9);
+  color: var(--lv-text-2, #b2acc8);
 }
 .ttm-app-expired__list {
   list-style: none;
@@ -556,8 +556,8 @@ html[data-lv] .ttm-app-chats__row.is-active {
   height: 44px;
   border-radius: 999px;
   overflow: hidden;
-  background: var(--lv-surface-raised, #133331);
-  color: var(--lv-text-2, #9fc2b9);
+  background: var(--lv-surface-raised, #141226);
+  color: var(--lv-text-2, #b2acc8);
   font-weight: 700;
   filter: grayscale(0.6);
 }
@@ -574,14 +574,14 @@ html[data-lv] .ttm-app-chats__row.is-active {
 .ttm-app-expired__name {
   font-size: 15px;
   font-weight: 600;
-  color: var(--lv-text, #e6f4ef);
+  color: var(--lv-text, #f6f3ff);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .ttm-app-expired__meta {
   font-size: 12px;
-  color: var(--lv-text-3, #9fc2b9);
+  color: var(--lv-text-3, #b2acc8);
 }
 .ttm-app-expired__btn {
   flex: none;
@@ -653,13 +653,13 @@ html[data-lv] .ttm-chat-composer__input::placeholder {
   opacity: 1;
 }
 html[data-lv][data-lv-theme="light"] .ttm-app-chats__ai-chip {
-  background: rgba(81, 222, 180, 0.14);
-  color: #30a783;
+  background: rgba(162, 63, 240, 0.14);
+  color: #7421b6;
 }
 /* My bubble in the light theme: the purple family, deep enough for white text (WCAG AA).
    The dark (Kairo) theme uses the pale-violet bubble with dark ink above. */
 html[data-lv][data-lv-theme="light"] .ttm-chat-bubble--me {
-  background: linear-gradient(105deg, #4fd0a9, #4cdbb0) !important;
+  background: linear-gradient(105deg, #993fe0, #9e3aed) !important;
   color: #fff !important;
 }
 html[data-lv] .ttm-chat-bubble__time {
@@ -672,7 +672,7 @@ html[data-lv][data-lv-theme="light"] .ttm-chat-bubble--me .ttm-chat-bubble__time
 /* Dark (Kairo) theme: own bubble is pale violet, so its time and read ticks are dark ink too. */
 html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me .ttm-chat-bubble__time,
 html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
-  color: rgba(23, 45, 38, 0.62) !important;
+  color: rgba(36, 20, 48, 0.62) !important;
 }
 
 /* Blind-date match: photos hidden until both agree (blind-photo-reveal.tsx). */
@@ -684,7 +684,7 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
   padding: 0.7rem 0.75rem 0.7rem 1rem;
   border: 1px solid rgba(var(--kr-accent-rgb, 243, 92, 168), 0.22);
   border-radius: 18px;
-  background: var(--lv-surface, #12302f);
+  background: var(--lv-surface, #0f0d1d);
 }
 
 .ttm-blind-photo-reveal__text {
@@ -692,7 +692,7 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.35;
-  color: var(--lv-text-2, #9fc2b9);
+  color: var(--lv-text-2, #b2acc8);
 }
 
 .ttm-blind-photo-reveal__btn {
@@ -710,7 +710,7 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
 .ttm-blind-photo-reveal__btn.is-quiet {
   border: 1px solid var(--lv-border-strong, rgba(255, 255, 255, 0.2));
   background: transparent;
-  color: var(--lv-text, #e6f4ef);
+  color: var(--lv-text, #f6f3ff);
 }
 
 .ttm-blind-photo-reveal__btn:disabled {
@@ -730,7 +730,7 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
   padding: 0.95rem 2.75rem 0.95rem 0.95rem;
   border: 1px solid rgba(var(--kr-accent-rgb, 243, 92, 168), 0.22);
   border-radius: 20px;
-  background: var(--lv-surface, #12302f);
+  background: var(--lv-surface, #0f0d1d);
 }
 
 .kr-push-invite__icon {
@@ -754,14 +754,14 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
   margin: 0;
   font-size: 0.98rem;
   font-weight: 500;
-  color: var(--lv-text, #e6f4ef);
+  color: var(--lv-text, #f6f3ff);
 }
 
 .kr-push-invite__body {
   margin: 0.25rem 0 0.75rem;
   font-size: 0.86rem;
   line-height: 1.4;
-  color: var(--lv-text-2, #9fc2b9);
+  color: var(--lv-text-2, #b2acc8);
 }
 
 .kr-push-invite__cta {
@@ -791,7 +791,7 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--lv-text-3, #9fc2b9);
+  color: var(--lv-text-3, #b2acc8);
 }
 
 .kr-push-invite__close svg {
@@ -813,8 +813,8 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
   padding: 0.45rem 0.6rem 0.45rem 0.45rem;
   border: 1px solid rgba(var(--kr-accent-rgb, 201, 184, 255), 0.18);
   border-radius: 16px;
-  background: var(--lv-surface, #12302f);
-  color: var(--lv-text, #e6f4ef);
+  background: var(--lv-surface, #0f0d1d);
+  color: var(--lv-text, #f6f3ff);
   font: inherit;
   text-align: left;
 }
@@ -864,7 +864,7 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
 
 .kr-chat-games__status {
   font-size: 0.78rem;
-  color: var(--lv-text-2, #9fc2b9);
+  color: var(--lv-text-2, #b2acc8);
 }
 
 .kr-chat-games--turn .kr-chat-games__status,
@@ -883,7 +883,7 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
   padding: 0.35rem 0.8rem;
   border-radius: 999px;
   background: var(--lv-pink, var(--ql-lilac));
-  color: var(--lv-on-accent, #0e2626);
+  color: var(--lv-on-accent, #0b0a16);
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -906,11 +906,11 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
   max-width: 32rem;
   max-height: min(88vh, 88dvh);
   padding: 0.9rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
-  border: 1px solid var(--lv-border, rgba(127,224,196, 0.12));
+  border: 1px solid var(--lv-border, rgba(255,122,184, 0.12));
   border-bottom: 0;
   border-radius: 24px 24px 0 0;
-  background: var(--lv-bg, #0e2626);
-  color: var(--lv-text, #e6f4ef);
+  background: var(--lv-bg, #0b0a16);
+  color: var(--lv-text, #f6f3ff);
   animation: kr-games-up 0.22s ease-out;
 }
 
@@ -935,7 +935,7 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--lv-text-3, #9fc2b9);
+  color: var(--lv-text-3, #b2acc8);
 }
 
 .kr-games-sheet__error {
@@ -981,9 +981,9 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
   display: inline-flex;
   gap: 0.1rem;
   padding: 0.1rem 0.35rem;
-  border: 1px solid var(--lv-border, rgba(127,224,196, 0.12));
+  border: 1px solid var(--lv-border, rgba(255,122,184, 0.12));
   border-radius: 999px;
-  background: var(--lv-surface-raised, #143331);
+  background: var(--lv-surface-raised, #141226);
   font-size: 0.95rem;
   line-height: 1.25;
   pointer-events: none;
@@ -1001,9 +1001,9 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
   display: flex;
   gap: 0.3rem;
   padding: 0.3rem;
-  border: 1px solid var(--lv-border, rgba(127,224,196, 0.12));
+  border: 1px solid var(--lv-border, rgba(255,122,184, 0.12));
   border-radius: 999px;
-  background: var(--lv-surface, #12302f);
+  background: var(--lv-surface, #0f0d1d);
   box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.6);
 }
 
@@ -1066,12 +1066,20 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
 .kr-time-rings__arc {
   fill: none;
   stroke-linecap: round;
-  stroke: var(--ql-mint, #7fe0c4);
+  stroke: var(--ql-mint, #ff7ab8);
   transition: stroke-dasharray 0.6s var(--ql-ease);
 }
 
+.kr-time-rings__stop-a {
+  stop-color: var(--ql-lilac);
+}
+
+.kr-time-rings__stop-b {
+  stop-color: var(--ql-mint);
+}
+
 .kr-time-rings__arc.is-warm {
-  stroke: var(--ql-sand, #f1d9a7);
+  stroke: var(--ql-sand, #ffa05a);
 }
 
 .kr-time-rings__arc.is-late {
@@ -1095,7 +1103,7 @@ html[data-lv]:not([data-lv-theme="light"]) .ttm-chat-bubble--me svg {
 .kr-time-rings__centre b {
   flex: none;
   font: 600 22px/1.1 var(--ql-font);
-  color: var(--ql-sand, #f1d9a7);
+  color: var(--ql-sand, #ffa05a);
 }
 
 .kr-time-rings__centre small {

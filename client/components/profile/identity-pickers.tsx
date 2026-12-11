@@ -89,7 +89,7 @@ export function IntentionDeck({
             className={cn(
               "rounded-2xl border px-4 py-3 text-left text-sm font-light transition-all duration-300 touch-manipulation",
               on
-                ? "border-purple-400/45 bg-purple-500/15 text-purple-100 shadow-[0_0_28px_-10px_rgba(101,231,192,0.4)]"
+                ? "border-purple-400/45 bg-purple-500/15 text-purple-100 shadow-[0_0_28px_-10px_rgba(168,85,247,0.4)]"
                 : "border-white/10 bg-white/[0.03] text-foreground/80 hover:border-white/18"
             )}
           >

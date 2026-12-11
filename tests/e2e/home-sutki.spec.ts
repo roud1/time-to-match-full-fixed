@@ -20,7 +20,7 @@ test.describe("Start page: Сутки design", () => {
       const dark = theme === "dark"
       await expect
         .poll(() => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor))
-        .toBe(dark ? "rgb(14, 38, 38)" : "rgb(216, 234, 227)")
+        .toBe(dark ? "rgb(11, 10, 22)" : "rgb(246, 243, 251)")
 
       // The headline uses Cormorant Garamond (and the font file really loaded); the button the UI font.
       expect(await h1.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Onest")
@@ -28,17 +28,17 @@ test.describe("Start page: Сутки design", () => {
       expect(await cta.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Onest")
       await page.waitForFunction(() => document.fonts.check('300 24px "Onest"', "Сутки"), null, { timeout: 10_000 })
 
-      // Sand button with teal ink (dark theme); deep teal with sand ink (light theme).
+      // Pink → orange gradient button over solid pink: dark ink (dark theme); deep pink with white ink (light theme).
       const [fg, btn] = await cta.evaluate((el) => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor])
-      expect(btn).toBe(dark ? "rgb(241, 217, 167)" : "rgb(14, 38, 38)")
-      expect(fg).toBe(dark ? "rgb(14, 38, 38)" : "rgb(241, 217, 167)")
+      expect(btn).toBe(dark ? "rgb(255, 95, 162)" : "rgb(194, 48, 122)")
+      expect(fg).toBe(dark ? "rgb(26, 10, 23)" : "rgb(255, 255, 255)")
 
       // iPhone home-screen app: the strip iOS leaves under the page takes the colour of the page's bottom edge.
       await page.evaluate(() => document.documentElement.setAttribute("data-ios-pwa", "1"))
       // (html fades its colour on theme changes, so wait for the end of the fade)
       await expect
         .poll(() => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor))
-        .toBe(dark ? "rgb(19, 51, 49)" : "rgb(216, 234, 227)")
+        .toBe(dark ? "rgb(11, 10, 22)" : "rgb(246, 243, 251)")
     })
   }
 })

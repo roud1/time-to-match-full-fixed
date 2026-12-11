@@ -136,9 +136,9 @@ export function ParticleScene({
         mode: "lighter" as GlobalCompositeOperation,
       },
       light: {
-        sprite: makeSprite("rgba(31,143,116,0.9)", "rgba(31,143,116,0.4)", "rgba(31,143,116,0)"),
-        dot: ["#4fbf9f", "#17745e", "#0e2626"],
-        glow: ["127,224,196", "31,143,116"],
+        sprite: makeSprite("rgba(194,48,122,0.9)", "rgba(194,48,122,0.4)", "rgba(194,48,122,0)"),
+        dot: ["#8a7cb8", "#a3286a", "#1b1630"],
+        glow: ["185,167,224", "107,88,168"],
         mode: "source-over" as GlobalCompositeOperation,
       },
     }

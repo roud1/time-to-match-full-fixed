@@ -106,7 +106,7 @@ export function SafetyHubDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton
-        className="max-w-[min(100%-1.5rem,420px)] rounded-[1.35rem] border border-white/12 bg-[#0b0f0e]/95 backdrop-blur-2xl shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)] gap-0 p-0 overflow-hidden"
+        className="max-w-[min(100%-1.5rem,420px)] rounded-[1.35rem] border border-white/12 bg-[#0a0a10]/95 backdrop-blur-2xl shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)] gap-0 p-0 overflow-hidden"
       >
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none" />
         <AnimatePresence mode="wait">
