@@ -108,8 +108,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  maximumScale: 1,
-  userScalable: false,
+  // Pinch-zoom stays available on the website (accessibility); the app and the installed PWA
+  // turn it off in the inline script below, where it would break the native feel.
 }
 
 export default async function RootLayout({
@@ -132,7 +132,7 @@ export default async function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              '(function(){try{var d=document.documentElement;if(/TTMApp/.test(navigator.userAgent||"")||navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)){d.setAttribute("data-ttm-app","1")}}catch(e){}})();',
+              '(function(){try{var d=document.documentElement;if(/TTMApp/.test(navigator.userAgent||"")||navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)){d.setAttribute("data-ttm-app","1");var m=document.querySelector(\'meta[name="viewport"]\');if(m&&!/user-scalable/.test(m.content))m.setAttribute("content",m.content+", maximum-scale=1, user-scalable=no")}}catch(e){}})();',
           }}
         />
         {/* iPhone home-screen app: the viewport comes out shorter than the screen and iOS leaves the

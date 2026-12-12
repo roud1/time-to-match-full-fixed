@@ -31,20 +31,24 @@ function decode(b64: string): Pt[] {
 
 /* Timeline (seconds). States: S = scattered over the screen, F = faces, M = Kairo mark. */
 const T = {
-  gatherFrom: 1.0, // a slow, soft gathering into the faces
-  gatherTo: 5.4,
-  approachFrom: 4.9, // one continuous glide, no stops…
-  approachTo: 8.4,
-  leanFrom: 6.6, // …the chins lift during its second half
-  kissFrom: 7.6,
-  kissPeak: 8.5,
-  kissTo: 10.0,
-  markFrom: 9.0, // the kiss flows straight into the Kairo mark
-  markTo: 10.8,
-  scatterFrom: 12.2,
-  scatterTo: 14.0,
-  loop: 14.4,
+  gatherFrom: 0.2, // the faces start gathering at once (no empty dust at the start)…
+  gatherTo: 3.4,
+  approachFrom: 2.9, // one continuous glide, no stops…
+  approachTo: 6.4,
+  leanFrom: 4.6, // …the chins lift during its second half
+  kissFrom: 5.6,
+  kissPeak: 6.5,
+  kissTo: 8.0,
+  markFrom: 7.0, // the kiss flows straight into the Kairo mark
+  markTo: 8.8,
+  scatterFrom: 10.6,
+  scatterTo: 12.4,
+  loop: 12.8, // …and only a short breath of scattered dust before the next loop
 }
+/** The still frame drawn with "reduce motion": the Kairo mark. */
+const MARK_HOLD_AT = 9.6
+/** Faces fit inside the day orbit: the farthest point of the picture is 1.16 scene units away. */
+const FIT = 0.86
 /** Gap left between the lips at the kiss (scene units). */
 const LIP_GAP = 0.025
 /** Head tilt at the kiss (radians): both chins lift around the lips so the noses pass each other. */
@@ -110,6 +114,8 @@ export function ParticleScene({
     const phase = Float32Array.from({ length: n }, () => rnd() * Math.PI * 2)
     const speed = Float32Array.from({ length: n }, () => 0.35 + rnd() * 0.8)
     const size = Float32Array.from({ length: n }, () => 0.7 + Math.pow(rnd(), 4) * 1.1)
+    /** Visibility (0…1): particles of a shape fade out softly at the orbit ring. */
+    const vis = new Float32Array(n)
     const px = new Float32Array(n)
     const py = new Float32Array(n)
     const pb = new Float32Array(n)
@@ -152,6 +158,7 @@ export function ParticleScene({
     let cx = 0
     let cy = 0
     let R = 0
+    let ring = 0
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2)
       const r = canvas.getBoundingClientRect()
@@ -164,10 +171,14 @@ export function ParticleScene({
         cx = a.left - r.left + a.width / 2
         cy = a.top - r.top + a.height / 2
         R = Math.min(a.width, a.height) / 2
+        // The day orbit (the dial inside the anchor) bounds the shapes.
+        const dial = anchorRef.current?.querySelector("svg")?.getBoundingClientRect()
+        ring = dial && dial.width > 0 ? (dial.width / 2) * 0.92 : R * 0.9
       } else {
         cx = w / 2
         cy = h / 2
         R = Math.min(w, h) / 3
+        ring = R * 0.9
       }
     }
     resize()
@@ -177,7 +188,7 @@ export function ParticleScene({
       const t = time % T.loop
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
-      const scale = R * 0.92
+      const scale = Math.min(R * 0.92, ring * FIT)
       const sideLen = R * 2
 
       // Phase weights.
@@ -239,6 +250,10 @@ export function ParticleScene({
         const wob = phase[i] + time * speed[i]
         const sX = sx[i] * w + Math.sin(wob) * 14
         const sY = sy[i] * h + Math.cos(wob * 1.3) * 14
+        // Inside the shape only: particles beyond the ring fade out (a dithered, soft edge).
+        const dist = Math.hypot(X - cx, Y - cy)
+        const inside = clamp01((ring * 0.99 - dist) / (ring * 0.1))
+        vis[i] = inside + (1 - inside) * scattered
         X += (sX - X) * scattered
         Y += (sY - Y) * scattered
         b += (sb[i] - b) * scattered
@@ -267,14 +282,14 @@ export function ParticleScene({
         ctx.globalAlpha = band === 0 ? 0.42 : band === 1 ? 0.78 : 0.9
         for (let i = 0; i < n; i += stride) {
           const bb = pb[i] < 0.33 ? 0 : pb[i] < 0.72 ? 1 : 2
-          if (bb !== band) continue
+          if (bb !== band || vis[i] < delay[i]) continue
           const s = size[i] * unit * (stride > 1 ? 1.25 : 1)
           ctx.fillRect(px[i] - s / 2, py[i] - s / 2, s, s)
         }
       }
       ctx.globalAlpha = 0.5
       for (let i = 0; i < n; i += 9) {
-        if (pb[i] < 0.8) continue
+        if (pb[i] < 0.8 || vis[i] < delay[i]) continue
         const d = size[i] * unit * 7
         ctx.drawImage(pal.sprite, px[i] - d / 2, py[i] - d / 2, d, d)
       }
@@ -301,11 +316,11 @@ export function ParticleScene({
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const onResize = () => {
       resize()
-      if (reduce) draw(11.5)
+      if (reduce) draw(MARK_HOLD_AT)
     }
     window.addEventListener("resize", onResize)
     if (reduce) {
-      draw(11.5)
+      draw(MARK_HOLD_AT)
       return () => window.removeEventListener("resize", onResize)
     }
 
