@@ -107,6 +107,12 @@ test.describe("Chats: Сутки design @db", () => {
         await expect(rings.locator(".kr-time-rings__arc.is-late")).toHaveCount(1)
         await expect(rings.locator(".kr-time-rings__centre")).toContainText("1 ч")
         await expect(rings.locator(".kr-time-rings__centre")).toContainText("Кирилл")
+        // Orbit · Nebula: a fresh ring is drawn with the pink → blue gradient (not a flat colour),
+        // and the time-left pill has an orbit-gradient rim.
+        const fresh = rings.locator(".kr-time-rings__arc.is-fresh").first()
+        expect(await fresh.evaluate((el) => getComputedStyle(el).stroke)).toContain("url(")
+        const pill = page.locator(".ttm-app-chats__row", { hasText: "Марк" }).locator(".ql-left")
+        expect(await pill.evaluate((el) => getComputedStyle(el).backgroundImage)).toContain("linear-gradient")
         if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/chats-${theme}.png` })
 
         // Title in the UI font; the calm background behind the list.

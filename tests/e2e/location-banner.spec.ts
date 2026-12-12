@@ -49,7 +49,8 @@ test.describe("Location reminder in Kairo colours @db", () => {
         return { bg: s.backgroundColor, image: s.backgroundImage }
       })
       expect(colours.bg).toBe("rgb(255, 122, 184)")
-      expect(colours.image).toBe("none")
+      // Orbit · Nebula: the pink → orange gradient over the solid pink.
+      expect(colours.image).toContain("linear-gradient")
       if (process.env.LOCB_SCREENSHOT) await page.screenshot({ path: process.env.LOCB_SCREENSHOT })
       await ctx.close()
     } finally {
