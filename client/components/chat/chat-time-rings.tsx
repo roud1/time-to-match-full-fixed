@@ -51,7 +51,7 @@ export function ChatTimeRings({ rings, units }: { rings: Ring[]; units: { h: str
                 r={r}
                 strokeWidth={STROKE}
                 strokeDasharray={`${Math.max(0.001, frac) * c} ${c}`}
-                stroke={tone === "fresh" ? `url(#${gradId})` : undefined}
+                style={tone === "fresh" ? { stroke: `url(#${gradId})` } : undefined}
                 transform={`rotate(-90 ${SIZE / 2} ${SIZE / 2})`}
               />
             </g>

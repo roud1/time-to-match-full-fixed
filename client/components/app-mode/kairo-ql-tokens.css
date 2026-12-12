@@ -258,3 +258,40 @@ html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.
 html[data-lv][data-lv-theme="light"] :is(.ql-status__mark, .lv-set__empty-icon, .lv-prem__crown)::before {
   opacity: 0.45;
 }
+
+/* Orbit · Nebula on the chats list: avatars in an orbit rim, time left in an orbit-rimmed pill,
+   unread count and the banners' buttons in the pink → orange gradient. */
+html[data-lv] body .ttm-app-chats .ttm-app-chats__avatar img {
+  border: 2px solid transparent !important;
+  background: var(--ql-orbit-grad) border-box !important;
+}
+
+html[data-lv] body .ttm-app-chats .ql-left {
+  border: 1px solid transparent;
+  background: linear-gradient(var(--ql-bg), var(--ql-bg)) padding-box, var(--ql-orbit-grad) border-box;
+  color: var(--ql-text);
+  font-weight: 400;
+}
+
+html[data-lv] body .ttm-app-chats .ql-left.is-low {
+  background: linear-gradient(var(--ql-bg), var(--ql-bg)) padding-box,
+    linear-gradient(135deg, var(--ql-err), var(--ql-sand)) border-box;
+  color: var(--ql-err);
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-chats .ttm-app-chats__count {
+  background: var(--ql-accent-grad) var(--ql-accent);
+}
+
+html[data-lv] body :is(.kr-push-invite__cta, .ttm-location-banner__cta) {
+  background-image: var(--ql-accent-grad) !important;
+  color: var(--ql-accent-ink) !important;
+  box-shadow: 0 6px 18px -8px rgba(255, 79, 160, 0.7);
+}
+
+/* The chat room's send button: the same gradient as every main button. */
+html[data-lv] body .ttm-native-app .ttm-chat-immersive .ttm-chat-send.ttm-chat-send:not(:disabled) {
+  background-image: var(--ql-accent-grad) !important;
+  color: var(--ql-accent-ink) !important;
+  box-shadow: 0 6px 18px -8px rgba(255, 79, 160, 0.7) !important;
+}
