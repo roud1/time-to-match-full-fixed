@@ -31,13 +31,14 @@
   justify-content: flex-end;
   gap: 0;
   width: 100%;
-  max-width: 520px;
+  /* Full-screen sky on every screen; the content stays a phone-wide column in the middle
+     (the side padding grows on tablets and computers instead of the page being boxed in). */
   /* Never scrolls: on very small screens secondary parts step out instead (see media queries). */
   overflow: hidden;
   overscroll-behavior: none;
   margin: 0 auto;
-  padding: max(calc(20 * var(--u)), env(safe-area-inset-top)) max(calc(20 * var(--u)), env(safe-area-inset-right))
-    max(calc(22 * var(--u)), calc(env(safe-area-inset-bottom) - 8px - var(--kr-ios-gap, 0px))) max(calc(20 * var(--u)), env(safe-area-inset-left));
+  padding: max(calc(20 * var(--u)), env(safe-area-inset-top)) max(calc(20 * var(--u)), env(safe-area-inset-right), calc(50% - 240px))
+    max(calc(22 * var(--u)), calc(env(safe-area-inset-bottom) - 8px - var(--kr-ios-gap, 0px))) max(calc(20 * var(--u)), env(safe-area-inset-left), calc(50% - 240px));
   overflow-x: clip;
   background:
     /* stars */
@@ -95,9 +96,10 @@
 .page > .lang {
   position: absolute;
   top: calc(max(calc(10 * var(--u)), env(safe-area-inset-top)) + 6px);
-  right: max(calc(14 * var(--u)), env(safe-area-inset-right));
+  right: max(calc(14 * var(--u)), env(safe-area-inset-right), calc(50% - 250px));
   z-index: 3;
-  transform: scale(0.86);
+  /* Full size: the switcher's 44px button stays a comfortable tap target. */
+  transform: none;
   transform-origin: top right;
 }
 
@@ -158,7 +160,8 @@
 
 .intro p {
   margin: calc(8 * var(--u)) 0 0;
-  font-size: max(12px, calc(13.5 * var(--u)));
+  /* At least ~12.5px as drawn (type is drawn at 0.89 of the font size, app/typography.css). */
+  font-size: max(14px, calc(15 * var(--u)));
   font-weight: 300;
   letter-spacing: 0.01em;
   color: var(--lvh-muted);
@@ -235,7 +238,7 @@
 
 .timer span {
   white-space: nowrap;
-  font-size: max(11.5px, calc(12.5 * var(--u)));
+  font-size: max(13.5px, calc(14 * var(--u)));
   font-weight: 300;
   color: var(--lvh-muted);
 }
@@ -254,7 +257,7 @@
   align-content: start;
   gap: calc(6 * var(--u));
   padding: calc(2 * var(--u)) 4px;
-  font-size: max(11px, calc(12 * var(--u)));
+  font-size: max(13.5px, calc(14 * var(--u)));
   line-height: 1.25;
   letter-spacing: -0.005em;
   color: var(--lvh-text);
@@ -313,12 +316,15 @@
 
 .actions p {
   margin: 0;
-  font-size: max(11.5px, calc(12.5 * var(--u)));
+  font-size: max(14px, calc(14.5 * var(--u)));
   color: var(--lvh-muted);
 }
 
 .actions p a {
-  margin-left: 4px;
+  /* A 44px-high tap target around the short link, without moving the text. */
+  display: inline-block;
+  margin: -14px -10px -14px -6px;
+  padding: 14px 10px;
   color: var(--lvh-text);
   font-weight: 500;
   text-decoration: underline;
