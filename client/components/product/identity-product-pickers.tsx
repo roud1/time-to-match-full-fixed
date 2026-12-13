@@ -49,8 +49,9 @@ export function EnergyTagPicker({
               type="button"
               whileTap={reduce ? undefined : { scale: 0.96 }}
               onClick={() => toggle(tag.id)}
+              aria-pressed={on}
               className={cn(
-                "rounded-full px-3 py-1.5 text-sm font-light border transition-all duration-300",
+                "ttm-reg-chip rounded-full px-3 py-1.5 text-sm font-light border transition-all duration-300",
                 on
                   ? "border-indigo-400/35 bg-indigo-500/15 text-indigo-100/90 shadow-[0_0_20px_-6px_var(--ttm-glow-sync-soft)]"
                   : "border-white/10 bg-white/[0.04] text-foreground/70 hover:border-white/18"
@@ -82,6 +83,7 @@ export function CommunicationStylePicker({
           key={opt.id}
           type="button"
           onClick={() => onChange(opt.id)}
+          aria-pressed={value === opt.id}
           className={cn(
             "ttm-choice text-left py-3 px-3.5 border rounded-xl text-sm font-light transition-all",
             value === opt.id
@@ -112,6 +114,7 @@ export function ConnectionPrefPicker({
           key={opt.id}
           type="button"
           onClick={() => onChange(opt.id)}
+          aria-pressed={value === opt.id}
           className={cn(
             "ttm-choice text-left py-2.5 px-3.5 border rounded-xl text-sm font-light transition-all",
             value === opt.id

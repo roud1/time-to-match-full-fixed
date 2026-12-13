@@ -81,3 +81,26 @@ export function getCitiesForLocale(locale: Locale) {
     label: getCityLabel(city.id, locale),
   })).sort((a, b) => a.label.localeCompare(b.label, localeToBcp47(locale)))
 }
+
+/**
+ * The built-in city nearest to a position, if one lies within `maxKm` (the city list covers
+ * Ukraine). Used instead of an online reverse-geocoding service: coordinates never leave the phone.
+ */
+export function nearestCityId(position: GeoPosition, maxKm = 40): CityId | null {
+  const rad = Math.PI / 180
+  let best: CityId | null = null
+  let bestKm = maxKm
+  for (const city of CITIES) {
+    const dLat = (city.lat - position.lat) * rad
+    const dLng = (city.lng - position.lng) * rad
+    const a =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos(position.lat * rad) * Math.cos(city.lat * rad) * Math.sin(dLng / 2) ** 2
+    const km = 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(a)))
+    if (km <= bestKm) {
+      bestKm = km
+      best = city.id
+    }
+  }
+  return best
+}

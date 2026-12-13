@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "@/client/components/ui/smart-image"
 import Link from "next/link"
 import { Lock, Mail, User } from "lucide-react"
@@ -95,6 +95,8 @@ export function RegisterForm() {
   const reduce = useReducedMotion()
   const inApp = useLuviaUi()
   const [step, setStep] = useState<(typeof STEPS)[number]>(1)
+  const progressRef = useRef<HTMLDivElement>(null)
+  const firstStepRender = useRef(true)
   const [errors, setErrors] = useState<FormErrors>({})
   const [photos, setPhotos] = useState<string[]>([])
   const [submitting, setSubmitting] = useState(false)
@@ -193,14 +195,39 @@ export function RegisterForm() {
     return Object.keys(next).length === 0
   }
 
+  // Each step opens at its top, not at the scroll position the previous one was left at.
+  useEffect(() => {
+    if (firstStepRender.current) {
+      firstStepRender.current = false
+      return
+    }
+    progressRef.current?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" })
+  }, [step, reduce])
+
+  const revealFirstError = () => {
+    requestAnimationFrame(() => {
+      const el = progressRef.current?.parentElement?.querySelector<HTMLElement>(
+        '[aria-invalid="true"], [data-invalid], [class*="text-red-4"]'
+      )
+      el?.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" })
+    })
+  }
+
   const handleNext = () => {
-    if (!validateStep(step)) return
+    if (!validateStep(step)) {
+      revealFirstError()
+      return
+    }
     if (step < 4) setStep((step + 1) as (typeof STEPS)[number])
     else handleSubmit()
   }
 
   const handleSubmit = async () => {
-    if (!validateStep(4) || submitting) return
+    if (submitting) return
+    if (!validateStep(4)) {
+      revealFirstError()
+      return
+    }
 
     const isManual = form.cityId === CUSTOM_CITY_ID
     const profile = {
@@ -316,7 +343,16 @@ export function RegisterForm() {
           </div>
         )}
 
-        <div className="flex items-center gap-2 mb-2" role="progressbar" aria-valuenow={step} aria-valuemin={1} aria-valuemax={4}>
+        <div
+          ref={progressRef}
+          className="flex items-center gap-2 mb-2 scroll-mt-24"
+          role="progressbar"
+          aria-label={`${stepLabels[step - 1]} · ${step}/4`}
+          aria-valuenow={step}
+          aria-valuemin={1}
+          aria-valuemax={4}
+          aria-valuetext={`${stepLabels[step - 1]} · ${step}/4`}
+        >
           {STEPS.map((s, i) => (
             <div key={s} className="flex-1 flex items-center gap-2">
               <motion.div
@@ -326,7 +362,6 @@ export function RegisterForm() {
                 )}
                 layout={!reduce}
               />
-              {i < STEPS.length - 1 && <span className="sr-only">{stepLabels[i]}</span>}
             </div>
           ))}
         </div>

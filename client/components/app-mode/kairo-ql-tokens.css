@@ -295,3 +295,136 @@ html[data-lv] body .ttm-native-app .ttm-chat-immersive .ttm-chat-send.ttm-chat-s
   color: var(--ql-accent-ink) !important;
   box-shadow: 0 6px 18px -8px rgba(255, 79, 160, 0.7) !important;
 }
+
+/* ── Sign-up · Orbit Nebula (both themes) ───────────────────────────────────────
+   One last word over the older layers of the sign-up form: choices, the back button,
+   consent checkboxes, error and hint text all read in the light theme as well as the dark. */
+html[data-lv] body .ttm-app-reg.ttm-app-reg .ttm-choice {
+  min-height: 48px;
+  border: 1px solid var(--ql-line) !important;
+  background: color-mix(in srgb, var(--ql-surface) 70%, transparent) !important;
+  color: var(--ql-text-2) !important;
+  font-size: 15px !important;
+}
+
+html[data-lv] body .ttm-app-reg.ttm-app-reg .ttm-choice:is([aria-pressed="true"], [aria-checked="true"], [class*="border-[var(--accent)]"], [class*="border-indigo-400"], [class*="border-violet-400"]) {
+  border: 1.5px solid transparent !important;
+  background: linear-gradient(var(--ql-surface), var(--ql-surface)) padding-box, var(--ql-orbit-grad) border-box !important;
+  color: var(--ql-text) !important;
+  box-shadow: 0 6px 18px -10px rgba(255, 79, 160, 0.6) !important;
+}
+
+/* "Back": a quiet outlined pill next to the gradient "Next". */
+html[data-lv] body .ttm-app-reg.ttm-app-reg .ttm-reg-actions > button:first-child:not(:last-child) {
+  border: 1px solid var(--ql-line) !important;
+  background: var(--ql-surface) !important;
+  color: var(--ql-text) !important;
+}
+
+html[data-lv] body .ttm-app-reg.ttm-app-reg .ttm-reg-actions > button:last-child:not(:disabled) {
+  background: var(--ql-accent-grad) var(--ql-accent) !important;
+  color: var(--ql-accent-ink) !important;
+  box-shadow: 0 10px 26px -12px rgba(255, 79, 160, 0.75) !important;
+}
+
+/* Consent checkboxes: a visible 24px box with a 44px touch area; the theme's accent when ticked. */
+html[data-lv] body .ttm-app-reg.ttm-app-reg button[role="checkbox"] {
+  position: relative;
+  width: 24px !important;
+  height: 24px !important;
+  margin-top: 1px;
+  border: 1.5px solid var(--ql-text-3) !important;
+  border-radius: 7px !important;
+  background: var(--ql-surface) !important;
+}
+
+html[data-lv] body .ttm-app-reg.ttm-app-reg button[role="checkbox"]::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+
+html[data-lv] body .ttm-app-reg.ttm-app-reg button[role="checkbox"][data-state="checked"] {
+  border-color: transparent !important;
+  background: var(--ql-accent-grad) var(--ql-accent) !important;
+  color: var(--ql-accent-ink) !important;
+}
+
+/* Errors in the theme's red, hints and counters at a readable size. */
+html[data-lv] body .ttm-app-reg.ttm-app-reg :is([class*="text-red-4"], .ttm-app-login__error, [role="alert"]) {
+  color: var(--ql-err) !important;
+  font-size: 13.5px !important;
+  opacity: 1;
+}
+
+html[data-lv] body .ttm-app-reg.ttm-app-reg :is(.text-xs, [class*="text-[11px]"], [class*="text-[10px]"]) {
+  font-size: 13.5px !important;
+}
+
+/* Chips and inline legal links: a comfortable touch area on every screen size. */
+html[data-lv] body .ttm-app-reg.ttm-app-reg :is(.lv-interests__item, .ttm-reg-chip) {
+  min-height: 44px;
+}
+
+html[data-lv] body .ttm-app-reg.ttm-app-reg .lv-legal-link {
+  padding-block: 12px;
+  margin-block: -12px;
+}
+
+/* Character chips (vibes, intention, mood, interests): the same orbit ring as the choices when picked. */
+html[data-lv] body .ttm-app-reg.ttm-app-reg :is(.ttm-reg-chip, .lv-interests__item) {
+  border: 1px solid var(--ql-line) !important;
+  background: color-mix(in srgb, var(--ql-surface) 70%, transparent) !important;
+  color: var(--ql-text-2) !important;
+  box-shadow: none !important;
+}
+
+html[data-lv] body .ttm-app-reg.ttm-app-reg :is(.ttm-reg-chip[aria-pressed="true"], .lv-interests__item.is-selected) {
+  border: 1.5px solid transparent !important;
+  background: linear-gradient(var(--ql-surface), var(--ql-surface)) padding-box, var(--ql-orbit-grad) border-box !important;
+  color: var(--ql-text) !important;
+}
+
+/* Sign-in / reset: field errors at the same readable size and red as sign-up; the "remember me"
+   row is the touch target (the label wraps the box). */
+html[data-lv] body .ttm-app-login.ttm-app-login .ttm-app-login__error {
+  color: var(--ql-err) !important;
+  font-size: 13.5px !important;
+}
+
+html[data-lv] body .ttm-app-login.ttm-app-login .ttm-app-login__remember {
+  min-height: 44px;
+  align-items: center;
+}
+
+html[data-lv] body .ttm-app-login.ttm-app-login .ttm-app-login__remember {
+  color: var(--ql-text-2) !important;
+}
+
+html[data-lv] body .ttm-app-login.ttm-app-login .ttm-app-login__remember input {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--ql-text-3) !important;
+  border-radius: 7px !important;
+  background: var(--ql-surface) !important;
+  cursor: pointer;
+}
+
+html[data-lv] body .ttm-app-login.ttm-app-login .ttm-app-login__remember input:checked {
+  border-color: transparent !important;
+  background: var(--ql-accent-grad) var(--ql-accent) !important;
+}
+
+html[data-lv] body .ttm-app-login.ttm-app-login .ttm-app-login__remember input:checked::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  margin-top: -2px;
+  border: solid var(--ql-accent-ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
