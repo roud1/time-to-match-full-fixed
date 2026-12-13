@@ -51,8 +51,21 @@ test.describe("Sign-up flow", () => {
 
     // Step 2: birthdate, gender, city, interests.
     await page.getByRole("textbox", { name: "ДД.ММ.ГГГГ" }).fill("15.05.1996")
+    // "Looking for" follows "I am" until it is picked by hand.
+    const lookMen = page.getByRole("button", { name: "Мужчин", exact: true })
+    const lookWomen = page.getByRole("button", { name: "Женщин", exact: true })
+    const lookAll = page.getByRole("button", { name: "Всех", exact: true })
+    await expect(lookWomen).toHaveAttribute("aria-pressed", "true")
     await page.getByRole("button", { name: "Женщина" }).click()
-    await page.getByRole("button", { name: "Мужчин", exact: true }).click()
+    await expect(lookMen).toHaveAttribute("aria-pressed", "true")
+    await page.getByRole("button", { name: "Другое" }).click()
+    await expect(lookAll).toHaveAttribute("aria-pressed", "true")
+    await page.getByRole("button", { name: "Мужчина" }).click()
+    await expect(lookWomen).toHaveAttribute("aria-pressed", "true")
+    await lookAll.click()
+    await page.getByRole("button", { name: "Женщина" }).click()
+    await expect(lookAll, "a hand-picked choice stays").toHaveAttribute("aria-pressed", "true")
+    await lookMen.click()
     await page.getByRole("combobox", { name: "Ваш город" }).click()
     await page.getByRole("option").nth(2).click()
     for (const n of ["Кофе", "Книги", "Природа"]) await page.getByRole("button", { name: n, exact: true }).click()

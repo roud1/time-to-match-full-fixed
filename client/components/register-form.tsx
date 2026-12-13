@@ -143,6 +143,16 @@ export function RegisterForm() {
     setErrors((prev) => ({ ...prev, [key]: undefined }))
   }
 
+  // "Looking for" follows "I am" (man → women, woman → men, other → everyone) until the person
+  // picks it themselves; after that their choice stays.
+  const lookingForTouched = useRef(false)
+  const pickGender = (value: FormData["gender"]) => {
+    update("gender", value)
+    if (!lookingForTouched.current) {
+      update("lookingFor", value === "male" ? "women" : value === "female" ? "men" : "all")
+    }
+  }
+
   const isAdult = (date: string) => {
     if (!date) return false
     const birth = new Date(date)
@@ -482,7 +492,8 @@ export function RegisterForm() {
                       <button
                         key={value}
                         type="button"
-                        onClick={() => update("gender", value)}
+                        onClick={() => pickGender(value)}
+                        aria-pressed={form.gender === value}
                         className={regChoiceClass(form.gender === value)}
                       >
                         {label}
@@ -502,7 +513,11 @@ export function RegisterForm() {
                       <button
                         key={value}
                         type="button"
-                        onClick={() => update("lookingFor", value)}
+                        onClick={() => {
+                          lookingForTouched.current = true
+                          update("lookingFor", value)
+                        }}
+                        aria-pressed={form.lookingFor === value}
                         className={regChoiceClass(form.lookingFor === value)}
                       >
                         {label}
