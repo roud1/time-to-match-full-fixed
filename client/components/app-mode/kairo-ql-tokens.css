@@ -871,7 +871,7 @@ html[data-lv] body .ttm-welcome-page__card .p9-onboarding .profile-presence__atm
 
 /* Progress steps above the card. */
 html[data-lv] body .ttm-welcome-progress__label {
-  color: var(--ql-text-3) !important;
+  color: var(--ql-text-2) !important;
   font-size: 12.5px !important;
 }
 
@@ -881,4 +881,41 @@ html[data-lv] body :is(.ttm-welcome-progress__label--done, .ttm-welcome-progress
 
 html[data-lv] body .ttm-welcome-progress__line {
   background: var(--ql-line) !important;
+}
+
+/* Name / city on the photo cover stay light (the photo has a dark scrim in both themes). */
+html[data-lv] body .ttm-welcome-page__card .p9-onboarding .profile-presence__identity--cover :is(p, span, .text-foreground, [class*="text-foreground/"], .text-muted-foreground, .profile-presence__identity-city, .profile-presence__identity-age) {
+  color: var(--ql-on-photo) !important;
+}
+
+html[data-lv] body .ttm-welcome-page__card .p9-onboarding .profile-presence__identity--cover {
+  background: transparent !important;
+}
+
+/* Beside / below the card: checklist links, match timer, tips, the secondary link. */
+html[data-lv] body :is(.ttm-welcome-checklist__item, .ttm-welcome-page__edit-link) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px !important;
+}
+
+html[data-lv] body :is(.ttm-welcome-match-timer__title, .ttm-welcome-match-timer__body, .ttm-welcome-match-timer__demo, .ttm-welcome-page__tip, .ttm-welcome-page__tip-mark, .ttm-welcome-page__panel-title) {
+  font-size: 13.5px !important;
+}
+
+html[data-lv] body .ttm-welcome-progress__label {
+  font-size: 13.5px !important;
+  letter-spacing: 0.02em !important;
+}
+
+html[data-lv] body .ttm-welcome-progress__dot {
+  border-color: var(--ql-text-3) !important;
+}
+
+/* Identity chips (vibe / intention) were pale indigo text meant for a night card. */
+html[data-lv] body .p9-onboarding [class*="text-indigo-100"] {
+  border-color: var(--ql-line) !important;
+  background: var(--ql-surface) !important;
+  color: var(--ql-text) !important;
 }
