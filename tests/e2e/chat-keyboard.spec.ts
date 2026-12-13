@@ -51,6 +51,8 @@ test.describe("Chat and the on-screen keyboard @db", () => {
         baseURL,
         locale: "ru-RU",
       })
+      // Admin keyboard diagnostics on: the measurements box must not get in the way.
+      await browserCtx.addInitScript(() => localStorage.setItem("ttm-kb-debug", "1"))
       const page = await browserCtx.newPage()
       await page.goto(`/app?tab=chat&with=${discoverIdToNumeric(ub.id)}`)
       const input = page.getByRole("textbox", { name: "Сообщение..." })
@@ -122,6 +124,37 @@ test.describe("Chat and the on-screen keyboard @db", () => {
       await page.evaluate(() => {
         document.documentElement.style.transform = ""
       })
+      await page.setViewportSize(phone.viewport)
+      await expect(page.locator("html")).not.toHaveAttribute("data-kb", "")
+
+      // iOS 26 (installed app): the visible area is panned down by the keyboard height
+      // (visualViewport.offsetTop > 0). The pan is undone with scrollTo(0, 0), so the room sits at the
+      // top of the screen instead of one keyboard-height lower (under the keys).
+      await page.evaluate(() => {
+        const vv = window.visualViewport!
+        const w = window as Window & { __pan?: number; __unpans?: number }
+        w.__pan = 300
+        w.__unpans = 0
+        Object.defineProperty(vv, "offsetTop", { configurable: true, get: () => w.__pan })
+        window.scrollTo = (() => {
+          w.__unpans = (w.__unpans ?? 0) + 1
+          w.__pan = 0
+          vv.dispatchEvent(new Event("scroll"))
+        }) as typeof window.scrollTo
+      })
+      await page.setViewportSize({ width: phone.viewport.width, height: Math.round(full * 0.5) })
+      await expect(page.locator("html")).toHaveAttribute("data-kb", "")
+      await expect
+        .poll(() =>
+          page.evaluate(() => ({
+            unpans: (window as Window & { __unpans?: number }).__unpans,
+            vt: getComputedStyle(document.documentElement).getPropertyValue("--kb-vt").trim(),
+            top: Math.round(document.querySelector(".ttm-chat-immersive")!.getBoundingClientRect().top),
+          }))
+        )
+        .toEqual({ unpans: 1, vt: "0px", top: 0 })
+      // The diagnostics box shows the numbers.
+      await expect(page.locator("body > div[aria-hidden]").filter({ hasText: "vv h=" })).toHaveCount(1)
       await page.setViewportSize(phone.viewport)
       await expect(page.locator("html")).not.toHaveAttribute("data-kb", "")
       await browserCtx.close()

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useId, useState } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import { useI18n } from "@/client/lib/i18n"
 import type { DiscoverFilters } from "@/client/lib/discover/types"
@@ -33,10 +33,36 @@ export function DiscoverFiltersModal({
 }: DiscoverFiltersModalProps) {
   const { t } = useI18n()
   const [draft, setDraft] = useState<DiscoverFilters>(filters)
+  const uid = useId()
+  const ids = {
+    title: `${uid}-title`,
+    ageFrom: `${uid}-age-from`,
+    ageTo: `${uid}-age-to`,
+    purpose: `${uid}-purpose`,
+    distance: `${uid}-distance`,
+  }
 
   useEffect(() => {
     if (open) setDraft(filters)
   }, [open, filters])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose()
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [open, onClose])
+
+  /** Ages typed by hand: kept within 18–99, and "from" never above "to". */
+  const normalized = (d: DiscoverFilters): DiscoverFilters => {
+    const clamp = (v: number | undefined) => (v == null || !Number.isFinite(v) ? undefined : Math.min(99, Math.max(18, Math.round(v))))
+    let lo = clamp(d.ageMin ?? d.minAge)
+    let hi = clamp(d.ageMax ?? d.maxAge)
+    if (lo != null && hi != null && lo > hi) [lo, hi] = [hi, lo]
+    return { ...d, ageMin: lo, ageMax: hi, minAge: undefined, maxAge: undefined }
+  }
 
   const purposeLabel = (p: DatingPurpose) => t(`datingPurpose_${p}` as "datingPurpose_serious")
 
@@ -58,18 +84,19 @@ export function DiscoverFiltersModal({
           <motion.div
             role="dialog"
             aria-modal
+            aria-labelledby={ids.title}
             className="relative w-full max-w-md rounded-t-[1.5rem] sm:rounded-[1.5rem] border border-[var(--border)] bg-[var(--bg-primary)] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-xl"
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 24, opacity: 0 }}
           >
-            <h2 className="text-lg font-extralight tracking-tight text-[var(--text-primary)] mb-4">
+            <h2 id={ids.title} className="text-lg font-extralight tracking-tight text-[var(--text-primary)] mb-4">
               {t("discoverFiltersTitle")}
             </h2>
 
             <div className="space-y-4 max-h-[min(70vh,520px)] overflow-y-auto pr-1">
               <div className="space-y-2">
-                <span className="text-xs text-[var(--text-secondary)] font-light">{t("regLookingFor")}</span>
+                <span className="text-[13.5px] text-[var(--text-secondary)] font-light">{t("regLookingFor")}</span>
                 <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t("regLookingFor")}>
                   {(
                     [
@@ -111,8 +138,11 @@ export function DiscoverFiltersModal({
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
-                  <label className="text-xs text-[var(--text-secondary)] font-light">{t("discoverFiltersAgeFrom")}</label>
+                  <label htmlFor={ids.ageFrom} className="block text-[13.5px] text-[var(--text-secondary)] font-light">{t("discoverFiltersAgeFrom")}</label>
                   <input
+                    id={ids.ageFrom}
+                    inputMode="numeric"
+                    placeholder="18"
                     type="number"
                     min={18}
                     max={99}
@@ -128,8 +158,11 @@ export function DiscoverFiltersModal({
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs text-[var(--text-secondary)] font-light">{t("discoverFiltersAgeTo")}</label>
+                  <label htmlFor={ids.ageTo} className="block text-[13.5px] text-[var(--text-secondary)] font-light">{t("discoverFiltersAgeTo")}</label>
                   <input
+                    id={ids.ageTo}
+                    inputMode="numeric"
+                    placeholder="99"
                     type="number"
                     min={18}
                     max={99}
@@ -147,8 +180,9 @@ export function DiscoverFiltersModal({
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs text-[var(--text-secondary)] font-light">{t("datingPurposeLabel")}</label>
+                <label htmlFor={ids.purpose} className="block text-[13.5px] text-[var(--text-secondary)] font-light">{t("datingPurposeLabel")}</label>
                 <select
+                  id={ids.purpose}
                   value={draft.purpose ?? ""}
                   onChange={(e) =>
                     setDraft((d) => ({
@@ -169,12 +203,13 @@ export function DiscoverFiltersModal({
 
               <div className={cn("space-y-2", !hasLocation && "opacity-50")}>
                 <div className="flex justify-between gap-2">
-                  <label className="text-xs text-[var(--text-secondary)] font-light">{t("profileMaxDistance")}</label>
-                  <span className="text-xs tabular-nums text-[var(--text-primary)]">
+                  <label htmlFor={ids.distance} className="text-[13.5px] text-[var(--text-secondary)] font-light">{t("profileMaxDistance")}</label>
+                  <span className="text-[13.5px] tabular-nums text-[var(--text-primary)]">
                     {draft.maxDistance ?? 50} {t("discoverFiltersKm")}
                   </span>
                 </div>
                 <input
+                  id={ids.distance}
                   type="range"
                   min={10}
                   max={500}
@@ -184,10 +219,10 @@ export function DiscoverFiltersModal({
                   onChange={(e) =>
                     setDraft((d) => ({ ...d, maxDistance: Number(e.target.value) }))
                   }
-                  className="w-full accent-[var(--accent)]"
+                  className="w-full h-11 accent-[var(--accent)]"
                 />
                 {!hasLocation && (
-                  <p className="text-[10px] text-[var(--text-secondary)] font-light">{t("discoverFiltersNeedLocation")}</p>
+                  <p className="text-[13px] text-[var(--text-secondary)] font-light">{t("discoverFiltersNeedLocation")}</p>
                 )}
               </div>
             </div>
@@ -199,17 +234,17 @@ export function DiscoverFiltersModal({
                   setDraft({})
                   onApply({})
                 }}
-                className="flex-1 rounded-full border border-[var(--border)] py-2.5 text-sm font-light text-[var(--text-secondary)]"
+                className="flex-1 rounded-full border border-[var(--border)] min-h-11 py-2.5 text-sm font-light text-[var(--text-secondary)]"
               >
                 {t("discoverFiltersReset")}
               </button>
               <button
                 type="button"
                 onClick={() => {
-                  onApply(draft)
+                  onApply(normalized(draft))
                   onClose()
                 }}
-                className="flex-1 rounded-full py-2.5 text-sm font-light text-white"
+                className="flex-1 min-h-11 rounded-full py-2.5 text-sm font-light text-white"
                 style={{ background: "var(--ttm-brand-gradient-sync)" }}
               >
                 {t("discoverFiltersApply")}

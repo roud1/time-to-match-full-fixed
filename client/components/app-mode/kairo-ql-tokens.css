@@ -919,3 +919,99 @@ html[data-lv] body .p9-onboarding [class*="text-indigo-100"] {
   background: var(--ql-surface) !important;
   color: var(--ql-text) !important;
 }
+
+/* ── Map («Карта») ────────────────────────────────────────────────────────────────
+   The page used to reserve the dock twice (the app root and the main both padded for it), which
+   left an empty band above the dock. Rings and pins now live on one square plane in the middle of
+   the stage, so a pin sits on the ring that matches its distance and no ring is cut off. */
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app:has(.ttm-app-map) {
+  padding-bottom: 0 !important;
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map {
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map__stage {
+  container-type: size;
+  min-height: 12rem;
+}
+
+html[data-lv] body .ttm-app-map__plane {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map .ttm-app-map__ring--outer {
+  width: 84%;
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map .ttm-app-map__ring--inner {
+  width: 42%;
+}
+
+/* The scale sits on the inner ring it describes. */
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map .ttm-app-map__scale {
+  top: 71%;
+  left: 50%;
+  z-index: 4;
+  padding: 2px 10px;
+  transform: translate(-50%, -50%);
+  font-size: 13px !important;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map .ttm-app-map__pin {
+  width: 40px;
+  height: 40px;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-map .ttm-app-map__pin:focus-visible,
+html[data-lv] body .ttm-native-app .ttm-app-map .ttm-app-map__locate:focus-visible,
+html[data-lv] body .ttm-native-app .ttm-app-map .ttm-app-map__icon-btn:focus-visible {
+  outline: 2px solid var(--ql-accent);
+  outline-offset: 2px;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-map .ttm-app-map__icon-btn {
+  width: 44px;
+  height: 44px;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-map .ttm-app-map__retry {
+  min-height: 44px;
+  margin-top: 0.6rem;
+  padding: 0 1.2rem;
+  border: 1px solid var(--ql-line);
+  border-radius: 999px;
+  background: var(--ql-surface);
+  color: var(--ql-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+html[data-lv] body .ttm-native-app .ttm-app-map .ttm-app-map__error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ql-err);
+  text-align: center;
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .kr-map-person .kr-map-person__km {
+  font-size: 13.5px;
+}
+
+/* Faint diagonal streets only: the old third layer drew thick vertical bars across the stage. */
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-map .ttm-app-map__grid {
+  background:
+    repeating-linear-gradient(28deg, transparent 0 46px, var(--ql-line) 46px 47px),
+    repeating-linear-gradient(-62deg, transparent 0 64px, var(--ql-line) 64px 65px) !important;
+  opacity: 0.5;
+}

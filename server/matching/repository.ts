@@ -19,6 +19,8 @@ type DiscoverCandidateRow = {
   longitude: number | null
   /** City saved by the location API (profile edit, geolocation) — preferred over the profile JSON. */
   location_city: string | null
+  /** users.birth_date (YYYY-MM-DD) — used when the profile JSON has no birthdate. */
+  birth_date_text: string | null
   photo_verified: boolean
   last_active_at: Date | null
   activity_score: number
@@ -156,6 +158,7 @@ export async function listEligibleCandidates(input: {
       u.latitude,
       u.longitude,
       u.location_city,
+      to_char(u.birth_date, 'YYYY-MM-DD') AS birth_date_text,
       u.photo_verified,
       u.last_active_at,
       u.activity_score,
@@ -291,7 +294,11 @@ async function candidatesFromRows(
   const result: Array<CandidateProfile & ActivitySignals> = []
 
   for (const row of rows) {
-    const profile = row.profile ?? {}
+    const stored = row.profile ?? {}
+    // The date of birth lives in users.birth_date and (for most accounts) also in the profile JSON:
+    // without this fallback a person with only the column filled was shown as "25" to everyone.
+    const profile =
+      readString(stored.birthdate) || !row.birth_date_text ? stored : { ...stored, birthdate: row.birth_date_text }
     if (isMinor(profile)) continue
     const gender = readGender(profile, row.gender)
     const age = readAge(profile)

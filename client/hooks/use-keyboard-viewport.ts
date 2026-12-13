@@ -13,7 +13,26 @@ import { useEffect } from "react"
  * --kb-vt can land above the visible area: header under the status bar, an empty band between
  * the message field and the keys. After each change the room's real position is measured and the
  * difference goes into --kb-shift, so it always sits exactly in the visible area.
+ *
+ * iOS 26 (installed app): with the keyboard up the visible area is panned down the screen
+ * (visualViewport.offsetTop > 0) while fixed elements are drawn against the visible area itself,
+ * so a room at --kb-vt landed one keyboard-height too low (the conversation under the keys, an
+ * empty screen above). The pan is undone with scrollTo(0, 0) right after the keyboard opens:
+ * with offsetTop back at 0 both ways of drawing fixed elements agree.
+ *
+ * Diagnostics: localStorage "ttm-kb-debug" = "1" (admin page → keyboard diagnostics) shows the
+ * measured numbers in a small box at the top of the screen while the keyboard is open.
  */
+const DEBUG_KEY = "ttm-kb-debug"
+
+function debugEnabled(): boolean {
+  try {
+    return window.localStorage.getItem(DEBUG_KEY) === "1"
+  } catch {
+    return false
+  }
+}
+
 export function useKeyboardViewport(active: boolean): void {
   useEffect(() => {
     if (!active) return
@@ -30,6 +49,37 @@ export function useKeyboardViewport(active: boolean): void {
     // area goes back to no shift.
     let corrections = 0
     const MAX_CORRECTIONS = 2
+    // Undo iOS's pan of the visible area (a few tries per opening: iOS pans again while the
+    // keyboard animates in).
+    let resets = 0
+    const MAX_RESETS = 4
+    const unpan = () => {
+      if (resets >= MAX_RESETS) return
+      if (vv.offsetTop < 1 && window.scrollY < 1) return
+      resets += 1
+      window.scrollTo(0, 0)
+      const se = document.scrollingElement
+      if (se && se.scrollTop !== 0) se.scrollTop = 0
+    }
+    const debug = debugEnabled() ? document.createElement("div") : null
+    if (debug) {
+      debug.setAttribute("aria-hidden", "true")
+      debug.style.cssText =
+        "position:fixed;top:0;left:0;z-index:2147483647;max-width:100vw;padding:4px 6px;font:11px/1.35 ui-monospace,monospace;background:rgba(0,0,0,.78);color:#7fffb0;pointer-events:none;white-space:pre"
+      document.body.appendChild(debug)
+    }
+    const report = (where: string) => {
+      if (!debug) return
+      const room = document.querySelector<HTMLElement>(".ttm-chat-immersive")?.getBoundingClientRect()
+      const own = debug.getBoundingClientRect()
+      debug.textContent = [
+        `${where} kb=${root.hasAttribute("data-kb") ? 1 : 0} ua=${navigator.userAgent.match(/OS [\d_]+|Version\/[\d.]+/g)?.join(" ") ?? "?"}`,
+        `vv h=${vv.height.toFixed(0)} top=${vv.offsetTop.toFixed(0)} pageTop=${vv.pageTop.toFixed(0)} full=${fullHeight.toFixed(0)}`,
+        `win inner=${window.innerHeight} scrollY=${window.scrollY.toFixed(0)} doc=${document.documentElement.clientHeight}`,
+        `room top=${room ? room.top.toFixed(0) : "-"} bottom=${room ? room.bottom.toFixed(0) : "-"} shift=${shift} fixedTop=${own.top.toFixed(0)}`,
+        `resets=${resets} corrections=${corrections}`,
+      ].join("\n")
+    }
     const setShift = (value: number) => {
       shift = value
       if (shift === 0) root.style.removeProperty("--kb-shift")
@@ -56,6 +106,7 @@ export function useKeyboardViewport(active: boolean): void {
       requestAnimationFrame(() => {
         const r = document.querySelector<HTMLElement>(".ttm-chat-immersive")
         if (r && root.hasAttribute("data-kb") && !visible(r)) setShift(0)
+        report("check")
       })
     }
     const fit = () => {
@@ -66,12 +117,15 @@ export function useKeyboardViewport(active: boolean): void {
       root.style.setProperty("--kb-vt", `${vv.offsetTop}px`)
       if (!open) {
         corrections = 0
+        resets = 0
         if (shift !== 0) setShift(0)
       }
       if (open) {
+        unpan()
         if (!frame) frame = requestAnimationFrame(correct)
         window.dispatchEvent(new Event("ttm-keyboard-open"))
       }
+      report("fit")
     }
     fit()
     vv.addEventListener("resize", fit)
@@ -82,6 +136,7 @@ export function useKeyboardViewport(active: boolean): void {
       vv.removeEventListener("scroll", fit)
       window.removeEventListener("scroll", fit)
       if (frame) cancelAnimationFrame(frame)
+      debug?.remove()
       root.removeAttribute("data-kb")
       root.style.removeProperty("--kb-vh")
       root.style.removeProperty("--kb-vt")
