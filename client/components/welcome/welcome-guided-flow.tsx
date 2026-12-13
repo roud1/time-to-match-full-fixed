@@ -150,7 +150,14 @@ export function WelcomeGuidedFlow({ profile: initialProfile, onComplete, classNa
     <div className={cn("lv-onboard w-full max-w-lg mx-auto", className)}>
       <div className="lv-onboard__inner">
         <div className="lv-onboard__top">
-          <div className="lv-onboard__bars" role="progressbar" aria-valuenow={phaseIndex + 1} aria-valuemin={1} aria-valuemax={phases.length}>
+          <div
+            className="lv-onboard__bars"
+            role="progressbar"
+            aria-label={`${phaseIndex + 1}/${phases.length}`}
+            aria-valuenow={phaseIndex + 1}
+            aria-valuemin={1}
+            aria-valuemax={phases.length}
+          >
             {phases.map((p, i) => (
               <span key={p} className={cn(i <= phaseIndex && "is-done")} />
             ))}
@@ -165,8 +172,8 @@ export function WelcomeGuidedFlow({ profile: initialProfile, onComplete, classNa
             <h2 className="lv-onboard__title">{t("guidedStepProfileTitle")}</h2>
             <p className="lv-onboard__sub">{t("guidedStepProfileSub")}</p>
             <div className="lv-onboard__field">
-              <Label className="lv-onboard__label">{t("regName")}</Label>
-              <Input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
+              <Label htmlFor="guided-name" className="lv-onboard__label">{t("regName")}</Label>
+              <Input id="guided-name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
             </div>
             <ProfilePhotoPicker value={photos} onChange={setPhotos} />
           </div>

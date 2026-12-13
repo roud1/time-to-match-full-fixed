@@ -65,7 +65,7 @@
 
 .ttm-welcome-page__eyebrow {
   margin: 0 0 0.65rem;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -114,7 +114,7 @@ html[data-theme="light"] .ttm-welcome-page__eyebrow {
 .ttm-welcome-page__chip {
   padding: 0.4rem 0.75rem;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 400;
   color: color-mix(in srgb, var(--foreground) 75%, transparent);
   border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
@@ -204,7 +204,7 @@ html[data-theme="light"] .ttm-welcome-page__eyebrow {
 
 .ttm-welcome-page__panel-title {
   margin: 0 0 0.65rem;
-  font-size: 0.68rem;
+  font-size: 0.82rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -236,7 +236,7 @@ html[data-theme="light"] .ttm-welcome-page__eyebrow {
 }
 
 .ttm-welcome-page__gesture-text {
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 300;
   text-align: center;
   color: var(--foreground);
@@ -436,7 +436,7 @@ html[data-theme="light"] .ttm-welcome-page__eyebrow {
 
 .ttm-welcome-match-timer__body {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 300;
   line-height: 1.45;
   color: color-mix(in srgb, var(--foreground) 62%, transparent);
@@ -453,7 +453,7 @@ html[data-theme="light"] .ttm-welcome-page__eyebrow {
 
 .ttm-welcome-match-timer__demo {
   margin: 0.45rem 0 0;
-  font-size: 0.65rem;
+  font-size: 0.82rem;
   text-align: center;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -473,7 +473,7 @@ html[data-theme="light"] .ttm-welcome-page__eyebrow {
   display: inline-block;
   padding: 0.4rem 0.7rem;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 400;
   text-decoration: none;
   color: color-mix(in srgb, var(--foreground) 85%, transparent);
@@ -584,7 +584,7 @@ html[data-theme="light"] .ttm-welcome-checklist__item:hover {
 }
 
 .ttm-welcome-progress__label {
-  font-size: 0.65rem;
+  font-size: 0.82rem;
   font-weight: 200;
   letter-spacing: 0.04em;
   text-transform: uppercase;

@@ -36,23 +36,22 @@ export function DatingOnboardingVisual({ variant, className }: DatingOnboardingV
       )}
 
       {variant === "rules" && (
+        // Like at the centre, boost and Premium on the outer orbit — nothing crosses the rings.
         <motion.div
-          className="flex flex-col items-center gap-3"
-          initial={reduce ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
+          className="ttm-ob-rules"
+          initial={reduce ? false : { opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(255,46,99,0.35)] bg-[rgba(255,46,99,0.12)] text-[#ff2e63]">
-              <Heart size={20} />
-            </span>
-            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] text-white/80">
-              <Zap size={20} />
-            </span>
-            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] text-white/80">
-              <Sparkles size={20} />
-            </span>
-          </div>
-          <span className="text-xs font-medium uppercase tracking-[0.2em] text-white/45">{t("datingOnboardRulesEyebrow")}</span>
+          <span className="ttm-ob-rules__core">
+            <Heart size={24} />
+          </span>
+          <span className="ttm-ob-rules__moon ttm-ob-rules__moon--a">
+            <Zap size={18} />
+          </span>
+          <span className="ttm-ob-rules__moon ttm-ob-rules__moon--b">
+            <Sparkles size={18} />
+          </span>
         </motion.div>
       )}
 
