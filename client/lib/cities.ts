@@ -14,7 +14,8 @@ export function getProfileCityName(
   profile: { cityId?: CityId; customCity?: string },
   locale: Locale
 ): string {
-  if (profile.customCity?.trim()) return profile.customCity.trim()
+  // A list id stored as a typed city ("bar") still shows as the city's name.
+  if (profile.customCity?.trim()) return cityDisplayName(profile.customCity, locale)
   if (profile.cityId) return getCityLabel(profile.cityId, locale)
   return ""
 }

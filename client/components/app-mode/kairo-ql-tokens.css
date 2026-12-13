@@ -823,3 +823,62 @@ html[data-lv] body .ttm-app-ai.ttm-app-ai .ttm-app-ai__chip {
   background: rgba(var(--ql-lilac-rgb), 0.16) !important;
   color: var(--ql-text) !important;
 }
+
+/* ── Welcome hub (/welcome, profile ready) · Orbit Nebula (both themes) ───────────
+   The presence card kept a night background in the light theme while its text turned dark
+   ("Ваша атмосфера" dark on dark); the step labels were near-invisible; chips and stats
+   were 9–10px. The card now uses the theme surface and every label is at least 13px. */
+html[data-lv] body .ttm-welcome-page__card .p9-onboarding.p9-onboarding {
+  border: 1px solid var(--ql-line) !important;
+  background: var(--ql-surface) !important;
+  box-shadow: none !important;
+  color: var(--ql-text) !important;
+}
+
+html[data-lv] body .ttm-welcome-page__card .p9-onboarding :is(.p9-onboarding__glow) {
+  display: none;
+}
+
+html[data-lv] body .ttm-welcome-page__card .p9-onboarding :is(.profile-presence__identity, .profile-presence__atmosphere, .profile-presence__strength, .profile-presence__connection, .ttm-brand-glass) {
+  border: 1px solid var(--ql-line) !important;
+  background: var(--ql-bg-2) !important;
+  box-shadow: none !important;
+  color: var(--ql-text) !important;
+}
+
+html[data-lv] body .ttm-welcome-page__card .p9-onboarding :is(h2, h3, .p9-register-step-label, .profile-presence__identity-text p:first-child, .text-foreground, [class*="text-foreground/"]) {
+  color: var(--ql-text) !important;
+}
+
+html[data-lv] body .ttm-welcome-page__card .p9-onboarding :is(.text-muted-foreground, .profile-presence__identity-city, .profile-presence__identity-age) {
+  color: var(--ql-text-2) !important;
+}
+
+html[data-lv] body .ttm-welcome-page__card .p9-onboarding :is(.text-xs, [class*="text-[10px]"], [class*="text-[11px]"], .profile-presence__identity-city, .profile-presence__sync, [class*="tracking-"]) {
+  font-size: 13px !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+}
+
+/* Atmosphere chips and action links: readable and 44px to tap. */
+html[data-lv] body .ttm-welcome-page__card .p9-onboarding :is(a, button):not(.ttm-reg-chip) {
+  min-height: 44px;
+}
+
+html[data-lv] body .ttm-welcome-page__card .p9-onboarding .profile-presence__atmosphere :is(span, li, a, button) {
+  font-size: 14px !important;
+}
+
+/* Progress steps above the card. */
+html[data-lv] body .ttm-welcome-progress__label {
+  color: var(--ql-text-3) !important;
+  font-size: 12.5px !important;
+}
+
+html[data-lv] body :is(.ttm-welcome-progress__label--done, .ttm-welcome-progress__label--active) {
+  color: var(--ql-text-2) !important;
+}
+
+html[data-lv] body .ttm-welcome-progress__line {
+  background: var(--ql-line) !important;
+}
