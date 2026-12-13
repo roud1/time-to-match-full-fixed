@@ -529,13 +529,14 @@ function BlindRoomView(props: {
             {room.peer.age !== null && <span>, {room.peer.age}</span>}
           </p>
           <p className="bd-room-head__state">
-            {room.phase === "deciding" ? t("bdDecideTitle") : t("bdRoomLive")}
+            {/* After the date the ring counts the time left to decide, not the date itself. */}
+            {room.phase === "deciding" ? t("bdDecideTimeLeft") : t("bdRoomLive")}
           </p>
         </div>
         <div
           className={`bd-timer${room.phase === "active" && left < 60_000 ? " is-low" : ""}`}
           role="timer"
-          aria-label={t("bdTimeLeft")}
+          aria-label={room.phase === "deciding" ? t("bdDecideTimeLeft") : t("bdTimeLeft")}
           style={{ ["--bd-timer" as string]: ratio }}
         >
           <span>{mmss(left)}</span>
