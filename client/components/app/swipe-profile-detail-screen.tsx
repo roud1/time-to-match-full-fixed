@@ -197,7 +197,7 @@ export function SwipeProfileDetailScreen({
                         {interestOverlap.commonInterests.map((tag) => (
                           <span
                             key={`${tag.id}-${tag.name}`}
-                            className="px-2 py-0.5 rounded-full text-[10px] font-light border border-white/12 bg-black/30 text-white/85"
+                            className="px-2 py-0.5 rounded-full text-xs font-light border border-white/12 bg-black/30 text-white/85"
                           >
                             {tag.emoji ? `${tag.emoji} ` : ""}
                             {tag.name}
@@ -226,7 +226,7 @@ export function SwipeProfileDetailScreen({
                       key={localizeInterestName(interest, locale)}
                       className="px-2.5 py-1 rounded-full text-xs font-light bg-white/[0.06] text-white/85 border border-white/10"
                     >
-                      {interest}
+                      {localizeInterestName(interest, locale)}
                     </span>
                   ))}
                 </div>

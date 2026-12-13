@@ -123,6 +123,15 @@ test.describe("Feed: Сутки design @db", () => {
         const likeTop = await like.evaluate((el) => el.getBoundingClientRect().top)
         expect(likeTop).toBeGreaterThanOrEqual(cardBottom)
 
+        // The filter button sits in the «‹ Подборка дня» row, above the card, not over its story bars;
+        // both are 44px tap targets.
+        const filterBox = await page.locator(".ttm-app-feed__chip--icon").boundingBox()
+        const backBox = await page.locator(".kr-feed-back").boundingBox()
+        const cardTop = await deck.evaluate((el) => el.getBoundingClientRect().top)
+        expect(filterBox!.y + filterBox!.height).toBeLessThanOrEqual(cardTop + 0.5)
+        expect(filterBox!.height).toBeGreaterThanOrEqual(44)
+        expect(backBox!.height).toBeGreaterThanOrEqual(44)
+
         // Tab bar: five equal tabs, every label shown, the active one marked by a thin line.
         const tabs = page.locator(".ttm-app-dock__tab")
         await expect(tabs).toHaveCount(5)
