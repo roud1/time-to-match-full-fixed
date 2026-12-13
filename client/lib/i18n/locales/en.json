@@ -1185,6 +1185,7 @@
   "appMapNoLocationBody": "Allow location access or set your city in the profile",
   "appMapLocate": "Update my location",
   "appMapOpen": "Open",
+  "appMapLoadError": "Couldn’t load the map. Check your connection.",
   "appProfileLike": "Like",
   "appProfileWrite": "Send a message",
   "appAiSubtitle": "Your connection with {name}",

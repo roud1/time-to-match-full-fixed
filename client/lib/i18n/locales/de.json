@@ -1178,6 +1178,7 @@
   "appMapNoLocationBody": "Erlaube den Standortzugriff oder gib deine Stadt im Profil an",
   "appMapLocate": "Standort aktualisieren",
   "appMapOpen": "Öffnen",
+  "appMapLoadError": "Karte konnte nicht geladen werden. Prüfe deine Verbindung.",
   "appProfileLike": "Gefällt mir",
   "appProfileWrite": "Nachricht schreiben",
   "appAiSubtitle": "Deine Verbindung mit {name}",

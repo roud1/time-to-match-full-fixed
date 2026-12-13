@@ -1178,6 +1178,7 @@
   "appMapNoLocationBody": "Дозвольте доступ до місцезнаходження або вкажіть місто в профілі",
   "appMapLocate": "Оновити моє місцезнаходження",
   "appMapOpen": "Відкрити",
+  "appMapLoadError": "Не вдалося завантажити карту. Перевірте зʼєднання.",
   "appProfileLike": "Подобається",
   "appProfileWrite": "Написати повідомлення",
   "appAiSubtitle": "Ви і {name}",

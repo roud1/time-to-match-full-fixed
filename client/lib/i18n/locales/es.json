@@ -1178,6 +1178,7 @@
   "appMapNoLocationBody": "Permite el acceso a la ubicación o indica tu ciudad en el perfil",
   "appMapLocate": "Actualizar mi ubicación",
   "appMapOpen": "Abrir",
+  "appMapLoadError": "No se pudo cargar el mapa. Revisa tu conexión.",
   "appProfileLike": "Me gusta",
   "appProfileWrite": "Enviar mensaje",
   "appAiSubtitle": "Tu conexión con {name}",

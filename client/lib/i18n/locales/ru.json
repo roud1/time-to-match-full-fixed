@@ -1200,6 +1200,7 @@
   "appMapNoLocationBody": "Разрешите доступ к местоположению или укажите город в профиле",
   "appMapLocate": "Обновить моё местоположение",
   "appMapOpen": "Открыть",
+  "appMapLoadError": "Не удалось загрузить карту. Проверьте соединение.",
   "appProfileLike": "Нравится",
   "appProfileWrite": "Написать сообщение",
   "appAiSubtitle": "Вы и {name}",

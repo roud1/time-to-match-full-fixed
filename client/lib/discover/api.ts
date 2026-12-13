@@ -42,7 +42,7 @@ export async function fetchDiscoverProfiles(
   filters: DiscoverFilters,
   coords?: { lat: number; lng: number } | null,
   pagination?: { cursor?: string | null; limit?: number }
-): Promise<{ profiles: DiscoverProfile[]; nextCursor: string | null }> {
+): Promise<{ profiles: DiscoverProfile[]; nextCursor: string | null; failed?: true }> {
   const params = new URLSearchParams()
   if (filters.purpose) params.set("purpose", filters.purpose)
   if (filters.gender) params.set("gender", filters.gender)
@@ -60,7 +60,8 @@ export async function fetchDiscoverProfiles(
 
   const qs = params.toString()
   const res = await fetch(`/api/discover${qs ? `?${qs}` : ""}`, { credentials: "include" })
-  if (!res.ok) return { profiles: [], nextCursor: null }
+  // `failed` lets a screen tell "nobody matches" apart from "the request did not work".
+  if (!res.ok) return { profiles: [], nextCursor: null, failed: true }
   const data = (await res.json()) as { profiles?: DiscoverProfile[]; nextCursor?: string | null }
   return {
     profiles: data.profiles ?? [],

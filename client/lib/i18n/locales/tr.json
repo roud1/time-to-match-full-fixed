@@ -1178,6 +1178,7 @@
   "appMapNoLocationBody": "Konum erişimine izin ver veya profilinde şehrini belirt",
   "appMapLocate": "Konumumu güncelle",
   "appMapOpen": "Aç",
+  "appMapLoadError": "Harita yüklenemedi. Bağlantını kontrol et.",
   "appProfileLike": "Beğen",
   "appProfileWrite": "Mesaj gönder",
   "appAiSubtitle": "{name} ile bağlantın",

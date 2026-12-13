@@ -1178,6 +1178,7 @@
   "appMapNoLocationBody": "Zezwól na dostęp do lokalizacji lub podaj miasto w profilu",
   "appMapLocate": "Zaktualizuj moją lokalizację",
   "appMapOpen": "Otwórz",
+  "appMapLoadError": "Nie udało się wczytać mapy. Sprawdź połączenie.",
   "appProfileLike": "Lubię",
   "appProfileWrite": "Napisz wiadomość",
   "appAiSubtitle": "Twoja więź z {name}",

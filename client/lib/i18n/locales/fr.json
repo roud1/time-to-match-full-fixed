@@ -1178,6 +1178,7 @@
   "appMapNoLocationBody": "Autorisez l'accès à la position ou indiquez votre ville dans le profil",
   "appMapLocate": "Mettre à jour ma position",
   "appMapOpen": "Ouvrir",
+  "appMapLoadError": "Impossible de charger la carte. Vérifiez votre connexion.",
   "appProfileLike": "J'aime",
   "appProfileWrite": "Envoyer un message",
   "appAiSubtitle": "Votre lien avec {name}",
