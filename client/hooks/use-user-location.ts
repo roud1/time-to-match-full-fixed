@@ -7,10 +7,8 @@ import {
   parseStoredPosition,
   storePosition,
 } from "@/client/lib/geo"
-import { getCityCoords } from "@/client/lib/cities"
-import { getProfileCityName } from "@/client/lib/cities"
+import { getCityCoords, getCityLabel, getProfileCityName, nearestCityId } from "@/client/lib/cities"
 import type { Locale } from "@/client/lib/i18n/config"
-import { localeToBcp47 } from "@/client/lib/i18n/config"
 import { isLocationSettled, markLocationSettled } from "@/client/lib/location-settled"
 import { getUserProfile } from "@/client/lib/user-profile"
 
@@ -42,60 +40,19 @@ type UseUserLocationOptions = {
   autoRequest?: boolean
 }
 
+/**
+ * City name (and country) for a position, worked out on the phone from the built-in city list.
+ * It replaces an online lookup (nominatim.openstreetmap.org) that the site's security policy never
+ * allowed — it only failed with console errors — and that would have sent the coordinates to a
+ * third party. Outside the listed cities the name stays empty, as before.
+ */
 async function reverseGeocode(
   position: GeoPosition,
   locale: Locale
 ): Promise<{ city: string | null; countryCode: string | null }> {
-  const params = new URLSearchParams({
-    lat: String(position.lat),
-    lon: String(position.lng),
-    format: "json",
-  })
-
-  try {
-    const response = await fetch(
-      `https://nominatim.openstreetmap.org/reverse?${params}`,
-      {
-        headers: {
-          Accept: "application/json",
-          "Accept-Language": localeToBcp47(locale),
-          "User-Agent": "TimeToMatch/1.0 (dating app; contact: support@timetomatch.app)",
-        },
-        signal: AbortSignal.timeout(8_000),
-      }
-    )
-
-    if (!response.ok) {
-      return { city: null, countryCode: null }
-    }
-
-    const data = (await response.json()) as {
-      address?: {
-        city?: string
-        town?: string
-        village?: string
-        municipality?: string
-        state?: string
-        country_code?: string
-      }
-    }
-
-    const address = data.address
-    const city =
-      address?.city ??
-      address?.town ??
-      address?.village ??
-      address?.municipality ??
-      address?.state ??
-      null
-
-    return {
-      city,
-      countryCode: address?.country_code?.toUpperCase() ?? null,
-    }
-  } catch {
-    return { city: null, countryCode: null }
-  }
+  const id = nearestCityId(position)
+  if (!id) return { city: null, countryCode: null }
+  return { city: getCityLabel(id, locale), countryCode: "UA" }
 }
 
 export function useUserLocation({
@@ -111,6 +68,10 @@ export function useUserLocation({
   const initialized = useRef(false)
   const onLocaleSuggestionRef = useRef(onLocaleSuggestion)
   const localeRef = useRef(locale)
+  /** The position being applied right now: set synchronously, before storePosition() fires
+   *  "ttm-location-settled", so the handler below does not apply it again (that loop used to
+   *  overflow the call stack right after registration). */
+  const positionRef = useRef<GeoPosition | null>(null)
 
   useEffect(() => {
     onLocaleSuggestionRef.current = onLocaleSuggestion
@@ -119,6 +80,7 @@ export function useUserLocation({
 
   const applyPosition = useCallback(
     async (coords: GeoPosition, suggestLocale: boolean) => {
+      positionRef.current = coords
       setPosition(coords)
       storePosition(coords)
 
@@ -236,7 +198,7 @@ export function useUserLocation({
 
   const syncFromProfile = useCallback(() => {
     if (!isLocationSettled()) return
-    if (position) return
+    if (position || positionRef.current) return
 
     const profile = getUserProfile()
     if (profile?.cityId) {
