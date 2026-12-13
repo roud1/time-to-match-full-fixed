@@ -44,10 +44,10 @@ test.describe("Map screen @db", () => {
     const viewer = await registerUserViaApi(viewerApi, createTestUser("map-v"))
     // Three people almost on one spot (their pins used to pile up) and one further away.
     const spots = [
-      [50.3802, 30.6401],
-      [50.3803, 30.6402],
-      [50.3804, 30.6400],
-      [50.41, 30.69],
+      [49.8402, 24.0301],
+      [49.8403, 24.0302],
+      [49.8404, 24.0300],
+      [49.87, 24.08],
     ] as const
     const people: { api: APIRequestContext; id: string; name: string }[] = []
     const birth = "1994-03-09"
@@ -60,11 +60,11 @@ test.describe("Map screen @db", () => {
         people.push({ api, id: u.id, name: `Карт${i}${tag}` })
       }
       await withDb(async (sql) => {
-        await sql`UPDATE users SET name='Вера', gender='female', location_city='Kyiv', location_country='UA',
-          latitude=50.38, longitude=30.64, location_updated_at=now(),
+        await sql`UPDATE users SET name='Вера', gender='female', location_city='Lviv', location_country='UA',
+          latitude=49.84, longitude=24.03, location_updated_at=now(),
           profile = COALESCE(profile,'{}'::jsonb) || ${sql.json({
             name: "Вера",
-            cityId: "kyiv",
+            cityId: "lviv",
             photoUrls: ["/demo/people/demo-3.jpg"],
             lookingFor: "men",
             sensitiveDataConsentAt: new Date().toISOString(),
@@ -72,11 +72,11 @@ test.describe("Map screen @db", () => {
         for (let i = 0; i < people.length; i++) {
           const p = people[i]
           // Date of birth only in users.birth_date (no profile.birthdate): the map must still show the real age.
-          await sql`UPDATE users SET name=${p.name}, gender='male', location_city='Kyiv', location_country='UA',
+          await sql`UPDATE users SET name=${p.name}, gender='male', location_city='Lviv', location_country='UA',
             latitude=${spots[i][0]}, longitude=${spots[i][1]}, location_updated_at=now(), birth_date=${birth},
             profile = (COALESCE(profile,'{}'::jsonb) - 'birthdate') || ${sql.json({
               name: p.name,
-              cityId: "kyiv",
+              cityId: "lviv",
               photoUrls: [`/demo/people/demo-${10 + i}.jpg`],
               lookingFor: "women",
               sensitiveDataConsentAt: new Date().toISOString(),
@@ -95,7 +95,7 @@ test.describe("Map screen @db", () => {
         storageState: await viewerApi.storageState(),
         baseURL,
         locale: "ru-RU",
-        geolocation: { latitude: 50.38, longitude: 30.64 },
+        geolocation: { latitude: 49.84, longitude: 24.03 },
         permissions: ["geolocation"],
       })
       await browserCtx.addCookies([{ name: "ttm-locale", value: "ru", url: baseURL }])
@@ -142,7 +142,7 @@ test.describe("Map screen @db", () => {
       // The card: real age (from users.birth_date) and the city in Russian.
       await page.locator(`.ttm-app-map__pin[aria-label^="${far.name},"]`).click()
       const meta = page.locator(".ttm-app-map__person-meta")
-      await expect(meta).toHaveText(`${ageFrom(birth)}, Киев`)
+      await expect(meta).toHaveText(`${ageFrom(birth)}, Львов`)
 
       // Filters: a named dialog with labelled fields.
       await page.locator(".ttm-app-map__icon-btn").click()

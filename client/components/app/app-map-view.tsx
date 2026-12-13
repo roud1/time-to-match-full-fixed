@@ -57,11 +57,12 @@ const ME_PX = 24
  */
 function spreadPins(pins: Pin[], planePx: number): Pin[] {
   if (planePx <= 0 || pins.length === 0) return pins
-  const minGap = ((PIN_PX + 4) / planePx) * 100
-  const meGap = ((PIN_PX / 2 + ME_PX + 2) / planePx) * 100
+  // The chosen pin is drawn 1.15× larger: leave room for it next to any neighbour.
+  const minGap = ((PIN_PX * 1.08 + 4) / planePx) * 100
+  const meGap = ((PIN_PX * 0.58 + ME_PX + 2) / planePx) * 100
   const edge = ((PIN_PX / 2 + 2) / planePx) * 100
   const pts = pins.map((p) => ({ ...p }))
-  for (let round = 0; round < 60; round++) {
+  for (let round = 0; round < 120; round++) {
     let moved = false
     for (let i = 0; i < pts.length; i++) {
       for (let j = i + 1; j < pts.length; j++) {

@@ -9,6 +9,7 @@ import { type AdminReport, type AdminReportsResponse, type ReportReason } from "
 import { AdminAi } from "@/client/components/admin/admin-ai"
 import { AdminPasswordReset } from "@/client/components/admin/admin-password-reset"
 import { AdminTestProfile } from "@/client/components/admin/admin-test-profile"
+import { AdminKeyboardDebug } from "@/client/components/admin/admin-keyboard-debug"
 import { AdminVerificationQueue } from "@/client/components/admin/admin-verification-queue"
 import { cn } from "@/client/lib/utils"
 import "@/app/admin/admin.css"
@@ -450,6 +451,8 @@ export function AdminReportsExperience() {
       <AdminPasswordReset />
 
       <AdminTestProfile />
+
+      <AdminKeyboardDebug />
 
       <AdminVerificationQueue />
     </div>
