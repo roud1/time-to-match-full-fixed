@@ -27,6 +27,7 @@ import { interestLabelBySlug } from "@/client/lib/interest-labels"
 import { blindDateApi, type BlindRoom, type BlindState } from "@/client/lib/blind-date-client"
 import { BlindGames } from "@/client/components/blind-date/blind-date-games"
 import { BlindReport } from "@/client/components/blind-date/blind-date-report"
+import { SensitiveConsentGate } from "@/client/components/app/sensitive-consent-gate"
 
 type View = "loading" | "intro" | "searching" | "room"
 
@@ -232,6 +233,7 @@ export function BlindDatePage() {
         showEnglishToggle={locale !== "en"}
         onToggleEnglish={() => setAlsoEnglish((v) => !v)}
         onStart={() => void startSearch()}
+        onConsented={() => void loadState()}
       />
     )
   }
@@ -300,9 +302,11 @@ function BlindIntro(props: {
   showEnglishToggle: boolean
   onToggleEnglish: () => void
   onStart: () => void
+  onConsented: () => void
 }) {
   const { t } = useI18n()
   const { state } = props
+  const [askConsent, setAskConsent] = useState(false)
   const reason = state && !state.eligible ? state.reason : null
   const rules: Array<{ Icon: typeof Clock; key: TranslationKey }> = [
     { Icon: Clock, key: "bdRule1" },
@@ -310,8 +314,8 @@ function BlindIntro(props: {
     { Icon: HeartHandshake, key: "bdRule3" },
     { Icon: ShieldCheck, key: "bdRule4" },
   ]
+  // Consent is asked right here (the same dialog as in the feed), not on another screen.
   const reasonAction: Partial<Record<string, { href: string; key: TranslationKey }>> = {
-    consent_required: { href: "/app", key: "bdActionConsent" },
     age_unknown: { href: "/profile", key: "bdActionProfile" },
   }
   const action = reason ? reasonAction[reason] : undefined
@@ -349,11 +353,16 @@ function BlindIntro(props: {
         {reason ? (
           <div className="bd-notice" role="status">
             <p>{t(`bdIneligible_${reason}` as TranslationKey) || t("bdIneligible_blocked_account")}</p>
-            {action && (
+            {reason === "consent_required" ? (
+              <button type="button" className="bd-btn bd-btn--primary bd-btn--small" onClick={() => setAskConsent(true)}>
+                <ShieldCheck aria-hidden />
+                {t("bdActionConsent")}
+              </button>
+            ) : action ? (
               <Link href={action.href} className="bd-btn bd-btn--ghost bd-btn--small">
                 {t(action.key)}
               </Link>
-            )}
+            ) : null}
           </div>
         ) : (
           <>
@@ -373,6 +382,14 @@ function BlindIntro(props: {
         )}
         {props.offline && <p className="bd-warn">{t("bdConnectionLost")}</p>}
       </section>
+      {askConsent && (
+        <SensitiveConsentGate
+          onDone={() => {
+            setAskConsent(false)
+            props.onConsented()
+          }}
+        />
+      )}
     </main>
   )
 }
@@ -559,7 +576,7 @@ function BlindRoomView(props: {
       </section>
 
       {room.phase === "active" && (
-        <div className="bd-tabs" role="tablist">
+        <div className="bd-tabs" role="tablist" aria-label={t("bdTabChat") + " / " + t("bdTabGames")}>
           <button type="button" role="tab" aria-selected={tab === "chat"} className={tab === "chat" ? "is-on" : undefined} onClick={() => setTab("chat")}>
             <MessageCircle aria-hidden />
             {t("bdTabChat")}
@@ -578,7 +595,7 @@ function BlindRoomView(props: {
           <BlindGames room={room} now={now} onRoom={onRoom} onError={(code) => setError(errorText(code))} />
         </div>
       ) : (
-      <div className="bd-messages" ref={listRef} aria-live="polite">
+      <div className="bd-messages" ref={listRef} aria-live="polite" role="log" tabIndex={0} aria-label={t("bdTabChat")}>
         {room.messages.length === 0 ? (
           <p className="bd-messages__empty">{t("bdEmptyChat")}</p>
         ) : (
@@ -648,7 +665,13 @@ function BlindRoomView(props: {
 
       {sheet && (
         <div className="bd-sheet-backdrop" onClick={() => setSheet(null)}>
-          <div className="bd-sheet" role="dialog" aria-modal onClick={(e) => e.stopPropagation()}>
+          <div
+            className="bd-sheet"
+            role="dialog"
+            aria-modal
+            aria-label={sheet === "report" ? t("trustReportTitle") : sheet === "insights" ? t("bdReportOpen") : t("bdMenu")}
+            onClick={(e) => e.stopPropagation()}
+          >
             {sheet === "menu" && (
               <>
                 <button type="button" className="bd-sheet__item" onClick={() => setSheet("leave")}>
@@ -844,7 +867,7 @@ function BlindResult({ room, onNewDate }: { room: BlindRoom; onNewDate: () => vo
       </section>
       {showReport && (
         <div className="bd-sheet-backdrop" onClick={() => setShowReport(false)}>
-          <div className="bd-sheet" role="dialog" aria-modal onClick={(e) => e.stopPropagation()}>
+          <div className="bd-sheet" role="dialog" aria-modal aria-label={t("bdReportOpen")} onClick={(e) => e.stopPropagation()}>
             <BlindReport roomId={room.id} peerName={name} onClose={() => setShowReport(false)} />
           </div>
         </div>
