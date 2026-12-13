@@ -428,3 +428,134 @@ html[data-lv] body .ttm-app-login.ttm-app-login .ttm-app-login__remember input:c
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
+
+/* ── Onboarding (welcome) · Orbit Nebula ───────────────────────────────────────
+   The 24:00:00 dial sits inside the orbit rings with no box of its own (the old dark box turned into a
+   white rectangle in the light theme). */
+html[data-lv] body .lv-onboard .ttm-dating-onboarding__clock {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+html[data-lv] body .lv-onboard .ttm-dating-onboarding__clock-value {
+  color: var(--ql-text);
+  font-weight: 300;
+}
+
+html[data-lv] body .lv-onboard .ttm-dating-onboarding__clock-label {
+  color: var(--ql-text-2);
+}
+
+/* ── Feed profile gate · Orbit Nebula ──────────────────────────────────────────
+   What is missing is a tappable row with the orbit ring; what is done is quiet (no strike-through). */
+html[data-lv] body .ttm-gate .ttm-gate__bar span.is-done {
+  background: var(--ql-orbit-grad);
+}
+
+html[data-lv] body .ttm-gate .ttm-gate__step:not(.is-done) {
+  padding: 0;
+  border: 1px solid transparent;
+  background: linear-gradient(var(--ql-surface), var(--ql-surface)) padding-box, var(--ql-orbit-grad) border-box;
+}
+
+html[data-lv] body .ttm-gate .ttm-gate__step-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 60px;
+  padding: 0.7rem 0.9rem;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+html[data-lv] body .ttm-gate .ttm-gate__step-go {
+  flex: none;
+  color: var(--ql-text-3);
+}
+
+html[data-lv] body .ttm-gate .ttm-gate__step-label {
+  color: var(--ql-text);
+  font-weight: 400;
+}
+
+html[data-lv] body .ttm-gate .ttm-gate__step.is-done {
+  border-color: var(--ql-line);
+  background: transparent;
+}
+
+html[data-lv] body .ttm-gate .ttm-gate__step.is-done .ttm-gate__step-label {
+  color: var(--ql-text-2);
+  text-decoration: none;
+}
+
+html[data-lv] body .lv-onboard .ttm-ob-rules {
+  position: absolute;
+  inset: 0;
+}
+
+html[data-lv] body .lv-onboard .ttm-ob-rules__core,
+html[data-lv] body .lv-onboard .ttm-ob-rules__moon {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: linear-gradient(var(--ql-surface), var(--ql-surface)) padding-box, var(--ql-orbit-grad) border-box;
+  border: 1.5px solid transparent;
+}
+
+html[data-lv] body .lv-onboard .ttm-ob-rules__core {
+  inset: calc(50% - 30px);
+  width: 60px;
+  height: 60px;
+}
+
+html[data-lv] body .lv-onboard .ttm-ob-rules__moon {
+  width: 42px;
+  height: 42px;
+}
+
+/* On the outer ring (radius 50%): upper right at 45°, lower left at 225°. */
+html[data-lv] body .lv-onboard .ttm-ob-rules__moon--a {
+  left: calc(50% + 35.36% - 21px);
+  top: calc(50% - 35.36% - 21px);
+}
+
+html[data-lv] body .lv-onboard .ttm-ob-rules__moon--b {
+  left: calc(50% - 35.36% - 21px);
+  top: calc(50% + 35.36% - 21px);
+}
+
+/* Progress bars: done segments keep the orbit gradient in both themes. */
+html[data-lv] body .lv-onboard .lv-onboard__bars > span.is-done,
+html[data-lv] body .lv-onboard .lv-onboard__bars .ttm-dating-onboarding__progress-fill {
+  background: var(--ql-orbit-grad);
+}
+
+/* "Next" before the step is filled: a quiet outlined pill, not a muddy faded gradient. */
+html[data-lv] body .lv-onboard .lv-onboard__cta:disabled {
+  opacity: 1;
+  border: 1px solid var(--ql-line);
+  background: var(--ql-surface);
+  box-shadow: none;
+  color: var(--ql-text-3);
+  cursor: not-allowed;
+}
+
+/* Hints under the photo picker: readable size and contrast. */
+html[data-lv] body .lv-onboard :is(.text-xs, [class*="text-[10px]"], [class*="text-[11px]"]) {
+  font-size: 13px !important;
+}
+
+html[data-lv] body .lv-onboard [class*="text-muted-foreground"] {
+  color: var(--ql-text-2) !important;
+}
+
+/* Onboarding: as on sign-in, no small logo link back to the landing page in the top bar. */
+html[data-lv] body .ttm-auth-shell:has(.lv-onboard, .ttm-welcome-page) .ttm-auth-nav__brand {
+  display: none;
+}

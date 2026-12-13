@@ -5,12 +5,11 @@ import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useI18n } from "@/client/lib/i18n"
 import { enableDemoSwipeDeck } from "@/client/lib/demo-profiles"
-import { PROFILE_READY_STRENGTH } from "@/client/lib/profile-completion-hints"
 import { computeProfileStrength } from "@/client/lib/profile-completion"
 import { strengthHintKey } from "@/client/components/profile/profile-strength-utils"
 import { getUserProfile, isLoggedIn } from "@/client/lib/user-profile"
 import { isWelcomeSeen, markWelcomeSeen } from "@/client/lib/welcome-seen"
-import { shouldSkipWelcome } from "@/client/lib/welcome-routing"
+import { isProfileReady, shouldSkipWelcome } from "@/client/lib/welcome-routing"
 import { WelcomeGuidedFlow, shouldRunGuidedFlow } from "@/client/components/welcome/welcome-guided-flow"
 import { ProfilePresenceCard } from "@/client/components/profile/profile-presence-card"
 import { WelcomeMatchTimer } from "@/client/components/welcome/welcome-match-timer"
@@ -40,9 +39,8 @@ function WelcomePitch({ className, name }: { className?: string; name: string })
   )
 }
 
-function WelcomeActions({ strength }: { strength: number }) {
+function WelcomeActions({ ready }: { ready: boolean }) {
   const { t } = useI18n()
-  const ready = strength >= PROFILE_READY_STRENGTH
   const primaryHref = ready ? "/app" : "/profile?edit=1"
   const primaryLabel = ready ? t("welcomeCta") : t("welcomeCtaCompleteProfile")
 
@@ -147,7 +145,7 @@ export function WelcomeScreen() {
           <WelcomeCompletionChecklist profile={profile} />
           <WelcomeTips />
           <div className="ttm-welcome-page__footer--aside">
-            <WelcomeActions strength={strength} />
+            <WelcomeActions ready={isProfileReady(profile)} />
           </div>
         </aside>
 
@@ -166,7 +164,7 @@ export function WelcomeScreen() {
         <WelcomeMatchTimer />
         <WelcomeCompletionChecklist profile={profile} />
         <WelcomeTips />
-        <WelcomeActions strength={strength} />
+        <WelcomeActions ready={isProfileReady(profile)} />
       </div>
     </div>
     </WelcomeOnboardingShell>

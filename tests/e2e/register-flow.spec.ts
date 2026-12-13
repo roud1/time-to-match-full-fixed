@@ -95,6 +95,20 @@ test.describe("Sign-up flow", () => {
     await page.getByRole("button", { name: "Создать профиль" }).last().click()
     await page.waitForURL(/\/welcome/, { timeout: 30_000 })
 
+    // No photo yet: welcome stays and asks for one (a text-only profile used to skip straight to the feed).
+    await expect(page.locator(".lv-onboard #guided-name")).toHaveValue("Аня", { timeout: 15_000 })
+    await expect(page).toHaveURL(/\/welcome/)
+    await expect(page.locator(".lv-onboard__cta")).toBeDisabled()
+
+    // Skipping lands on the feed gate: the missing photo row opens the editor, the bar shows 2 of 3 done.
+    await page.locator(".lv-onboard__skip").click()
+    await page.waitForURL(/\/app/, { timeout: 20_000 })
+    const photoRow = page.locator(".ttm-gate__step-link")
+    await expect(photoRow).toHaveCount(1)
+    await expect(photoRow).toHaveAttribute("href", "/profile?edit=1")
+    await expect(page.locator(".ttm-gate__bar span.is-done")).toHaveCount(2)
+    await expect(page.locator(".ttm-gate__bar span").nth(2)).not.toHaveClass(/is-done/)
+
     expect(pageErrors, "no uncaught page errors").toEqual([])
   })
 

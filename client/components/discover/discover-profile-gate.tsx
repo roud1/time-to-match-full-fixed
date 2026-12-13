@@ -2,7 +2,7 @@
 
 import "./discover-profile-gate.css"
 import Link from "next/link"
-import { Camera, Check, MapPin, User } from "lucide-react"
+import { Camera, Check, ChevronRight, MapPin, User } from "lucide-react"
 import { useI18n } from "@/client/lib/i18n"
 import { cn } from "@/client/lib/utils"
 import type { DiscoverProfileGateStatus } from "@/client/lib/discover/profile-gate"
@@ -25,6 +25,9 @@ export function DiscoverProfileGate({ status, children }: DiscoverProfileGatePro
 
   if (status.complete) return <>{children}</>
 
+  // Filled from the left by how many are done, so the bar reads as progress.
+  const doneCount = STEPS.filter(({ id }) => !status.missing.includes(id)).length
+
   return (
     <>
       {/* Website: unchanged layout */}
@@ -44,8 +47,8 @@ export function DiscoverProfileGate({ status, children }: DiscoverProfileGatePro
       {/* Native app / installed PWA (shown via html[data-ttm-app]) */}
       <div className="ttm-gate">
         <div className="ttm-gate__bar" aria-hidden>
-          {STEPS.map(({ id }) => (
-            <span key={id} className={cn(!status.missing.includes(id) && "is-done")} />
+          {STEPS.map(({ id }, i) => (
+            <span key={id} className={cn(i < doneCount && "is-done")} />
           ))}
         </div>
         <h2 className="ttm-gate__title">{t("discoverGateTitle")}</h2>
@@ -55,15 +58,28 @@ export function DiscoverProfileGate({ status, children }: DiscoverProfileGatePro
             const missing = status.missing.includes(id)
             return (
               <li key={id} className={cn("ttm-gate__step", !missing && "is-done")}>
-                <span className="ttm-gate__step-icon" aria-hidden>
-                  {missing ? <Icon className="h-5 w-5" /> : <Check className="h-5 w-5" />}
-                </span>
-                <span className="ttm-gate__step-label">{t(labelKey)}</span>
+                {missing ? (
+                  // What is still missing opens the editor straight away.
+                  <Link href="/profile?edit=1" prefetch={false} className="ttm-gate__step-link">
+                    <span className="ttm-gate__step-icon" aria-hidden>
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="ttm-gate__step-label">{t(labelKey)}</span>
+                    <ChevronRight className="ttm-gate__step-go h-5 w-5" aria-hidden />
+                  </Link>
+                ) : (
+                  <>
+                    <span className="ttm-gate__step-icon" aria-hidden>
+                      <Check className="h-5 w-5" />
+                    </span>
+                    <span className="ttm-gate__step-label">{t(labelKey)}</span>
+                  </>
+                )}
               </li>
             )
           })}
         </ul>
-        <Link href="/profile" prefetch={false} className="ttm-brand-cta ttm-gate__cta">
+        <Link href="/profile?edit=1" prefetch={false} className="ttm-brand-cta ttm-gate__cta">
           {t("discoverGateCta")}
         </Link>
       </div>
