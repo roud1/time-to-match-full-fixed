@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useState } from "react"
+import { cityDisplayName } from "@/client/lib/cities"
 import Image from "@/client/components/ui/smart-image"
 import Link from "next/link"
 import { useI18n } from "@/client/lib/i18n"
@@ -131,7 +132,7 @@ export function LikesPanel() {
         name: p.name,
         age: p.age,
         gender: p.gender,
-        location: p.location,
+        location: cityDisplayName(p.location, locale),
         distance: "—",
         image: p.image,
         images: [p.image],

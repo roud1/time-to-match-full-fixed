@@ -109,6 +109,12 @@ test.describe("Sign-up flow", () => {
     await expect(page.locator(".ttm-gate__bar span.is-done")).toHaveCount(2)
     await expect(page.locator(".ttm-gate__bar span").nth(2)).not.toHaveClass(/is-done/)
 
+    // The city picked from the list shows as a name, not as its internal id ("bar", "kyiv").
+    await page.goto("/profile")
+    const city = page.locator(".kr-me__sub").first()
+    await expect(city).toBeVisible({ timeout: 20_000 })
+    await expect(city).not.toHaveText(/^[a-z][a-z0-9-]*$/)
+
     expect(pageErrors, "no uncaught page errors").toEqual([])
   })
 

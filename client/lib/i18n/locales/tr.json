@@ -719,6 +719,7 @@
   "profileGeoDetect": "Konumu belirle",
   "profileGeoLoading": "Tanımlanıyor...",
   "profileGeoSuccess": "Koordinatlar kaydedildi",
+  "profileGeoNear": "{city} yakınında",
   "profileGeoUnsupported": "Tarayıcıda coğrafi konum kullanılamıyor",
   "profileHintAddBio": "Bize kendinizden bahsedin",
   "profileHintAddInterests": "İlgi alanları",

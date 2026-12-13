@@ -719,6 +719,7 @@
   "profileGeoDetect": "Ustal lokalizację",
   "profileGeoLoading": "Definiowanie...",
   "profileGeoSuccess": "Współrzędne zostały zapisane",
+  "profileGeoNear": "W pobliżu: {city}",
   "profileGeoUnsupported": "Geolokalizacja nie jest dostępna w przeglądarce",
   "profileHintAddBio": "Opowiedz nam o sobie",
   "profileHintAddInterests": "Zainteresowania",

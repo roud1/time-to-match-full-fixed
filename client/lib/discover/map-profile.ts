@@ -2,6 +2,7 @@ import type { Locale } from "@/client/lib/i18n"
 import type { SwipeProfile } from "@/client/lib/demo-profiles"
 import type { DiscoverProfile } from "@/client/lib/discover/types"
 import { formatDistance } from "@/client/lib/geo"
+import { cityDisplayName } from "@/client/lib/cities"
 
 /** Stable numeric id for demo social store from UUID. */
 export function discoverIdToNumeric(id: string): number {
@@ -24,7 +25,7 @@ export function discoverProfileToSwipe(
     name: card.name,
     age: card.age,
     gender: card.gender,
-    location: card.location,
+    location: cityDisplayName(card.location, locale),
     distance,
     image: card.image,
     images: card.images,

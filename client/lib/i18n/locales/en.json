@@ -585,6 +585,7 @@
   "profileGeoDenied": "Location access denied",
   "profileGeoUnsupported": "Geolocation is not available",
   "profileGeoSuccess": "Coordinates saved",
+  "profileGeoNear": "Near {city}",
   "profileInterestsCatalogEmpty": "Interest catalog loads when the server is connected",
   "icebreakerTitle": "Not sure how to start?",
   "icebreakerMore": "More ideas",

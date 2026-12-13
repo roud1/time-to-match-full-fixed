@@ -719,6 +719,7 @@
   "profileGeoDetect": "Визначити місцезнаходження",
   "profileGeoLoading": "Визначаємо…",
   "profileGeoSuccess": "Координати збережені",
+  "profileGeoNear": "Поруч із містом {city}",
   "profileGeoUnsupported": "Геолокація недоступна у браузері",
   "profileHintAddBio": "Розповісти про себе",
   "profileHintAddInterests": "Інтереси",

@@ -1,4 +1,5 @@
 import type { Interest } from "@/client/lib/interests/types"
+import { cityFieldsFromServer } from "@/client/lib/cities"
 import {
   getAgeFromBirthdate,
   getUserProfile,
@@ -91,7 +92,7 @@ function applyProfileToLocal(profile: UserProfilePayload): StoredUserProfile | n
     maxDistance: profile.maxDistance,
   }
   if (profile.location.city) {
-    patch.customCity = profile.location.city
+    Object.assign(patch, cityFieldsFromServer(profile.location.city))
   }
   return updateUserProfile(patch)
 }
@@ -239,7 +240,7 @@ export async function patchProfileLocation(body: {
       updateUserProfile({
         latitude: body.latitude ?? undefined,
         longitude: body.longitude ?? undefined,
-        customCity: body.city ?? undefined,
+        ...cityFieldsFromServer(body.city),
       })
       const demo = localDemoProfile()
       return demo?.location ?? null
@@ -250,7 +251,7 @@ export async function patchProfileLocation(body: {
       updateUserProfile({
         latitude: data.location.latitude ?? undefined,
         longitude: data.location.longitude ?? undefined,
-        customCity: data.location.city ?? undefined,
+        ...cityFieldsFromServer(data.location.city),
       })
     }
     return data.location ?? null

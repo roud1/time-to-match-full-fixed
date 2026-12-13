@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
+import { cityDisplayName } from "@/client/lib/cities"
 import { useRouter, useSearchParams } from "next/navigation"
 import { motion, AnimatePresence } from "motion/react"
 import { useReducedMotion } from "motion/react"
@@ -146,7 +147,8 @@ function profileToForm(p: StoredUserProfile): EditForm {
     connectionPref: p.connectionPref ?? "",
     promptFavorite: p.promptFavorite ?? "",
     voiceIntroRecorded: p.voiceIntroRecorded ?? false,
-    purpose: p.purpose,
+    // "Dating goal" was never asked at sign-up; start it from the intention given there.
+    purpose: p.purpose ?? (p.intention === "serious" ? "serious" : p.intention === "friends" ? "friendship" : undefined),
     maxDistance: p.maxDistance ?? DEFAULT_MAX_DISTANCE_KM,
     ageMin: p.ageMin ?? null,
     ageMax: p.ageMax ?? null,
@@ -566,8 +568,9 @@ export function ProfileScreen() {
           </div>
 
           <div className="space-y-2">
-            <Label className="text-foreground/80 font-light">{t("profileBio")}</Label>
+            <Label htmlFor="profile-bio" className="text-foreground/80 font-light">{t("profileBio")}</Label>
             <Textarea
+              id="profile-bio"
               value={form.bio}
               onChange={(e) => setForm((prev) => (prev ? { ...prev, bio: e.target.value } : prev))}
               rows={4}
@@ -604,6 +607,8 @@ export function ProfileScreen() {
             longitude={form.longitude}
             dbInterestIds={form.dbInterestIds}
             showInterests={false}
+            lookingFor={form.lookingFor}
+            onLookingForChange={(lookingFor) => setForm((prev) => (prev ? { ...prev, lookingFor } : prev))}
             onChange={(patch) => setForm((prev) => (prev ? { ...prev, ...patch } : prev))}
           />
 
@@ -658,8 +663,9 @@ export function ProfileScreen() {
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-foreground/80 font-light">{t("regPromptFavorite")}</Label>
+              <Label htmlFor="profile-prompt-favorite" className="text-foreground/80 font-light">{t("regPromptFavorite")}</Label>
               <Textarea
+                id="profile-prompt-favorite"
                 value={form.promptFavorite}
                 onChange={(e) => setForm((prev) => (prev ? { ...prev, promptFavorite: e.target.value } : prev))}
                 rows={2}
@@ -669,23 +675,6 @@ export function ProfileScreen() {
             </div>
           </div>
 
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="space-y-2 sm:col-span-2">
-              <Label className="text-foreground/80 font-light text-xs">{t("profileLookingFor")}</Label>
-              <select
-                value={form.lookingFor}
-                onChange={(e) =>
-                  setForm((prev) => (prev ? { ...prev, lookingFor: e.target.value as LookingFor } : prev))
-                }
-                className="w-full rounded-xl bg-foreground/5 border border-foreground/10 px-3 py-2 text-sm font-light"
-              >
-                <option value="men">{t("regLookingMen")}</option>
-                <option value="women">{t("regLookingWomen")}</option>
-                <option value="all">{t("regLookingAll")}</option>
-              </select>
-            </div>
-          </div>
 
           <div className="lv-edit__bar">
             {saveDisabled && (
@@ -811,7 +800,7 @@ export function ProfileScreen() {
         verified={Boolean(photoVerified || meUser?.photo_verified)}
         premium={isPremiumActive(profile)}
         expiresAt={meUser?.profileExpiresAt}
-        city={profile.customCity?.trim() || (profile.cityId ? getCityLabel(profile.cityId, locale) : null)}
+        city={cityDisplayName(profile.customCity, locale) || (profile.cityId ? getCityLabel(profile.cityId, locale) : null)}
         strength={strength}
         bio={profile.bio}
         interests={profileInterestLabels}
