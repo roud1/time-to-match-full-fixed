@@ -10,6 +10,7 @@ import { checkAndGrantAchievements } from "@/server/gamification/check"
 import type { MessageSentResponse } from "@/server/matches/types"
 import { publishMessageEvent } from "@/server/realtime/broadcast"
 import { recordMessageSentForMatch } from "@/server/repositories/match-stats"
+import { maybeQueueConnectionAnalysis } from "@/server/connection-ai-worker"
 import { matchMessageBodySchema } from "@/server/validation/match-message"
 import { isValidMatchRouteId, resolveMatchRouteId } from "@/server/matches/resolve-id"
 
@@ -98,6 +99,11 @@ export async function POST(request: Request, context: RouteContext) {
   const bondResult = await recordMessageSentForMatch(trimmedId, session.sub)
   const bondPayload: MessageSentResponse | undefined =
     bondResult.ok ? bondResult.payload : undefined
+  // Every 5th message queues the AI connection analysis (before, only the offline "message-sent"
+  // report did, so conversations sent through the server were never analysed).
+  if (bondPayload) {
+    bondPayload.analysisQueued = maybeQueueConnectionAnalysis(session.sub, trimmedId, bondPayload.totalMessages)
+  }
 
   void publishMessageEvent({ matchId: trimmedId, userId: session.sub })
 

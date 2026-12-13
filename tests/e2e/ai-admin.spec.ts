@@ -117,9 +117,8 @@ test.describe("AI setup @db", () => {
       await b.post("/api/discover/like", { data: { targetUserId: ua.id } })
       const matchId = ((await (await a.get("/api/matches")).json()) as { matches: { id: string }[] }).matches[0].id
       for (const text of ["Привет", "Как дела?", "Хорошо", "Отлично", "Пока"]) {
-        await a.post(`/api/matches/${matchId}/message`, { data: { text } })
-        // The client reports each sent message; every 5th one queues the analysis and starts the worker.
-        await a.post(`/api/matches/${matchId}/message-sent`)
+        // Sent through the server (the app's normal path): every 5th message queues the analysis.
+        expect((await a.post(`/api/matches/${matchId}/message`, { data: { text } })).ok()).toBeTruthy()
       }
       await expect
         .poll(
@@ -133,6 +132,57 @@ test.describe("AI setup @db", () => {
       const s = (await (await a.get(`/api/matches/${matchId}/connection-score`)).json()) as { configured: boolean; score: unknown }
       expect(s.configured).toBe(true)
       expect(s.score).not.toBeNull()
+    } finally {
+      await withDb((sql) => sql`DELETE FROM users WHERE id IN ${sql([ua.id, ub.id])}`)
+      await a.dispose()
+      await b.dispose()
+    }
+  })
+
+  test("a 5th message sent before both consented is analysed when the AI screen is opened", async () => {
+    test.setTimeout(60_000)
+    const a = await ctx()
+    const b = await ctx()
+    await requireTestAi(a)
+    const ua = await registerUserViaApi(a, createTestUser("ai-ua"))
+    const ub = await registerUserViaApi(b, createTestUser("ai-ub"))
+    try {
+      await markEmailVerified(ua.email)
+      await markEmailVerified(ub.email)
+      // Only A has AI tips on while the first 6 messages are written: the 5th one queues nothing useful.
+      expect((await a.put("/api/user/profile", { data: { profile: { aiInsightsConsent: true } } })).ok()).toBeTruthy()
+      await a.post("/api/discover/like", { data: { targetUserId: ub.id } })
+      await b.post("/api/discover/like", { data: { targetUserId: ua.id } })
+      const matchId = ((await (await a.get("/api/matches")).json()) as { matches: { id: string }[] }).matches[0].id
+      for (const text of ["Привет", "Как дела?", "Хорошо", "Отлично", "Пока", "Ещё тут"]) {
+        expect((await a.post(`/api/matches/${matchId}/message`, { data: { text } })).ok()).toBeTruthy()
+      }
+      const before = (await (await a.get(`/api/matches/${matchId}/connection-score`)).json()) as {
+        consent: boolean
+        messageCount: number
+        score: unknown
+      }
+      expect(before.consent).toBe(false)
+      expect(before.messageCount).toBe(6)
+      expect(before.score).toBeNull()
+
+      // B turns AI tips on later; the next count to reach would be 10 — opening the screen catches up now.
+      expect((await b.put("/api/user/profile", { data: { profile: { aiInsightsConsent: true } } })).ok()).toBeTruthy()
+      const opened = (await (await a.get(`/api/matches/${matchId}/connection-score`)).json()) as { analyzing: boolean }
+      expect(opened.analyzing).toBe(true)
+      await expect
+        .poll(
+          async () =>
+            ((await (await a.get(`/api/matches/${matchId}/connection-score`)).json()) as { score: { messageCount: number } | null })
+              .score?.messageCount ?? null,
+          { timeout: 30_000 }
+        )
+        .toBe(6)
+      // Once analysed, opening the screen again queues nothing new.
+      const jobs = await withDb((sql) => sql<{ n: number }[]>`SELECT count(*)::int AS n FROM ai_analysis_jobs WHERE match_id = ${matchId} AND message_count = 6`)
+      await a.get(`/api/matches/${matchId}/connection-score`)
+      const jobsAfter = await withDb((sql) => sql<{ n: number }[]>`SELECT count(*)::int AS n FROM ai_analysis_jobs WHERE match_id = ${matchId} AND message_count = 6`)
+      expect(jobsAfter[0].n).toBe(jobs[0].n)
     } finally {
       await withDb((sql) => sql`DELETE FROM users WHERE id IN ${sql([ua.id, ub.id])}`)
       await a.dispose()

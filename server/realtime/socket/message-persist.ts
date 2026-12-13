@@ -6,6 +6,7 @@ import {
 } from "@/server/match-engine/repository"
 import type { MessageSentResponse } from "@/server/matches/types"
 import { recordMessageSentForMatch } from "@/server/repositories/match-stats"
+import { maybeQueueConnectionAnalysis } from "@/server/connection-ai-worker"
 import { resolveMatchRouteId } from "@/server/matches/resolve-id"
 import type { SocketMatchMessage, SocketMessageAck } from "@/server/realtime/socket/types"
 
@@ -55,6 +56,11 @@ export async function persistMatchMessageViaSocket(input: {
   const bondResult = await recordMessageSentForMatch(likeId, input.senderId)
   const bondPayload: MessageSentResponse | undefined =
     bondResult.ok ? bondResult.payload : undefined
+  // Every 5th message queues the AI connection analysis (before, only the offline "message-sent"
+  // report did, so conversations sent through the server were never analysed).
+  if (bondPayload) {
+    bondPayload.analysisQueued = maybeQueueConnectionAnalysis(input.senderId, likeId, bondPayload.totalMessages)
+  }
 
   const gamification = await checkAndGrantAchievements(input.senderId, {
     event: "message_sent",

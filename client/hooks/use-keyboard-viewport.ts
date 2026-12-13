@@ -23,14 +23,40 @@ export function useKeyboardViewport(active: boolean): void {
     let fullHeight = vv.height
     let shift = 0
     let frame = 0
+    // Corrections made since the keyboard opened. iOS scrolls the page again after each one, and on
+    // some versions measures fixed elements against the visible area instead of the page: an
+    // unbounded loop then pushed the whole conversation off the screen (an empty screen above the
+    // keys). So at most two corrections per opening, and a room that ends up outside the visible
+    // area goes back to no shift.
+    let corrections = 0
+    const MAX_CORRECTIONS = 2
+    const setShift = (value: number) => {
+      shift = value
+      if (shift === 0) root.style.removeProperty("--kb-shift")
+      else root.style.setProperty("--kb-shift", `${shift}px`)
+    }
+    const visible = (room: HTMLElement) => {
+      const r = room.getBoundingClientRect()
+      return r.bottom > vv.offsetTop + 40 && r.top < vv.offsetTop + vv.height - 40
+    }
     const correct = () => {
       frame = 0
       const room = document.querySelector<HTMLElement>(".ttm-chat-immersive")
       if (!room || !root.hasAttribute("data-kb")) return
+      if (Math.abs(shift) > vv.height || !visible(room)) {
+        setShift(0)
+        return
+      }
+      if (corrections >= MAX_CORRECTIONS) return
       const diff = vv.offsetTop - room.getBoundingClientRect().top
       if (Math.abs(diff) < 1) return
-      shift += diff
-      root.style.setProperty("--kb-shift", `${shift}px`)
+      corrections += 1
+      setShift(shift + diff)
+      // Check the result on the next frame: off screen → undo.
+      requestAnimationFrame(() => {
+        const r = document.querySelector<HTMLElement>(".ttm-chat-immersive")
+        if (r && root.hasAttribute("data-kb") && !visible(r)) setShift(0)
+      })
     }
     const fit = () => {
       fullHeight = Math.max(fullHeight, vv.height)
@@ -38,9 +64,9 @@ export function useKeyboardViewport(active: boolean): void {
       root.toggleAttribute("data-kb", open)
       root.style.setProperty("--kb-vh", `${vv.height}px`)
       root.style.setProperty("--kb-vt", `${vv.offsetTop}px`)
-      if (!open && shift !== 0) {
-        shift = 0
-        root.style.removeProperty("--kb-shift")
+      if (!open) {
+        corrections = 0
+        if (shift !== 0) setShift(0)
       }
       if (open) {
         if (!frame) frame = requestAnimationFrame(correct)

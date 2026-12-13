@@ -92,6 +92,32 @@ test.describe("Chat and the on-screen keyboard @db", () => {
       })
       expect(hit).toBe(true)
 
+      // iOS measuring the room in another frame (here 200px off) and scrolling on every change must
+      // not walk the room off the screen: corrections are bounded (it used to add 200px per event).
+      await page.evaluate(() => {
+        const room = document.querySelector(".ttm-chat-immersive")!
+        const real = Element.prototype.getBoundingClientRect
+        ;(room as Element & { __real?: typeof real }).__real = real
+        room.getBoundingClientRect = function () {
+          const r = real.call(this)
+          return new DOMRect(r.left, r.top - 200, r.width, r.height)
+        }
+        for (let i = 0; i < 12; i++) window.dispatchEvent(new Event("scroll"))
+      })
+      await page.waitForTimeout(400)
+      const drift = await page.evaluate(() => {
+        const room = document.querySelector(".ttm-chat-immersive") as Element & { __real: () => DOMRect }
+        const r = room.__real.call(room)
+        const vv = window.visualViewport!
+        const shift = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--kb-shift") || "0")
+        room.getBoundingClientRect = room.__real
+        return { shift, top: r.top, bottom: r.bottom, visTop: vv.offsetTop, visBottom: vv.offsetTop + vv.height }
+      })
+      expect(Math.abs(drift.shift)).toBeLessThanOrEqual(2 * 200 + 100)
+      // Still on screen.
+      expect(drift.bottom).toBeGreaterThan(drift.visTop)
+      expect(drift.top).toBeLessThan(drift.visBottom)
+
       // Keyboard closed: back to the full screen.
       await page.evaluate(() => {
         document.documentElement.style.transform = ""

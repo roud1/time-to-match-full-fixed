@@ -5,7 +5,7 @@
 
 import { processConnectionAnalysisJobs } from "@/server/connection-ai-processor"
 import { getAiProvider } from "@/server/ai/provider"
-import { enqueueAiAnalysisJob } from "@/server/repositories/ai-analysis"
+import { enqueueAiAnalysisJob, hasAiAnalysisJobAt } from "@/server/repositories/ai-analysis"
 import { getServerEnv } from "@/config/env"
 import { setConnectionAnalyzing } from "@/server/realtime/ephemeral"
 
@@ -23,6 +23,29 @@ export function maybeQueueConnectionAnalysis(
   if (messageCount % ANALYSIS_INTERVAL !== 0) return false
 
   void enqueueAndKickWorker(userId, matchId, messageCount)
+  return true
+}
+
+/**
+ * An analysis is queued only on every 5th message. If that one was skipped (AI tips were not on
+ * for both yet, or the request failed), the next try would wait for the next multiple of 5 while
+ * the screen keeps saying "N more messages". Opening the AI screen catches up: when the latest
+ * analysis is older than the last threshold reached, it is queued now — once per message count.
+ * Consent is checked by the caller.
+ */
+export async function catchUpConnectionAnalysis(input: {
+  userId: string
+  matchId: string
+  totalMessages: number
+  lastAnalyzedCount: number | null
+}): Promise<boolean> {
+  if (!getServerEnv().isDatabaseConfigured || !getAiProvider()) return false
+  const { userId, matchId, totalMessages, lastAnalyzedCount } = input
+  if (totalMessages < ANALYSIS_INTERVAL) return false
+  const lastThreshold = totalMessages - (totalMessages % ANALYSIS_INTERVAL)
+  if (lastAnalyzedCount !== null && lastAnalyzedCount >= lastThreshold) return false
+  if (await hasAiAnalysisJobAt(matchId, totalMessages)) return false
+  await enqueueAndKickWorker(userId, matchId, totalMessages)
   return true
 }
 

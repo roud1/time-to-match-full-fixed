@@ -678,3 +678,148 @@ html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.
 html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-hint {
   font-size: 0.875rem;
 }
+
+/* ── Blind date «Вслепую» · Orbit Nebula (both themes) ───────────────────────────
+   Small labels raised to 13.5px; 44px tabs and notice button; the progress track and the
+   report-form radios were invisible / solid black in the light theme; the «Отчёт о свидании»
+   pill was pale pink on white; in the games tab the reveal button ran off the right edge. */
+html[data-lv] body .bd.bd :is(.bd-room-head__state, .bd-progress__hint, .bd-common__none, .bd-gitem__desc, .bd-chip),
+html[data-lv] body .bd.bd .kr-bd-clock small {
+  font-size: 13.5px;
+}
+
+/* A global rule sets every small / *__hint to 11px !important. */
+html[data-lv] body .bd.bd :is(.kr-bd-clock small, .bd-progress__hint) {
+  font-size: 13.5px !important;
+}
+
+html[data-lv] body .bd.bd .bd-progress__hint,
+html[data-lv] body .bd.bd .bd-common__none {
+  color: var(--ql-text-2);
+}
+
+html[data-lv] body .bd.bd .bd-tabs button {
+  min-height: 44px;
+}
+
+html[data-lv] body .bd.bd .bd-notice .bd-btn {
+  min-height: 44px;
+  margin-top: 4px;
+}
+
+html[data-lv] body .bd.bd .bd-progress__bar {
+  background: var(--ql-line);
+}
+
+html[data-lv] body .bd.bd .bd-progress__bar > i {
+  background: var(--ql-surface);
+}
+
+/* Games tab: one-line status + the button fit the panel width. */
+html[data-lv] body .bd.bd .bd-panel--compact .bd-reveal {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+html[data-lv] body .bd.bd .bd-panel--compact .bd-reveal .bd-btn {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* Report: themed radios / checkbox instead of the native black discs. */
+html[data-lv] body .bd-sheet .bd-radio {
+  min-height: 48px;
+  background: var(--ql-surface);
+  border: 1px solid var(--ql-line);
+  color: var(--ql-text);
+}
+
+html[data-lv] body .bd-sheet .bd-radio input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 1.5px solid var(--ql-text-3);
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+
+html[data-lv] body .bd-sheet .bd-radio input[type="checkbox"] {
+  border-radius: 7px;
+}
+
+html[data-lv] body .bd-sheet .bd-radio input:checked {
+  border-color: var(--ql-accent);
+}
+
+html[data-lv] body .bd-sheet .bd-radio input[type="radio"]:checked::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ql-accent-grad);
+}
+
+html[data-lv] body .bd-sheet .bd-radio input[type="checkbox"]:checked {
+  background: var(--ql-accent-grad);
+  border-color: transparent;
+}
+
+html[data-lv] body .bd-sheet .bd-radio input[type="checkbox"]:checked::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  margin-top: -2px;
+  border: solid var(--ql-accent-ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+html[data-lv] body .bd-sheet .bd-radio:has(input:checked) {
+  border: 1.5px solid transparent;
+  background: linear-gradient(var(--ql-surface), var(--ql-surface)) padding-box, var(--ql-orbit-grad) border-box;
+}
+
+html[data-lv] body .bd.bd .bd-report-btn {
+  min-height: 44px;
+  border: 1px solid var(--ql-line);
+  background: var(--ql-surface);
+  color: var(--ql-text);
+  font-size: 14px;
+}
+
+html[data-lv] body .bd-sheet .bd-sheet__item--danger {
+  color: var(--ql-err);
+}
+
+/* ── AI Connection screen: follows the theme ─────────────────────────────────────
+   The background was hard-coded night (#0b0a16) while the text and the ring took the light
+   theme's colours: dark text on a dark screen, a white disc in the middle. */
+html[data-lv] body .ttm-app-ai.ttm-app-ai[role="dialog"] {
+  background:
+    radial-gradient(70% 45% at 50% 30%, rgba(var(--ql-lilac-rgb), 0.14), transparent 70%),
+    var(--ql-bg) !important;
+  color: var(--ql-text) !important;
+}
+
+html[data-lv] body .ttm-app-ai.ttm-app-ai :is(h1, h2, h3, .ttm-app-ai__back, .ttm-app-ai__pct, li) {
+  color: var(--ql-text) !important;
+}
+
+html[data-lv] body .ttm-app-ai.ttm-app-ai :is(.ttm-app-ai__heading p, .ttm-app-ai__text p, .ttm-app-ai__center) {
+  color: var(--ql-text-2) !important;
+}
+
+html[data-lv] body .ttm-app-ai.ttm-app-ai .ttm-app-ai__track {
+  fill: var(--ql-surface) !important;
+  stroke: var(--ql-line) !important;
+}
+
+html[data-lv] body .ttm-app-ai.ttm-app-ai .ttm-app-ai__chip {
+  background: rgba(var(--ql-lilac-rgb), 0.16) !important;
+  color: var(--ql-text) !important;
+}
