@@ -559,3 +559,90 @@ html[data-lv] body .lv-onboard [class*="text-muted-foreground"] {
 html[data-lv] body .ttm-auth-shell:has(.lv-onboard, .ttm-welcome-page) .ttm-auth-nav__brand {
   display: none;
 }
+
+/* ── Profile editor · Orbit Nebula (both themes) ─────────────────────────────────
+   One "picked" look for every chooser (gender, looking for, interests, vibes, energy, intention, mood,
+   communication, connection): the orbit ring. Before, each had its own tint and several were white on
+   white in the light theme. */
+html[data-lv] body .lv-edit.lv-edit.lv-edit :is(.ttm-reg-chip, .ttm-choice, .lv-interests__item) {
+  min-height: 44px;
+  border: 1px solid var(--ql-line) !important;
+  background: color-mix(in srgb, var(--ql-surface) 70%, transparent) !important;
+  color: var(--ql-text-2) !important;
+  box-shadow: none !important;
+}
+
+html[data-lv] body .lv-edit.lv-edit.lv-edit :is(.ttm-reg-chip, .ttm-choice) {
+  font-size: 14px !important;
+}
+
+html[data-lv] body .lv-edit label.ttm-reg-chip {
+  align-items: center;
+  padding-inline: 16px;
+}
+
+html[data-lv] body .lv-edit.lv-edit.lv-edit :is(.ttm-reg-chip[aria-pressed="true"], .ttm-reg-chip[data-selected="true"], .ttm-choice[aria-pressed="true"], .lv-interests__item.is-selected) {
+  border: 1.5px solid transparent !important;
+  background: linear-gradient(var(--ql-surface), var(--ql-surface)) padding-box, var(--ql-orbit-grad) border-box !important;
+  color: var(--ql-text) !important;
+}
+
+html[data-lv] body .lv-edit label.ttm-reg-chip:focus-within {
+  outline: 2px solid var(--ql-accent);
+  outline-offset: 2px;
+}
+
+/* Hints, counters and section leads at a readable size and contrast. */
+html[data-lv] body .lv-edit :is(.text-xs, [class*="text-[10px]"], [class*="text-[11px]"]) {
+  font-size: 13.5px !important;
+}
+
+html[data-lv] body .lv-edit :is([class*="text-muted-foreground"], [class*="text-white/50"]) {
+  color: var(--ql-text-2) !important;
+}
+
+/* Sections, fields and selects follow the theme instead of fixed white tints. */
+html[data-lv] body .lv-edit.lv-edit.lv-edit :is(.rounded-2xl.border.p-4) {
+  border-color: var(--ql-line) !important;
+  background: color-mix(in srgb, var(--ql-surface) 55%, transparent) !important;
+}
+
+html[data-lv] body .lv-edit :is(select, input[type="number"], textarea) {
+  min-height: 48px;
+  border: 1px solid var(--ql-line) !important;
+  background-color: var(--ql-surface) !important;
+  color: var(--ql-text) !important;
+  font-size: 16px !important;
+}
+
+/* Photo tile actions: a 40px delete button and a readable "make main" label. */
+html[data-lv] body .lv-edit button[aria-label][class*="bg-red-500"] {
+  min-width: 40px;
+  min-height: 40px;
+  display: grid;
+  place-items: center;
+}
+
+html[data-lv] body .lv-edit [class*="text-[10px]"][class*="bg-white/20"] {
+  min-height: 36px;
+}
+
+/* Header of the profile page: back link and settings with a full touch area. */
+html[data-lv] body .ttm-profile-page__back {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+html[data-lv] body .lv-edit input[type="range"] {
+  height: 32px;
+}
+
+html[data-lv] body .lv-edit :is(button, a)[class*="rounded-full"]:not(.ttm-reg-chip) {
+  min-height: 44px;
+}
+
+html[data-lv] body .ttm-profile-page__actions .ttm-auth-nav__theme {
+  min-width: 44px;
+  min-height: 44px;
+}

@@ -607,6 +607,7 @@
   "profileGeoDenied": "Доступ к геолокации отклонён",
   "profileGeoUnsupported": "Геолокация недоступна в браузере",
   "profileGeoSuccess": "Координаты сохранены",
+  "profileGeoNear": "Рядом с городом {city}",
   "profileInterestsCatalogEmpty": "Каталог интересов загрузится при подключении к серверу",
   "icebreakerTitle": "Не знаешь, с чего начать?",
   "icebreakerMore": "Ещё варианты",

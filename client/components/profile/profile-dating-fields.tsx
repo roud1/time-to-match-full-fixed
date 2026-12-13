@@ -7,6 +7,7 @@ import { DATING_PURPOSES, DEFAULT_MAX_DISTANCE_KM, type DatingPurpose } from "@/
 import type { Interest } from "@/client/lib/interests/types"
 import { fetchInterests, saveUserInterests, updateUserDiscoveryProfile } from "@/client/lib/discover/api"
 import { cn } from "@/client/lib/utils"
+import { getCityLabel, nearestCityId } from "@/client/lib/cities"
 import { toast } from "sonner"
 
 type ProfileDatingFieldsProps = {
@@ -24,6 +25,9 @@ type ProfileDatingFieldsProps = {
    * the server list nor writes interests (it would write stale ids on the save event).
    */
   showInterests?: boolean
+  /** Who to show — rendered right under own gender, where the two belong together. */
+  lookingFor?: "men" | "women" | "all"
+  onLookingForChange?: (value: "men" | "women" | "all") => void
   onChange: (patch: {
     purpose?: DatingPurpose
     maxDistance?: number
@@ -46,9 +50,11 @@ export function ProfileDatingFields({
   longitude,
   dbInterestIds,
   showInterests = true,
+  lookingFor,
+  onLookingForChange,
   onChange,
 }: ProfileDatingFieldsProps) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const [catalog, setCatalog] = useState<Interest[]>([])
   const [locating, setLocating] = useState(false)
 
@@ -87,6 +93,10 @@ export function ProfileDatingFields({
       { enableHighAccuracy: true, timeout: 12000 }
     )
   }, [onChange, t])
+
+  const nearCityId =
+    latitude != null && longitude != null ? nearestCityId({ lat: latitude, lng: longitude }, 60) : null
+  const nearCity = nearCityId ? getCityLabel(nearCityId, locale) : null
 
   const serverGender =
     gender === "male" || gender === "female" ? gender : null
@@ -154,8 +164,9 @@ export function ProfileDatingFields({
       )}
 
       <div className="space-y-2">
-        <Label className="text-foreground/80 font-light">{t("datingPurposeLabel")}</Label>
+        <Label htmlFor="profile-purpose" className="text-foreground/80 font-light">{t("datingPurposeLabel")}</Label>
         <select
+          id="profile-purpose"
           value={purpose ?? ""}
           onChange={(e) =>
             onChange({
@@ -174,8 +185,8 @@ export function ProfileDatingFields({
       </div>
 
       <div className="space-y-2">
-        <span className="text-foreground/80 font-light text-sm">{t("profileGender")}</span>
-        <div className="flex flex-wrap gap-2" role="radiogroup">
+        <span id="profile-gender-label" className="text-foreground/80 font-light text-sm">{t("profileGender")}</span>
+        <div className="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="profile-gender-label">
           {(
             [
               { value: "male" as const, label: t("regGenderMale") },
@@ -187,8 +198,9 @@ export function ProfileDatingFields({
             return (
               <label
                 key={opt.value}
+                data-selected={selected}
                 className={cn(
-                  "inline-flex cursor-pointer rounded-full border px-3 py-2 text-xs font-light touch-manipulation transition-colors",
+                  "ttm-reg-chip inline-flex cursor-pointer rounded-full border px-3 py-2 text-xs font-light touch-manipulation transition-colors",
                   selected
                     ? "border-[var(--accent)] bg-[var(--accent-soft-bg)] text-[var(--text-primary)]"
                     : "border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-secondary)]"
@@ -208,10 +220,44 @@ export function ProfileDatingFields({
         </div>
       </div>
 
+      {lookingFor && onLookingForChange ? (
+        <div className="space-y-2">
+          <span id="profile-looking-label" className="text-foreground/80 font-light text-sm">{t("profileLookingFor")}</span>
+          <div className="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="profile-looking-label">
+            {(
+              [
+                { value: "men" as const, label: t("regLookingMen") },
+                { value: "women" as const, label: t("regLookingWomen") },
+                { value: "all" as const, label: t("regLookingAll") },
+              ] as const
+            ).map((opt) => {
+              const selected = lookingFor === opt.value
+              return (
+                <label
+                  key={opt.value}
+                  data-selected={selected}
+                  className="ttm-reg-chip inline-flex cursor-pointer rounded-full border px-3 py-2 text-xs font-light touch-manipulation transition-colors"
+                >
+                  <input
+                    type="radio"
+                    name="profile-looking-for"
+                    checked={selected}
+                    onChange={() => onLookingForChange(opt.value)}
+                    className="sr-only"
+                  />
+                  {opt.label}
+                </label>
+              )
+            })}
+          </div>
+        </div>
+      ) : null}
+
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-2">
-          <Label className="text-foreground/80 font-light">{t("discoverFiltersAgeFrom")}</Label>
+          <Label htmlFor="profile-age-min" className="text-foreground/80 font-light">{t("discoverFiltersAgeFrom")}</Label>
           <input
+            id="profile-age-min"
             type="number"
             min={18}
             max={99}
@@ -226,8 +272,9 @@ export function ProfileDatingFields({
           />
         </div>
         <div className="space-y-2">
-          <Label className="text-foreground/80 font-light">{t("discoverFiltersAgeTo")}</Label>
+          <Label htmlFor="profile-age-max" className="text-foreground/80 font-light">{t("discoverFiltersAgeTo")}</Label>
           <input
+            id="profile-age-max"
             type="number"
             min={18}
             max={99}
@@ -242,16 +289,17 @@ export function ProfileDatingFields({
           />
         </div>
       </div>
-      <p className="text-[10px] text-muted-foreground font-light -mt-2">{t("profileDiscoverAgeHint")}</p>
+      <p className="text-xs text-muted-foreground font-light -mt-2">{t("profileDiscoverAgeHint")}</p>
 
       <div className="space-y-2">
         <div className="flex justify-between gap-2">
-          <Label className="text-foreground/80 font-light">{t("profileMaxDistance")}</Label>
+          <Label htmlFor="profile-max-distance" className="text-foreground/80 font-light">{t("profileMaxDistance")}</Label>
           <span className="text-xs tabular-nums text-muted-foreground">
             {maxDistance} {t("discoverFiltersKm")}
           </span>
         </div>
         <input
+          id="profile-max-distance"
           type="range"
           min={10}
           max={500}
@@ -270,11 +318,10 @@ export function ProfileDatingFields({
       >
         {locating ? t("profileGeoLoading") : t("profileGeoDetect")}
       </button>
-      {(latitude != null || longitude != null) && (
-        <p className="text-[10px] text-muted-foreground font-light tabular-nums">
-          {latitude?.toFixed(4) ?? "—"}, {longitude?.toFixed(4) ?? "—"}
-        </p>
-      )}
+      {nearCity ? (
+        // The nearest known city, not raw coordinates.
+        <p className="text-xs text-muted-foreground font-light">{t("profileGeoNear").replace("{city}", nearCity)}</p>
+      ) : null}
     </div>
   )
 }

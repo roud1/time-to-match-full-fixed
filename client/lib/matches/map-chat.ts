@@ -1,4 +1,5 @@
 import { discoverIdToNumeric } from "@/client/lib/discover/map-profile"
+import { cityDisplayName } from "@/client/lib/cities"
 import type { SwipeProfile } from "@/client/lib/demo-profiles"
 import type { MatchDto } from "@/server/matches/types"
 import type { ChatMessage, ChatThread } from "@/client/lib/social-store"
@@ -41,7 +42,7 @@ export function profileFromServerMatch(match: MatchDto): SwipeProfile {
     // 0 = unknown: the header then shows the name only (no invented age).
     age: match.peerAge ?? 0,
     gender: match.peerGender ?? "female",
-    location: match.peerCity?.trim() || "—",
+    location: cityDisplayName(match.peerCity) || "—",
     distance: "—",
     image: match.peerPhoto || match.peerPhotos?.[0] || "/images/no-photo.svg",
     images: match.peerPhotos?.length

@@ -1,4 +1,5 @@
 import type { BuyFreezesResponse, MeResponse } from "@/client/lib/user/types"
+import { cityFieldsFromServer, isKnownCityId } from "@/client/lib/cities"
 import type { DatingPurpose } from "@/client/lib/interests/types"
 import type { FreezePackageId } from "@/client/lib/freeze-packages"
 import {
@@ -38,7 +39,7 @@ function syncLocalFromServerUser(user: MeResponse["user"]): void {
   // Same for the city chosen from the list: it used to stay on the phone (only typed cities were sent),
   // so other people saw "—" instead of the city.
   const localCityId = local && local.email.toLowerCase() === user.email.toLowerCase() ? local.cityId : undefined
-  if (!user.location?.city && !local?.customCity?.trim() && localCityId) {
+  if ((!user.location?.city || isKnownCityId(user.location.city)) && !(local?.customCity?.trim() && !isKnownCityId(local.customCity.trim())) && localCityId) {
     void Promise.all([import("@/client/lib/profile/api"), import("@/client/lib/cities")])
       .then(([{ patchProfileLocation }, { getCityLabel }]) => {
         const lang = (typeof document !== "undefined" ? document.documentElement.lang : "ru") || "ru"
@@ -63,7 +64,7 @@ function syncLocalFromServerUser(user: MeResponse["user"]): void {
     birthdate: user.birthDate ?? undefined,
     latitude: user.latitude ?? user.location?.latitude ?? undefined,
     longitude: user.longitude ?? user.location?.longitude ?? undefined,
-    customCity: user.location?.city ?? undefined,
+    ...cityFieldsFromServer(user.location?.city),
     photoUrls: pendingLocal ?? serverPhotos,
   })
   if (!isLoggedIn()) setSession(user.email, true)

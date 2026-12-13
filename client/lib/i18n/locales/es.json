@@ -719,6 +719,7 @@
   "profileGeoDetect": "Detectar ubicación",
   "profileGeoLoading": "Definiendo...",
   "profileGeoSuccess": "Coordenadas guardadas",
+  "profileGeoNear": "Cerca de {city}",
   "profileGeoUnsupported": "La geolocalización no está disponible en el navegador.",
   "profileHintAddBio": "Cuéntanos sobre ti",
   "profileHintAddInterests": "Intereses",

@@ -104,3 +104,27 @@ export function nearestCityId(position: GeoPosition, maxKm = 40): CityId | null 
   }
   return best
 }
+
+/** True when `value` is the id of a city from the built-in list (e.g. "bar", "kyiv"). */
+export function isKnownCityId(value: string | null | undefined): value is CityId {
+  return Boolean(value) && CITIES.some((c) => c.id === value)
+}
+
+/**
+ * A city as shown to people. The server stores a city picked from the list by its id and returns that id
+ * as the city name, so "bar" must become "Бар" / "Bar"; typed cities and "—" pass through unchanged.
+ */
+export function cityDisplayName(raw: string | null | undefined, locale?: Locale): string {
+  const value = raw?.trim() ?? ""
+  if (!isKnownCityId(value)) return value
+  const lang =
+    locale ?? ((typeof document !== "undefined" && (document.documentElement.lang as Locale)) || "ru")
+  return getCityLabel(value, lang)
+}
+
+/** Server city → local profile fields: a list id becomes `cityId`, anything else is a typed city. */
+export function cityFieldsFromServer(raw: string | null | undefined): { cityId?: CityId; customCity?: string } {
+  const value = raw?.trim()
+  if (!value) return {}
+  return isKnownCityId(value) ? { cityId: value, customCity: "" } : { customCity: value }
+}
