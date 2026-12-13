@@ -116,10 +116,12 @@ export function isKnownCityId(value: string | null | undefined): value is CityId
  */
 export function cityDisplayName(raw: string | null | undefined, locale?: Locale): string {
   const value = raw?.trim() ?? ""
-  if (!isKnownCityId(value)) return value
+  // Some rows hold the id with a capital letter ("Kyiv"): match the list case-insensitively.
+  const id = isKnownCityId(value) ? value : value.toLowerCase()
+  if (!isKnownCityId(id)) return value
   const lang =
     locale ?? ((typeof document !== "undefined" && (document.documentElement.lang as Locale)) || "ru")
-  return getCityLabel(value, lang)
+  return getCityLabel(id, lang)
 }
 
 /** Server city → local profile fields: a list id becomes `cityId`, anything else is a typed city. */

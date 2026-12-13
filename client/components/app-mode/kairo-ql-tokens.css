@@ -646,3 +646,35 @@ html[data-lv] body .ttm-profile-page__actions .ttm-auth-nav__theme {
   min-width: 44px;
   min-height: 44px;
 }
+
+/* ── Feed «Знакомства» · Orbit Nebula (both themes) ──────────────────────────────
+   The filter button sat on the card's top-right corner, over the story bars, after the
+   «‹ Подборка дня» row pushed the card down. It now sits in that row, on the page surface. */
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed .kr-feed-back {
+  min-height: 44px;
+  padding-right: 14px;
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed .ttm-app-feed__chips {
+  top: 0;
+  right: 18px;
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed .ttm-app-feed__chip--icon {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ql-line);
+  background: var(--ql-surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--ql-text);
+}
+
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed .ttm-app-feed__chip--icon svg {
+  color: var(--ql-text);
+}
+
+/* The hint on the photo read at ~11px. */
+html[data-lv] body .ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app.ttm-native-app .ttm-app-feed-hint {
+  font-size: 0.875rem;
+}
