@@ -1196,7 +1196,7 @@
   "appAiAnalyzingTitle": "Analyzing your chat…",
   "appAiAnalyzingBody": "This takes up to a minute. You can go back to the chat — the result will be saved.",
   "appAiWaitingTitle": "No analysis yet",
-  "appAiWaitingBody": "AI will rate your connection after {count} more message(s)",
+  "appAiWaitingBody": "AI rates the conversation every {every} messages. The chat has {total} now; next rating in {count}.",
   "appAiContinue": "Continue",
   "appMeEdit": "Edit profile",
   "appMeLanguage": "App language",

@@ -27,7 +27,7 @@ type AppAiConnectionProps = {
 export function AppAiConnection({ matchId, peerName, totalMessages, onClose }: AppAiConnectionProps) {
   const { t } = useI18n()
   const reduce = useReducedMotion()
-  const { score, analyzing, configured, consent, loading } = usePersistedConnectionScore(matchId)
+  const { score, analyzing, configured, consent, loading, messageCount } = usePersistedConnectionScore(matchId)
   const aiScore = score && score.source === "openrouter" ? score : null
 
   useEffect(() => {
@@ -36,7 +36,9 @@ export function AppAiConnection({ matchId, peerName, totalMessages, onClose }: A
     return () => window.removeEventListener("keydown", onKey)
   }, [onClose])
 
-  const messagesLeft = ANALYSIS_EVERY - (totalMessages % ANALYSIS_EVERY)
+    // The server's count wins: it is what the analysis is triggered by.
+  const count = messageCount ?? totalMessages
+  const messagesLeft = ANALYSIS_EVERY - (count % ANALYSIS_EVERY)
 
   let state: "loading" | "unavailable" | "consent" | "analyzing" | "ready" | "waiting"
   if (!matchId) state = "unavailable"
@@ -151,7 +153,12 @@ export function AppAiConnection({ matchId, peerName, totalMessages, onClose }: A
         ) : (
           <>
             <h2>{t("appAiWaitingTitle")}</h2>
-            <p>{t("appAiWaitingBody").replace("{count}", String(messagesLeft))}</p>
+            <p>
+              {t("appAiWaitingBody")
+                .replace("{every}", String(ANALYSIS_EVERY))
+                .replace("{total}", String(count))
+                .replace("{count}", String(messagesLeft))}
+            </p>
           </>
         )}
       </div>

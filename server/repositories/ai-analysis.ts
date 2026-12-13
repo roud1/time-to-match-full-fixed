@@ -224,6 +224,18 @@ export async function hasPendingAiAnalysisJob(matchId: string): Promise<boolean>
   return Boolean(rows[0]?.exists)
 }
 
+/** True when an analysis was already tried for this conversation at this message count (any status). */
+export async function hasAiAnalysisJobAt(matchId: string, messageCount: number): Promise<boolean> {
+  const db = getDb()
+  if (!db) return false
+  const rows = await db<{ exists: boolean }[]>`
+    SELECT EXISTS (
+      SELECT 1 FROM ai_analysis_jobs WHERE match_id = ${matchId} AND message_count = ${messageCount}
+    ) AS exists
+  `
+  return Boolean(rows[0]?.exists)
+}
+
 /** Consent withdrawn: remove analyses and pending jobs of every conversation the user is part of. */
 export async function deleteConnectionScoresForUser(userId: string): Promise<void> {
   const db = getDb()

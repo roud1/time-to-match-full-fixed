@@ -1189,7 +1189,7 @@
   "appAiAnalyzingTitle": "Analyse de votre conversation…",
   "appAiAnalyzingBody": "Cela prend jusqu'à une minute. Vous pouvez revenir au chat, le résultat sera enregistré.",
   "appAiWaitingTitle": "Pas encore d'analyse",
-  "appAiWaitingBody": "L'IA évaluera votre lien après {count} message(s) de plus",
+  "appAiWaitingBody": "L'IA évalue la conversation tous les {every} messages. Il y en a {total} ; prochaine évaluation dans {count}.",
   "appAiContinue": "Continuer",
   "appMeEdit": "Modifier le profil",
   "appMeLanguage": "Langue",

@@ -688,6 +688,11 @@ html[data-lv] body .bd.bd .kr-bd-clock small {
   font-size: 13.5px;
 }
 
+/* A global rule sets every small / *__hint to 11px !important. */
+html[data-lv] body .bd.bd :is(.kr-bd-clock small, .bd-progress__hint) {
+  font-size: 13.5px !important;
+}
+
 html[data-lv] body .bd.bd .bd-progress__hint,
 html[data-lv] body .bd.bd .bd-common__none {
   color: var(--ql-text-2);
@@ -789,4 +794,32 @@ html[data-lv] body .bd.bd .bd-report-btn {
 
 html[data-lv] body .bd-sheet .bd-sheet__item--danger {
   color: var(--ql-err);
+}
+
+/* ── AI Connection screen: follows the theme ─────────────────────────────────────
+   The background was hard-coded night (#0b0a16) while the text and the ring took the light
+   theme's colours: dark text on a dark screen, a white disc in the middle. */
+html[data-lv] body .ttm-app-ai.ttm-app-ai[role="dialog"] {
+  background:
+    radial-gradient(70% 45% at 50% 30%, rgba(var(--ql-lilac-rgb), 0.14), transparent 70%),
+    var(--ql-bg) !important;
+  color: var(--ql-text) !important;
+}
+
+html[data-lv] body .ttm-app-ai.ttm-app-ai :is(h1, h2, h3, .ttm-app-ai__back, .ttm-app-ai__pct, li) {
+  color: var(--ql-text) !important;
+}
+
+html[data-lv] body .ttm-app-ai.ttm-app-ai :is(.ttm-app-ai__heading p, .ttm-app-ai__text p, .ttm-app-ai__center) {
+  color: var(--ql-text-2) !important;
+}
+
+html[data-lv] body .ttm-app-ai.ttm-app-ai .ttm-app-ai__track {
+  fill: var(--ql-surface) !important;
+  stroke: var(--ql-line) !important;
+}
+
+html[data-lv] body .ttm-app-ai.ttm-app-ai .ttm-app-ai__chip {
+  background: rgba(var(--ql-lilac-rgb), 0.16) !important;
+  color: var(--ql-text) !important;
 }

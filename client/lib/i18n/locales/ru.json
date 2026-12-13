@@ -1211,7 +1211,7 @@
   "appAiAnalyzingTitle": "Анализируем переписку…",
   "appAiAnalyzingBody": "Это займёт до минуты. Можно вернуться в чат — результат сохранится.",
   "appAiWaitingTitle": "Анализа пока нет",
-  "appAiWaitingBody": "AI оценит вашу связь, когда в переписке появится ещё {count} сообщ.",
+  "appAiWaitingBody": "AI оценивает переписку каждые {every} сообщений. Сейчас в чате {total}, до следующей оценки: {count}.",
   "appAiContinue": "Продолжить",
   "appMeEdit": "Редактировать профиль",
   "appMeLanguage": "Язык приложения",

@@ -14,6 +14,8 @@ type ConnectionScoreResponse = {
   consent?: boolean
   analyzing: boolean
   score: PersistedConnectionScore | null
+  /** Messages in the conversation as the server counts them. */
+  messageCount?: number
 }
 
 const POLL_MS = 2500
@@ -25,6 +27,7 @@ export function usePersistedConnectionScore(matchId: string | null | undefined) 
   const [configured, setConfigured] = useState(false)
   const [consent, setConsent] = useState(true)
   const [loading, setLoading] = useState(false)
+  const [messageCount, setMessageCount] = useState<number | null>(null)
   const fastPollUntil = useRef(0)
 
   const refresh = useCallback(async () => {
@@ -45,6 +48,7 @@ export function usePersistedConnectionScore(matchId: string | null | undefined) 
       setConsent(data.consent !== false)
       setAnalyzing(data.analyzing)
       setScore(data.score)
+      if (typeof data.messageCount === "number") setMessageCount(data.messageCount)
       if (data.analyzing) {
         fastPollUntil.current = Date.now() + 30_000
       }
@@ -95,5 +99,5 @@ export function usePersistedConnectionScore(matchId: string | null | undefined) 
     }
   }, [matchId, refresh])
 
-  return { score, analyzing, configured, consent, loading, refresh }
+  return { score, analyzing, configured, consent, loading, refresh, messageCount }
 }

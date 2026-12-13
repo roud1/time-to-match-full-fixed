@@ -1189,7 +1189,7 @@
   "appAiAnalyzingTitle": "Analizujemy rozmowę…",
   "appAiAnalyzingBody": "To potrwa do minuty. Możesz wrócić do czatu — wynik zostanie zapisany.",
   "appAiWaitingTitle": "Na razie brak analizy",
-  "appAiWaitingBody": "AI oceni Waszą więź po kolejnych {count} wiadomościach",
+  "appAiWaitingBody": "AI ocenia rozmowę co {every} wiadomości. Teraz w czacie: {total}, do następnej oceny: {count}.",
   "appAiContinue": "Dalej",
   "appMeEdit": "Edytuj profil",
   "appMeLanguage": "Język",

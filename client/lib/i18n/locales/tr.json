@@ -1189,7 +1189,7 @@
   "appAiAnalyzingTitle": "Sohbetiniz analiz ediliyor…",
   "appAiAnalyzingBody": "Bu bir dakikaya kadar sürer. Sohbete dönebilirsin, sonuç kaydedilecek.",
   "appAiWaitingTitle": "Henüz analiz yok",
-  "appAiWaitingBody": "Yapay zekâ {count} mesaj daha sonra bağlantınızı değerlendirecek",
+  "appAiWaitingBody": "Yapay zekâ sohbeti her {every} mesajda değerlendirir. Şu an {total} mesaj var; sonrakine {count} kaldı.",
   "appAiContinue": "Devam et",
   "appMeEdit": "Profili düzenle",
   "appMeLanguage": "Uygulama dili",

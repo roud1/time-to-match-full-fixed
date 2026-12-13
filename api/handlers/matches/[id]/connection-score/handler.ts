@@ -10,6 +10,7 @@ import {
 } from "@/server/repositories/ai-analysis"
 import { findMatchByIdForUser } from "@/server/repositories/likes"
 import { isConnectionAnalyzing } from "@/server/realtime/ephemeral"
+import { catchUpConnectionAnalysis } from "@/server/connection-ai-worker"
 import { isValidMatchRouteId, resolveMatchRouteId } from "@/server/matches/resolve-id"
 
 export const runtime = "nodejs"
@@ -57,6 +58,17 @@ export async function GET(request: Request, context: RouteContext) {
     : [null, false, false]
   // Without both people's consent nothing about their conversation is shown.
   const score = consent ? storedScore : null
+  const totalMessages = like.stat_total_messages ?? 0
+  // A threshold that passed without an analysis (consent came later, or the AI call failed) is caught up here.
+  const caughtUp =
+    consent && !analyzing && !pending
+      ? await catchUpConnectionAnalysis({
+          userId: session.sub,
+          matchId: likeId,
+          totalMessages,
+          lastAnalyzedCount: storedScore?.messageCount ?? null,
+        }).catch(() => false)
+      : false
 
   return withCors(
     request,
@@ -64,7 +76,9 @@ export async function GET(request: Request, context: RouteContext) {
       configured: getAiProvider() !== null,
       /** Both people turned on "AI tips" (required before any analysis of the conversation). */
       consent,
-      analyzing: analyzing || pending,
+      analyzing: analyzing || pending || caughtUp,
+      /** Messages in the conversation, as the server counts them (the AI runs every 5). */
+      messageCount: totalMessages,
       score: score
         ? {
             id: score.id,
